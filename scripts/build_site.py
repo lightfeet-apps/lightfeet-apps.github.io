@@ -630,7 +630,7 @@ PLUSMINUS_DATA = {
             "features": [
                 ("Live Safe to Spend", "Balance, unpaid expenses, remaining food estimate, and scheduled upcoming income evaluated at the tightest cash-flow point, with a step-by-step calculation breakdown."),
                 ("Steady Monthly Plan", "Separate monthly overview normalizing weekly, biweekly, custom-month, and yearly expenses &mdash; with Plan analysis by category &mdash; without today's balance getting in the way."),
-                ("Optional Bank CSV Setup", "Scan 2&ndash;3 months of transactions from any bank's CSV file on-device with live preview and custom format mapping to find recurring income and bills before saving."),
+                ("Bank CSV Import", "Scan 2&ndash;3 months of transactions from any bank's CSV file on-device with live preview and custom format mapping to find recurring income and bills before saving."),
                 ("Private & Local-First", "Everything stays on your device. No accounts, no bank logins, no analytics, and no tracking."),
             ],
             "section2_title": "Key features",
@@ -905,7 +905,7 @@ PLUSMINUS_DATA = {
             "features": [
                 ("Käytettävissä juuri nyt", "Saldo, maksamattomat menot, ruoka-arvio ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan askel askeleelta eriteltynä."),
                 ("Tasainen kuukausisuunnitelma", "Erillinen kuukausinäkymä, joka tasaa viikoittaiset, valittujen kuukausien ja vuosittaiset menot sekä näyttää kategoria-analyysin ilman että päivän saldo sotkee kokonaiskuvaa."),
-                ("Valinnainen CSV-aloitus", "Lue 2&ndash;3 kuukauden tilitapahtumat pankkisi CSV-tiedostosta paikallisesti laitteellasi, tarkista esikatselu ja tallenna toistuvat tulot ja laskut ilman pankkitunnuksia."),
+                ("Pankin CSV-tuonti", "Lue 2&ndash;3 kuukauden tilitapahtumat pankkisi CSV-tiedostosta paikallisesti laitteellasi, tarkista esikatselu ja tallenna toistuvat tulot ja laskut ilman pankkitunnuksia."),
                 ("Yksityinen ja paikallinen", "Kaikki tiedot pysyvät laitteellasi. Ei käyttäjätilejä, ei pankkiyhteyksiä, ei analytiikkaa eikä seurantaa."),
             ],
             "section2_title": "Keskeiset ominaisuudet",
@@ -1180,7 +1180,7 @@ PLUSMINUS_DATA = {
             "features": [
                 ("Kvar att spendera i realtid", "Saldo, obetalda utgifter, kvarvarande matuppskattning och kommande planerade inkomster utvärderade vid den snävaste kassaflödespunkten, steg för steg."),
                 ("Stabil månadsplan", "Separat månadsöversikt som normaliserar utgifter för varje vecka, varannan vecka, valda månader och årligen &mdash; med plananalys per kategori &mdash; utan att dagens saldo stör bilden."),
-                ("Valfri CSV-start utan bankinloggning", "Skanna 2&ndash;3 månaders kontotransaktioner från valfri banks CSV-fil lokalt på enheten med förhandsvisning och granskning innan du sparar."),
+                ("Import från bank-CSV", "Skanna 2&ndash;3 månaders kontotransaktioner från valfri banks CSV-fil lokalt på enheten med förhandsvisning och granskning innan du sparar."),
                 ("Privat och lokal först", "Allt stannar på din enhet. Inga konton, inga bankinloggningar, ingen analys och ingen spårning."),
             ],
             "section2_title": "Viktiga funktioner",
@@ -1455,7 +1455,7 @@ PLUSMINUS_DATA = {
             "features": [
                 ("Frei verfügbar in Echtzeit", "Saldo, offene Ausgaben, geschätztes Restbudget für Essen und geplante kommende Einnahmen am engsten Cashflow-Punkt bewertet, Schritt für Schritt nachvollziehbar."),
                 ("Monatsplan", "Getrennte Monatsübersicht, die wöchentliche, zweiwöchentliche, jährliche und für bestimmte Monate geplante Ausgaben glättet &mdash; inklusive Plananalyse nach Kategorien &mdash; ohne dass der heutige Saldo stört."),
-                ("Optionaler CSV-Start ohne Bank-Login", "Werte 2&ndash;3 Monate Kontoumsätze aus einer beliebigen Bank-CSV lokal auf dem Gerät mit Live-Vorschau und Formatwahl aus, und prüfe Vorschläge vor dem Speichern."),
+                ("Bank-CSV-Import", "Werte 2&ndash;3 Monate Kontoumsätze aus einer beliebigen Bank-CSV lokal auf dem Gerät mit Live-Vorschau und Formatwahl aus, und prüfe Vorschläge vor dem Speichern."),
                 ("Privat &amp; lokal zuerst", "Alles bleibt auf deinem Gerät. Keine Konten, keine Bank-Logins, keine Analysen und kein Tracking."),
             ],
             "section2_title": "Wichtige Funktionen",
@@ -1730,7 +1730,7 @@ PLUSMINUS_DATA = {
             "features": [
                 ("Disponible en tiempo real", "Saldo, gastos pendientes, estimación de comida restante e ingresos próximos programados evaluados en el punto más ajustado del flujo de caja, explicados paso a paso."),
                 ("Plan mensual estable", "Resumen mensual independiente que normaliza gastos semanales, quincenales, anuales y de meses seleccionados &mdash; con análisis del plan por categorías &mdash; sin que el saldo de hoy enturbie la foto."),
-                ("Inicio opcional con CSV sin conexión bancaria", "Analiza 2&ndash;3 meses de movimientos desde el CSV de cualquier banco en tu propio dispositivo con vista previa en vivo y revisión antes de guardar."),
+                ("Importación de CSV bancario", "Analiza 2&ndash;3 meses de movimientos desde el CSV de cualquier banco en tu propio dispositivo con vista previa en vivo y revisión antes de guardar."),
                 ("Privado y local ante todo", "Todo permanece en tu dispositivo. Sin cuentas, sin accesos bancarios, sin analíticas y sin rastreo."),
             ],
             "section2_title": "Funciones principales",
@@ -2005,7 +2005,7 @@ PLUSMINUS_DATA = {
             "features": [
                 ("Disponible en temps réel", "Solde, dépenses impayées, estimation alimentation restante et revenus à venir prévus évalués au point de trésorerie le plus serré, détaillés étape par étape."),
                 ("Plan mensuel régulier", "Vue mensuelle distincte qui lisse dépenses hebdomadaires, bimensuelles, annuelles et de mois sélectionnés &mdash; avec analyse du plan par catégorie &mdash; sans que le solde du jour brouille la vision."),
-                ("Démarrage CSV facultatif sans connexion bancaire", "Analysez 2&ndash;3 mois d’opérations depuis le CSV de n’importe quelle banque localement sur votre appareil avec aperçu en direct et validation avant enregistrement."),
+                ("Import CSV bancaire", "Analysez 2&ndash;3 mois d’opérations depuis le CSV de n’importe quelle banque localement sur votre appareil avec aperçu en direct et validation avant enregistrement."),
                 ("Privée et locale avant tout", "Tout reste sur votre appareil. Aucun compte, aucun identifiant bancaire, aucune analyse et aucun suivi."),
             ],
             "section2_title": "Fonctionnalités principales",
