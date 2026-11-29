@@ -7,7 +7,7 @@
 
     <title>PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad</title>
 
-    <meta name="description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med plananalys, automatisk matbudget och utan bankkoppling.">
+    <meta name="description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri CSV-import, plananalys, automatisk matbudget och utan bankkoppling.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
@@ -24,13 +24,13 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PlusMinus">
     <meta property="og:title" content="PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad">
-    <meta property="og:description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med plananalys, automatisk matbudget och utan bankkoppling.">
+    <meta property="og:description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri CSV-import, plananalys, automatisk matbudget och utan bankkoppling.">
     <meta property="og:url" content="https://lightfeetapps.com/plusminus/sv/marketing.html">
     <meta property="og:locale" content="sv">
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad">
-    <meta name="twitter:description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med plananalys, automatisk matbudget och utan bankkoppling.">
+    <meta name="twitter:description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri CSV-import, plananalys, automatisk matbudget och utan bankkoppling.">
 
     <script type="application/ld+json">
     {
@@ -38,7 +38,7 @@
         "@type": "MobileApplication",
         "name": "PlusMinus",
         "url": "https://lightfeetapps.com/plusminus/sv/marketing.html",
-        "description": "Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med plananalys, automatisk matbudget och utan bankkoppling.",
+        "description": "Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri CSV-import, plananalys, automatisk matbudget och utan bankkoppling.",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "iOS",
         "inLanguage": [
@@ -51,6 +51,7 @@
         ],
         "featureList": [
                 "Beräkning av Kvar att spendera till nästa huvudsakliga lönedag med stöd för flera och engångsinkomster",
+                "Lokal CSV-import från banken (Hitta inkomster och räkningar i CSV) med förhandsvisning och manuell granskning",
                 "Normaliserad månadsbudget och plananalys i 17 utgiftskategorier",
                 "Automatisk daglig matuppskattning med egen periodöverskrivning",
                 "Tvåvalsbekräftelse mot dubbelavdrag när utgifter betalas",
@@ -207,7 +208,7 @@
 
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 16px;
         }
 
@@ -388,7 +389,7 @@
             </p>
 
             <p class="subtitle">
-                Ställ in återkommande inkomster, utgifter, lönedag och månatlig matbudget en gång. Titta på saldot och se vad som är tillgängligt att spendera — utan att logga varje kaffe.
+                Ställ in återkommande inkomster, utgifter, lönedag och månatlig matbudget en gång &mdash; manuellt eller från bankens CSV-fil. Titta på saldot och se vad som är tillgängligt att spendera utan att logga varje kaffe.
             </p>
 
             <div class="beta-cta">
@@ -403,12 +404,17 @@
             <div class="feature-grid">
                 <article class="feature">
                     <h3>Kvar att spendera i realtid</h3>
-                    <p>Pengar nu, obetalda utgifter, kvarvarande matuppskattning och kommande planerade inkomster utvärderade vid den snävaste kassaflödespunkten, steg för steg.</p>
+                    <p>Saldo, obetalda utgifter, kvarvarande matuppskattning och kommande planerade inkomster utvärderade vid den snävaste kassaflödespunkten, steg för steg.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Stabil månadsplan</h3>
                     <p>Separat månadsöversikt som normaliserar utgifter för varje vecka, varannan vecka, valda månader och årligen &mdash; med plananalys per kategori &mdash; utan att dagens saldo stör bilden.</p>
+                </article>
+
+                <article class="feature">
+                    <h3>Valfri CSV-start utan bankinloggning</h3>
+                    <p>Skanna 2&ndash;3 månaders kontotransaktioner från valfri banks CSV-fil lokalt på enheten med förhandsvisning och granskning innan du sparar.</p>
                 </article>
 
                 <article class="feature">
@@ -422,13 +428,14 @@
             <h2>Viktiga funktioner</h2>
 
             <ul class="compact-list">
-                <li>Stegvis Beräkning med exakta datum, reserveringar och kommande inkomster</li>
+                <li>Stegvis Beräkning med exakta datum, reserveringar, kommande inkomster och periodens återstående händelser</li>
+                <li>Lokal CSV-import (Hitta inkomster och räkningar i CSV) med CSV-förhandsvisning, formatval och granskning innan sparande</li>
                 <li>Automatisk daglig matuppskattning med möjlighet till egen perioduppskattning</li>
                 <li>Skydd mot dubbelavdrag när utgifter markeras som betalda eller saldot uppdateras</li>
                 <li>Posttyper för varje vecka, varannan vecka, månadsvis, valda månader, årligen och engångsposter</li>
                 <li>Plananalys som visar hur månadsinkomsten fördelas på 17 kategorier och matbudget</li>
                 <li>Helgjustering av lönedag till fredag, anpassning för korta månader och Kommer nästa period</li>
-                <li>Manuell säkerhetskopiering och återställning via Filer, 6 språk, 10 valutor samt mörkt och ljust läge</li>
+                <li>Manuell säkerhetskopiering och återställning via Filer (med påminnelse i Plan), 6 språk, 10 valutor samt mörkt och ljust läge</li>
             </ul>
         </section>
 

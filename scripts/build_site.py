@@ -181,7 +181,7 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "assets/icons/plusminus-icon.webp",
-                "summary": "Local-first monthly budget and live safe-to-spend view. See what you can spend right now without logging every purchase.",
+                "summary": "Local-first monthly budget and live safe-to-spend view. See what you can spend right now without logging every purchase &mdash; set up manually or from a bank CSV.",
                 "primary_href": "plusminus/marketing.html",
                 "primary_label": "About PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -229,7 +229,7 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Paikallisesti toimiva kuukausibudjetti. Näe yhdellä silmäyksellä, paljonko sinulla on käytettävissä juuri nyt — ilman jokaisen ostoksen kirjaamista.",
+                "summary": "Paikallisesti toimiva kuukausibudjetti. Näe yhdellä silmäyksellä, paljonko sinulla on käytettävissä juuri nyt &mdash; ilman jokaisen ostoksen kirjaamista. Aloita käsin tai pankin CSV-tiedostosta.",
                 "primary_href": "../plusminus/fi/marketing.html",
                 "primary_label": "Tietoa PlusMinusista",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -277,7 +277,7 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Lokal månadsbudget på din enhet. Se med en blick vad du har kvar att spendera just nu — utan att logga varje köp.",
+                "summary": "Lokal månadsbudget på din enhet. Se med en blick vad du har kvar att spendera just nu &mdash; utan att logga varje köp. Kom igång manuellt eller från bankens CSV-fil.",
                 "primary_href": "../plusminus/sv/marketing.html",
                 "primary_label": "Om PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -325,7 +325,7 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Lokales Monatsbudget auf deinem Gerät. Sieh auf einen Blick, was jetzt frei verfügbar ist – ohne jeden Einkauf einzutragen.",
+                "summary": "Lokales Monatsbudget auf deinem Gerät. Sieh auf einen Blick, was jetzt frei verfügbar ist &ndash; ohne jeden Einkauf einzutragen. Starte manuell oder per Bank-CSV.",
                 "primary_href": "../plusminus/de/marketing.html",
                 "primary_label": "Über PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -373,7 +373,7 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Presupuesto mensual local en tu dispositivo. Ve de un vistazo lo que tienes disponible para gastar ahora — sin registrar cada compra.",
+                "summary": "Presupuesto mensual local en tu dispositivo. Ve de un vistazo lo que tienes disponible para gastar ahora &mdash; sin registrar cada compra. Configúralo a mano o desde un CSV bancario.",
                 "primary_href": "../plusminus/es/marketing.html",
                 "primary_label": "Acerca de PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -421,7 +421,7 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Budget mensuel local sur votre appareil. Voyez en un coup d’œil ce qui est disponible à dépenser maintenant — sans noter chaque achat.",
+                "summary": "Budget mensuel local sur votre appareil. Voyez en un coup d’œil ce qui est disponible à dépenser maintenant &mdash; sans noter chaque achat. Configuration manuelle ou via CSV bancaire.",
                 "primary_href": "../plusminus/fr/marketing.html",
                 "primary_label": "À propos de PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -451,21 +451,25 @@ PLUSMINUS_DATA = {
             "heading": "PlusMinus Support",
             "thank_you": "Thank you for using PlusMinus.",
             "faq_card_title": "Check the FAQ first for quick answers",
-            "faq_card_body": "Before sending an email, please check our Frequently Asked Questions (FAQ). You will find clear answers covering Safe to Spend, the difference between Live and Plan, Plan analysis, food budget proration, double-deduction protection, backups, and privacy.",
+            "faq_card_body": "Before sending an email, please check our Frequently Asked Questions (FAQ). You will find clear answers covering Safe to Spend, the difference between Live and Plan, Plan analysis, food budget proration, double-deduction protection, local CSV import, backups, and privacy.",
             "faq_card_action": "Browse Frequently Asked Questions (FAQ)",
             "card_title": "Troubleshooting & Good to know",
             "tips": [
                 (
                     "Safe to Spend looks higher or lower than expected:",
-                    "Make sure <strong>Current money</strong> matches your current balance, and review unpaid or overdue expenses in <strong>Live</strong>. Scheduled future income before your next primary payday is included automatically, while overdue and due-today income counts once marked received. Tap the info button beside Safe to Spend for the <strong>Spending calculation</strong>, or see <strong>Settings &rarr; Understanding PlusMinus &rarr; How Calculations Work</strong>."
+                    "Make sure <strong>Balance</strong> matches your current balance, and review unpaid or overdue expenses in <strong>Live</strong>. Scheduled future income before your next primary payday is included automatically, while overdue and due-today income counts once marked received. Tap the info button beside Safe to Spend for the <strong>Spending calculation</strong>, or see <strong>Settings &rarr; Understanding PlusMinus &rarr; How Calculations Work</strong>."
                 ),
                 (
                     "Avoiding double-deductions when marking expenses paid:",
-                    "When you tap <strong>Mark Paid</strong>, PlusMinus asks whether to <strong>Subtract from Current Money</strong> or keep your balance unchanged because <strong>Current Money already reflects this</strong>. If you update your balance manually first, quick reconciliation chips let you mark settled expenses without subtracting them twice, and <strong>Undo</strong> lets you reverse a mistake immediately."
+                    "When you tap <strong>Mark paid</strong>, PlusMinus asks whether to <strong>Subtract from balance</strong> or keep your balance unchanged because <strong>Balance already reflects this</strong>. If you update your balance manually first, quick reconciliation chips let you mark settled expenses without subtracting them twice, and <strong>Undo</strong> lets you reverse a mistake immediately."
+                ),
+                (
+                    "Finding recurring income and bills from a bank CSV file:",
+                    "Open <strong>Settings &rarr; Data &amp; Privacy &rarr; Find Income and Bills in CSV</strong> (or choose <strong>Start with CSV Import</strong> during initial setup) to scan 2&ndash;3 complete months of exported bank transactions (up to 2 MB) locally on your device. Check the detected format and sample rows in <strong>CSV Preview</strong>, then review and save only the items you want &mdash; raw transaction history is discarded and your <strong>Balance</strong> is entered separately."
                 ),
                 (
                     "Backups and moving to another device:",
-                    "PlusMinus stores all budget data locally on your device. To move your budget or keep a copy, open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> and tap <strong>Create Backup</strong> to save a <code>.plusminusbackup</code> file via Files. Restoring a backup replaces all current budget data and restores the balance as it was when the backup was created, while keeping your app language and appearance unchanged."
+                    "PlusMinus stores all budget data locally on your device. To move your budget or keep a copy, open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> (or tap <strong>Create Backup</strong> on the reminder in <strong>Plan</strong>) to save a <code>.plusminusbackup</code> file via Files. Restoring a backup replaces all current budget data and restores the balance as it was when the backup was created, while keeping your app language and appearance unchanged."
                 ),
             ],
             "contact_intro": "If you couldn't find an answer in the FAQ, experience an issue, or would like to share feedback, please contact:",
@@ -480,7 +484,7 @@ PLUSMINUS_DATA = {
         "faq": {
             "title": "PlusMinus FAQ – Frequently Asked Questions",
             "site_nav_aria": "Site navigation",
-            "desc": "Frequently asked questions and guides for PlusMinus on iPhone and iPad: Safe to Spend calculation, Live vs. Plan, Plan analysis, daily food budget proration, double-deduction protection, custom-month expenses, backups, privacy, and supported languages.",
+            "desc": "Frequently asked questions and guides for PlusMinus on iPhone and iPad: Safe to Spend calculation, Live vs. Plan, Plan analysis, daily food budget proration, double-deduction protection, custom-month expenses, local bank CSV import, backups, privacy, and supported languages.",
             "back_label": "&larr; PlusMinus Support",
             "about_link": "About PlusMinus",
             "privacy_link": "Privacy Policy",
@@ -496,7 +500,7 @@ PLUSMINUS_DATA = {
                     "question": "How is Safe to Spend calculated?",
                     "intro": "<strong>Live</strong> answers one practical question: <em>How much money can I safely spend right now until my next primary payday?</em> It starts from a clear formula and automatically handles scheduled upcoming income:",
                     "bullets": [
-                        "<strong>Current money:</strong> Your manually maintained checking or cash balance right now, shown with a relative last-updated timestamp.",
+                        "<strong>Balance:</strong> Your manually maintained checking or cash balance right now, shown with a relative last-updated timestamp.",
                         "<strong>Minus unpaid expenses:</strong> Unpaid recurring expenses and one-time expenses due before your next primary payday, plus any overdue unpaid expenses from the immediately preceding pay period.",
                         "<strong>Minus remaining food estimate:</strong> Your estimated remaining food budget for the active cash-flow horizon.",
                         "<strong>Tightest cash-flow point for upcoming income:</strong> Scheduled future income arriving before your next primary payday is checked at each checkpoint and at period end to pick the tightest point, so later expenses don't create false shortages and you never spend money early. See <a href=\"#faq-5\">How does upcoming income affect Safe to Spend?</a> for the full breakdown."
@@ -507,8 +511,8 @@ PLUSMINUS_DATA = {
                     "question": "What is the difference between Live and Plan?",
                     "intro": "PlusMinus separates day-to-day spending awareness from your long-term monthly baseline across two distinct tabs:",
                     "bullets": [
-                        "<strong>Live:</strong> Covers right now until your next primary payday. It starts from your real <strong>Current money</strong>, evaluates unpaid expenses, remaining food, and any future scheduled incomes across the tightest cash-flow point, and tells you your current <strong>Safe to Spend</strong> alongside expandable <strong>Upcoming income</strong> and <strong>Unpaid expenses</strong> lists.",
-                        "<strong>Plan:</strong> Shows your steady-state <strong>Planned Monthly Remainder</strong> (normalized monthly income minus normalized monthly expenses minus your monthly food budget), completely independent of today's bank balance or payday cycle length. It also includes <strong>Where your income goes</strong> and <strong>Plan analysis</strong>, comparing your monthly allocation across categories and your food budget as amounts and shares of monthly income."
+                        "<strong>Live:</strong> Covers right now until your next primary payday. It starts from your real <strong>Balance</strong>, evaluates unpaid expenses, remaining food, and any future scheduled incomes across the tightest cash-flow point, and tells you your current <strong>Safe to Spend</strong> alongside expandable <strong>Upcoming income</strong> and <strong>Unpaid expenses</strong> lists.",
+                        "<strong>Plan:</strong> Shows your steady-state <strong>Left per month</strong> remainder (normalized monthly income minus normalized monthly expenses minus your monthly food budget), completely independent of today's bank balance or payday cycle length. It also includes <strong>Where your income goes</strong> and <strong>Plan analysis</strong>, comparing your monthly allocation across categories and your food budget as amounts and shares of monthly income."
                     ],
                     "note": "<strong>Why both views?</strong> A yearly insurance expense or shorter February pay period affects how much cash you can spend right now in <strong>Live</strong>, while <strong>Plan</strong> tells you whether your normal income covers your regular expenses over time."
                 },
@@ -518,15 +522,15 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Automatic daily proration:</strong> PlusMinus calculates <code>Monthly Food Budget &times; (days remaining until next payday &divide; total days in the current payday cycle)</code>, rounded up to a whole currency unit. Today is included and payday is excluded.",
                         "<strong>Custom period override:</strong> In <strong>Live</strong>, tap <strong>Food estimate</strong> to set a fixed amount for the current period (including zero) if you already bought groceries in bulk or are traveling. Your monthly food budget in <strong>Plan</strong> stays unchanged.",
-                        "<strong>Restoring automatic calculation:</strong> Open the <strong>Food estimate</strong> sheet and tap <strong>Restore automatic calculation</strong> at any time, or let it reset automatically on your next primary payday."
+                        "<strong>Restoring automatic calculation:</strong> Open the <strong>Food estimate</strong> sheet and tap <strong>Restore automatic calculation</strong> at any time, or let it start a fresh reserve automatically on your next primary payday."
                     ],
-                    "note": "<strong>Note:</strong> Secondary income dates never reset your food budget — only your <strong>Primary Payday</strong> anchors and resets the food estimate."
+                    "note": "<strong>Note:</strong> Secondary income dates never reset your food budget — only your <strong>Primary Payday</strong> anchors the cycle and starts a fresh food reserve."
                 },
                 {
                     "question": "How does PlusMinus prevent deducting the same expense twice?",
                     "intro": "Because you update your balance manually without a bank connection, PlusMinus includes built-in safeguards so paid expenses never reduce Safe to Spend twice:",
                     "bullets": [
-                        "<strong>Two-button confirmation on Mark Paid:</strong> When marking an expense paid, PlusMinus asks whether to <strong>Subtract from Current Money</strong> or keep your balance as-is because <strong>Current Money already reflects this</strong> (with smart emphasis if you updated your balance within the last 5 minutes).",
+                        "<strong>Two-button confirmation on Mark paid:</strong> When marking an expense paid, PlusMinus asks whether to <strong>Subtract [amount] from balance</strong> or keep your balance as-is because <strong>Balance already reflects this</strong> (with smart emphasis if you updated your balance within the last 5 minutes).",
                         "<strong>Quick reconciliation chips:</strong> After a manual balance update, quick chips let you mark recently due expenses as settled without subtracting them from your balance again.",
                         "<strong>Safe Undo:</strong> If you tap the wrong option, tap <strong>Undo</strong> right away to restore the expense and any automatic balance change cleanly."
                     ]
@@ -536,9 +540,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus supports a single main paycheck, multiple recurring incomes on different dates, and scheduled one-time income:",
                     "bullets": [
                         "<strong>Future scheduled income (automatic cash-flow bottleneck):</strong> Active recurring and one-time income scheduled strictly after today (and after the current cycle's nominal primary payday when weekend shifting applies) and before your next primary payday is automatically factored into <strong>Safe to Spend</strong> via the tightest checkpoint &mdash; preventing false shortages from later expenses while never letting you spend money before it arrives.",
-                        "<strong>Clear labels and exact breakdown:</strong> When upcoming income raises Safe to Spend above cash on hand alone, the hero overline updates to <code>SAFE TO SPEND &middot; CONSIDERING UPCOMING INCOME</code> (with a <code>Full period through &hellip;</code> footnote below when the limiting point ends earlier). Tap the info button for <strong>Spending calculation</strong> to inspect <strong>Income added to this calculation</strong> (distinct from the overview's total <strong>Upcoming income</strong>) and any <strong>Later unpaid expenses</strong> covered by later income.",
-                        "<strong>Overdue and due-today income:</strong> Overdue and due-today incomes (both recurring and one-time) are never projected ahead of receipt &mdash; they appear as reminder rows and count only once marked <strong>Received</strong> (or reflected in <strong>Current money</strong>). You can also mark a missed income as <strong>Income cancelled</strong> without altering your balance.",
-                        "<strong>No double-counting when received:</strong> Marking an included upcoming income <strong>Received</strong> and adding it to <strong>Current money</strong> moves it cleanly into your balance without double-counting."
+                        "<strong>Clear labels and exact breakdown:</strong> When upcoming income raises Safe to Spend above cash on hand alone, the hero overline updates to <code>SAFE TO SPEND &middot; CONSIDERING UPCOMING INCOME</code> (with a <code>Full-period estimate through &hellip;</code> footnote below when the limiting point ends earlier). Tap the info button for <strong>Spending calculation</strong> to inspect <strong>Income added to this calculation</strong>, <strong>Reserved for expenses before [date]</strong>, and the chronological <strong>After this, before payday</strong> event list.",
+                        "<strong>Overdue and due-today income:</strong> Overdue and due-today incomes (both recurring and one-time) are never projected ahead of receipt &mdash; they appear as reminder rows and count only once marked <strong>Received</strong> (or reflected in <strong>Balance</strong>). You can also mark a missed income as <strong>Income cancelled</strong> without altering your balance.",
+                        "<strong>No double-counting when received:</strong> Marking an included upcoming income <strong>Received</strong> and adding it to your <strong>Balance</strong> moves it cleanly into your balance without double-counting."
                     ]
                 },
                 {
@@ -572,25 +576,35 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus makes it easy to stay ahead of upcoming cycles and keep older periods tidy:",
                     "bullets": [
                         "<strong>Coming Next Period &amp; early payment:</strong> Expand <strong>Coming Next Period</strong> in <strong>Live</strong> to preview expenses due after your next primary payday. If you already paid a next-period expense early, mark it paid there with the same balance consistency check.",
-                        "<strong>Older unsettled expenses (Mark older settled):</strong> Unpaid expenses from before the previous cycle (up to 24 months old) are excluded from deducting against your current <strong>Safe to Spend</strong> and surfaced in a non-destructive catch-up banner with <strong>Mark older settled</strong>."
+                        "<strong>Older unsettled expenses (Mark older bills skipped):</strong> Unpaid expenses from before the previous cycle (up to 24 months old) are excluded from deducting against your current <strong>Safe to Spend</strong> and surfaced in a non-destructive catch-up banner with <strong>Mark older bills skipped</strong> (without changing your balance)."
+                    ]
+                },
+                {
+                    "question": "How does finding income and bills from a bank CSV file work?",
+                    "intro": "PlusMinus can scan an exported CSV file of bank transactions locally on your device to help you set up recurring monthly income and bills without connecting to a bank:",
+                    "bullets": [
+                        "<strong>Where to open it:</strong> Choose <strong>Start with CSV Import</strong> on the welcome screen, or open <strong>Find Income and Bills in CSV</strong> during item setup or under <strong>Settings &rarr; Data &amp; Privacy</strong>.",
+                        "<strong>Any bank, up to 2 MB:</strong> Export 2&ndash;3 complete months of transactions from your bank as a CSV file (no bank selection or login required) and confirm that the file amounts match your budget currency (no currency conversion is performed).",
+                        "<strong>Interactive CSV Preview &amp; strict validation:</strong> Before analyzing, <strong>CSV Preview</strong> shows up to 10 sample transactions plus whole-file transaction, pending-reservation, zero-amount, and error counts. You can adjust encoding (UTF-8, Windows-1252, UTF-16 LE/BE), separator (semicolon, comma, tab, pipe), header and first transaction rows, column mappings (signed or separate debit/credit columns, fallback name, optional currency), date order, and decimal/thousands separators. Invalid rows are never silently skipped.",
+                        "<strong>Review before saving:</strong> PlusMinus suggests consistent monthly patterns with matching transactions as temporary evidence. Each suggestion opens the regular income or expense editor so you can adjust details before saving, duplicates are prevented, saved items start at their next future date, your <strong>Balance</strong> is always entered separately, and all raw CSV data is discarded when you leave."
                     ]
                 },
                 {
                     "question": "Does PlusMinus connect to my bank, collect analytics, or sync automatically to the cloud?",
                     "intro": "No. PlusMinus is a local-first app without tracking:",
                     "bullets": [
-                        "<strong>Stored on your device:</strong> Balances, incomes, expenses, payment history, and preferences stay locally on your iPhone or iPad.",
+                        "<strong>Stored on your device:</strong> Balances, incomes, expenses, payment history, and preferences stay locally on your iPhone or iPad. Even when you use <strong>Find Income and Bills in CSV</strong>, analysis runs purely on-device and raw transaction history is discarded without being saved.",
                         "<strong>No accounts or bank links:</strong> PlusMinus requires no account and never asks for bank credentials or Open Banking access.",
                         "<strong>Zero tracking or ads:</strong> There are no analytics SDKs, no advertising identifiers, and no automatic cloud sync in the background."
                     ]
                 },
                 {
                     "question": "How do Backup & Restore and Reset All Data work?",
-                    "intro": "You can back up, restore, or erase your local budget data from Settings:",
+                    "intro": "You can back up, restore, or erase your local budget data from Settings (and from the first-plan reminder in Plan):",
                     "bullets": [
-                        "<strong>Create Backup:</strong> Open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> and tap <strong>Create Backup</strong> to export a readable JSON archive (<code>.plusminusbackup</code>, not password-protected) to iCloud Drive, local storage, or any location in Files.",
+                        "<strong>Create Backup &amp; backup reminder:</strong> Open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> and tap <strong>Create Backup</strong> to export a readable JSON archive (<code>.plusminusbackup</code>, not password-protected) to iCloud Drive, local storage, or any location in Files. Once you have at least one active recurring income and expense, <strong>Plan</strong> also shows a non-blocking backup reminder until you create/restore a backup or tap <strong>Dismiss Reminder</strong>.",
                         "<strong>Restore from Backup:</strong> Tap <strong>Restore from Backup</strong> and select a valid <code>.plusminusbackup</code> file (up to 50 MB). Restoring replaces all current budget data and restores the balance from when the backup was created, while keeping your app language and appearance unchanged.",
-                        "<strong>Reset All Data:</strong> Under <strong>Settings &rarr; Data &amp; Privacy</strong>, <strong>Reset All Data</strong> uses a two-step confirmation to erase all local budget data and preferences on this device and return to initial setup. Exported backup files and iOS system backups are not deleted."
+                        "<strong>Reset All Data:</strong> Under <strong>Settings &rarr; Data &amp; Privacy</strong>, <strong>Reset All Data</strong> uses a two-step confirmation to erase all local budget data and preferences on this device (including dismissed reminders) and return to initial setup. Exported backup files and iOS system backups are not deleted."
                     ]
                 },
                 {
@@ -607,26 +621,28 @@ PLUSMINUS_DATA = {
         },
         "marketing": {
             "title": "PlusMinus – Monthly Budget & Safe to Spend for iPhone and iPad",
-            "desc": "Know what you can safely spend right now without logging every purchase. Local-first budgeting with payday cycle food proration, Plan analysis, and no bank connections.",
+            "desc": "Know what you can safely spend right now without logging every purchase. Local-first budgeting with optional bank CSV setup, payday cycle food proration, Plan analysis, and no bank connections.",
             "canonical": f"{BASE_URL}/plusminus/marketing.html",
             "hero_title": "PlusMinus",
             "tagline": "See what you can safely spend right now.",
-            "subtitle": "Set your recurring income, recurring expenses, payday, and monthly food budget once. Glance at your balance to see what is available to spend — without logging every coffee.",
+            "subtitle": "Set your recurring income, recurring expenses, payday, and monthly food budget once — manually or from a bank CSV file. Glance at your balance to see what is available to spend without logging every coffee.",
             "section1_title": "How PlusMinus works",
             "features": [
-                ("Live Safe to Spend", "Current money, unpaid expenses, remaining food estimate, and scheduled upcoming income evaluated at the tightest cash-flow point, with a step-by-step breakdown."),
-                ("Steady Monthly Plan", "Separate monthly overview normalizing weekly, biweekly, custom-month, and yearly expenses &mdash; with Plan analysis by category &mdash; without today's cash getting in the way."),
+                ("Live Safe to Spend", "Balance, unpaid expenses, remaining food estimate, and scheduled upcoming income evaluated at the tightest cash-flow point, with a step-by-step calculation breakdown."),
+                ("Steady Monthly Plan", "Separate monthly overview normalizing weekly, biweekly, custom-month, and yearly expenses &mdash; with Plan analysis by category &mdash; without today's balance getting in the way."),
+                ("Optional Bank CSV Setup", "Scan 2&ndash;3 months of transactions from any bank's CSV file on-device with live preview and custom format mapping to find recurring income and bills before saving."),
                 ("Private & Local-First", "Everything stays on your device. No accounts, no bank logins, no analytics, and no tracking."),
             ],
             "section2_title": "Key features",
             "list_items": [
-                "Step-by-step Spending calculation showing exact dates, reserves, and upcoming income",
+                "Step-by-step Spending calculation showing exact dates, reserves, upcoming income, and remaining period events",
+                "Local CSV import (Find Income and Bills in CSV) with CSV Preview, format controls, and explicit review before saving",
                 "Automatic daily food estimate with optional custom override for the current period",
                 "Double-deduction protection when marking expenses paid or updating your balance",
                 "Weekly, biweekly, monthly, custom-month, yearly, and one-time schedules",
                 "Plan analysis comparing monthly expenses across 17 categories and food",
                 "Weekend payday shifting to Friday, short-month handling, and Coming Next Period preview",
-                "Manual backup and restore via Files, 6 languages, 10 currencies, and Light/Dark Mode",
+                "Manual backup and restore via Files (with a gentle Plan reminder), 6 languages, 10 currencies, and Light/Dark Mode",
             ],
             "closing_title": "Coming to the App Store",
             "closing_body": "PlusMinus is designed for iPhone and iPad and is being prepared for release.",
@@ -639,6 +655,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Language selection",
             "featureList": [
                 "Live Safe to Spend calculation until next primary payday with multi-income and one-time cash-flow bottleneck",
+                "Local bank CSV import (Find Income and Bills in CSV) with interactive CSV Preview and explicit review",
                 "Normalized Target Monthly Budget plan and Plan analysis across 17 expense categories",
                 "Automatic daily food budget proration with custom override",
                 "Two-button double-deduction prevention when marking expenses paid",
@@ -709,21 +726,25 @@ PLUSMINUS_DATA = {
             "heading": "PlusMinus-tuki",
             "thank_you": "Kiitos, että käytät PlusMinusta.",
             "faq_card_title": "Katso ensin usein kysytyt kysymykset (UKK)",
-            "faq_card_body": "Ennen sähköpostin lähettämistä suosittelemme tutustumaan usein kysyttyihin kysymyksiin. Löydät sieltä selkeät ohjeet aiheista Käytettävissä nyt -laskenta, Tilanne- ja Kuukausi-näkymien erot, suunnitelman analyysi, ruokabudjetin suhteutus, kaksoisvähennysten esto, varmuuskopiot ja tietosuoja.",
+            "faq_card_body": "Ennen sähköpostin lähettämistä suosittelemme tutustumaan usein kysyttyihin kysymyksiin. Löydät sieltä selkeät ohjeet aiheista Käytettävissä nyt -laskenta, Tilanne- ja Kuukausi-näkymien erot, suunnitelman analyysi, ruokabudjetin suhteutus, kaksoisvähennysten esto, paikallinen CSV-tuonti, varmuuskopiot ja tietosuoja.",
             "faq_card_action": "Selaa usein kysyttyjä kysymyksiä (UKK)",
             "card_title": "Vianmääritys ja hyvä tietää",
             "tips": [
                 (
                     "Käytettävissä nyt -summa näyttää odotettua suuremmalta tai pienemmältä:",
-                    "Varmista, että <strong>Raha nyt</strong> vastaa tämänhetkistä saldoasi, ja tarkista maksamattomat tai myöhässä olevat menot <strong>Tilanne</strong>-näkymästä. Ennen seuraavaa ensisijaista palkkapäivää tulevat ajastetut tulot huomioidaan automaattisesti, kun taas myöhässä olevat ja tänään erääntyvät tulot lasketaan mukaan vasta saaduksi kuittaamisen jälkeen. Avaa tarkka <strong>Käyttövaran laskelma</strong> summan vieressä olevasta infopainikkeesta tai katso säännöt kohdasta <strong>Asetukset &rarr; Tietoa laskennasta &rarr; Miten laskenta toimii</strong>."
+                    "Varmista, että <strong>Saldo</strong> vastaa tämänhetkistä saldoasi, ja tarkista maksamattomat tai myöhässä olevat menot <strong>Tilanne</strong>-näkymästä. Ennen seuraavaa pääpalkkapäivää tulevat ajastetut tulot huomioidaan automaattisesti, kun taas myöhässä olevat ja tänään erääntyvät tulot lasketaan mukaan vasta saaduksi kuittaamisen jälkeen. Avaa tarkka <strong>Käyttövaran laskelma</strong> summan vieressä olevasta infopainikkeesta tai katso säännöt kohdasta <strong>Asetukset &rarr; Tietoa laskennasta &rarr; Miten laskenta toimii</strong>."
                 ),
                 (
                     "Kaksoisvähennysten estäminen menoja kuitattaessa:",
-                    "Kun napautat menossa <strong>Maksettu</strong>, PlusMinus kysyy, haluatko <strong>Vähentää summan saldosta</strong> vai pitää saldon ennallaan, koska <strong>Saldo sisältää tämän jo</strong>. Jos päivität saldosi ensin käsin, voit kuitata menot pikavalinnoilla muuttamatta saldoa uudelleen, ja <strong>Kumoa</strong>-painikkeella perut valinnan heti."
+                    "Kun napautat menossa <strong>Merkitse maksetuksi</strong>, PlusMinus kysyy, haluatko <strong>Vähentää saldosta</strong> vai pitää saldon ennallaan, koska <strong>Saldo sisältää tämän jo</strong>. Jos päivität saldosi ensin käsin, voit kuitata menot pikavalinnoilla muuttamatta saldoa uudelleen, ja <strong>Kumoa</strong>-painikkeella perut valinnan heti."
+                ),
+                (
+                    "Toistuvien tulojen ja laskujen etsiminen pankin CSV-tiedostosta:",
+                    "Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Etsi tulot ja laskut CSV-tiedostosta</strong> (tai valitse aloituksessa <strong>Aloita CSV-tuonnilla</strong>), niin voit tarkistaa 2&ndash;3 täyden kuukauden tilitapahtumat (enintään 2 Mt) paikallisesti laitteellasi. Tarkista tunnistettu muoto ja esimerkkirivit <strong>CSV-esikatselussa</strong> ja tallenna vain haluamasi erät &mdash; raakatapahtumia ei tallenneta ja <strong>Saldo</strong> syötetään erikseen."
                 ),
                 (
                     "Varmuuskopiointi ja siirtäminen toiselle laitteelle:",
-                    "PlusMinus tallentaa budjettitiedot paikallisesti laitteellesi. Voit tallentaa kopion tai siirtää tiedot avaamalla <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> ja valitsemalla <strong>Luo varmuuskopio</strong> (<code>.plusminusbackup</code>-tiedosto Tiedostot-apin kautta). Palauttaminen korvaa nykyiset budjettitiedot ja palauttaa saldon varmuuskopion luontihetken tilaan muuttamatta sovelluksen kieltä tai ulkoasua."
+                    "PlusMinus tallentaa budjettitiedot paikallisesti laitteellesi. Voit tallentaa kopion tai siirtää tiedot avaamalla <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> (tai napauttamalla <strong>Luo varmuuskopio</strong> <strong>Kuukausi</strong>-näkymän muistutuksesta) ja tallentamalla <code>.plusminusbackup</code>-tiedoston Tiedostot-apin kautta. Palauttaminen korvaa nykyiset budjettitiedot ja palauttaa saldon varmuuskopion luontihetken tilaan muuttamatta sovelluksen kieltä tai ulkoasua."
                 ),
             ],
             "contact_intro": "Jos et löytänyt vastausta UKK-osiosta, kohtaat ongelman tai haluat antaa palautetta, ota yhteyttä:",
@@ -737,7 +758,7 @@ PLUSMINUS_DATA = {
         },
         "faq": {
             "title": "PlusMinus UKK – Usein kysytyt kysymykset",
-            "desc": "Usein kysyttyjä kysymyksiä ja ohjeita PlusMinus-sovellukseen iPhonella ja iPadilla: Käytettävissä nyt -laskenta, Tilanne ja Kuukausi, suunnitelman analyysi, ruokabudjetin suhteutus, kaksoisvähennysten esto, varmuuskopiot, tietosuoja ja tuetut kielet.",
+            "desc": "Usein kysyttyjä kysymyksiä ja ohjeita PlusMinus-sovellukseen iPhonella ja iPadilla: Käytettävissä nyt -laskenta, Tilanne ja Kuukausi, suunnitelman analyysi, ruokabudjetin suhteutus, kaksoisvähennysten esto, paikallinen CSV-tuonti, varmuuskopiot, tietosuoja ja tuetut kielet.",
             "back_label": "&larr; PlusMinus-tuki",
             "site_nav_aria": "Sivuston navigaatio",
             "about_link": "Tietoa PlusMinusista",
@@ -752,12 +773,12 @@ PLUSMINUS_DATA = {
             "items": [
                 {
                     "question": "Miten Käytettävissä nyt -summa lasketaan?",
-                    "intro": "<strong>Tilanne</strong>-näkymä vastaa yhteen arjen tärkeimpään kysymykseen: <em>Paljonko voin turvallisesti käyttää juuri nyt ennen seuraavaa ensisijaista palkkapäivää?</em> Laskelma lähtee selkeästä kaavasta ja mukautuu automaattisesti myös tuleviin tuloihin:",
+                    "intro": "<strong>Tilanne</strong>-näkymä vastaa yhteen arjen tärkeimpään kysymykseen: <em>Paljonko voin turvallisesti käyttää juuri nyt ennen seuraavaa pääpalkkapäivää?</em> Laskelma lähtee selkeästä kaavasta ja mukautuu automaattisesti myös tuleviin tuloihin:",
                     "bullets": [
-                        "<strong>Raha nyt:</strong> Käsin päivittämäsi tilin tai käteisen saldo tällä hetkellä, näkyvissä olevan päivitysajankohdan kanssa.",
-                        "<strong>Miinus maksamattomat menot:</strong> Kaikki ennen seuraavaa ensisijaista palkkapäivää erääntyvät maksamattomat toistuvat menot ja kertaluontoiset menot sekä edelliseltä jaksolta maksamatta jääneet menot.",
+                        "<strong>Saldo:</strong> Käsin päivittämäsi tilin tai käteisen saldo tällä hetkellä, näkyvissä olevan päivitysajankohdan kanssa.",
+                        "<strong>Miinus maksamattomat menot:</strong> Kaikki ennen seuraavaa pääpalkkapäivää erääntyvät maksamattomat toistuvat menot ja kertaluontoiset menot sekä edelliseltä jaksolta maksamatta jääneet menot.",
                         "<strong>Miinus arvioitu jäljellä oleva ruoka-arvio:</strong> Aktiivisen tarkastelujakson jäljellä oleville päiville suhteutettu ruokabudjetti.",
-                        "<strong>Tiukin kassavirtakohta tulevilla tuloilla:</strong> Ennen seuraavaa ensisijaista palkkapäivää tulevat ajastetut tulot tarkistetaan ennen kutakin tulopäivää ja jakson lopussa, ja laskelma valitsee tiukimman kohdan. Näin myöhemmät menot eivät aiheuta turhaa vajetta, eikä rahaa käytetä etukäteen. Katso tarkempi erittely kohdasta <a href=\"#faq-5\">Miten tulevat tulot vaikuttavat Käytettävissä nyt -summaan?</a>."
+                        "<strong>Tiukin kassavirtakohta tulevilla tuloilla:</strong> Ennen seuraavaa pääpalkkapäivää tulevat ajastetut tulot tarkistetaan ennen kutakin tulopäivää ja jakson lopussa, ja laskelma valitsee tiukimman kohdan. Näin myöhemmät menot eivät aiheuta turhaa vajetta, eikä rahaa käytetä etukäteen. Katso tarkempi erittely kohdasta <a href=\"#faq-5\">Miten tulevat tulot vaikuttavat Käytettävissä nyt -summaan?</a>."
                     ],
                     "note": "<strong>Huomio:</strong> Rahasummat pyöristetään lähimpään senttiin niin, että rivit täsmäävät loppusummaan, ja automaattinen ruoka-arvio pyöristetään ylöspäin kokonaisiin rahayksiköihin. Kaikki laskentasäännöt löytyvät kohdasta <strong>Asetukset &rarr; Tietoa laskennasta &rarr; Miten laskenta toimii</strong>."
                 },
@@ -765,8 +786,8 @@ PLUSMINUS_DATA = {
                     "question": "Mitä eroa on Tilanne- ja Kuukausi-näkymillä?",
                     "intro": "PlusMinus erottaa arjen käyttövaran ja pitkän aikavälin kuukausitasapainon kahdeksi selkeäksi välilehdeksi:",
                     "bullets": [
-                        "<strong>Tilanne:</strong> Näyttää tilanteen juuri nyt seuraavaan ensisijaiseen palkkapäivään saakka. Se lähtee todellisesta <strong>Raha nyt</strong> -saldosta, tarkastelee tällä jaksolla erääntyvät maksamattomat menot, jäljellä olevan ruoka-arvion ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan ja kertoo paljonko on <strong>Käytettävissä nyt</strong> laajennettavien <strong>Tulevat tulot</strong>- ja <strong>Maksamattomat menot</strong> -osioiden rinnalla.",
-                        "<strong>Kuukausi:</strong> Näyttää tasatun <strong>Kuukausibudjetin ylijäämän</strong> (tasatut kuukausitulot miinus tasatut kuukausimenot miinus kuukauden ruokabudjetti) täysin riippumattomana tämän päivän pankkisaldosta. Lisäksi näet kohdasta <strong>Mihin tulosi menevät</strong> ja <strong>Suunnitelman analyysi</strong>, miten kuukausitulosi jakautuvat eri menokategorioihin ja ruokabudjettiin."
+                        "<strong>Tilanne:</strong> Näyttää tilanteen juuri nyt seuraavaan pääpalkkapäivään saakka. Se lähtee todellisesta <strong>Saldosta</strong>, tarkastelee tällä jaksolla erääntyvät maksamattomat menot, jäljellä olevan ruoka-arvion ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan ja kertoo paljonko on <strong>Käytettävissä nyt</strong> laajennettavien <strong>Tulevat tulot</strong>- ja <strong>Maksamattomat menot</strong> -osioiden rinnalla.",
+                        "<strong>Kuukausi:</strong> Näyttää tasatun kuukausitasapainon (<strong>Kuukaudessa jäljellä</strong>: tasatut kuukausitulot miinus tasatut kuukausimenot miinus kuukauden ruokabudjetti) täysin riippumattomana tämän päivän pankkisaldosta. Lisäksi näet kohdasta <strong>Mihin tulosi menevät</strong> ja <strong>Suunnitelman analyysi</strong>, miten kuukausitulosi jakautuvat eri menokategorioihin ja ruokabudjettiin."
                     ],
                     "note": "<strong>Miksi kaksi näkymää?</strong> Esimerkiksi kerran vuodessa erääntyvä vakuutus tai lyhyempi palkkajakso vaikuttaa suoraan siihen, paljonko rahaa on käytettävissä nyt <strong>Tilanne</strong>-näkymässä, kun taas <strong>Kuukausi</strong> kertoo, riittävätkö normaalitulosi kattamaan säännölliset kulusi."
                 },
@@ -776,15 +797,15 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Automaattinen päiväkohtainen suhteutus:</strong> PlusMinus laskee kaavalla <code>Kuukauden ruokabudjetti &times; (päiviä jäljellä seuraavaan palkkapäivään &divide; palkkajakson kokonaispäivät)</code> ja pyöristää tuloksen ylöspäin kokonaisiin rahayksiköihin. Tämä päivä lasketaan mukaan, palkkapäivää ei.",
                         "<strong>Oma arvio tälle jaksolle:</strong> Napauta <strong>Tilanne</strong>-näkymässä <strong>Ruoka-arvio</strong>-kohtaa ja aseta tälle jaksolle kiinteä summa (tarvittaessa nolla), jos olet esimerkiksi tehnyt ruokaostokset etukäteen tai olet matkalla. <strong>Kuukausi</strong>-näkymän kuukausibudjetti ei muutu.",
-                        "<strong>Automaattisen laskennan palauttaminen:</strong> Voit palauttaa automaattisen laskennan milloin tahansa valinnasta <strong>Palauta automaattinen laskenta</strong>. Se palautuu käyttöön myös automaattisesti seuraavana ensisijaisena palkkapäivänä."
+                        "<strong>Automaattisen laskennan palauttaminen:</strong> Voit palauttaa automaattisen laskennan milloin tahansa valinnasta <strong>Palauta automaattinen laskenta</strong>, tai antaa uuden ruokavarauksen alkaa automaattisesti seuraavana pääpalkkapäivänä."
                     ],
-                    "note": "<strong>Huomio:</strong> Muiden tulojen maksupäivät eivät koskaan nollaa ruokabudjettia — vain <strong>Ensisijainen palkkapäivä</strong> määrittää palkkajakson ja nollaa ruoka-arvion."
+                    "note": "<strong>Huomio:</strong> Muiden tulojen maksupäivät eivät koskaan nollaa ruokabudjettia — vain <strong>Pääpalkkapäivä</strong> määrittää palkkajakson ja aloittaa uuden ruoka-arvion."
                 },
                 {
                     "question": "Miten PlusMinus estää saman menon vähentämisen kahteen kertaan?",
                     "intro": "Koska päivität saldosi itse ilman pankkiyhteyttä, PlusMinusissa on sisäänrakennettu suojaus kaksoisvähennyksiä vastaan:",
                     "bullets": [
-                        "<strong>Kahden vaihtoehdon vahvistus:</strong> Kun merkitset menon maksetuksi (<strong>Maksettu</strong>), sovellus kysyy, vähennetäänkö summa saldosta (<strong>Vähennä saldosta</strong>) vai näkyykö se jo saldossa (<strong>Saldo sisältää tämän jo</strong>). Jos olet päivittänyt saldosi viimeisen 5 minuutin aikana, sovellus korostaa valmiiksi jälkimmäistä vaihtoehtoa.",
+                        "<strong>Kahden vaihtoehdon vahvistus:</strong> Kun merkitset menon maksetuksi (<strong>Merkitse maksetuksi</strong>), sovellus kysyy, vähennetäänkö summa saldosta (<strong>Vähennä [summa] saldosta</strong>) vai näkyykö se jo saldossa (<strong>Saldo sisältää tämän jo</strong>). Jos olet päivittänyt saldosi viimeisen 5 minuutin aikana, sovellus korostaa valmiiksi jälkimmäistä vaihtoehtoa.",
                         "<strong>Pikakuittaus saldopäivityksen jälkeen:</strong> Kun päivität saldosi käsin, näkyviin tulevilla pikavalinnoilla voit kuitata erääntyneitä menoja maksetuiksi muuttamatta saldoa uudelleen.",
                         "<strong>Helppo peruminen:</strong> Jos valitset vahingossa väärän vaihtoehdon, napauta heti <strong>Kumoa</strong> palauttaaksesi menon ja saldomuutoksen."
                     ]
@@ -793,10 +814,10 @@ PLUSMINUS_DATA = {
                     "question": "Miten tulevat tulot vaikuttavat Käytettävissä nyt -summaan?",
                     "intro": "PlusMinus tukee sekä yhtä pääpalkkaa, useita eri päivinä saapuvia säännöllisiä tuloja että ajastettuja kertaluontoisia tuloja:",
                     "bullets": [
-                        "<strong>Tulevat ajastetut tulot (automaattinen kassavirtapullonkaula):</strong> Aktiiviset säännölliset ja kertaluontoiset tulot, joiden maksupäivä on aidosti tulevaisuudessa (tämän päivän sekä viikonloppusiirron mahdollisen nimellisen palkkapäivän jälkeen) ennen seuraavaa ensisijaista palkkapäivää, huomioidaan automaattisesti tiukimman kassavirtakohdan kautta. Näin jakson loppupuolen menot eivät aiheuta turhaa miinusta, mutta tulevaa tuloa ei voi koskaan kuluttaa etukäteen.",
-                        "<strong>Selkeä otsake ja täsmäävä erittely:</strong> Kun tulevat tulot nostavat summaa pelkkään käteispohjaan verrattuna, päänäytön otsake tarkentuu muotoon <code>KÄYTETTÄVISSÄ &middot; TULEVAT TULOT HUOMIOITU</code> (ja alla näkyy tarvittaessa <code>Koko jakso [päivämäärä] asti</code>). Infopainikkeesta avautuva <strong>Käyttövaran laskelma</strong> erottelee kohdan <strong>Laskelmaan lisättävät tulot</strong> päänäkymän <strong>Tulevat tulot</strong> -yhteenvedosta ja näyttää tarvittaessa kohdan <strong>Myöhemmät maksamattomat menot</strong>.",
+                        "<strong>Tulevat ajastetut tulot (automaattinen kassavirtapullonkaula):</strong> Aktiiviset säännölliset ja kertaluontoiset tulot, joiden maksupäivä on aidosti tulevaisuudessa (tämän päivän sekä viikonloppusiirron mahdollisen nimellisen palkkapäivän jälkeen) ennen seuraavaa pääpalkkapäivää, huomioidaan automaattisesti tiukimman kassavirtakohdan kautta. Näin jakson loppupuolen menot eivät aiheuta turhaa miinusta, mutta tulevaa tuloa ei voi koskaan kuluttaa etukäteen.",
+                        "<strong>Selkeä otsake ja täsmäävä erittely:</strong> Kun tulevat tulot nostavat summaa pelkkään käteispohjaan verrattuna, päänäytön otsake tarkentuu muotoon <code>KÄYTETTÄVISSÄ &middot; TULEVAT TULOT HUOMIOITU</code> (ja alla näkyy tarvittaessa <code>Koko jakson arvio [päivämäärä] asti</code>). Infopainikkeesta avautuva <strong>Käyttövaran laskelma</strong> näyttää <strong>Laskelmaan lisättävät tulot</strong>, kohdan <strong>Menoihin varattu ennen [päivämäärä]</strong> sekä kronologisen <strong>Tämän jälkeen, ennen palkkapäivää</strong> -tapahtumalistauksen.",
                         "<strong>Myöhässä olevat ja tänään erääntyvät tulot:</strong> Myöhässä olevia tai tänään odotettuja tuloja (sekä säännöllisiä että kertaluontoisia) ei koskaan lasketa ennakkoon — ne näkyvät muistutuslistalla ja vaikuttavat vasta, kun kuittaat ne <strong>Saatu</strong>-napilla (tai päivität saldon). Saamatta jääneen tulon voi myös merkitä <strong>Tulo peruuntui</strong> -valinnalla ilman saldomuutosta.",
-                        "<strong>Ei tuplalaskentaa kuittaamisen yhteydessä:</strong> Kun kuittaat mukana olleen tulevan tulon saaduksi ja lisäät sen saldoon, summa siirtyy siististi <strong>Raha nyt</strong> -saldoon ilman kaksinkertaista laskentaa."
+                        "<strong>Ei tuplalaskentaa kuittaamisen yhteydessä:</strong> Kun kuittaat mukana olleen tulevan tulon saaduksi ja lisäät sen <strong>Saldoon</strong>, summa siirtyy siististi saldoon ilman kaksinkertaista laskentaa."
                     ]
                 },
                 {
@@ -817,38 +838,48 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "Miten Ensisijainen palkkapäivä ja viikonloppujen siirto toimivat?",
-                    "intro": "Kohdasta <strong>Asetukset &rarr; Budjettijakso</strong> asetettava <strong>Ensisijainen palkkapäivä</strong> määrittää palkkajakson ja ruoka-arvion nollauksen:",
+                    "question": "Miten Pääpalkkapäivä ja viikonloppujen siirto toimivat?",
+                    "intro": "Kohdasta <strong>Asetukset &rarr; Budjettijakso</strong> asetettava <strong>Pääpalkkapäivä</strong> määrittää palkkajakson ja ruoka-arvion alun:",
                     "bullets": [
-                        "<strong>Päivät 1–31 ja lyhyet kuukaudet:</strong> Valitse ensisijainen palkkapäivä väliltä 1–31. Lyhyemmissä kuukausissa (kuten helmikuussa tai 30-päiväisissä kuukausissa) päivä siirtyy automaattisesti kuukauden viimeiseen päivään.",
+                        "<strong>Päivät 1–31 ja lyhyet kuukaudet:</strong> Valitse pääpalkkapäivä väliltä 1–31. Lyhyemmissä kuukausissa (kuten helmikuussa tai 30-päiväisissä kuukausissa) päivä siirtyy automaattisesti kuukauden viimeiseen päivään.",
                         "<strong>Siirto perjantaille viikonlopusta:</strong> Ota käyttöön <strong>Palkkapäivä on perjantai, jos se osuu viikonloppuun</strong>, jos palkkasi maksetaan edeltävänä perjantaina palkkapäivän osuessa lauantaille tai sunnuntaille.",
                         "<strong>Seuraavien palkkapäivien esikatselu:</strong> Näet valitsimesta suoraan tulevat todelliset palkkapäivät ennen tallennusta."
                     ]
                 },
                 {
-                    "question": "Mitä tarkoittavat Seuraavalla jaksolla, etukäteen maksaminen ja Kuittaa vanhemmat?",
+                    "question": "Mitä tarkoittavat Seuraavalla jaksolla, etukäteen maksaminen ja Merkitse vanhat menot ohitetuiksi?",
                     "intro": "PlusMinus auttaa hallitsemaan myös tulevia ja vanhempia kuitattuja menoja selkeästi:",
                     "bullets": [
                         "<strong>Seuraavalla jaksolla ja etukäteismaksu:</strong> Avaamalla <strong>Seuraavalla jaksolla</strong> -osion <strong>Tilanne</strong>-näkymässä näet seuraavan palkkapäivän jälkeen erääntyvät menot ja voit kuitata ne maksetuksi etukäteen samalla saldotarkistuksella.",
-                        "<strong>Vanhemmat kuittaamattomat menot:</strong> Edellistä jaksoa vanhemmat maksamattomat menot (enintään 24 kk taaksepäin) jätetään pois nykyisestä Käytettävissä nyt -laskelmasta, ja voit merkitä ne kuitatuiksi erillisestä <strong>Kuittaa vanhemmat</strong> -huomautuksesta."
+                        "<strong>Vanhemmat kuittaamattomat menot (Merkitse vanhat menot ohitetuiksi):</strong> Edellistä jaksoa vanhemmat maksamattomat menot (enintään 24 kk taaksepäin) jätetään pois nykyisestä Käytettävissä nyt -laskelmasta, ja voit ohittaa ne erillisestä huomautuksesta valinnalla <strong>Merkitse vanhat menot ohitetuiksi</strong> ilman saldomuutosta."
+                    ]
+                },
+                {
+                    "question": "Miten toistuvien tulojen ja laskujen etsiminen pankin CSV-tiedostosta toimii?",
+                    "intro": "PlusMinus voi lukea pankistasi viedyn tapahtuma-CSV:n paikallisesti laitteellasi ja auttaa löytämään säännölliset kuukausittaiset tulot ja laskut ilman pankkiyhteyttä:",
+                    "bullets": [
+                        "<strong>Mistä toiminto löytyy:</strong> Valitse käyttöönoton alussa <strong>Aloita CSV-tuonnilla</strong>, tai avaa <strong>Etsi tulot ja laskut CSV-tiedostosta</strong> joko tulojen ja laskujen lisäysvaiheessa tai kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys</strong>.",
+                        "<strong>Mikä tahansa pankki, enintään 2 Mt:</strong> Vie pankistasi 2&ndash;3 täyden kuukauden tilitapahtumat CSV-tiedostona (erillistä pankkivalintaa tai kirjautumista ei tarvita) ja vahvista, että tiedoston summat ovat budjettivaluutassasi (valuuttamuunnosta ei tehdä).",
+                        "<strong>CSV-esikatselu ja tiukka tarkistus:</strong> Ennen ehdotusten muodostamista <strong>CSV-esikatselu</strong> näyttää enintään 10 tulkittua esimerkkiriviä sekä koko tiedoston tapahtuma-, katevaraus-, nollasumma- ja virhemäärät. Voit säätää merkistökoodausta (UTF-8, Windows-1252, UTF-16 LE/BE), erotinmerkkiä (puolipiste, pilkku, sarkain, pystyviiva), otsikko- ja ensimmäistä tapahtumariviä, sarakevalintoja (etumerkillinen summa tai erilliset veloitus-/hyvityssarakkeet, varanimi ja valinnainen valuutta), päivämääräjärjestystä sekä desimaali- ja tuhaterottimia. Virheellisiä rivejä ei ohiteta äänettömästi.",
+                        "<strong>Tarkistus ennen tallennusta:</strong> PlusMinus ehdottaa säännöllisesti kuukausittain toistuvia tuloja ja menoja ja näyttää vastaavat tilitapahtumat tilapäisenä perusteena. Jokainen ehdotus avautuu tavallisessa muokkausnäkymässä, jossa voit muokata nimeä, summaa, aikataulua ja kategoriaa ennen tallennusta. Duplikaatit estetään, tallennetut erät alkavat seuraavasta tulevasta maksupäivästä, <strong>Saldo</strong> syötetään erikseen ja kaikki CSV-raakatiedot hävitetään näkymästä poistuttaessa."
                     ]
                 },
                 {
                     "question": "Yhdistyykö PlusMinus pankkiin, kerääkö se analytiikkaa tai synkronoiko se pilveen?",
                     "intro": "Ei. PlusMinus on paikallisesti laitteella toimiva sovellus ilman seurantaa:",
                     "bullets": [
-                        "<strong>Tallennetaan laitteellesi:</strong> Saldot, tulot, menot, maksuhistoria ja asetukset pysyvät paikallisesti iPhonellasi tai iPadillasi.",
+                        "<strong>Tallennetaan laitteellesi:</strong> Saldot, tulot, menot, maksuhistoria ja asetukset pysyvät paikallisesti iPhonellasi tai iPadillasi. Myös <strong>Etsi tulot ja laskut CSV-tiedostosta</strong> käsittelee tiedoston pelkästään laitteellasi eikä tallenna tilitapahtumahistoriaa.",
                         "<strong>Ei tilejä eikä pankkitunnuksia:</strong> Sovellus ei vaadi käyttäjätiliä eikä kysy pankkitunnuksia tai pankkiyhteyksiä.",
                         "<strong>Ei seurantaa tai mainoksia:</strong> Sovelluksessa ei ole mainoksia, analytiikka-SDK:ita eikä automaattista pilvisynkronointia taustalla."
                     ]
                 },
                 {
                     "question": "Miten Varmuuskopiointi ja palautus sekä Nollaa kaikki tiedot toimivat?",
-                    "intro": "Voit varmuuskopioida, palauttaa tai poistaa paikalliset budjettitietosi Asetuksista:",
+                    "intro": "Voit varmuuskopioida, palauttaa tai poistaa paikalliset budjettitietosi Asetuksista (sekä Kuukausi-näkymän varmuuskopiomuistutuksesta):",
                     "bullets": [
-                        "<strong>Luo varmuuskopio:</strong> Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> ja napauta <strong>Luo varmuuskopio</strong> tallentaaksesi luettavissa olevan JSON-tiedoston (<code>.plusminusbackup</code>, ei salasanasuojattu) iCloud Driveen, laitteelle tai muuhun Tiedostot-apin sijaintiin.",
+                        "<strong>Luo varmuuskopio ja muistutus:</strong> Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> ja napauta <strong>Luo varmuuskopio</strong> tallentaaksesi luettavissa olevan JSON-tiedoston (<code>.plusminusbackup</code>, ei salasanasuojattu) iCloud Driveen, laitteelle tai muuhun Tiedostot-apin sijaintiin. Kun sinulla on vähintään yksi aktiivinen toistuva tulo ja meno, <strong>Kuukausi</strong>-näkymä näyttää lisäksi huomaamattoman varmuuskopiomuistutuksen, kunnes luot tai palautat varmuuskopion tai napautat <strong>Ohita muistutus</strong>.",
                         "<strong>Palauta varmuuskopiosta:</strong> Valitse <strong>Palauta varmuuskopiosta</strong> ja avaa kelvollinen <code>.plusminusbackup</code>-tiedosto (enintään 50 Mt). Palautus korvaa kaikki nykyiset budjettitiedot ja palauttaa saldon varmuuskopion luontihetken tilaan. Sovelluksen kieli ja ulkoasu pysyvät ennallaan.",
-                        "<strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut tiedot ja asetukset kaksivaiheisen vahvistuksen jälkeen. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta."
+                        "<strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut tiedot ja asetukset (mukaan lukien ohitetut muistutukset) kaksivaiheisen vahvistuksen jälkeen. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta."
                     ]
                 },
                 {
@@ -865,26 +896,28 @@ PLUSMINUS_DATA = {
         },
         "marketing": {
             "title": "PlusMinus – Kuukausibudjetti ja käyttövara iPhonelle ja iPadille",
-            "desc": "Näe yhdellä silmäyksellä, paljonko voit turvallisesti käyttää juuri nyt — ilman jokaisen ostoksen kirjaamista. Paikallinen budjettisovellus, jossa on suunnitelman analyysi ja ei pankkiyhteyksiä.",
+            "desc": "Näe yhdellä silmäyksellä, paljonko voit turvallisesti käyttää juuri nyt — ilman jokaisen ostoksen kirjaamista. Paikallinen budjettisovellus valinnaisella CSV-tuonnilla, suunnitelman analyysilla ja ilman pankkiyhteyksiä.",
             "canonical": f"{BASE_URL}/plusminus/fi/marketing.html",
             "hero_title": "PlusMinus",
             "tagline": "Näe, paljonko voit turvallisesti käyttää juuri nyt.",
-            "subtitle": "Määritä toistuvat tulot, menot, palkkapäivä ja kuukauden ruokabudjetti kerran. Katso saldosi ja näe, paljonko sinulla on käytettävissä — ilman jokaisen kahvin kirjaamista.",
+            "subtitle": "Määritä toistuvat tulot, menot, palkkapäivä ja kuukauden ruokabudjetti kerran — käsin tai pankin CSV-tiedostosta. Katso saldosi ja näe, paljonko sinulla on käytettävissä ilman jokaisen kahvin kirjaamista.",
             "section1_title": "Näin PlusMinus toimii",
             "features": [
-                ("Käytettävissä juuri nyt", "Raha nyt, maksamattomat menot, ruoka-arvio ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan askel askeleelta eriteltynä."),
+                ("Käytettävissä juuri nyt", "Saldo, maksamattomat menot, ruoka-arvio ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan askel askeleelta eriteltynä."),
                 ("Tasainen kuukausisuunnitelma", "Erillinen kuukausinäkymä, joka tasaa viikoittaiset, valittujen kuukausien ja vuosittaiset menot sekä näyttää kategoria-analyysin ilman että päivän saldo sotkee kokonaiskuvaa."),
+                ("Valinnainen CSV-aloitus", "Lue 2&ndash;3 kuukauden tilitapahtumat pankkisi CSV-tiedostosta paikallisesti laitteellasi, tarkista esikatselu ja tallenna toistuvat tulot ja laskut ilman pankkitunnuksia."),
                 ("Yksityinen ja paikallinen", "Kaikki tiedot pysyvät laitteellasi. Ei käyttäjätilejä, ei pankkiyhteyksiä, ei analytiikkaa eikä seurantaa."),
             ],
             "section2_title": "Keskeiset ominaisuudet",
             "list_items": [
-                "Vaiheittainen Käyttövaran laskelma päivämäärineen, varauksineen ja tulevine tuloineen",
+                "Vaiheittainen Käyttövaran laskelma päivämäärineen, varauksineen, tulevine tuloineen ja jakson loppupuolen tapahtumineen",
+                "Paikallinen CSV-tuonti (Etsi tulot ja laskut CSV-tiedostosta) esikatselulla, muotoasetuksilla ja tarkistuksella ennen tallennusta",
                 "Automaattinen päiväkohtainen ruoka-arvio sekä oma kiinteä arvio tarvittaessa",
                 "Kaksoisvähennysten esto menoja maksetuksi kuitatessa ja saldoa päivittäessä",
                 "Viikoittaiset, joka 2. viikko, kuukausittaiset, valittujen kuukausien, vuosittaiset ja kertaluontoiset erät",
                 "Suunnitelman analyysi 17 menokategorian ja ruokabudjetin kuukausijakaumasta",
                 "Palkkapäivän siirto perjantaille viikonlopusta, lyhyiden kuukausien käsittely ja Seuraavalla jaksolla -ennakko",
-                "Manuaalinen varmuuskopiointi ja palautus Tiedostot-apin kautta, 6 kieltä, 10 valuuttaa sekä tumma ja vaalea tila",
+                "Manuaalinen varmuuskopiointi ja palautus Tiedostot-apin kautta (sekä Kuukausi-näkymän muistutus), 6 kieltä, 10 valuuttaa sekä tumma ja vaalea tila",
             ],
             "closing_title": "Tulossa App Storeen",
             "closing_body": "PlusMinus on suunniteltu iPhonelle ja iPadille ja sitä valmistellaan julkaisuun.",
@@ -896,7 +929,8 @@ PLUSMINUS_DATA = {
             "copyright": "&copy; 2026 PlusMinus",
             "nav_aria": "Kielivalinta",
             "featureList": [
-                "Käytettävissä nyt -laskenta seuraavaan ensisijaiseen palkkapäivään sekä toistuvien ja kertaluontoisten tulojen kassavirtatuki",
+                "Käytettävissä nyt -laskenta seuraavaan pääpalkkapäivään sekä toistuvien ja kertaluontoisten tulojen kassavirtatuki",
+                "Paikallinen pankin CSV-tuonti (Etsi tulot ja laskut CSV-tiedostosta) esikatselulla ja tarkistuksella",
                 "Tasattu kuukausibudjetti ja suunnitelman analyysi 17 kategoriassa",
                 "Automaattinen päiväkohtainen ruoka-arvio ja oma jaksoarvio",
                 "Kaksoisvähennysten esto kahden vaihtoehdon vahvistuksella",
@@ -967,21 +1001,25 @@ PLUSMINUS_DATA = {
             "heading": "PlusMinus Support",
             "thank_you": "Tack för att du använder PlusMinus.",
             "faq_card_title": "Kolla FAQ först för snabba svar",
-            "faq_card_body": "Innan du skickar e-post, ta gärna en titt på våra vanliga frågor (FAQ). Där hittar du tydliga svar om Kvar att spendera, skillnaden mellan Läget och Plan, plananalys, proportionering av matbudget, skydd mot dubbelavdrag, säkerhetskopior och integritet.",
+            "faq_card_body": "Innan du skickar e-post, ta gärna en titt på våra vanliga frågor (FAQ). Där hittar du tydliga svar om Kvar att spendera, skillnaden mellan Läget och Plan, plananalys, proportionering av matbudget, skydd mot dubbelavdrag, lokal CSV-import, säkerhetskopior och integritet.",
             "faq_card_action": "Läs vanliga frågor (FAQ)",
             "card_title": "Felsökning och bra att veta",
             "tips": [
                 (
                     "Kvar att spendera ser högre eller lägre ut än väntat:",
-                    "Kontrollera att <strong>Pengar nu</strong> stämmer med ditt nuvarande saldo och se över obetalda eller förfallna utgifter i <strong>Läget</strong>. Planerade framtida inkomster före din nästa huvudsakliga lönedag räknas in automatiskt, medan förfallna och dagens inkomster räknas när de markerats som mottagna. Tryck på infoknappen bredvid Kvar att spendera för <strong>Beräkning</strong>, eller se <strong>Inställningar &rarr; Förstå PlusMinus &rarr; Så fungerar beräkningarna</strong>."
+                    "Kontrollera att <strong>Saldo</strong> stämmer med ditt nuvarande saldo och se över obetalda eller förfallna utgifter i <strong>Läget</strong>. Planerade framtida inkomster före din nästa huvudsakliga lönedag räknas in automatiskt, medan förfallna och dagens inkomster räknas när de markerats som mottagna. Tryck på infoknappen bredvid Kvar att spendera för <strong>Beräkning</strong>, eller se <strong>Inställningar &rarr; Förstå PlusMinus &rarr; Så fungerar beräkningarna</strong>."
                 ),
                 (
                     "Undvika dubbelavdrag när utgifter markeras som betalda:",
-                    "När du markerar en utgift som <strong>Betald</strong> frågar PlusMinus om summan ska dras av (<strong>Dra av från Pengar nu</strong>) eller lämnas oförändrad eftersom <strong>Detta är redan inräknat i Pengar nu</strong>. Om du uppdaterar saldot manuellt först kan du snabbt kvittera förfallna utgifter utan att dra av dem två gånger, och med <strong>Ångra</strong> kan du direkt ta tillbaka ett misstag."
+                    "När du trycker på <strong>Markera som betald</strong> frågar PlusMinus om summan ska dras av (<strong>Dra av från saldot</strong>) eller lämnas oförändrad eftersom <strong>Detta ingår redan i saldot</strong>. Om du uppdaterar saldot manuellt först kan du snabbt kvittera förfallna utgifter utan att dra av dem två gånger, och med <strong>Ångra</strong> kan du direkt ta tillbaka ett misstag."
+                ),
+                (
+                    "Hitta återkommande inkomster och räkningar från en CSV-fil:",
+                    "Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Hitta inkomster och räkningar i CSV</strong> (eller välj <strong>Börja med CSV-import</strong> vid start) för att skanna 2&ndash;3 hela månaders kontotransaktioner (upp till 2 MB) lokalt på din enhet. Kontrollera format och exempelrader i <strong>CSV-förhandsvisning</strong> och spara bara det du vill behålla &mdash; transaktionshistoriken raderas direkt och ditt <strong>Saldo</strong> anges separat."
                 ),
                 (
                     "Säkerhetskopior och byte av enhet:",
-                    "PlusMinus lagrar alla budgetdata lokalt på din enhet. För att flytta din budget eller spara en kopia öppnar du <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> och trycker på <strong>Skapa säkerhetskopia</strong> för att spara en <code>.plusminusbackup</code>-fil via Filer. Återställning ersätter alla nuvarande budgetdata och återställer saldot till hur det såg ut när säkerhetskopian skapades, utan att ändra appens språk eller utseende."
+                    "PlusMinus lagrar alla budgetdata lokalt på din enhet. För att flytta din budget eller spara en kopia öppnar du <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> (eller trycker på <strong>Skapa säkerhetskopia</strong> i påminnelsen under <strong>Plan</strong>) för att spara en <code>.plusminusbackup</code>-fil via Filer. Återställning ersätter alla nuvarande budgetdata och återställer saldot till hur det såg ut när säkerhetskopian skapades, utan att ändra appens språk eller utseende."
                 ),
             ],
             "contact_intro": "Om du inte hittade svaret i FAQ, stöter på ett problem eller vill lämna feedback, kontakta:",
@@ -996,7 +1034,7 @@ PLUSMINUS_DATA = {
         "faq": {
             "title": "PlusMinus FAQ – Vanliga frågor",
             "site_nav_aria": "Webbplatsnavigering",
-            "desc": "Vanliga frågor och guider för PlusMinus på iPhone och iPad: Kvar att spendera, Läget och Plan, plananalys, matbudget, skydd mot dubbelavdrag, valda månader, säkerhetskopior, integritet och språk.",
+            "desc": "Vanliga frågor och guider för PlusMinus på iPhone och iPad: Kvar att spendera, Läget och Plan, plananalys, matbudget, skydd mot dubbelavdrag, valda månader, lokal CSV-import, säkerhetskopior, integritet och språk.",
             "back_label": "&larr; PlusMinus Support",
             "about_link": "Om PlusMinus",
             "privacy_link": "Integritetspolicy",
@@ -1012,7 +1050,7 @@ PLUSMINUS_DATA = {
                     "question": "Hur beräknas Kvar att spendera?",
                     "intro": "<strong>Läget</strong> svarar på en konkret vardagsfråga: <em>Hur mycket pengar kan jag tryggt spendera just nu fram till min nästa huvudsakliga lönedag?</em> Beräkningen utgår från en tydlig formel och hanterar automatiskt planerade kommande inkomster:",
                     "bullets": [
-                        "<strong>Pengar nu:</strong> Ditt manuellt uppdaterade konto- eller kontantsaldo just nu, med relativ tidsstämpel för senaste uppdatering.",
+                        "<strong>Saldo:</strong> Ditt manuellt uppdaterade konto- eller kontantsaldo just nu, med relativ tidsstämpel för senaste uppdatering.",
                         "<strong>Minus obetalda utgifter:</strong> Obetalda återkommande utgifter och engångsutgifter som förfaller före din nästa huvudsakliga lönedag, samt obetalda förfallna utgifter från närmast föregående löneperiod.",
                         "<strong>Minus uppskattad kvarvarande matbudget:</strong> Din beräknade återstående matbudget för den aktiva kassaflödeshorisonten.",
                         "<strong>Snävaste kassaflödespunkten vid kommande inkomster:</strong> Planerade framtida inkomster före din nästa huvudsakliga lönedag kontrolleras före varje inkomstdatum och vid periodens slut för att välja den snävaste punkten, så senare utgifter inte skapar falska underskott och pengar aldrig spenderas i förväg. Se <a href=\"#faq-5\">Hur påverkar kommande inkomster Kvar att spendera?</a> för en fullständig genomgång."
@@ -1023,8 +1061,8 @@ PLUSMINUS_DATA = {
                     "question": "Vad är skillnaden mellan Läget och Plan?",
                     "intro": "PlusMinus skiljer vardagens spelrum från din långsiktiga månadsbalans i två tydliga flikar:",
                     "bullets": [
-                        "<strong>Läget:</strong> Gäller från just nu fram till din nästa huvudsakliga lönedag. Den utgår från ditt verkliga saldo i <strong>Pengar nu</strong>, tar hänsyn till obetalda utgifter, kvarvarande matbudget och eventuella framtida planerade inkomster utifrån den snävaste kassaflödespunkten, och visar vad som finns <strong>Kvar att spendera</strong> tillsammans med utfällbara listor för <strong>Kommande inkomst</strong> och <strong>Obetalda utgifter</strong>.",
-                        "<strong>Plan:</strong> Visar ditt normaliserade <strong>Planerade månadsöverskott</strong> (normaliserad månadsinkomst minus normaliserade månadsutgifter minus månatlig matbudget), helt oberoende av dagens kontosaldo eller löneperiodens längd. Här finns även <strong>Vad din inkomst går till</strong> och <strong>Plananalys</strong>, som visar månadens fördelning per kategori och matbudget i belopp och andel av månadsinkomsten."
+                        "<strong>Läget:</strong> Gäller från just nu fram till din nästa huvudsakliga lönedag. Den utgår från ditt verkliga <strong>Saldo</strong>, tar hänsyn till obetalda utgifter, kvarvarande matbudget och eventuella framtida planerade inkomster utifrån den snävaste kassaflödespunkten, och visar vad som finns <strong>Kvar att spendera</strong> tillsammans med utfällbara listor för <strong>Kommande inkomst</strong> och <strong>Obetalda utgifter</strong>.",
+                        "<strong>Plan:</strong> Visar ditt normaliserade månadsresultat (<strong>Kvar per månad</strong>: normaliserad månadsinkomst minus normaliserade månadsutgifter minus månatlig matbudget), helt oberoende av dagens kontosaldo eller löneperiodens längd. Här finns även <strong>Vad din inkomst går till</strong> och <strong>Plananalys</strong>, som visar månadens fördelning per kategori och matbudget i belopp och andel av månadsinkomsten."
                     ],
                     "note": "<strong>Varför två vyer?</strong> En årlig försäkringsutgift eller en kortare löneperiod påverkar hur mycket kontanter du kan använda just nu i <strong>Läget</strong>, medan <strong>Plan</strong> visar om dina normala inkomster täcker dina löpande utgifter över tid."
                 },
@@ -1034,15 +1072,15 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Automatisk daglig beräkning:</strong> PlusMinus beräknar <code>Månatlig matbudget &times; (återstående dagar till nästa lönedag &divide; totalt antal dagar i den aktuella löneperioden)</code>, avrundat uppåt till en hel valutaenhet. Idag ingår och lönedagen räknas inte med.",
                         "<strong>Egen uppskattning för den här perioden:</strong> Tryck på <strong>Matuppskattning</strong> i <strong>Läget</strong> för att ange ett fast belopp för innevarande period (inklusive noll) om du till exempel redan handlat mat i förväg eller ska resa bort. Din månatliga matbudget i <strong>Plan</strong> förblir oförändrad.",
-                        "<strong>Återställa automatisk beräkning:</strong> Öppna <strong>Matuppskattning</strong> och tryck på <strong>Återställ automatisk beräkning</strong> när som helst, eller låt den återställas automatiskt på nästa huvudsakliga lönedag."
+                        "<strong>Återställa automatisk beräkning:</strong> Öppna <strong>Matuppskattning</strong> och tryck på <strong>Återställ automatisk beräkning</strong> när som helst, eller låt en ny matreserv börja automatiskt på nästa huvudsakliga lönedag."
                     ],
-                    "note": "<strong>Obs!</strong> Datum för andra inkomster återställer aldrig din matbudget — bara din <strong>Huvudsakliga lönedag</strong> styr löneperioden och återställer matuppskattningen."
+                    "note": "<strong>Obs!</strong> Datum för andra inkomster återställer aldrig din matbudget — bara din <strong>Huvudsakliga lönedag</strong> styr löneperioden och startar en ny matuppskattning."
                 },
                 {
                     "question": "Hur förhindrar PlusMinus att samma utgift dras av två gånger?",
                     "intro": "Eftersom du uppdaterar ditt saldo manuellt utan bankkoppling har PlusMinus inbyggda spärrar som hindrar dubbelavdrag:",
                     "bullets": [
-                        "<strong>Tvåvalsbekräftelse vid Betald:</strong> När du markerar en utgift som <strong>Betald</strong> frågar PlusMinus om beloppet ska dras av (<strong>Dra av från Pengar nu</strong>) eller om saldot ska lämnas oförändrat eftersom <strong>Detta är redan inräknat i Pengar nu</strong> (med smart rekommendation om du uppdaterade saldot inom de senaste 5 minuterna).",
+                        "<strong>Tvåvalsbekräftelse vid Markera som betald:</strong> När du markerar en utgift som betald frågar PlusMinus om beloppet ska dras av (<strong>Dra av [belopp] från saldot</strong>) eller om saldot ska lämnas oförändrat eftersom <strong>Detta ingår redan i saldot</strong> (med smart rekommendation om du uppdaterade saldot inom de senaste 5 minuterna).",
                         "<strong>Snabbkvittering efter saldouppdatering:</strong> Efter en manuell saldouppdatering låter snabbval dig markera nyligen förfallna utgifter som betalda utan att dra av dem en gång till.",
                         "<strong>Enkel ångrafunktion:</strong> Om du råkar välja fel kan du direkt trycka på <strong>Ångra</strong> för att återställa både utgiften och saldot."
                     ]
@@ -1052,9 +1090,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus stödjer en enskild huvudlön, flera återkommande inkomster på olika dagar samt planerade engångsinkomster:",
                     "bullets": [
                         "<strong>Framtida planerade inkomster (automatisk kassaflödesflaskhals):</strong> Aktiva återkommande inkomster och engångsinkomster med datum strikt efter idag (och efter periodens nominella lönedag vid helgjustering) och före nästa huvudsakliga lönedag räknas automatiskt in i <strong>Kvar att spendera</strong> via den snävaste kontrollpunkten &mdash; så senare utgifter inte skapar falska underskott samtidigt som du aldrig spenderar pengar i förväg.",
-                        "<strong>Tydliga rubriker och exakt uppställning:</strong> När kommande inkomster höjer beloppet jämfört med enbart kontosaldot visas <code>KVAR ATT SPENDERA &middot; MED HÄNSYN TILL KOMMANDE INKOMSTER</code> (med raden <code>Hela perioden till &hellip;</code> under om den begränsande punkten infaller tidigare). Öppna <strong>Beräkning</strong> via infoknappen för att se <strong>Inkomster som läggs till i beräkningen</strong> (skilt från översiktens <strong>Kommande inkomst</strong>) och eventuella <strong>Senare obetalda utgifter</strong>.",
-                        "<strong>Förfallna och dagens inkomster:</strong> Förfallna eller dagens inkomster (både återkommande och engångs) räknas aldrig in i förväg &mdash; de visas som påminnelser och räknas först när du markerar dem som <strong>Mottagen</strong> (eller uppdaterar <strong>Pengar nu</strong>). En utebliven inkomst kan markeras som <strong>Inkomst inställd</strong> utan att ändra saldot.",
-                        "<strong>Ingen dubbelräkning vid mottagande:</strong> När du markerar en medräknad kommande inkomst som <strong>Mottagen</strong> och lägger till den i <strong>Pengar nu</strong> flyttas den sömlöst in i saldot utan dubbelräkning."
+                        "<strong>Tydliga rubriker och exakt uppställning:</strong> När kommande inkomster höjer beloppet jämfört med enbart kontosaldot visas <code>KVAR ATT SPENDERA &middot; MED HÄNSYN TILL KOMMANDE INKOMSTER</code> (med raden <code>Prognos för hela perioden till &hellip;</code> under om den begränsande punkten infaller tidigare). Öppna <strong>Beräkning</strong> via infoknappen för att se <strong>Inkomster som läggs till i beräkningen</strong>, <strong>Reserverat för utgifter före [datum]</strong> och den kronologiska listan <strong>Efter detta, före lönedagen</strong>.",
+                        "<strong>Förfallna och dagens inkomster:</strong> Förfallna eller dagens inkomster (både återkommande och engångs) räknas aldrig in i förväg &mdash; de visas som påminnelser och räknas först när du markerar dem som <strong>Mottagen</strong> (eller uppdaterar <strong>Saldo</strong>). En utebliven inkomst kan markeras som <strong>Inkomst inställd</strong> utan att ändra saldot.",
+                        "<strong>Ingen dubbelräkning vid mottagande:</strong> När du markerar en medräknad kommande inkomst som <strong>Mottagen</strong> och lägger till den i <strong>saldot</strong> flyttas den sömlöst in i saldot utan dubbelräkning."
                     ]
                 },
                 {
@@ -1084,29 +1122,39 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "Vad är Kommer nästa period, tidig betalning och Markera äldre som avklarade?",
+                    "question": "Vad är Kommer nästa period, tidig betalning och Markera äldre räkningar som överhoppade?",
                     "intro": "PlusMinus gör det enkelt att ligga steget före kommande perioder och hålla äldre perioder prydliga:",
                     "bullets": [
                         "<strong>Kommer nästa period och tidig betalning:</strong> Expandera <strong>Kommer nästa period</strong> i <strong>Läget</strong> för att se utgifter som förfaller efter din nästa huvudsakliga lönedag. Har du redan betalat en sådan utgift i förväg kan du markera den som betald där med samma saldokontroll.",
-                        "<strong>Äldre obetalda utgifter (Markera äldre som avklarade):</strong> Obetalda utgifter från tidigare än föregående period (upp till 24 månader tillbaka) dras inte av från ditt nuvarande <strong>Kvar att spendera</strong> utan samlas i en tydlig banner med knappen <strong>Markera äldre som avklarade</strong>."
+                        "<strong>Äldre obetalda utgifter (Markera äldre räkningar som överhoppade):</strong> Obetalda utgifter från tidigare än föregående period (upp till 24 månader tillbaka) dras inte av från ditt nuvarande <strong>Kvar att spendera</strong> utan samlas i en tydlig banner med knappen <strong>Markera äldre räkningar som överhoppade</strong> (utan att ändra saldot)."
+                    ]
+                },
+                {
+                    "question": "Hur fungerar det att hitta inkomster och räkningar från en bank-CSV?",
+                    "intro": "PlusMinus kan skanna en exporterad CSV-fil med kontotransaktioner lokalt på din enhet för att hjälpa dig lägga till återkommande månadsinkomster och räkningar utan bankkoppling:",
+                    "bullets": [
+                        "<strong>Var funktionen finns:</strong> Välj <strong>Börja med CSV-import</strong> i välkomstvyn, eller öppna <strong>Hitta inkomster och räkningar i CSV</strong> under steg 2 i guiden eller i <strong>Inställningar &rarr; Data och integritet</strong>.",
+                        "<strong>Valfri bank, upp till 2 MB:</strong> Exportera 2&ndash;3 hela månaders transaktioner som en CSV-fil från din bank (inget bankval eller inloggning krävs) och bekräfta att filens belopp använder din budgetvaluta (ingen valutakonvertering görs).",
+                        "<strong>CSV-förhandsvisning och noggrann validering:</strong> Före analys visar <strong>CSV-förhandsvisning</strong> upp till 10 tolkade transaktioner samt totalt antal transaktioner, reservationer, nollbelopp och eventuella fel i filen. Du kan justera teckenkodning (UTF-8, Windows-1252, UTF-16 LE/BE), avgränsare (semikolon, komma, tabb, vertikalstreck), rubrik- och första transaktionsrad, kolumnkopplingar (belopp med tecken eller separata debet-/kreditkolumner, reservnamn, valfri valuta), datumordning samt decimal- och tusentalsavgränsare. Felaktiga rader hoppas aldrig över i tysthet.",
+                        "<strong>Granska innan du sparar:</strong> PlusMinus föreslår återkommande månadsposter med matchande transaktioner som tillfällig grund. Varje förslag öppnas i det vanliga redigeringsfönstret så att du kan justera namn, belopp, schema och kategori innan du sparar. Dubbletter blockeras, sparade poster börjar vid nästa framtida betalningsdag, <strong>Saldo</strong> anges separat och all rå CSV-data rensas när du lämnar vyn."
                     ]
                 },
                 {
                     "question": "Ansluter PlusMinus till min bank, samlar det in analysdata eller synkar det till molnet?",
                     "intro": "Nej. PlusMinus är en lokal app utan spårning:",
                     "bullets": [
-                        "<strong>Lagras på din enhet:</strong> Saldon, inkomster, utgifter, betalningshistorik och inställningar stannar lokalt på din iPhone eller iPad.",
+                        "<strong>Lagras på din enhet:</strong> Saldon, inkomster, utgifter, betalningshistorik och inställningar stannar lokalt på din iPhone eller iPad. Även <strong>Hitta inkomster och räkningar i CSV</strong> körs helt lokalt på enheten och sparar aldrig någon transaktionshistorik.",
                         "<strong>Inga konton eller bankkopplingar:</strong> PlusMinus kräver inget konto och ber aldrig om bankinloggningar eller Open Banking-åtkomst.",
                         "<strong>Ingen spårning eller reklam:</strong> Appen innehåller inga analys-SDK:er, inga reklamidentifierare och ingen automatisk molnsynkronisering i bakgrunden."
                     ]
                 },
                 {
                     "question": "Hur fungerar Säkerhetskopiering och återställning samt Nollställ alla data?",
-                    "intro": "Du kan säkerhetskopiera, återställa eller radera dina lokala budgetdata i Inställningar:",
+                    "intro": "Du kan säkerhetskopiera, återställa eller radera dina lokala budgetdata i Inställningar (samt via påminnelsen i Plan):",
                     "bullets": [
-                        "<strong>Skapa säkerhetskopia:</strong> Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> och tryck på <strong>Skapa säkerhetskopia</strong> för att exportera en läsbar JSON-fil (<code>.plusminusbackup</code>, inte lösenordsskyddad) till iCloud Drive, lokal lagring eller valfri plats i Filer.",
+                        "<strong>Skapa säkerhetskopia och påminnelse:</strong> Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> och tryck på <strong>Skapa säkerhetskopia</strong> för att exportera en läsbar JSON-fil (<code>.plusminusbackup</code>, inte lösenordsskyddad) till iCloud Drive, lokal lagring eller valfri plats i Filer. När du har minst en aktiv återkommande inkomst och utgift visar <strong>Plan</strong> även en diskret påminnelse tills du skapar/återställer en säkerhetskopia eller trycker på <strong>Avfärda påminnelsen</strong>.",
                         "<strong>Återställ från säkerhetskopia:</strong> Tryck på <strong>Återställ från säkerhetskopia</strong> och välj en giltig <code>.plusminusbackup</code>-fil (upp till 50 MB). Återställning ersätter alla nuvarande budgetdata och återställer saldot från när säkerhetskopian skapades, utan att ändra appens språk eller utseende.",
-                        "<strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata och inställningar på den här enheten och återgår till startläget. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte."
+                        "<strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata och inställningar på den här enheten (inklusive avfärdade påminnelser) och återgår till startläget. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte."
                     ]
                 },
                 {
@@ -1123,26 +1171,28 @@ PLUSMINUS_DATA = {
         },
         "marketing": {
             "title": "PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad",
-            "desc": "Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med plananalys, automatisk matbudget och utan bankkoppling.",
+            "desc": "Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri CSV-import, plananalys, automatisk matbudget och utan bankkoppling.",
             "canonical": f"{BASE_URL}/plusminus/sv/marketing.html",
             "hero_title": "PlusMinus",
             "tagline": "Se vad du tryggt kan spendera just nu.",
-            "subtitle": "Ställ in återkommande inkomster, utgifter, lönedag och månatlig matbudget en gång. Titta på saldot och se vad som är tillgängligt att spendera — utan att logga varje kaffe.",
+            "subtitle": "Ställ in återkommande inkomster, utgifter, lönedag och månatlig matbudget en gång &mdash; manuellt eller från bankens CSV-fil. Titta på saldot och se vad som är tillgängligt att spendera utan att logga varje kaffe.",
             "section1_title": "Så fungerar PlusMinus",
             "features": [
-                ("Kvar att spendera i realtid", "Pengar nu, obetalda utgifter, kvarvarande matuppskattning och kommande planerade inkomster utvärderade vid den snävaste kassaflödespunkten, steg för steg."),
+                ("Kvar att spendera i realtid", "Saldo, obetalda utgifter, kvarvarande matuppskattning och kommande planerade inkomster utvärderade vid den snävaste kassaflödespunkten, steg för steg."),
                 ("Stabil månadsplan", "Separat månadsöversikt som normaliserar utgifter för varje vecka, varannan vecka, valda månader och årligen &mdash; med plananalys per kategori &mdash; utan att dagens saldo stör bilden."),
+                ("Valfri CSV-start utan bankinloggning", "Skanna 2&ndash;3 månaders kontotransaktioner från valfri banks CSV-fil lokalt på enheten med förhandsvisning och granskning innan du sparar."),
                 ("Privat och lokal först", "Allt stannar på din enhet. Inga konton, inga bankinloggningar, ingen analys och ingen spårning."),
             ],
             "section2_title": "Viktiga funktioner",
             "list_items": [
-                "Stegvis Beräkning med exakta datum, reserveringar och kommande inkomster",
+                "Stegvis Beräkning med exakta datum, reserveringar, kommande inkomster och periodens återstående händelser",
+                "Lokal CSV-import (Hitta inkomster och räkningar i CSV) med CSV-förhandsvisning, formatval och granskning innan sparande",
                 "Automatisk daglig matuppskattning med möjlighet till egen perioduppskattning",
                 "Skydd mot dubbelavdrag när utgifter markeras som betalda eller saldot uppdateras",
                 "Posttyper för varje vecka, varannan vecka, månadsvis, valda månader, årligen och engångsposter",
                 "Plananalys som visar hur månadsinkomsten fördelas på 17 kategorier och matbudget",
                 "Helgjustering av lönedag till fredag, anpassning för korta månader och Kommer nästa period",
-                "Manuell säkerhetskopiering och återställning via Filer, 6 språk, 10 valutor samt mörkt och ljust läge",
+                "Manuell säkerhetskopiering och återställning via Filer (med påminnelse i Plan), 6 språk, 10 valutor samt mörkt och ljust läge",
             ],
             "closing_title": "Kommer snart till App Store",
             "closing_body": "PlusMinus är designat för iPhone och iPad och förbereds för lansering.",
@@ -1155,6 +1205,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Språkval",
             "featureList": [
                 "Beräkning av Kvar att spendera till nästa huvudsakliga lönedag med stöd för flera och engångsinkomster",
+                "Lokal CSV-import från banken (Hitta inkomster och räkningar i CSV) med förhandsvisning och manuell granskning",
                 "Normaliserad månadsbudget och plananalys i 17 utgiftskategorier",
                 "Automatisk daglig matuppskattning med egen periodöverskrivning",
                 "Tvåvalsbekräftelse mot dubbelavdrag när utgifter betalas",
@@ -1225,21 +1276,25 @@ PLUSMINUS_DATA = {
             "heading": "PlusMinus Support",
             "thank_you": "Vielen Dank, dass du PlusMinus nutzt.",
             "faq_card_title": "Schau zuerst in die FAQ für schnelle Antworten",
-            "faq_card_body": "Bevor du eine E-Mail schreibst, wirf bitte einen Blick in unsere häufig gestellten Fragen (FAQ). Dort findest du klare Antworten zu Frei verfügbar, dem Unterschied zwischen Aktuell und Plan, der Plananalyse, der Essensbudget-Berechnung, dem Schutz vor doppeltem Abzug, Backups und Datenschutz.",
+            "faq_card_body": "Bevor du eine E-Mail schreibst, wirf bitte einen Blick in unsere häufig gestellten Fragen (FAQ). Dort findest du klare Antworten zu Frei verfügbar, dem Unterschied zwischen Aktuell und Plan, der Plananalyse, der Essensbudget-Berechnung, dem Schutz vor doppeltem Abzug, dem lokalen CSV-Import, Backups und Datenschutz.",
             "faq_card_action": "Häufig gestellte Fragen (FAQ) ansehen",
             "card_title": "Fehlerbehebung &amp; Gut zu wissen",
             "tips": [
                 (
                     "„Frei verfügbar“ wirkt höher oder niedriger als erwartet:",
-                    "Stelle sicher, dass <strong>Aktuelles Geld</strong> deinem aktuellen Kontostand entspricht, und prüfe offene oder überfällige Ausgaben unter <strong>Aktuell</strong>. Geplante zukünftige Einnahmen vor deinem nächsten Hauptzahltag werden automatisch einbezogen, während fällige und überfällige Einnahmen erst zählen, wenn du sie als erhalten markierst. Tippe auf die Info-Taste neben „Frei verfügbar“ für die <strong>Berechnung</strong> oder lies die Regeln unter <strong>Einstellungen &rarr; PlusMinus verstehen &rarr; So funktionieren die Berechnungen</strong>."
+                    "Stelle sicher, dass <strong>Saldo</strong> deinem aktuellen Kontostand entspricht, und prüfe offene oder überfällige Ausgaben unter <strong>Aktuell</strong>. Geplante zukünftige Einnahmen vor deinem nächsten Hauptzahltag werden automatisch einbezogen, während fällige und überfällige Einnahmen erst zählen, wenn du sie als erhalten markierst. Tippe auf die Info-Taste neben „Frei verfügbar“ für die <strong>Berechnung</strong> oder lies die Regeln unter <strong>Einstellungen &rarr; PlusMinus verstehen &rarr; So funktionieren die Berechnungen</strong>."
                 ),
                 (
                     "Doppelten Abzug beim Bezahlen von Ausgaben vermeiden:",
-                    "Wenn du eine Ausgabe als <strong>Bezahlt</strong> markierst, fragt PlusMinus, ob der Betrag vom <strong>aktuellen Geld abgezogen</strong> werden soll oder dein Kontostand unverändert bleibt, weil er <strong>bereits im aktuellen Geld berücksichtigt</strong> ist. Wenn du zuerst deinen Kontostand manuell aktualisierst, helfen dir Schnell-Chips dabei, fällige Ausgaben ohne doppelten Abzug abzuhaken, und mit <strong>Widerrufen</strong> machst du ein Versehen sofort rückgängig."
+                    "Wenn du auf <strong>Als bezahlt markieren</strong> tippst, fragt PlusMinus, ob der Betrag <strong>vom Saldo abgezogen</strong> werden soll oder dein Kontostand unverändert bleibt, weil er <strong>bereits im Saldo berücksichtigt</strong> ist. Wenn du zuerst deinen Saldo manuell aktualisierst, helfen dir Schnell-Chips dabei, fällige Ausgaben ohne doppelten Abzug abzuhaken, und mit <strong>Widerrufen</strong> machst du ein Versehen sofort rückgängig."
+                ),
+                (
+                    "Wiederkehrende Einnahmen und Rechnungen aus einer Bank-CSV finden:",
+                    "Öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Einnahmen und Rechnungen in CSV finden</strong> (oder wähle beim Start <strong>Mit CSV-Import starten</strong>), um 2&ndash;3 volle Monate exportierter Kontoumsätze (bis zu 2 MB) lokal auf deinem Gerät zu prüfen. Kontrolliere Format und Beispielzeilen in der <strong>CSV-Vorschau</strong> und speichere nur gewünschte Posten &mdash; der Transaktionsverlauf wird nicht gespeichert und dein <strong>Saldo</strong> separat eingetragen."
                 ),
                 (
                     "Backups und Umzug auf ein anderes Gerät:",
-                    "PlusMinus speichert alle Budgetdaten lokal auf deinem Gerät. Um dein Budget zu sichern oder umzuziehen, öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> und tippe auf <strong>Backup erstellen</strong>, um eine <code>.plusminusbackup</code>-Datei über „Dateien“ zu speichern. Beim Wiederherstellen werden alle aktuellen Budgetdaten ersetzt und der Kontostand auf den Stand bei Backup-Erstellung zurückgesetzt, während App-Sprache und Erscheinungsbild unverändert bleiben."
+                    "PlusMinus speichert alle Budgetdaten lokal auf deinem Gerät. Um dein Budget zu sichern oder umzuziehen, öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> (oder tippe in <strong>Plan</strong> auf die Erinnerung <strong>Backup erstellen</strong>), um eine <code>.plusminusbackup</code>-Datei über „Dateien“ zu speichern. Beim Wiederherstellen werden alle aktuellen Budgetdaten ersetzt und der Saldo auf den Stand bei Backup-Erstellung zurückgesetzt, während App-Sprache und Erscheinungsbild unverändert bleiben."
                 ),
             ],
             "contact_intro": "Wenn du in den FAQ keine Antwort gefunden hast, auf ein Problem stößt oder Feedback teilen möchtest, kontaktiere bitte:",
@@ -1254,7 +1309,7 @@ PLUSMINUS_DATA = {
         "faq": {
             "title": "PlusMinus FAQ – Häufig gestellte Fragen",
             "site_nav_aria": "Seitennavigation",
-            "desc": "Häufig gestellte Fragen und Anleitungen für PlusMinus auf iPhone und iPad: Frei verfügbar, Aktuell vs. Plan, Plananalyse, Essensbudget, doppelter Abzug, bestimmte Monate, Backups, Datenschutz und Sprachen.",
+            "desc": "Häufig gestellte Fragen und Anleitungen für PlusMinus auf iPhone und iPad: Frei verfügbar, Aktuell vs. Plan, Plananalyse, Essensbudget, doppelter Abzug, bestimmte Monate, lokaler CSV-Import, Backups, Datenschutz und Sprachen.",
             "back_label": "&larr; PlusMinus Support",
             "about_link": "Über PlusMinus",
             "privacy_link": "Datenschutzerklärung",
@@ -1270,7 +1325,7 @@ PLUSMINUS_DATA = {
                     "question": "Wie wird „Frei verfügbar“ berechnet?",
                     "intro": "<strong>Aktuell</strong> beantwortet eine praktische Frage: <em>Wie viel Geld kann ich bis zu meinem nächsten Hauptzahltag bedenkenlos ausgeben?</em> Die Berechnung folgt einer klaren Formel und berücksichtigt automatisch geplante kommende Einnahmen:",
                     "bullets": [
-                        "<strong>Aktuelles Geld:</strong> Dein manuell gepflegter Giro- oder Bargeldbestand im Moment, inklusive relativer Aktualisierungszeit.",
+                        "<strong>Saldo:</strong> Dein manuell gepflegter Giro- oder Bargeldbestand im Moment, inklusive relativer Aktualisierungszeit.",
                         "<strong>Minus offene Ausgaben:</strong> Offene wiederkehrende und einmalige Ausgaben, die vor deinem nächsten Hauptzahltag fällig sind, sowie unbezahlte überfällige Ausgaben aus dem unmittelbar vorherigen Zeitraum.",
                         "<strong>Minus geschätztes verbleibendes Essensbudget:</strong> Dein geschätztes Restbudget für Essen im aktiven Cashflow-Horizont.",
                         "<strong>Engster Cashflow-Punkt bei kommenden Einnahmen:</strong> Geplante zukünftige Einnahmen vor deinem nächsten Hauptzahltag werden an jedem Stichtag sowie am Periodenende geprüft, um den engsten Punkt zu ermitteln – so lösen spätere Ausgaben keinen falschen Fehlbetrag aus und Geld wird nicht vorab ausgegeben. Siehe <a href=\"#faq-5\">Wie wirken sich kommende Einnahmen auf „Frei verfügbar“ aus?</a> für alle Details."
@@ -1281,8 +1336,8 @@ PLUSMINUS_DATA = {
                     "question": "Was ist der Unterschied zwischen Aktuell und Plan?",
                     "intro": "PlusMinus trennt deinen alltäglichen Spielraum sauber von deiner langfristigen Monatsbasis in zwei Tabs:",
                     "bullets": [
-                        "<strong>Aktuell:</strong> Deckt den Zeitraum von jetzt bis zu deinem nächsten Hauptzahltag ab. Es startet bei deinem echten <strong>aktuellen Geld</strong>, prüft offene Ausgaben, das verbleibende Essensbudget sowie zukünftige geplante Einnahmen am engsten Cashflow-Punkt und nennt dir deinen Betrag <strong>Frei verfügbar</strong> samt ausklappbaren Listen für <strong>Kommendes Einkommen</strong> und <strong>Offene Ausgaben</strong>.",
-                        "<strong>Plan:</strong> Zeigt deinen normalisierten <strong>Geplanten Monatsrest</strong> (normalisiertes Monatseinkommen minus normalisierte Monatsausgaben minus monatliches Essensbudget), völlig unabhängig vom heutigen Kontostand oder der Länge des aktuellen Zahlungszeitraums. Zudem zeigen <strong>Wohin deine Einnahmen fließen</strong> und die <strong>Plananalyse</strong> deine monatliche Aufteilung nach Ausgabenkategorien und Essensbudget als Beträge und Anteile am Monatseinkommen."
+                        "<strong>Aktuell:</strong> Deckt den Zeitraum von jetzt bis zu deinem nächsten Hauptzahltag ab. Es startet bei deinem echten <strong>Saldo</strong>, prüft offene Ausgaben, das verbleibende Essensbudget sowie zukünftige geplante Einnahmen am engsten Cashflow-Punkt und nennt dir deinen Betrag <strong>Frei verfügbar</strong> samt ausklappbaren Listen für <strong>Kommendes Einkommen</strong> und <strong>Offene Ausgaben</strong>.",
+                        "<strong>Plan:</strong> Zeigt deinen normalisierten Monatsüberschuss (<strong>Übrig pro Monat</strong>: normalisiertes Monatseinkommen minus normalisierte Monatsausgaben minus monatliches Essensbudget), völlig unabhängig vom heutigen Kontostand oder der Länge des aktuellen Zahlungszeitraums. Zudem zeigen <strong>Wohin deine Einnahmen fließen</strong> und die <strong>Plananalyse</strong> deine monatliche Aufteilung nach Ausgabenkategorien und Essensbudget als Beträge und Anteile am Monatseinkommen."
                     ],
                     "note": "<strong>Warum beide Ansichten?</strong> Eine jährliche Versicherungsausgabe oder ein kürzerer Februar-Zeitraum beeinflusst, wie viel Bargeld dir jetzt in <strong>Aktuell</strong> zur Verfügung steht, während <strong>Plan</strong> dir zeigt, ob dein normales Einkommen deine regulären Ausgaben dauerhaft deckt."
                 },
@@ -1292,17 +1347,17 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Automatische tägliche Anteilung:</strong> PlusMinus rechnet <code>Monatliches Essensbudget &times; (verbleibende Tage bis zum nächsten Zahltag &divide; Gesamttage im aktuellen Zahlungszeitraum)</code>, aufgerundet auf eine ganze Währungseinheit. Der heutige Tag zählt mit, der Zahltag nicht.",
                         "<strong>Eigene Schätzung für diesen Zeitraum:</strong> Tippe in <strong>Aktuell</strong> auf <strong>Essensschätzung</strong>, um für den aktuellen Zeitraum einen festen Betrag (auch null) festzulegen, wenn du zum Beispiel schon groß eingekauft hast oder verreist bist. Dein monatliches Essensbudget in <strong>Plan</strong> bleibt unverändert.",
-                        "<strong>Automatische Berechnung wiederherstellen:</strong> Öffne die <strong>Essensschätzung</strong> und tippe jederzeit auf <strong>Automatische Berechnung wiederherstellen</strong>, oder warte auf die automatische Zurücksetzung am nächsten Hauptzahltag."
+                        "<strong>Automatische Berechnung wiederherstellen:</strong> Öffne die <strong>Essensschätzung</strong> und tippe jederzeit auf <strong>Automatische Berechnung wiederherstellen</strong>, oder lass am nächsten Hauptzahltag automatisch eine frische Rücklage starten."
                     ],
-                    "note": "<strong>Hinweis:</strong> Termine weiterer Einnahmen setzen dein Essensbudget niemals zurück – nur dein <strong>Hauptzahltag</strong> verankert den Zeitraum und setzt die Essensschätzung zurück."
+                    "note": "<strong>Hinweis:</strong> Termine weiterer Einnahmen setzen dein Essensbudget niemals zurück – nur dein <strong>Hauptzahltag</strong> verankert den Zeitraum und startet eine neue Essensschätzung."
                 },
                 {
                     "question": "Wie verhindert PlusMinus, dass dieselbe Ausgabe zweimal abgezogen wird?",
-                    "intro": "Da du deinen Kontostand manuell ohne Bankverbindung pflegst, schützt PlusMinus dich gezielt vor doppeltem Abzug:",
+                    "intro": "Da du deinen Saldo manuell ohne Bankverbindung pflegst, schützt PlusMinus dich gezielt vor doppeltem Abzug:",
                     "bullets": [
-                        "<strong>Zwei-Optionen-Abfrage beim Bezahlen:</strong> Wenn du eine Ausgabe als <strong>Bezahlt</strong> markierst, fragt PlusMinus, ob der Betrag vom <strong>aktuellen Geld abgezogen</strong> werden soll oder dein Kontostand unverändert bleibt, weil er <strong>bereits im aktuellen Geld berücksichtigt</strong> ist (mit automatischer Empfehlung, wenn du deinen Kontostand innerhalb der letzten 5 Minuten aktualisiert hast).",
-                        "<strong>Schnellabgleich per Chip:</strong> Nach einer manuellen Kontostandsaktualisierung kannst du kürzlich fällige Ausgaben direkt per Chip als erledigt markieren, ohne sie erneut vom Kontostand abzuziehen.",
-                        "<strong>Sicheres Widerrufen:</strong> Wenn du die falsche Option antippst, nutze sofort <strong>Widerrufen</strong>, um Ausgabe und Kontostandsänderung sauber zurückzusetzen."
+                        "<strong>Zwei-Optionen-Abfrage bei Als bezahlt markieren:</strong> Wenn du eine Ausgabe als bezahlt markierst, fragt PlusMinus, ob der Betrag <strong>vom Saldo abgezogen</strong> werden soll oder dein Kontostand unverändert bleibt, weil er <strong>bereits im Saldo berücksichtigt</strong> ist (mit automatischer Empfehlung, wenn du deinen Saldo innerhalb der letzten 5 Minuten aktualisiert hast).",
+                        "<strong>Schnellabgleich per Chip:</strong> Nach einer manuellen Saldoaktualisierung kannst du kürzlich fällige Ausgaben direkt per Chip als erledigt markieren, ohne sie erneut vom Saldo abzuziehen.",
+                        "<strong>Sicheres Widerrufen:</strong> Wenn du die falsche Option antippst, nutze sofort <strong>Widerrufen</strong>, um Ausgabe und Saldoänderung sauber zurückzusetzen."
                     ]
                 },
                 {
@@ -1310,9 +1365,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus unterstützt ein Hauptgehalt, mehrere wiederkehrende Einnahmen an verschiedenen Tagen sowie geplante Einmaleinnahmen:",
                     "bullets": [
                         "<strong>Zukünftige geplante Einnahmen (automatischer Cashflow-Engpass):</strong> Aktive wiederkehrende und einmalige Einnahmen mit Fälligkeit strikt nach heute (und bei Wochenendverschiebung nach dem nominellen Hauptzahltag des Zeitraums) sowie vor dem nächsten Hauptzahltag werden automatisch anhand des engsten Prüfpunkts einbezogen &mdash; spätere Ausgaben lösen keinen Fehlbetrag aus und du gibst nie Geld vor Eingang aus.",
-                        "<strong>Klare Beschriftung und exakte Aufschlüsselung:</strong> Sobald kommendes Einkommen den Betrag über den reinen Kassenbestand hebt, wechselt die Überschrift zu <code>FREI VERFÜGBAR &middot; KOMMENDES EINKOMMEN BERÜCKSICHTIGT</code> (mit dem Hinweis <code>Gesamter Zeitraum bis &hellip;</code> darunter, falls der Engpass früher endet). Tippe auf die Info-Taste für die <strong>Berechnung</strong>, um <strong>Hier addierte Einnahmen</strong> (getrennt vom <strong>Kommenden Einkommen</strong> der Übersicht) und ggf. <strong>Spätere offene Ausgaben</strong> einzusehen.",
-                        "<strong>Überfällige und heute fällige Einnahmen:</strong> Überfällige oder heute erwartete Einnahmen (wiederkehrend wie einmalig) werden nie im Voraus eingerechnet &mdash; sie erscheinen als Erinnerung und zählen erst, wenn du sie als <strong>Erhalten</strong> markierst (oder ins <strong>aktuelle Geld</strong> übernimmst). Ausgefallene Einnahmen lassen sich ohne Kontostandsänderung als <strong>Einnahme ausgefallen</strong> markieren.",
-                        "<strong>Keine Doppelzählung bei Erhalt:</strong> Wenn du eine einbezogene kommende Einnahme als <strong>Erhalten</strong> markierst und zum <strong>aktuellen Geld</strong> addierst, geht sie sauber ohne Doppelzählung in deinen Kontostand über."
+                        "<strong>Klare Beschriftung und exakte Aufschlüsselung:</strong> Sobald kommendes Einkommen den Betrag über den reinen Kassenbestand hebt, wechselt die Überschrift zu <code>FREI VERFÜGBAR &middot; KOMMENDES EINKOMMEN BERÜCKSICHTIGT</code> (mit dem Hinweis <code>Prognose für den gesamten Zeitraum bis &hellip;</code> darunter, falls der Engpass früher endet). Tippe auf die Info-Taste für die <strong>Berechnung</strong>, um <strong>Hier addierte Einnahmen</strong>, <strong>Für Ausgaben vor dem [Datum] zurückgelegt</strong> und die chronologische Liste <strong>Danach, bis zum Zahltag</strong> einzusehen.",
+                        "<strong>Überfällige und heute fällige Einnahmen:</strong> Überfällige oder heute erwartete Einnahmen (wiederkehrend wie einmalig) werden nie im Voraus eingerechnet &mdash; sie erscheinen als Erinnerung und zählen erst, wenn du sie als <strong>Erhalten</strong> markierst (oder in deinen <strong>Saldo</strong> übernimmst). Ausgefallene Einnahmen lassen sich ohne Saldoänderung als <strong>Einnahme ausgefallen</strong> markieren.",
+                        "<strong>Keine Doppelzählung bei Erhalt:</strong> Wenn du eine einbezogene kommende Einnahme als <strong>Erhalten</strong> markierst und zum <strong>Saldo</strong> addierst, geht sie sauber ohne Doppelzählung in deinen Kontostand über."
                     ]
                 },
                 {
@@ -1342,29 +1397,39 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "Was sind Im nächsten Zeitraum, vorzeitiges Bezahlen und Ältere als erledigt markieren?",
+                    "question": "Was sind Im nächsten Zeitraum, vorzeitiges Bezahlen und Ältere Rechnungen als übersprungen markieren?",
                     "intro": "PlusMinus hilft dir, vorauszuschauen und vergangene Zeiträume aufgeräumt zu halten:",
                     "bullets": [
-                        "<strong>Im nächsten Zeitraum &amp; vorzeitiges Bezahlen:</strong> Klappe in <strong>Aktuell</strong> den Bereich <strong>Im nächsten Zeitraum</strong> auf, um Ausgaben nach deinem nächsten Hauptzahltag anzusehen. Wenn du eine davon schon vorab bezahlt hast, hake sie dort mit demselben Kontostandsabgleich ab.",
-                        "<strong>Ältere offene Ausgaben (Ältere als erledigt markieren):</strong> Unbezahlte Ausgaben von vor dem vorherigen Zeitraum (bis zu 24 Monate zurück) verringern nicht dein aktuelles <strong>Frei verfügbar</strong>, sondern erscheinen in einem Hinweisbanner mit der Aktion <strong>Ältere als erledigt markieren</strong>."
+                        "<strong>Im nächsten Zeitraum &amp; vorzeitiges Bezahlen:</strong> Klappe in <strong>Aktuell</strong> den Bereich <strong>Im nächsten Zeitraum</strong> auf, um Ausgaben nach deinem nächsten Hauptzahltag anzusehen. Wenn du eine davon schon vorab bezahlt hast, hake sie dort mit demselben Saldoabgleich ab.",
+                        "<strong>Ältere offene Ausgaben (Ältere Rechnungen als übersprungen markieren):</strong> Unbezahlte Ausgaben von vor dem vorherigen Zeitraum (bis zu 24 Monate zurück) verringern nicht dein aktuelles <strong>Frei verfügbar</strong>, sondern erscheinen in einem Hinweisbanner mit der Aktion <strong>Ältere Rechnungen als übersprungen markieren</strong> (ohne deinen Saldo zu verändern)."
+                    ]
+                },
+                {
+                    "question": "Wie funktioniert das Finden von Einnahmen und Rechnungen aus einer Bank-CSV?",
+                    "intro": "PlusMinus kann eine aus deinem Online-Banking exportierte CSV-Datei lokal auf deinem Gerät auswerten und wiederkehrende monatliche Einnahmen sowie Rechnungen ganz ohne Bankverbindung vorschlagen:",
+                    "bullets": [
+                        "<strong>Wo du die Funktion findest:</strong> Wähle beim ersten Start <strong>Mit CSV-Import starten</strong> oder öffne <strong>Einnahmen und Rechnungen in CSV finden</strong> in Schritt 2 der Einrichtung bzw. unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong>.",
+                        "<strong>Jede Bank, bis zu 2 MB:</strong> Exportiere 2&ndash;3 vollständige Monate deiner Kontoumsätze als CSV-Datei (ohne Bankauswahl oder Login) und bestätige, dass die Beträge deiner Budgetwährung entsprechen (es erfolgt keine Währungsumrechnung).",
+                        "<strong>Interaktive CSV-Vorschau &amp; strenge Prüfung:</strong> Vor der Analyse zeigt die <strong>CSV-Vorschau</strong> bis zu 10 erkannte Beispielbuchungen sowie Gesamtzahlen für Buchungen, vorgemerkte Reservierungen, Nullbeträge und Fehler. Du kannst Zeichencodierung (UTF-8, Windows-1252, UTF-16 LE/BE), Trennzeichen (Semikolon, Komma, Tab, senkrechter Strich), Kopf- und erste Datenzeile, Spaltenzuordnung (vorzeichenbehafteter Betrag oder getrennte Soll-/Haben-Spalten, Ausweichname, optionale Währung), Datumsreihenfolge sowie Dezimal- und Tausendertrennzeichen anpassen. Fehlerhafte Zeilen werden niemals stillschweigend übersprungen.",
+                        "<strong>Prüfen vor dem Speichern:</strong> PlusMinus schlägt regelmäßige monatliche Muster samt passender Einzelumsätze als temporären Nachweis vor. Jeder Vorschlag öffnet den gewohnten Editor zum Anpassen vor dem Speichern; Duplikate werden verhindert, gespeicherte Posten starten beim nächsten zukünftigen Termin, dein <strong>Saldo</strong> wird stets separat eingetragen und alle CSV-Rohdaten werden beim Verlassen verworfen."
                     ]
                 },
                 {
                     "question": "Verbindet sich PlusMinus mit meiner Bank, erfasst es Analysen oder synchronisiert es in die Cloud?",
                     "intro": "Nein. PlusMinus ist eine lokale App ohne Tracking:",
                     "bullets": [
-                        "<strong>Speicherung auf deinem Gerät:</strong> Kontostände, Einnahmen, Ausgaben, Zahlungsverlauf und Einstellungen bleiben lokal auf deinem iPhone oder iPad.",
+                        "<strong>Speicherung auf deinem Gerät:</strong> Kontostände, Einnahmen, Ausgaben, Zahlungsverlauf und Einstellungen bleiben lokal auf deinem iPhone oder iPad. Auch <strong>Einnahmen und Rechnungen in CSV finden</strong> arbeitet ausschließlich lokal auf dem Gerät und speichert keine Transaktionshistorie.",
                         "<strong>Keine Konten oder Bankverbindungen:</strong> PlusMinus erfordert keinen Account und fragt niemals nach Bankzugängen oder Open-Banking-Zugriff.",
                         "<strong>Kein Tracking und keine Werbung:</strong> Es gibt keine Analyse-SDKs, keine Werbe-IDs und keine automatische Cloud-Synchronisierung im Hintergrund."
                     ]
                 },
                 {
                     "question": "Wie funktionieren Backup &amp; Wiederherstellung sowie Alle Daten zurücksetzen?",
-                    "intro": "Du kannst deine lokalen Budgetdaten in den Einstellungen sichern, wiederherstellen oder zurücksetzen:",
+                    "intro": "Du kannst deine lokalen Budgetdaten in den Einstellungen (sowie über die Erinnerung in Plan) sichern, wiederherstellen oder zurücksetzen:",
                     "bullets": [
-                        "<strong>Backup erstellen:</strong> Öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> und tippe auf <strong>Backup erstellen</strong>, um eine lesbare JSON-Datei (<code>.plusminusbackup</code>, nicht passwortgeschützt) in iCloud Drive, lokal oder an einem beliebigen Ort in „Dateien“ zu speichern.",
-                        "<strong>Aus Backup wiederherstellen:</strong> Tippe auf <strong>Aus Backup wiederherstellen</strong> und wähle eine gültige <code>.plusminusbackup</code>-Datei (bis zu 50 MB). Dabei werden alle aktuellen Budgetdaten ersetzt und der Kontostand vom Erstellungszeitpunkt des Backups wiederhergestellt; App-Sprache und Erscheinungsbild bleiben unverändert.",
-                        "<strong>Alle Daten zurücksetzen:</strong> Unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong> löscht <strong>Alle Daten zurücksetzen</strong> nach doppelter Bestätigung alle lokalen Budgetdaten und Einstellungen auf diesem Gerät und kehrt zur Ersteinrichtung zurück. Exportierte Backupdateien und System-Backups von iOS werden nicht gelöscht."
+                        "<strong>Backup erstellen &amp; Erinnerung:</strong> Öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> und tippe auf <strong>Backup erstellen</strong>, um eine lesbare JSON-Datei (<code>.plusminusbackup</code>, nicht passwortgeschützt) in iCloud Drive, lokal oder an einem beliebigen Ort in „Dateien“ zu speichern. Sobald mindestens eine aktive wiederkehrende Einnahme und Ausgabe vorhanden sind, zeigt <strong>Plan</strong> zudem eine dezente Backup-Erinnerung, bis du ein Backup erstellst/wiederherstellst oder auf <strong>Erinnerung ausblenden</strong> tippst.",
+                        "<strong>Aus Backup wiederherstellen:</strong> Tippe auf <strong>Aus Backup wiederherstellen</strong> und wähle eine gültige <code>.plusminusbackup</code>-Datei (bis zu 50 MB). Dabei werden alle aktuellen Budgetdaten ersetzt und der Saldo vom Erstellungszeitpunkt des Backups wiederhergestellt; App-Sprache und Erscheinungsbild bleiben unverändert.",
+                        "<strong>Alle Daten zurücksetzen:</strong> Unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong> löscht <strong>Alle Daten zurücksetzen</strong> nach doppelter Bestätigung alle lokalen Budgetdaten und Einstellungen auf diesem Gerät (inklusive ausgeblendeter Erinnerungen) und kehrt zur Ersteinrichtung zurück. Exportierte Backupdateien und System-Backups von iOS werden nicht gelöscht."
                     ]
                 },
                 {
@@ -1381,26 +1446,28 @@ PLUSMINUS_DATA = {
         },
         "marketing": {
             "title": "PlusMinus – Monatsbudget & Frei verfügbar für iPhone und iPad",
-            "desc": "Sieh auf einen Blick, was du aktuell sicher ausgeben kannst, ohne jeden Einkauf einzutragen. Lokale Budget-App mit Plananalyse, Essensbudget-Anteilung und ohne Bankverbindung.",
+            "desc": "Sieh auf einen Blick, was du aktuell sicher ausgeben kannst, ohne jeden Einkauf einzutragen. Lokale Budget-App mit optionalem CSV-Import, Plananalyse, Essensbudget-Anteilung und ohne Bankverbindung.",
             "canonical": f"{BASE_URL}/plusminus/de/marketing.html",
             "hero_title": "PlusMinus",
             "tagline": "Sieh, was du aktuell sicher ausgeben kannst.",
-            "subtitle": "Lege wiederkehrende Einnahmen, Ausgaben, deinen Zahltag und dein monatliches Essensbudget einmal fest. Ein Blick auf deinen Kontostand zeigt dir, was frei verfügbar ist – ohne jeden Kaffee zu notieren.",
+            "subtitle": "Lege wiederkehrende Einnahmen, Ausgaben, deinen Zahltag und dein monatliches Essensbudget einmal fest &ndash; manuell oder per Bank-CSV. Ein Blick auf deinen Saldo zeigt dir, was frei verfügbar ist, ohne jeden Kaffee zu notieren.",
             "section1_title": "So funktioniert PlusMinus",
             "features": [
-                ("Frei verfügbar in Echtzeit", "Aktuelles Geld, offene Ausgaben, geschätztes Restbudget für Essen und geplante kommende Einnahmen am engsten Cashflow-Punkt bewertet, Schritt für Schritt nachvollziehbar."),
-                ("Monatsplan", "Getrennte Monatsübersicht, die wöchentliche, zweiwöchentliche, jährliche und für bestimmte Monate geplante Ausgaben glättet &mdash; inklusive Plananalyse nach Kategorien &mdash; ohne dass der heutige Kontostand stört."),
+                ("Frei verfügbar in Echtzeit", "Saldo, offene Ausgaben, geschätztes Restbudget für Essen und geplante kommende Einnahmen am engsten Cashflow-Punkt bewertet, Schritt für Schritt nachvollziehbar."),
+                ("Monatsplan", "Getrennte Monatsübersicht, die wöchentliche, zweiwöchentliche, jährliche und für bestimmte Monate geplante Ausgaben glättet &mdash; inklusive Plananalyse nach Kategorien &mdash; ohne dass der heutige Saldo stört."),
+                ("Optionaler CSV-Start ohne Bank-Login", "Werte 2&ndash;3 Monate Kontoumsätze aus einer beliebigen Bank-CSV lokal auf dem Gerät mit Live-Vorschau und Formatwahl aus, und prüfe Vorschläge vor dem Speichern."),
                 ("Privat &amp; lokal zuerst", "Alles bleibt auf deinem Gerät. Keine Konten, keine Bank-Logins, keine Analysen und kein Tracking."),
             ],
             "section2_title": "Wichtige Funktionen",
             "list_items": [
-                "Schrittweise Berechnung mit genauen Daten, Rücklagen und kommenden Einnahmen",
+                "Schrittweise Berechnung mit genauen Daten, Rücklagen, kommenden Einnahmen und weiteren Ereignissen bis zum Zahltag",
+                "Lokaler CSV-Import (Einnahmen und Rechnungen in CSV finden) mit CSV-Vorschau, Formateinstellungen und manueller Prüfung",
                 "Automatische tägliche Essensbudget-Anteilung mit optionaler eigener Schätzung für den Zeitraum",
-                "Schutz vor doppeltem Abzug beim Bezahlen von Ausgaben und Aktualisieren des Kontostands",
+                "Schutz vor doppeltem Abzug beim Bezahlen von Ausgaben und Aktualisieren des Saldos",
                 "Rhythmen für wöchentlich, alle 2 Wochen, monatlich, bestimmte Monate, jährlich und einmalig",
                 "Plananalyse über die monatliche Verteilung auf 17 Ausgabenkategorien und das Essensbudget",
                 "Zahltagsverschiebung auf Freitag am Wochenende, Monatslängen-Anpassung und Vorschau „Im nächsten Zeitraum“",
-                "Manuelles Backup und Wiederherstellung über „Dateien“, 6 Sprachen, 10 Währungen sowie Dunkel- und Hellmodus",
+                "Manuelles Backup und Wiederherstellung über „Dateien“ (mit Erinnerung in Plan), 6 Sprachen, 10 Währungen sowie Dunkel- und Hellmodus",
             ],
             "closing_title": "Demnächst im App Store",
             "closing_body": "PlusMinus wurde für iPhone und iPad entwickelt und wird für die Veröffentlichung vorbereitet.",
@@ -1413,6 +1480,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Sprachauswahl",
             "featureList": [
                 "Echtzeit-Berechnung von „Frei verfügbar“ bis zum nächsten Hauptzahltag mit Cashflow-Prüfung für mehrere und einmalige Einnahmen",
+                "Lokaler Bank-CSV-Import (Einnahmen und Rechnungen in CSV finden) mit interaktiver CSV-Vorschau und Prüfung vor dem Speichern",
                 "Normalisierter Monatsbudget-Plan und Plananalyse über 17 Ausgabenkategorien",
                 "Automatische tägliche Essensbudget-Anteilung mit eigener Zeitraum-Anpassung",
                 "Zwei-Optionen-Schutz vor doppeltem Abzug beim Bezahlen von Ausgaben",
@@ -1483,21 +1551,25 @@ PLUSMINUS_DATA = {
             "heading": "Soporte de PlusMinus",
             "thank_you": "Gracias por usar PlusMinus.",
             "faq_card_title": "Consulta primero las preguntas frecuentes (FAQ)",
-            "faq_card_body": "Antes de enviar un correo electrónico, revisa nuestras preguntas frecuentes. Encontrarás respuestas claras sobre Disponible para gastar, la diferencia entre Actual y Plan, el análisis del plan, el prorrateo del presupuesto de comida, la protección frente a deducciones dobles, las copias de seguridad y la privacidad.",
+            "faq_card_body": "Antes de enviar un correo electrónico, revisa nuestras preguntas frecuentes. Encontrarás respuestas claras sobre Disponible para gastar, la diferencia entre Actual y Plan, el análisis del plan, el prorrateo del presupuesto de comida, la protección frente a deducciones dobles, la importación local de CSV, las copias de seguridad y la privacidad.",
             "faq_card_action": "Ver preguntas frecuentes (FAQ)",
             "card_title": "Solución de problemas e información útil",
             "tips": [
                 (
                     "El importe Disponible para gastar parece más alto o más bajo de lo esperado:",
-                    "Asegúrate de que <strong>Dinero actual</strong> coincide con tu saldo actual y revisa los gastos pendientes o vencidos en <strong>Actual</strong>. Los ingresos futuros programados antes de tu próximo día de cobro principal se incluyen automáticamente, mientras que los ingresos vencidos y previstos para hoy cuentan cuando los marcas como recibidos. Toca el botón de información junto a Disponible para ver el <strong>Cálculo del disponible</strong>, o consulta <strong>Ajustes &rarr; Funcionamiento de PlusMinus &rarr; Cómo funcionan los cálculos</strong>."
+                    "Asegúrate de que <strong>Saldo</strong> coincide con tu saldo actual y revisa los gastos pendientes o vencidos en <strong>Actual</strong>. Los ingresos futuros programados antes de tu próximo día de cobro principal se incluyen automáticamente, mientras que los ingresos vencidos y previstos para hoy cuentan cuando los marcas como recibidos. Toca el botón de información junto a Disponible para ver el <strong>Cálculo del disponible</strong>, o consulta <strong>Ajustes &rarr; Funcionamiento de PlusMinus &rarr; Cómo funcionan los cálculos</strong>."
                 ),
                 (
                     "Evitar deducciones dobles al marcar gastos como pagados:",
-                    "Cuando tocas <strong>Marcar como pagado</strong>, PlusMinus te pregunta si debe <strong>Restar del dinero actual</strong> o mantener el saldo sin cambios porque <strong>El dinero actual ya lo refleja</strong>. Si primero actualizas tu saldo manualmente, los chips de conciliación rápida te permiten marcar gastos vencidos sin volver a restarlos, y <strong>Deshacer</strong> revierte cualquier error al instante."
+                    "Cuando tocas <strong>Marcar como pagado</strong>, PlusMinus te pregunta si debe <strong>Restar del saldo</strong> o mantener el saldo sin cambios porque <strong>El saldo ya lo refleja</strong>. Si primero actualizas tu saldo manualmente, los chips de conciliación rápida te permiten marcar gastos vencidos sin volver a restarlos, y <strong>Deshacer</strong> revierte cualquier error al instante."
+                ),
+                (
+                    "Encontrar ingresos y facturas recurrentes desde un CSV bancario:",
+                    "Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Buscar ingresos y facturas en CSV</strong> (o elige <strong>Empezar importando un CSV</strong> en la configuración inicial) para analizar 2&ndash;3 meses completos de movimientos exportados (hasta 2 MB) localmente en tu dispositivo. Revisa el formato y las filas de muestra en la <strong>Vista previa del CSV</strong> y guarda solo lo que quieras &mdash; el historial de transacciones se descarta y tu <strong>Saldo</strong> se introduce por separado."
                 ),
                 (
                     "Copias de seguridad y cambio a otro dispositivo:",
-                    "PlusMinus almacena todos los datos del presupuesto de forma local en tu dispositivo. Para mover tu presupuesto o guardar una copia, abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> y toca <strong>Crear copia de seguridad</strong> para guardar un archivo <code>.plusminusbackup</code> mediante Archivos. Al restaurar se reemplazan todos los datos actuales del presupuesto y se restablece el saldo tal como estaba cuando se creó la copia de seguridad, manteniendo sin cambios el idioma y el aspecto de la app."
+                    "PlusMinus almacena todos los datos del presupuesto de forma local en tu dispositivo. Para mover tu presupuesto o guardar una copia, abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> (o toca <strong>Crear copia de seguridad</strong> en el recordatorio de <strong>Plan</strong>) para guardar un archivo <code>.plusminusbackup</code> mediante Archivos. Al restaurar se reemplazan todos los datos actuales del presupuesto y se restablece el saldo tal como estaba cuando se creó la copia de seguridad, manteniendo sin cambios el idioma y el aspecto de la app."
                 ),
             ],
             "contact_intro": "Si no encontraste respuesta en las preguntas frecuentes, tienes un problema o quieres enviarnos comentarios, escribe a:",
@@ -1511,9 +1583,9 @@ PLUSMINUS_DATA = {
         },
         "faq": {
             "title": "PlusMinus FAQ – Preguntas frecuentes",
-            "desc": "Preguntas frecuentes y guías de PlusMinus para iPhone y iPad: Disponible para gastar, Actual vs. Plan, análisis del plan, presupuesto de comida, prevención de cobro doble, meses seleccionados, copias de seguridad, privacidad e idiomas.",
-            "back_label": "&larr; Soporte de PlusMinus",
             "site_nav_aria": "Navegación del sitio",
+            "desc": "Preguntas frecuentes y guías de PlusMinus para iPhone y iPad: Disponible para gastar, Actual vs. Plan, análisis del plan, presupuesto de comida, prevención de cobro doble, meses seleccionados, importación local de CSV, copias de seguridad, privacidad e idiomas.",
+            "back_label": "&larr; Soporte de PlusMinus",
             "about_link": "Acerca de PlusMinus",
             "privacy_link": "Política de privacidad",
             "heading": "Preguntas frecuentes",
@@ -1528,7 +1600,7 @@ PLUSMINUS_DATA = {
                     "question": "¿Cómo se calcula Disponible para gastar?",
                     "intro": "<strong>Actual</strong> responde a una pregunta práctica: <em>¿Cuánto dinero puedo gastar con tranquilidad ahora mismo hasta mi próximo día de cobro principal?</em> Parte de una fórmula clara y contempla automáticamente los ingresos futuros programados:",
                     "bullets": [
-                        "<strong>Dinero actual:</strong> Tu saldo bancario o en efectivo actualizado manualmente ahora mismo, junto con la fecha relativa de su última actualización.",
+                        "<strong>Saldo:</strong> Tu saldo bancario o en efectivo actualizado manualmente ahora mismo, junto con la fecha relativa de su última actualización.",
                         "<strong>Menos gastos pendientes:</strong> Los gastos recurrentes pendientes y los gastos puntuales que vencen antes de tu próximo día de cobro principal, además de los gastos pendientes vencidos del ciclo de cobro inmediatamente anterior.",
                         "<strong>Menos estimación de comida restante:</strong> Tu presupuesto de comida restante estimado para el horizonte de flujo de caja activo.",
                         "<strong>Punto más ajustado del flujo de caja con ingresos próximos:</strong> Los ingresos futuros programados antes de tu próximo día de cobro principal se evalúan en cada punto de control y al final del ciclo para elegir el punto más ajustado, de modo que los gastos posteriores no generen déficits falsos ni gastes dinero por adelantado. Consulta <a href=\"#faq-5\">¿Cómo afectan los ingresos próximos a Disponible para gastar?</a> para ver el desglose completo."
@@ -1539,8 +1611,8 @@ PLUSMINUS_DATA = {
                     "question": "¿Cuál es la diferencia entre Actual y Plan?",
                     "intro": "PlusMinus separa el margen del día a día de tu referencia mensual estable en dos pestañas distintas:",
                     "bullets": [
-                        "<strong>Actual:</strong> Abarca desde ahora mismo hasta tu próximo día de cobro principal. Parte de tu <strong>Dinero actual</strong> real, evalúa los gastos pendientes, la comida restante y cualquier ingreso futuro programado según el punto más ajustado del flujo de caja, y muestra tu importe <strong>Disponible para gastar</strong> junto con listas desplegables de <strong>Ingresos próximos</strong> y <strong>Gastos pendientes</strong>.",
-                        "<strong>Plan:</strong> Muestra tu <strong>Excedente mensual previsto</strong> normalizado (ingresos mensuales normalizados menos gastos mensuales normalizados menos tu presupuesto mensual de comida), totalmente independiente del saldo bancario de hoy o de la duración del ciclo. Además incluye <strong>A dónde van tus ingresos</strong> y <strong>Análisis del plan</strong>, comparando tus categorías de gastos y tu presupuesto de comida en importes mensuales y porcentaje sobre los ingresos."
+                        "<strong>Actual:</strong> Abarca desde ahora mismo hasta tu próximo día de cobro principal. Parte de tu <strong>Saldo</strong> real, evalúa los gastos pendientes, la comida restante y cualquier ingreso futuro programado según el punto más ajustado del flujo de caja, y muestra tu importe <strong>Disponible para gastar</strong> junto con listas desplegables de <strong>Ingresos próximos</strong> y <strong>Gastos pendientes</strong>.",
+                        "<strong>Plan:</strong> Muestra tu margen mensual normalizado (<strong>Restante al mes</strong>: ingresos mensuales normalizados menos gastos mensuales normalizados menos tu presupuesto mensual de comida), totalmente independiente del saldo bancario de hoy o de la duración del ciclo. Además incluye <strong>A dónde van tus ingresos</strong> y <strong>Análisis del plan</strong>, comparando tus categorías de gastos y tu presupuesto de comida en importes mensuales y porcentaje sobre los ingresos."
                     ],
                     "note": "<strong>¿Por qué dos vistas?</strong> Un seguro anual o un febrero más corto afecta al efectivo disponible hoy en <strong>Actual</strong>, mientras que <strong>Plan</strong> te confirma si tus ingresos habituales cubren tus gastos periódicos a largo plazo."
                 },
@@ -1550,15 +1622,15 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Prorrateo diario automático:</strong> PlusMinus calcula <code>Presupuesto mensual de comida &times; (días restantes hasta el próximo día de cobro &divide; días totales del ciclo de cobro actual)</code>, redondeado al alza a una unidad monetaria entera. Se incluye el día de hoy y se excluye el día de cobro.",
                         "<strong>Estimación personalizada para este período:</strong> En <strong>Actual</strong>, toca <strong>Estimación de comida</strong> para fijar un importe fijo para el período en curso (incluido cero) si ya hiciste una compra grande o estás de viaje. Tu presupuesto mensual de comida en <strong>Plan</strong> no cambia.",
-                        "<strong>Restaurar el cálculo automático:</strong> Abre la hoja de <strong>Estimación de comida</strong> y toca <strong>Restaurar el cálculo automático</strong> en cualquier momento, o deja que se restablezca automáticamente en tu próximo día de cobro principal."
+                        "<strong>Restaurar el cálculo automático:</strong> Abre la hoja de <strong>Estimación de comida</strong> y toca <strong>Restaurar el cálculo automático</strong> en cualquier momento, o deja que empiece una nueva reserva automáticamente en tu próximo día de cobro principal."
                     ],
-                    "note": "<strong>Nota:</strong> Las fechas de ingresos secundarios nunca restablecen el presupuesto de comida — solo tu <strong>Día de cobro principal</strong> ancla el ciclo y restablece la estimación."
+                    "note": "<strong>Nota:</strong> Las fechas de ingresos secundarios nunca restablecen el presupuesto de comida — solo tu <strong>Día de cobro principal</strong> ancla el ciclo e inicia una nueva reserva."
                 },
                 {
                     "question": "¿Cómo evita PlusMinus restar el mismo gasto dos veces?",
                     "intro": "Como actualizas tu saldo manualmente sin conexión bancaria, PlusMinus incorpora controles para que un gasto pagado nunca se descuente dos veces:",
                     "bullets": [
-                        "<strong>Confirmación de dos opciones al marcar como pagado:</strong> Al tocar <strong>Marcar como pagado</strong>, PlusMinus pregunta si quieres <strong>Restar del dinero actual</strong> o dejar el saldo igual porque <strong>El dinero actual ya lo refleja</strong> (destacando esta opción si actualizaste tu saldo en los últimos 5 minutos).",
+                        "<strong>Confirmación de dos opciones al marcar como pagado:</strong> Al tocar <strong>Marcar como pagado</strong>, PlusMinus pregunta si quieres <strong>Restar [importe] del saldo</strong> o dejar el saldo igual porque <strong>El saldo ya lo refleja</strong> (destacando esta opción si actualizaste tu saldo en los últimos 5 minutos).",
                         "<strong>Chips de conciliación rápida:</strong> Tras una actualización manual del saldo, los chips rápidos te permiten marcar como saldados los gastos vencidos recientemente sin volver a restarlos del saldo.",
                         "<strong>Deshacer seguro:</strong> Si te equivocas de opción, toca <strong>Deshacer</strong> al instante para restaurar tanto el gasto como cualquier cambio automático de saldo."
                     ]
@@ -1568,9 +1640,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus admite una nómina principal, varios ingresos recurrentes en distintas fechas e ingresos puntuales programados:",
                     "bullets": [
                         "<strong>Ingresos futuros programados (cuello de botella automático):</strong> Los ingresos activos recurrentes y puntuales programados estrictamente después de hoy (y después del día de cobro nominal del ciclo actual cuando se aplica el adelanto por fin de semana) y antes del próximo día de cobro principal se incluyen automáticamente en <strong>Disponible para gastar</strong> mediante el punto más ajustado &mdash; evitando déficits falsos por gastos posteriores sin gastar dinero por adelantado.",
-                        "<strong>Etiquetas claras y desglose exacto:</strong> Cuando los ingresos próximos elevan la cifra respecto al efectivo disponible, el título se actualiza a <code>DISPONIBLE &middot; CONSIDERANDO LOS PRÓXIMOS INGRESOS</code> (con la línea <code>Período completo hasta el &hellip;</code> debajo si el punto limitante llega antes). Toca el botón de información para abrir <strong>Cálculo del disponible</strong> y revisar <strong>Ingresos añadidos a este cálculo</strong> (distinto del total <strong>Ingresos próximos</strong> del resumen) y los posibles <strong>Gastos pendientes posteriores</strong>.",
-                        "<strong>Ingresos vencidos y de hoy:</strong> Los ingresos vencidos o previstos para hoy (tanto recurrentes como puntuales) nunca se proyectan por adelantado &mdash; aparecen como recordatorios y cuentan solo cuando los marcas como <strong>Recibido</strong> (o los reflejas en <strong>Dinero actual</strong>). Un ingreso no recibido puede marcarse como <strong>Ingreso cancelado</strong> sin cambiar el saldo.",
-                        "<strong>Sin doble cómputo al recibirlos:</strong> Al marcar un ingreso próximo incluido como <strong>Recibido</strong> y sumarlo a <strong>Dinero actual</strong>, pasa limpiamente a tu saldo sin contarse dos veces."
+                        "<strong>Etiquetas claras y desglose exacto:</strong> Cuando los ingresos próximos elevan la cifra respecto al efectivo disponible, el título se actualiza a <code>DISPONIBLE &middot; CONSIDERANDO LOS PRÓXIMOS INGRESOS</code> (con la línea <code>Estimación del período completo hasta el &hellip;</code> debajo si el punto limitante llega antes). Toca el botón de información para abrir <strong>Cálculo del disponible</strong> y revisar <strong>Ingresos añadidos a este cálculo</strong>, <strong>Reservado para gastos anteriores al [fecha]</strong> y la lista cronológica <strong>Después, antes del día de cobro</strong>.",
+                        "<strong>Ingresos vencidos y de hoy:</strong> Los ingresos vencidos o previstos para hoy (tanto recurrentes como puntuales) nunca se proyectan por adelantado &mdash; aparecen como recordatorios y cuentan solo cuando los marcas como <strong>Recibido</strong> (o los reflejas en tu <strong>Saldo</strong>). Un ingreso no recibido puede marcarse como <strong>Ingreso cancelado</strong> sin cambiar el saldo.",
+                        "<strong>Sin doble cómputo al recibirlos:</strong> Al marcar un ingreso próximo incluido como <strong>Recibido</strong> y sumarlo al <strong>saldo</strong>, pasa limpiamente a tu saldo sin contarse dos veces."
                     ]
                 },
                 {
@@ -1600,29 +1672,39 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "¿Qué son Próximo período, el pago anticipado y Marcar anteriores como saldadas?",
+                    "question": "¿Qué son Próximo período, el pago anticipado y Marcar facturas antiguas como omitidas?",
                     "intro": "PlusMinus te ayuda a anticiparte al siguiente ciclo y mantener limpios los períodos anteriores:",
                     "bullets": [
                         "<strong>Próximo período y pago anticipado:</strong> Despliega <strong>Próximo período</strong> en <strong>Actual</strong> para previsualizar los gastos que vencen después de tu próximo día de cobro principal. Si ya pagaste uno por adelantado, márcalo ahí mismo con la misma comprobación de saldo.",
-                        "<strong>Gastos antiguos sin saldar (Marcar anteriores como saldadas):</strong> Los gastos impagados anteriores al ciclo previo (hasta 24 meses atrás) no se descuentan de tu <strong>Disponible para gastar</strong> actual y se muestran en un aviso específico con el botón <strong>Marcar anteriores como saldadas</strong>."
+                        "<strong>Gastos antiguos sin saldar (Marcar facturas antiguas como omitidas):</strong> Los gastos impagados anteriores al ciclo previo (hasta 24 meses atrás) no se descuentan de tu <strong>Disponible para gastar</strong> actual y se muestran en un aviso específico con el botón <strong>Marcar facturas antiguas como omitidas</strong> (sin modificar tu saldo)."
+                    ]
+                },
+                {
+                    "question": "¿Cómo funciona la búsqueda de ingresos y facturas desde un CSV bancario?",
+                    "intro": "PlusMinus puede analizar localmente en tu dispositivo un archivo CSV de movimientos exportado de tu banco para ayudarte a configurar ingresos y facturas mensuales recurrentes sin conexión bancaria:",
+                    "bullets": [
+                        "<strong>Dónde abrirlo:</strong> Elige <strong>Empezar importando un CSV</strong> en la bienvenida, o abre <strong>Buscar ingresos y facturas en CSV</strong> en el paso 2 de la configuración o en <strong>Ajustes &rarr; Datos y privacidad</strong>.",
+                        "<strong>Cualquier banco, hasta 2 MB:</strong> Exporta 2&ndash;3 meses completos de movimientos bancarios en formato CSV (sin seleccionar banco ni iniciar sesión) y confirma que los importes coinciden con la moneda de tu presupuesto (no se realiza conversión de divisas).",
+                        "<strong>Vista previa del CSV y validación estricta:</strong> Antes de analizar, la <strong>Vista previa del CSV</strong> muestra hasta 10 transacciones de ejemplo y los totales del archivo (transacciones, retenciones pendientes, importes cero y errores). Puedes ajustar la codificación (UTF-8, Windows-1252, UTF-16 LE/BE), el separador (punto y coma, coma, tabulación, barra vertical), la fila de encabezado y primera fila de datos, las columnas (importe con signo o débito/crédito separados, nombre alternativo y moneda opcional), el orden de fecha y los separadores decimal y de miles. Nunca se omiten filas inválidas en silencio.",
+                        "<strong>Revisión antes de guardar:</strong> PlusMinus propone patrones mensuales coherentes con sus movimientos correspondientes como referencia temporal. Cada sugerencia abre el editor estándar para ajustar los datos antes de guardar; se evitan duplicados, los elementos guardados empiezan en su próxima fecha futura, tu <strong>Saldo</strong> se introduce aparte y los datos brutos del CSV se descartan al salir."
                     ]
                 },
                 {
                     "question": "¿PlusMinus se conecta a mi banco, recopila analíticas o sincroniza en la nube?",
                     "intro": "No. PlusMinus es una app local y sin rastreo:",
                     "bullets": [
-                        "<strong>Guardado en tu dispositivo:</strong> Saldos, ingresos, gastos, historial de pagos y preferencias permanecen localmente en tu iPhone o iPad.",
+                        "<strong>Guardado en tu dispositivo:</strong> Saldos, ingresos, gastos, historial de pagos y preferencias permanecen localmente en tu iPhone o iPad. Incluso al usar <strong>Buscar ingresos y facturas en CSV</strong>, el análisis se ejecuta solo en el dispositivo y no se guarda ningún historial de movimientos.",
                         "<strong>Sin cuentas ni enlaces bancarios:</strong> PlusMinus no requiere ninguna cuenta y nunca solicita credenciales bancarias ni acceso Open Banking.",
                         "<strong>Cero rastreo ni anuncios:</strong> No hay SDK de analítica, identificadores publicitarios ni sincronización automática en la nube en segundo plano."
                     ]
                 },
                 {
                     "question": "¿Cómo funcionan Copia de seguridad y restauración y Restablecer todos los datos?",
-                    "intro": "Puedes hacer copias de seguridad, restaurar o borrar los datos locales de tu presupuesto desde Ajustes:",
+                    "intro": "Puedes hacer copias de seguridad, restaurar o borrar los datos locales de tu presupuesto desde Ajustes (y desde el recordatorio en Plan):",
                     "bullets": [
-                        "<strong>Crear copia de seguridad:</strong> Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> y toca <strong>Crear copia de seguridad</strong> para exportar un archivo JSON legible (<code>.plusminusbackup</code>, sin contraseña) a iCloud Drive, almacenamiento local o cualquier ubicación de Archivos.",
+                        "<strong>Crear copia de seguridad y recordatorio:</strong> Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> y toca <strong>Crear copia de seguridad</strong> para exportar un archivo JSON legible (<code>.plusminusbackup</code>, sin contraseña) a iCloud Drive, almacenamiento local o cualquier ubicación de Archivos. Cuando tienes al menos un ingreso y un gasto recurrente activos, <strong>Plan</strong> también muestra un recordatorio discreto hasta que crees o restaures una copia o toques <strong>Descartar recordatorio</strong>.",
                         "<strong>Restaurar desde copia de seguridad:</strong> Toca <strong>Restaurar desde copia de seguridad</strong> y selecciona un archivo <code>.plusminusbackup</code> válido (hasta 50 MB). Al restaurar se reemplazan todos los datos actuales del presupuesto y se restablece el saldo desde el momento de la copia, manteniendo sin cambios el idioma y el aspecto de la app.",
-                        "<strong>Restablecer todos los datos:</strong> En <strong>Ajustes &rarr; Datos y privacidad</strong>, <strong>Restablecer todos los datos</strong> utiliza una confirmación en dos pasos para borrar todo el presupuesto y preferencias locales en este dispositivo y volver a la configuración inicial. Las copias exportadas y las copias del sistema iOS no se eliminan."
+                        "<strong>Restablecer todos los datos:</strong> En <strong>Ajustes &rarr; Datos y privacidad</strong>, <strong>Restablecer todos los datos</strong> utiliza una confirmación en dos pasos para borrar todo el presupuesto y preferencias locales en este dispositivo (incluidos los recordatorios descartados) y volver a la configuración inicial. Las copias exportadas y las copias del sistema iOS no se eliminan."
                     ]
                 },
                 {
@@ -1639,26 +1721,28 @@ PLUSMINUS_DATA = {
         },
         "marketing": {
             "title": "PlusMinus – Presupuesto mensual y Disponible para gastar para iPhone y iPad",
-            "desc": "Ve de un vistazo lo que puedes gastar ahora sin registrar cada compra. Presupuesto local con análisis del plan, prorrateo diario de comida y sin conexiones bancarias.",
+            "desc": "Ve de un vistazo lo que puedes gastar ahora sin registrar cada compra. Presupuesto local con importación opcional de CSV bancario, análisis del plan, prorrateo diario de comida y sin conexiones bancarias.",
             "canonical": f"{BASE_URL}/plusminus/es/marketing.html",
             "hero_title": "PlusMinus",
             "tagline": "Ve cuánto puedes gastar con tranquilidad ahora mismo.",
-            "subtitle": "Configura una sola vez tus ingresos recurrentes, gastos, día de cobro y presupuesto mensual de comida. Mira tu saldo para ver lo que tienes disponible — sin anotar cada café.",
+            "subtitle": "Configura una sola vez tus ingresos recurrentes, gastos, día de cobro y presupuesto mensual de comida &mdash; a mano o desde un CSV bancario. Mira tu saldo para ver lo que tienes disponible sin anotar cada café.",
             "section1_title": "Cómo funciona PlusMinus",
             "features": [
-                ("Disponible en tiempo real", "Dinero actual, gastos pendientes, estimación de comida restante e ingresos próximos programados evaluados en el punto más ajustado del flujo de caja, explicados paso a paso."),
+                ("Disponible en tiempo real", "Saldo, gastos pendientes, estimación de comida restante e ingresos próximos programados evaluados en el punto más ajustado del flujo de caja, explicados paso a paso."),
                 ("Plan mensual estable", "Resumen mensual independiente que normaliza gastos semanales, quincenales, anuales y de meses seleccionados &mdash; con análisis del plan por categorías &mdash; sin que el saldo de hoy enturbie la foto."),
+                ("Inicio opcional con CSV sin conexión bancaria", "Analiza 2&ndash;3 meses de movimientos desde el CSV de cualquier banco en tu propio dispositivo con vista previa en vivo y revisión antes de guardar."),
                 ("Privado y local ante todo", "Todo permanece en tu dispositivo. Sin cuentas, sin accesos bancarios, sin analíticas y sin rastreo."),
             ],
             "section2_title": "Funciones principales",
             "list_items": [
-                "Cálculo del disponible paso a paso con fechas exactas, reservas e ingresos próximos",
+                "Cálculo del disponible paso a paso con fechas exactas, reservas, ingresos próximos y eventos restantes del ciclo",
+                "Importación local de CSV (Buscar ingresos y facturas en CSV) con vista previa, ajuste de formato y revisión manual",
                 "Prorrateo diario automático de comida con ajuste opcional para el período actual",
                 "Protección contra deducciones dobles al marcar gastos pagados o actualizar el saldo",
                 "Frecuencias semanales, cada 2 semanas, mensuales, de meses seleccionados, anuales y puntuales",
                 "Análisis del plan que compara gastos mensuales en 17 categorías y comida",
                 "Adelanto al viernes si el cobro cae en fin de semana, ajuste de meses cortos y vista de Próximo período",
-                "Copia de seguridad y restauración manual con Archivos, 6 idiomas, 10 monedas y modo claro/oscuro",
+                "Copia de seguridad y restauración manual con Archivos (con recordatorio en Plan), 6 idiomas, 10 monedas y modo claro/oscuro",
             ],
             "closing_title": "Próximamente en el App Store",
             "closing_body": "PlusMinus está diseñada para iPhone y iPad y se está preparando para su lanzamiento.",
@@ -1671,6 +1755,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Selección de idioma",
             "featureList": [
                 "Cálculo en tiempo real de Disponible para gastar hasta el próximo día de cobro principal con soporte de múltiples ingresos e ingresos puntuales",
+                "Importación local de CSV bancario (Buscar ingresos y facturas en CSV) con vista previa interactiva y revisión antes de guardar",
                 "Plan mensual normalizado y Análisis del plan en 17 categorías de gastos",
                 "Prorrateo diario automático de comida con ajuste personalizado del período",
                 "Confirmación en dos opciones para evitar deducciones dobles al pagar gastos",
@@ -1741,21 +1826,25 @@ PLUSMINUS_DATA = {
             "heading": "Assistance PlusMinus",
             "thank_you": "Merci d’utiliser PlusMinus.",
             "faq_card_title": "Consultez d’abord la FAQ pour des réponses rapides",
-            "faq_card_body": "Avant d’envoyer un e-mail, parcourez notre Foire aux questions (FAQ). Vous y trouverez des réponses claires sur Disponible à dépenser, la différence entre Actuel et Plan, l’analyse du plan, le prorata du budget alimentation, la protection contre la double déduction, les sauvegardes et la confidentialité.",
+            "faq_card_body": "Avant d’envoyer un e-mail, parcourez notre Foire aux questions (FAQ). Vous y trouverez des réponses claires sur Disponible à dépenser, la différence entre Actuel et Plan, l’analyse du plan, le prorata du budget alimentation, la protection contre la double déduction, l’importation CSV locale, les sauvegardes et la confidentialité.",
             "faq_card_action": "Consulter la Foire aux questions (FAQ)",
             "card_title": "Dépannage et informations utiles",
             "tips": [
                 (
                     "Le montant Disponible à dépenser semble plus élevé ou plus bas que prévu :",
-                    "Vérifiez que <strong>Argent actuel</strong> correspond à votre solde actuel et passez en revue les dépenses impayées ou en retard dans <strong>Actuel</strong>. Les revenus futurs prévus avant votre prochain jour de paie principal sont inclus automatiquement, tandis que les revenus en retard ou attendus aujourd’hui comptent une fois marqués comme reçus. Touchez le bouton d’information à côté de Disponible à dépenser pour le <strong>Calcul du disponible</strong>, ou consultez <strong>Réglages &rarr; Comprendre PlusMinus &rarr; Fonctionnement des calculs</strong>."
+                    "Vérifiez que <strong>Solde</strong> correspond à votre solde actuel et passez en revue les dépenses impayées ou en retard dans <strong>Actuel</strong>. Les revenus futurs prévus avant votre prochain jour de paie principal sont inclus automatiquement, tandis que les revenus en retard ou attendus aujourd’hui comptent une fois marqués comme reçus. Touchez le bouton d’information à côté de Disponible à dépenser pour le <strong>Calcul du disponible</strong>, ou consultez <strong>Réglages &rarr; Comprendre PlusMinus &rarr; Fonctionnement des calculs</strong>."
                 ),
                 (
                     "Éviter les doubles déductions lorsque vous marquez une dépense payée :",
-                    "Lorsque vous marquez une dépense comme <strong>Payée</strong>, PlusMinus vous demande s’il faut <strong>Soustraire de l’argent actuel</strong> ou laisser le solde inchangé parce que <strong>L’argent actuel en tient déjà compte</strong>. Si vous mettez d’abord votre solde à jour manuellement, des raccourcis de rapprochement permettent de valider les dépenses échues sans les soustraire une seconde fois, et <strong>Annuler</strong> corrige aussitôt une erreur."
+                    "Lorsque vous touchez <strong>Marquer comme payée</strong>, PlusMinus vous demande s’il faut <strong>Soustraire du solde</strong> ou laisser le solde inchangé parce que <strong>Déjà pris en compte dans le solde</strong>. Si vous mettez d’abord votre solde à jour manuellement, des raccourcis de rapprochement permettent de valider les dépenses échues sans les soustraire une seconde fois, et <strong>Annuler</strong> corrige aussitôt une erreur."
+                ),
+                (
+                    "Rechercher des revenus et factures récurrents dans un fichier CSV bancaire :",
+                    "Ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Rechercher des revenus et des factures dans un CSV</strong> (ou choisissez <strong>Commencer par importer un CSV</strong> au démarrage) pour analyser 2&ndash;3 mois complets d’opérations exportées (jusqu’à 2 Mo) localement sur votre appareil. Vérifiez le format et l’aperçu des lignes dans <strong>Aperçu du CSV</strong> et enregistrez uniquement ce que vous souhaitez &mdash; l’historique des transactions n’est pas conservé et votre <strong>Solde</strong> est saisi séparément."
                 ),
                 (
                     "Sauvegardes et changement d’appareil :",
-                    "PlusMinus conserve toutes vos données budgétaires localement sur votre appareil. Pour transférer votre budget ou garder une copie, ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> et touchez <strong>Créer une sauvegarde</strong> pour enregistrer un fichier <code>.plusminusbackup</code> via Fichiers. La restauration remplace toutes les données budgétaires actuelles et rétablit le solde tel qu’il était lors de la création de la sauvegarde, sans modifier la langue ni l’apparence de l’app."
+                    "PlusMinus conserve toutes vos données budgétaires localement sur votre appareil. Pour transférer votre budget ou garder une copie, ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> (ou touchez <strong>Créer une sauvegarde</strong> dans le rappel de <strong>Plan</strong>) pour enregistrer un fichier <code>.plusminusbackup</code> via Fichiers. La restauration remplace toutes les données budgétaires actuelles et rétablit le solde tel qu’il était lors de la création de la sauvegarde, sans modifier la langue ni l’apparence de l’app."
                 ),
             ],
             "contact_intro": "Si vous n’avez pas trouvé de réponse dans la FAQ, rencontrez un problème ou souhaitez partager votre avis, contactez :",
@@ -1769,7 +1858,7 @@ PLUSMINUS_DATA = {
         },
         "faq": {
             "title": "PlusMinus FAQ – Foire aux questions",
-            "desc": "Questions fréquentes et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, analyse du plan, budget alimentation, double déduction, mois sélectionnés, sauvegardes, confidentialité et langues.",
+            "desc": "Questions fréquentes et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, analyse du plan, budget alimentation, double déduction, mois sélectionnés, importation CSV locale, sauvegardes, confidentialité et langues.",
             "back_label": "&larr; Assistance PlusMinus",
             "site_nav_aria": "Navigation du site",
             "about_link": "À propos de PlusMinus",
@@ -1786,7 +1875,7 @@ PLUSMINUS_DATA = {
                     "question": "Comment est calculé le montant Disponible à dépenser ?",
                     "intro": "<strong>Actuel</strong> répond à une question pratique : <em>De combien puis-je disposer sereinement dès maintenant jusqu’à mon prochain jour de paie principal ?</em> Le calcul part d’une formule limpide et gère automatiquement les revenus futurs prévus :",
                     "bullets": [
-                        "<strong>Argent actuel :</strong> Le solde de votre compte ou de vos espèces mis à jour manuellement à cet instant, avec un horodatage relatif de la dernière mise à jour.",
+                        "<strong>Solde :</strong> Le solde de votre compte ou de vos espèces mis à jour manuellement à cet instant, avec un horodatage relatif de la dernière mise à jour.",
                         "<strong>Moins les dépenses impayées :</strong> Les dépenses récurrentes impayées et les dépenses ponctuelles arrivant à échéance avant votre prochain jour de paie principal, ainsi que les dépenses impayées en retard du cycle de paie immédiatement précédent.",
                         "<strong>Moins l’estimation alimentation restante :</strong> Votre budget alimentation restant estimé sur l’horizon de trésorerie actif.",
                         "<strong>Point de trésorerie le plus serré avec des revenus à venir :</strong> Les revenus futurs prévus avant votre prochain jour de paie principal sont évalués à chaque échéance et en fin de cycle pour retenir le point le plus serré, afin d’éviter de faux déficits dus aux dépenses ultérieures sans dépenser l’argent d’avance. Consultez <a href=\"#faq-5\">Quel est l’impact des revenus à venir sur Disponible à dépenser ?</a> pour le détail complet."
@@ -1797,8 +1886,8 @@ PLUSMINUS_DATA = {
                     "question": "Quelle est la différence entre Actuel et Plan ?",
                     "intro": "PlusMinus sépare clairement votre marge de manœuvre immédiate de votre référence mensuelle régulière dans deux onglets distincts :",
                     "bullets": [
-                        "<strong>Actuel :</strong> Couvre la période de maintenant jusqu’à votre prochain jour de paie principal. Cet onglet part de votre vrai solde <strong>Argent actuel</strong>, examine les dépenses impayées, l’alimentation restante et les éventuels revenus futurs prévus au point de trésorerie le plus serré pour afficher votre <strong>Disponible à dépenser</strong> avec les listes dépliables <strong>Revenus à venir</strong> et <strong>Dépenses impayées</strong>.",
-                        "<strong>Plan :</strong> Affiche votre <strong>Reste mensuel prévu</strong> normalisé (revenus mensuels normalisés moins dépenses mensuelles normalisées moins votre budget alimentation mensuel), totalement indépendant du solde du jour ou de la durée du cycle de paie. Il propose également <strong>Où vont vos revenus</strong> et l’<strong>Analyse du plan</strong> pour comparer la répartition mensuelle par catégorie de dépenses et le budget alimentation en montants et en part des revenus mensuels."
+                        "<strong>Actuel :</strong> Couvre la période de maintenant jusqu’à votre prochain jour de paie principal. Cet onglet part de votre vrai <strong>Solde</strong>, examine les dépenses impayées, l’alimentation restante et les éventuels revenus futurs prévus au point de trésorerie le plus serré pour afficher votre <strong>Disponible à dépenser</strong> avec les listes dépliables <strong>Revenus à venir</strong> et <strong>Dépenses impayées</strong>.",
+                        "<strong>Plan :</strong> Affiche votre reste mensuel normalisé (<strong>Reste par mois</strong> : revenus mensuels normalisés moins dépenses mensuelles normalisées moins votre budget alimentation mensuel), totalement indépendant du solde du jour ou de la durée du cycle de paie. Il propose également <strong>Où vont vos revenus</strong> et l’<strong>Analyse du plan</strong> pour comparer la répartition mensuelle par catégorie de dépenses et le budget alimentation en montants et en part des revenus mensuels."
                     ],
                     "note": "<strong>Pourquoi deux vues ?</strong> Une dépense d’assurance annuelle ou un mois de février plus court influe directement sur le cash disponible aujourd’hui dans <strong>Actuel</strong>, tandis que <strong>Plan</strong> vérifie si vos revenus habituels couvrent vos dépenses régulières dans la durée."
                 },
@@ -1808,7 +1897,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Prorata quotidien automatique :</strong> PlusMinus calcule <code>Budget alimentation mensuel &times; (jours restants jusqu’au prochain jour de paie &divide; nombre total de jours du cycle de paie en cours)</code>, arrondi à l’unité monétaire supérieure. Aujourd’hui est inclus et le jour de paie est exclu.",
                         "<strong>Estimation personnalisée pour cette période :</strong> Dans <strong>Actuel</strong>, touchez <strong>Estimation alimentation</strong> pour fixer un montant fixe pour le cycle en cours (y compris zéro) si vous avez déjà fait le plein de courses ou si vous voyagez. Votre budget mensuel dans <strong>Plan</strong> ne change pas.",
-                        "<strong>Rétablir le calcul automatique :</strong> Ouvrez la fiche <strong>Estimation alimentation</strong> et touchez <strong>Rétablir le calcul automatique</strong> à tout moment, ou laissez la réinitialisation s’opérer automatiquement à la prochaine paie principale."
+                        "<strong>Rétablir le calcul automatique :</strong> Ouvrez la fiche <strong>Estimation alimentation</strong> et touchez <strong>Rétablir le calcul automatique</strong> à tout moment, ou laissez une nouvelle réserve démarrer automatiquement à la prochaine paie principale."
                     ],
                     "note": "<strong>Remarque :</strong> Les dates de revenus secondaires ne réinitialisent jamais votre budget alimentation — seul votre <strong>Jour de paie principal</strong> délimite le cycle et réinitialise l’estimation."
                 },
@@ -1816,7 +1905,7 @@ PLUSMINUS_DATA = {
                     "question": "Comment PlusMinus évite-t-il de déduire deux fois la même dépense ?",
                     "intro": "Comme vous mettez à jour votre solde manuellement sans connexion bancaire, PlusMinus intègre plusieurs garde-fous contre les doubles déductions :",
                     "bullets": [
-                        "<strong>Confirmation à deux choix sur Payée :</strong> Lorsque vous marquez une dépense comme <strong>Payée</strong>, PlusMinus demande s’il faut <strong>Soustraire de l’argent actuel</strong> ou garder le solde tel quel parce que <strong>L’argent actuel en tient déjà compte</strong> (avec mise en avant intelligente si vous avez mis à jour votre solde dans les 5 dernières minutes).",
+                        "<strong>Confirmation à deux choix sur Marquer comme payée :</strong> Lorsque vous marquez une dépense comme payée, PlusMinus demande s’il faut <strong>Soustraire [montant] du solde</strong> ou garder le solde tel quel parce que <strong>Déjà pris en compte dans le solde</strong> (avec mise en avant intelligente si vous avez mis à jour votre solde dans les 5 dernières minutes).",
                         "<strong>Raccourcis de rapprochement rapide :</strong> Après une mise à jour manuelle du solde, des pastilles rapides permettent de valider les dépenses récemment échues sans les soustraire de nouveau de votre solde.",
                         "<strong>Annulation sûre :</strong> En cas d’erreur, touchez aussitôt <strong>Annuler</strong> pour rétablir proprement la dépense et tout ajustement automatique du solde."
                     ]
@@ -1826,9 +1915,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus gère un salaire principal unique, plusieurs revenus récurrents à des dates différentes ainsi que des revenus ponctuels prévus :",
                     "bullets": [
                         "<strong>Revenus futurs prévus (goulot de trésorerie automatique) :</strong> Les revenus récurrents et ponctuels actifs prévus strictement après aujourd’hui (et après le jour de paie nominal du cycle en cours en cas d’avance au vendredi) et avant le prochain jour de paie principal sont pris en compte automatiquement via le point de contrôle le plus serré &mdash; évitant de faux déficits dus aux dépenses ultérieures sans jamais dépenser d’argent à l’avance.",
-                        "<strong>Libellés clairs et détail exact :</strong> Lorsque des revenus à venir relèvent le disponible par rapport à la seule trésorerie en main, le titre passe à <code>DISPONIBLE &middot; REVENUS À VENIR PRIS EN COMPTE</code> (avec la mention <code>Période complète jusqu’au &hellip;</code> dessous si le point contraignant arrive plus tôt). Touchez le bouton d’information pour ouvrir le <strong>Calcul du disponible</strong> et consulter <strong>Revenus ajoutés à ce calcul</strong> (distinct du total <strong>Revenus à venir</strong> de l’aperçu) ainsi que les éventuelles <strong>Dépenses impayées ultérieures</strong>.",
-                        "<strong>Revenus en retard et prévus aujourd’hui :</strong> Les revenus en retard ou attendus aujourd’hui (récurrents comme ponctuels) ne sont jamais anticipés &mdash; ils figurent en rappel et comptent uniquement une fois marqués comme <strong>Reçu</strong> (ou intégrés dans <strong>Argent actuel</strong>). Un revenu annulé peut être marqué comme <strong>Revenu annulé</strong> sans modifier votre solde.",
-                        "<strong>Aucun double comptage à la réception :</strong> Lorsque vous marquez un revenu à venir inclus comme <strong>Reçu</strong> et l’ajoutez à <strong>Argent actuel</strong>, il rejoint votre solde sans être compté deux fois."
+                        "<strong>Libellés clairs et détail exact :</strong> Lorsque des revenus à venir relèvent le disponible par rapport à la seule trésorerie en main, le titre passe à <code>DISPONIBLE &middot; REVENUS À VENIR PRIS EN COMPTE</code> (avec la mention <code>Estimation de la période complète jusqu’au &hellip;</code> dessous si le point contraignant arrive plus tôt). Touchez le bouton d’information pour ouvrir le <strong>Calcul du disponible</strong> et consulter <strong>Revenus ajoutés à ce calcul</strong>, <strong>Réservé aux dépenses avant le [date]</strong> et la liste chronologique <strong>Ensuite, avant le jour de paie</strong>.",
+                        "<strong>Revenus en retard et prévus aujourd’hui :</strong> Les revenus en retard ou attendus aujourd’hui (récurrents comme ponctuels) ne sont jamais anticipés &mdash; ils figurent en rappel et comptent uniquement une fois marqués comme <strong>Reçu</strong> (ou intégrés dans votre <strong>Solde</strong>). Un revenu annulé peut être marqué comme <strong>Revenu annulé</strong> sans modifier votre solde.",
+                        "<strong>Aucun double comptage à la réception :</strong> Lorsque vous marquez un revenu à venir inclus comme <strong>Reçu</strong> et l’ajoutez au <strong>solde</strong>, il rejoint votre solde sans être compté deux fois."
                     ]
                 },
                 {
@@ -1858,29 +1947,39 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "Que sont À venir pour la prochaine période, le paiement anticipé et Marquer les anciennes comme réglées ?",
+                    "question": "Que sont À venir pour la prochaine période, le paiement anticipé et Marquer les factures anciennes comme ignorées ?",
                     "intro": "PlusMinus vous aide à anticiper les cycles suivants tout en gardant les anciens cycles bien ordonnés :",
                     "bullets": [
                         "<strong>À venir pour la prochaine période et paiement anticipé :</strong> Dépliez <strong>À venir pour la prochaine période</strong> dans <strong>Actuel</strong> pour voir les dépenses échues après votre prochain jour de paie principal. Si vous avez déjà payé l’une d’elles à l’avance, marquez-la payée ici avec la même vérification du solde.",
-                        "<strong>Anciennes dépenses non réglées (Marquer les anciennes comme réglées) :</strong> Les dépenses impayées antérieures au cycle précédent (jusqu’à 24 mois en arrière) ne sont pas déduites de votre <strong>Disponible à dépenser</strong> actuel et apparaissent dans un bandeau dédié avec l’action <strong>Marquer les anciennes comme réglées</strong>."
+                        "<strong>Anciennes dépenses non réglées (Marquer les factures anciennes comme ignorées) :</strong> Les dépenses impayées antérieures au cycle précédent (jusqu’à 24 mois en arrière) ne sont pas déduites de votre <strong>Disponible à dépenser</strong> actuel et apparaissent dans un bandeau dédié avec l’action <strong>Marquer les factures anciennes comme ignorées</strong> (sans modifier votre solde)."
+                    ]
+                },
+                {
+                    "question": "Comment fonctionne la recherche de revenus et de factures depuis un CSV bancaire ?",
+                    "intro": "PlusMinus peut analyser localement sur votre appareil un fichier CSV d’opérations exporté depuis votre banque afin de vous aider à configurer vos revenus et factures mensuels récurrents sans connexion bancaire :",
+                    "bullets": [
+                        "<strong>Où y accéder :</strong> Choisissez <strong>Commencer par importer un CSV</strong> dès l’accueil, ou ouvrez <strong>Rechercher des revenus et des factures dans un CSV</strong> à l’étape 2 de la configuration ou sous <strong>Réglages &rarr; Données et confidentialité</strong>.",
+                        "<strong>Toute banque, jusqu’à 2 Mo :</strong> Exportez 2&ndash;3 mois complets de mouvements bancaires au format CSV (aucune sélection de banque ni connexion requise) et confirmez que les montants correspondent à la devise de votre budget (aucune conversion de devise n’est effectuée).",
+                        "<strong>Aperçu du CSV et validation stricte :</strong> Avant l’analyse, <strong>Aperçu du CSV</strong> affiche jusqu’à 10 opérations détectées ainsi que les totaux du fichier (opérations, réservations en attente, montants nuls et erreurs). Vous pouvez ajuster l’encodage (UTF-8, Windows-1252, UTF-16 LE/BE), le séparateur (point-virgule, virgule, tabulation, barre verticale), la ligne d’en-tête et la première ligne de données, le mappage des colonnes (montant signé ou débit/crédit séparés, nom de secours, devise facultative), l’ordre de date et les séparateurs décimal et de milliers. Aucune ligne invalide n’est ignorée silencieusement.",
+                        "<strong>Vérifier avant d’enregistrer :</strong> PlusMinus propose des schémas mensuels réguliers accompagnés des transactions correspondantes à titre temporaire. Chaque suggestion ouvre l’éditeur habituel pour ajuster les détails avant enregistrement ; les doublons sont bloqués, les éléments enregistrés commencent à leur prochaine échéance future, votre <strong>Solde</strong> est toujours saisi séparément et toutes les données CSV brutes sont supprimées dès que vous quittez l’écran."
                     ]
                 },
                 {
                     "question": "PlusMinus se connecte-t-elle à ma banque, collecte-t-elle des statistiques ou synchronise-t-elle dans le cloud ?",
                     "intro": "Non. PlusMinus est une app locale et sans suivi :",
                     "bullets": [
-                        "<strong>Stocké sur votre appareil :</strong> Soldes, revenus, dépenses, historique des paiements et réglages restent localement sur votre iPhone ou iPad.",
+                        "<strong>Stocké sur votre appareil :</strong> Soldes, revenus, dépenses, historique des paiements et réglages restent localement sur votre iPhone ou iPad. Même avec <strong>Rechercher des revenus et des factures dans un CSV</strong>, l’analyse reste uniquement sur l’appareil et aucun historique de transactions n’est enregistré.",
                         "<strong>Aucun compte ni connexion bancaire :</strong> PlusMinus ne demande aucun compte et n’exige jamais vos identifiants bancaires ni un accès Open Banking.",
                         "<strong>Zéro pistage ni publicité :</strong> L’app n’intègre aucun SDK analytique, aucun identifiant publicitaire et aucune synchronisation cloud automatique en arrière-plan."
                     ]
                 },
                 {
                     "question": "Comment fonctionnent Sauvegarde et restauration ainsi que Réinitialiser toutes les données ?",
-                    "intro": "Vous pouvez sauvegarder, restaurer ou effacer vos données budgétaires locales depuis Réglages :",
+                    "intro": "Vous pouvez sauvegarder, restaurer ou effacer vos données budgétaires locales depuis Réglages (ainsi que depuis le rappel dans Plan) :",
                     "bullets": [
-                        "<strong>Créer une sauvegarde :</strong> Ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> et touchez <strong>Créer une sauvegarde</strong> pour exporter une archive JSON lisible (<code>.plusminusbackup</code>, non protégée par mot de passe) vers iCloud Drive, le stockage local ou n’importe quel dossier de Fichiers.",
+                        "<strong>Créer une sauvegarde et rappel :</strong> Ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> et touchez <strong>Créer une sauvegarde</strong> pour exporter une archive JSON lisible (<code>.plusminusbackup</code>, non protégée par mot de passe) vers iCloud Drive, le stockage local ou n’importe quel dossier de Fichiers. Dès que vous avez au moins un revenu et une dépense récurrents actifs, <strong>Plan</strong> affiche également un rappel discret jusqu’à ce que vous créiez ou restauriez une sauvegarde ou touchiez <strong>Ignorer le rappel</strong>.",
                         "<strong>Restaurer à partir d’une sauvegarde :</strong> Touchez <strong>Restaurer à partir d’une sauvegarde</strong> et sélectionnez un fichier <code>.plusminusbackup</code> valide (jusqu’à 50 Mo). La restauration remplace toutes les données budgétaires actuelles et rétablit le solde tel qu’il était lors de la sauvegarde, tout en conservant la langue et l’apparence actuelles de l’app.",
-                        "<strong>Réinitialiser toutes les données :</strong> Sous <strong>Réglages &rarr; Données et confidentialité</strong>, <strong>Réinitialiser toutes les données</strong> efface après double confirmation toutes les données budgétaires et préférences locales sur cet appareil et revient à la configuration initiale. Les sauvegardes exportées et les sauvegardes système iOS ne sont pas supprimées."
+                        "<strong>Réinitialiser toutes les données :</strong> Sous <strong>Réglages &rarr; Données et confidentialité</strong>, <strong>Réinitialiser toutes les données</strong> efface après double confirmation toutes les données budgétaires et préférences locales sur cet appareil (y compris les rappels ignorés) et revient à la configuration initiale. Les sauvegardes exportées et les sauvegardes système iOS ne sont pas supprimées."
                     ]
                 },
                 {
@@ -1897,26 +1996,28 @@ PLUSMINUS_DATA = {
         },
         "marketing": {
             "title": "PlusMinus – Budget mensuel et Disponible à dépenser sur iPhone et iPad",
-            "desc": "Voyez en un coup d’œil ce que vous pouvez dépenser maintenant sans noter chaque achat. Budget local avec analyse du plan, prorata alimentaire et sans connexion bancaire.",
+            "desc": "Voyez en un coup d’œil ce que vous pouvez dépenser maintenant sans noter chaque achat. Budget local avec import CSV bancaire facultatif, analyse du plan, prorata alimentaire et sans connexion bancaire.",
             "canonical": f"{BASE_URL}/plusminus/fr/marketing.html",
             "hero_title": "PlusMinus",
             "tagline": "Voyez ce que vous pouvez dépenser sereinement maintenant.",
-            "subtitle": "Configurez une fois vos revenus récurrents, dépenses, jour de paie et budget alimentation mensuel. Consultez votre solde pour voir ce qui est disponible — sans noter chaque café.",
+            "subtitle": "Configurez une fois vos revenus récurrents, dépenses, jour de paie et budget alimentation mensuel &mdash; manuellement ou depuis un fichier CSV bancaire. Consultez votre solde pour voir ce qui est disponible sans noter chaque café.",
             "section1_title": "Comment fonctionne PlusMinus",
             "features": [
-                ("Disponible en temps réel", "Argent actuel, dépenses impayées, estimation alimentation restante et revenus à venir prévus évalués au point de trésorerie le plus serré, détaillés étape par étape."),
+                ("Disponible en temps réel", "Solde, dépenses impayées, estimation alimentation restante et revenus à venir prévus évalués au point de trésorerie le plus serré, détaillés étape par étape."),
                 ("Plan mensuel régulier", "Vue mensuelle distincte qui lisse dépenses hebdomadaires, bimensuelles, annuelles et de mois sélectionnés &mdash; avec analyse du plan par catégorie &mdash; sans que le solde du jour brouille la vision."),
+                ("Démarrage CSV facultatif sans connexion bancaire", "Analysez 2&ndash;3 mois d’opérations depuis le CSV de n’importe quelle banque localement sur votre appareil avec aperçu en direct et validation avant enregistrement."),
                 ("Privée et locale avant tout", "Tout reste sur votre appareil. Aucun compte, aucun identifiant bancaire, aucune analyse et aucun suivi."),
             ],
             "section2_title": "Fonctionnalités principales",
             "list_items": [
-                "Calcul du disponible étape par étape avec dates exactes, réserves et revenus à venir",
+                "Calcul du disponible étape par étape avec dates exactes, réserves, revenus à venir et événements restants",
+                "Import CSV local (Rechercher des revenus et des factures dans un CSV) avec aperçu, réglages de format et validation manuelle",
                 "Prorata quotidien automatique du budget alimentation avec personnalisation facultative pour le cycle",
                 "Protection contre les doubles déductions au paiement des dépenses et à la mise à jour du solde",
                 "Fréquences hebdomadaire, toutes les 2 semaines, mensuelle, mois sélectionnés, annuelle et ponctuelle",
                 "Analyse du plan comparant les dépenses mensuelles sur 17 catégories et l’alimentation",
                 "Avance au vendredi en cas de week-end, adaptation aux mois courts et aperçu À venir pour la prochaine période",
-                "Sauvegarde et restauration manuelles via Fichiers, 6 langues, 10 devises et mode sombre/clair",
+                "Sauvegarde et restauration manuelles via Fichiers (avec rappel dans Plan), 6 langues, 10 devises et mode sombre/clair",
             ],
             "closing_title": "Bientôt sur l'App Store",
             "closing_body": "PlusMinus est conçue pour iPhone et iPad et est en cours de préparation pour sa sortie.",
@@ -1929,6 +2030,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Choix de la langue",
             "featureList": [
                 "Calcul en temps réel du Disponible à dépenser jusqu’au prochain jour de paie principal avec gestion des revenus récurrents et ponctuels",
+                "Import CSV bancaire local (Rechercher des revenus et des factures dans un CSV) avec aperçu interactif et validation manuelle",
                 "Budget mensuel prévisionnel normalisé et Analyse du plan sur 17 catégories de dépenses",
                 "Prorata quotidien automatique du budget alimentation avec surcharge manuelle par cycle",
                 "Confirmation à deux choix anti-double déduction lors du paiement des dépenses",
@@ -3050,7 +3152,7 @@ def build_pm_marketing(lang_code: str) -> str:
 
         .feature-grid {{
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 16px;
         }}
 
@@ -3478,7 +3580,7 @@ def build_sitemap() -> str:
     # Root landing pages (6)
     for lang in SITE_LANGS:
         prefix = f"{lang['dir']}/" if lang["dir"] else ""
-        urls.append((f"{BASE_URL}/{prefix}", "2026-11-27"))
+        urls.append((f"{BASE_URL}/{prefix}", "2026-11-29"))
 
     # WakeUp pages under /wakeup/ (24)
     for page in ["", "faq.html", "marketing.html", "privacy.html"]:
@@ -3490,7 +3592,7 @@ def build_sitemap() -> str:
     for page in ["", "faq.html", "marketing.html", "privacy.html"]:
         for lang in SITE_LANGS:
             prefix = f"{lang['dir']}/" if lang["dir"] else ""
-            urls.append((f"{BASE_URL}/plusminus/{prefix}{page}", "2026-11-27"))
+            urls.append((f"{BASE_URL}/plusminus/{prefix}{page}", "2026-11-29"))
 
     entries = "\n".join(
         f"""    <url>
