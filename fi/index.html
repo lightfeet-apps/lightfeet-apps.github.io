@@ -25,6 +25,22 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Lightfeet Apps – Sovelluksia iPhonelle ja iPadille">
     <meta name="twitter:description" content="Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille Lightfeet Appsilta: WakeUp ja PlusMinus.">
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Lightfeet Apps",
+        "url": "https://lightfeetapps.com/fi/",
+        "inLanguage": "fi",
+        "description": "Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille Lightfeet Appsilta: WakeUp ja PlusMinus.",
+        "publisher": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": "https://lightfeetapps.com/",
+                "email": "contact@lightfeetapps.com"
+        }
+}
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -122,7 +138,7 @@
 
         .hero {
             text-align: center;
-            padding: 20px 0 48px;
+            padding: 20px 0 44px;
         }
 
         h1 {
@@ -135,15 +151,23 @@
             font-size: 21px;
             color: var(--text-secondary);
             max-width: 620px;
-            margin: 0 auto;
+            margin: 0 auto 12px;
             line-height: 1.45;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.55;
         }
 
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
-            align-items: start;
+            align-items: stretch;
         }
 
         .app-card {
@@ -182,10 +206,22 @@
         }
 
         .app-card > p {
-            margin: 0 0 22px;
+            margin: 0 0 14px;
             font-size: 16px;
             color: var(--text-secondary);
+        }
+
+        .app-highlights {
+            margin: 0 0 20px;
+            padding-left: 18px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
             flex-grow: 1;
+        }
+
+        .app-highlights li + li {
+            margin-top: 6px;
         }
 
         .app-preview {
@@ -271,6 +307,54 @@
             text-decoration: underline;
         }
 
+        .about-section {
+            margin-top: 24px;
+            background: var(--surface);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--surface-border);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-section h2 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: var(--text);
+        }
+
+        .about-intro {
+            margin: 0 0 22px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .pillar {
+            padding: 18px;
+            border-radius: 16px;
+            background: var(--surface-subtle);
+        }
+
+        .pillar h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .pillar p {
+            margin: 0;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
         footer {
             text-align: center;
             margin-top: 56px;
@@ -324,7 +408,9 @@
         }
 
         @media (forced-colors: active) {
-            .app-card {
+            .app-card,
+            .about-section,
+            .pillar {
                 border: 1px solid CanvasText;
             }
         }
@@ -342,7 +428,8 @@
                 font-size: 18px;
             }
 
-            .apps-grid {
+            .apps-grid,
+            .pillars-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -355,6 +442,7 @@
         <section class="hero">
             <h1>Lightfeet Apps</h1>
             <p class="tagline">Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille.</p>
+            <p class="hero-sub">Itsenäisesti kehitettyjä iOS- ja iPadOS-hyötysovelluksia, jotka selkeyttävät arjen aikatauluja ja omaa taloutta yksityisyyttä kunnioittaen.</p>
         </section>
 
         <section class="apps-grid" aria-label="Sovellukset">
@@ -364,6 +452,11 @@
                     <h2>WakeUp</h2>
                 </div>
                 <p>Joustava herätyskello muuttuviin suunnitelmiin. Ohita, säädä kerran tai tauota toistuvia herätyksiä muuttamatta normaalia aikatauluasi.</p>
+                <ul class="app-highlights">
+                    <li>Luotettavat järjestelmäherätykset Applen AlarmKit-rajapinnalla ja Live-aktiviteeteilla</li>
+                    <li>Pikamuokkaus, seuraavan ohitus ja tauotus rikkomatta vakiorutiinia</li>
+                    <li>Kategoriat, usean herätyksen muokkaus, ajastin-näkymä ja omat herätysäänet</li>
+                </ul>
                 <a class="app-preview" href="../wakeup/fi/marketing.html" aria-label="Katso WakeUpin kuvakaappaukset ja tiedot">
                     <img src="../wakeup/images/fi/iphone/01-dismiss.webp" alt="" width="590" height="1280" fetchpriority="high">
                     <img src="../wakeup/images/fi/iphone/03-time-dial.webp" alt="" width="590" height="1280" fetchpriority="high">
@@ -388,6 +481,11 @@
                     <h2>PlusMinus</h2>
                 </div>
                 <p>Paikallisesti toimiva kuukausibudjetti. Näe yhdellä silmäyksellä, paljonko sinulla on käytettävissä juuri nyt &mdash; ilman jokaisen ostoksen kirjaamista. Aloita käsin tai pankin CSV-tiedostosta.</p>
+                <ul class="app-highlights">
+                    <li>Reaaliaikainen Käyttövara seuraavaan palkkapäivään asti kassavirran tiukimman kohdan mukaan</li>
+                    <li>Valinnainen paikallinen pankin CSV-tuonti esikatselulla sekä 17 kategorian suunnitelma-analyysi</li>
+                    <li>Automaattinen päivittäinen ruokabudjetin jyvitys, tuplavähennysten esto ja Tiedostot-varmuuskopiot</li>
+                </ul>
                 <div class="app-actions">
                     <a class="button" href="../plusminus/fi/marketing.html">Tietoa PlusMinusista</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
@@ -401,6 +499,25 @@
                     <a href="../plusminus/fi/privacy.html">Tietosuojaseloste</a>
                 </p>
             </article>
+        </section>
+
+        <section class="about-section" aria-labelledby="about-heading">
+            <h2 id="about-heading">Suunniteltu selkeyteen ja yksityisyyteen</h2>
+            <p class="about-intro">Lightfeet Apps rakentaa selkeitä ja luotettavia työkaluja arjen tarpeisiin ilman turhaa monimutkaisuutta tai tarpeetonta tiedonkeruuta.</p>
+            <div class="pillars-grid">
+                <div class="pillar">
+                    <h3>Natiivi iPhonelle ja iPadille</h3>
+                    <p>Tehty iOS- ja iPadOS 26&ndash;27 -järjestelmille natiiveilla ominaisuuksilla, kuten AlarmKit ja Live-aktiviteetit, vaalealla ja tummalla teemalla sekä 6 kielellä.</p>
+                </div>
+                <div class="pillar">
+                    <h3>Paikallinen ja yksityinen</h3>
+                    <p>Tietosi pysyvät laitteellasi. PlusMinus toimii täysin ilman tilejä, pankkiyhteyksiä tai analytiikkaa, ja WakeUpissa valinnainen analytiikka on oletuksena pois päältä.</p>
+                </div>
+                <div class="pillar">
+                    <h3>Avoin beta ja suora tuki</h3>
+                    <p>Molemmat sovellukset ovat nyt julkisessa TestFlight-testissä ennen App Store -julkaisua. Kattavat UKK-ohjeet ja suora sähköpostituki auttavat tarvittaessa.</p>
+                </div>
+            </div>
         </section>
 
         <footer>

@@ -156,12 +156,18 @@ ROOT_DATA = {
         "canonical": f"{BASE_URL}/",
         "heading": "Lightfeet Apps",
         "tagline": "Focused, thoughtfully crafted apps for iPhone and iPad.",
+        "hero_sub": "Independent utility apps built natively for iOS and iPadOS &mdash; designed to handle everyday plans and personal budgets with clarity and respect for your privacy.",
         "apps_aria": "Apps",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "assets/icons/wakeup-icon.webp",
                 "summary": "Flexible alarm clock for changing plans. Skip, adjust once, or pause repeating alarms without changing your regular schedule.",
+                "highlights": [
+                    "Reliable system alarms powered by Apple AlarmKit and Live Activities",
+                    "Quick Adjust, Skip Next, and scheduled Pause without breaking routines",
+                    "Categories, multi-alarm editing, countdowns, and custom alarm sounds",
+                ],
                 "primary_href": "wakeup/marketing.html",
                 "primary_label": "About WakeUp",
                 "previews": [
@@ -182,6 +188,11 @@ ROOT_DATA = {
                 "name": "PlusMinus",
                 "icon_src": "assets/icons/plusminus-icon.webp",
                 "summary": "Local-first monthly budget and live safe-to-spend view. See what you can spend right now without logging every purchase &mdash; set up manually or from a bank CSV.",
+                "highlights": [
+                    "Live Safe to Spend calculation until your next payday, including cash-flow bottlenecks",
+                    "Optional local bank CSV import with preview, plus Plan analysis across 17 categories",
+                    "Automatic daily food proration, double-deduction protection, and Files backups",
+                ],
                 "primary_href": "plusminus/marketing.html",
                 "primary_label": "About PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -194,6 +205,22 @@ ROOT_DATA = {
                 ],
             },
         ],
+        "about_title": "Built with care for everyday life",
+        "about_intro": "Lightfeet Apps creates small, dependable tools that solve one problem well without subscriptions, clutter, or unnecessary data collection.",
+        "pillars": [
+            (
+                "Native to iPhone &amp; iPad",
+                "Designed for iOS and iPadOS 26&ndash;27 with system integrations like AlarmKit and Live Activities, Light and Dark Mode, and full support for 6 languages.",
+            ),
+            (
+                "Local-first &amp; private",
+                "Your data stays on your device. PlusMinus works completely offline with zero analytics or tracking, and WakeUp keeps alarms local with optional opt-in analytics.",
+            ),
+            (
+                "Open beta &amp; direct support",
+                "Both apps are currently available in public TestFlight beta ahead of their App Store release, backed by detailed FAQs and direct email support.",
+            ),
+        ],
         "contact_label": "Contact:",
         "copyright": "&copy; 2026 Lightfeet Apps",
         "nav_aria": "Language selection",
@@ -204,12 +231,18 @@ ROOT_DATA = {
         "canonical": f"{BASE_URL}/fi/",
         "heading": "Lightfeet Apps",
         "tagline": "Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille.",
+        "hero_sub": "Itsenäisesti kehitettyjä iOS- ja iPadOS-hyötysovelluksia, jotka selkeyttävät arjen aikatauluja ja omaa taloutta yksityisyyttä kunnioittaen.",
         "apps_aria": "Sovellukset",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
                 "summary": "Joustava herätyskello muuttuviin suunnitelmiin. Ohita, säädä kerran tai tauota toistuvia herätyksiä muuttamatta normaalia aikatauluasi.",
+                "highlights": [
+                    "Luotettavat järjestelmäherätykset Applen AlarmKit-rajapinnalla ja Live-aktiviteeteilla",
+                    "Pikamuokkaus, seuraavan ohitus ja tauotus rikkomatta vakiorutiinia",
+                    "Kategoriat, usean herätyksen muokkaus, ajastin-näkymä ja omat herätysäänet",
+                ],
                 "primary_href": "../wakeup/fi/marketing.html",
                 "primary_label": "Tietoa WakeUpista",
                 "previews": [
@@ -230,6 +263,11 @@ ROOT_DATA = {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
                 "summary": "Paikallisesti toimiva kuukausibudjetti. Näe yhdellä silmäyksellä, paljonko sinulla on käytettävissä juuri nyt &mdash; ilman jokaisen ostoksen kirjaamista. Aloita käsin tai pankin CSV-tiedostosta.",
+                "highlights": [
+                    "Reaaliaikainen Käyttövara seuraavaan palkkapäivään asti kassavirran tiukimman kohdan mukaan",
+                    "Valinnainen paikallinen pankin CSV-tuonti esikatselulla sekä 17 kategorian suunnitelma-analyysi",
+                    "Automaattinen päivittäinen ruokabudjetin jyvitys, tuplavähennysten esto ja Tiedostot-varmuuskopiot",
+                ],
                 "primary_href": "../plusminus/fi/marketing.html",
                 "primary_label": "Tietoa PlusMinusista",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -242,6 +280,22 @@ ROOT_DATA = {
                 ],
             },
         ],
+        "about_title": "Suunniteltu selkeyteen ja yksityisyyteen",
+        "about_intro": "Lightfeet Apps rakentaa selkeitä ja luotettavia työkaluja arjen tarpeisiin ilman turhaa monimutkaisuutta tai tarpeetonta tiedonkeruuta.",
+        "pillars": [
+            (
+                "Natiivi iPhonelle ja iPadille",
+                "Tehty iOS- ja iPadOS 26&ndash;27 -järjestelmille natiiveilla ominaisuuksilla, kuten AlarmKit ja Live-aktiviteetit, vaalealla ja tummalla teemalla sekä 6 kielellä.",
+            ),
+            (
+                "Paikallinen ja yksityinen",
+                "Tietosi pysyvät laitteellasi. PlusMinus toimii täysin ilman tilejä, pankkiyhteyksiä tai analytiikkaa, ja WakeUpissa valinnainen analytiikka on oletuksena pois päältä.",
+            ),
+            (
+                "Avoin beta ja suora tuki",
+                "Molemmat sovellukset ovat nyt julkisessa TestFlight-testissä ennen App Store -julkaisua. Kattavat UKK-ohjeet ja suora sähköpostituki auttavat tarvittaessa.",
+            ),
+        ],
         "contact_label": "Yhteystiedot:",
         "copyright": "&copy; 2026 Lightfeet Apps",
         "nav_aria": "Kielivalinta",
@@ -252,12 +306,18 @@ ROOT_DATA = {
         "canonical": f"{BASE_URL}/sv/",
         "heading": "Lightfeet Apps",
         "tagline": "Fokuserade, omsorgsfullt skapade appar för iPhone och iPad.",
+        "hero_sub": "Oberoende nyttoappar byggda direkt för iOS och iPadOS &mdash; skapade för att ge klarhet i vardagens planer och ekonomi med respekt för din integritet.",
         "apps_aria": "Appar",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
                 "summary": "Flexibelt alarm för ändrade planer. Hoppa över, justera en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.",
+                "highlights": [
+                    "Tillförlitliga systemalarm med Apples AlarmKit och Live-aktiviteter",
+                    "Snabbjustering, Hoppa över nästa och schemalagd paus utan att ändra rutinen",
+                    "Kategorier, redigering av flera alarm, nedräkning och egna larmljud",
+                ],
                 "primary_href": "../wakeup/sv/marketing.html",
                 "primary_label": "Om WakeUp",
                 "previews": [
@@ -278,6 +338,11 @@ ROOT_DATA = {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
                 "summary": "Lokal månadsbudget på din enhet. Se med en blick vad du har kvar att spendera just nu &mdash; utan att logga varje köp. Kom igång manuellt eller från bankens CSV-fil.",
+                "highlights": [
+                    "Beräkning av Kvar att spendera i realtid fram till nästa lön inklusive kassaflödets flaskhalsar",
+                    "Valfri lokal CSV-import från bank med förhandsvisning samt plananalys över 17 kategorier",
+                    "Automatisk daglig matbudgetfördelning, skydd mot dubbelavdrag och säkerhetskopior i Filer",
+                ],
                 "primary_href": "../plusminus/sv/marketing.html",
                 "primary_label": "Om PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -290,6 +355,22 @@ ROOT_DATA = {
                 ],
             },
         ],
+        "about_title": "Skapade för tydlighet och integritet",
+        "about_intro": "Lightfeet Apps utvecklar fokuserade, pålitliga verktyg som löser ett konkret behov utan onödigt krångel eller datainsamling.",
+        "pillars": [
+            (
+                "Byggda för iPhone och iPad",
+                "Anpassade för iOS och iPadOS 26&ndash;27 med systemstöd som AlarmKit och Live-aktiviteter, ljust och mörkt läge samt fullt stöd för 6 språk.",
+            ),
+            (
+                "Lokalt och privat i grunden",
+                "Din data stannar på enheten. PlusMinus fungerar helt lokalt utan konton eller spårning, och WakeUp lagrar alarm på enheten med valfri analys avstängd som standard.",
+            ),
+            (
+                "Publik beta och direkt support",
+                "Båda apparna finns nu i publik TestFlight-beta inför lanseringen på App Store, med utförliga FAQ-guider och direkt e-postsupport.",
+            ),
+        ],
         "contact_label": "Kontakt:",
         "copyright": "&copy; 2026 Lightfeet Apps",
         "nav_aria": "Språkval",
@@ -300,12 +381,18 @@ ROOT_DATA = {
         "canonical": f"{BASE_URL}/de/",
         "heading": "Lightfeet Apps",
         "tagline": "Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad.",
+        "hero_sub": "Unabhängige Utility-Apps, nativ entwickelt für iOS und iPadOS &mdash; für klare Alltagsplanung und persönliche Budgets mit Respekt vor deiner Privatsphäre.",
         "apps_aria": "Apps",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
                 "summary": "Flexibler Wecker für wechselnde Pläne. Nächsten Wecker auslassen, einmalig anpassen oder pausieren, ohne deine normale Routine zu verändern.",
+                "highlights": [
+                    "Zuverlässige Systemwecker mit Apples AlarmKit und Live-Aktivitäten",
+                    "Schnellanpassung, Nächsten auslassen und geplante Pause ohne Routineänderung",
+                    "Kategorien, Mehrfachbearbeitung, Countdowns und eigene Wecktöne",
+                ],
                 "primary_href": "../wakeup/de/marketing.html",
                 "primary_label": "Über WakeUp",
                 "previews": [
@@ -326,6 +413,11 @@ ROOT_DATA = {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
                 "summary": "Lokales Monatsbudget auf deinem Gerät. Sieh auf einen Blick, was jetzt frei verfügbar ist &ndash; ohne jeden Einkauf einzutragen. Starte manuell oder per Bank-CSV.",
+                "highlights": [
+                    "Live-Berechnung des frei verfügbaren Betrags bis zum nächsten Gehalt inklusive Engpass-Prüfung",
+                    "Optionaler lokaler Bank-CSV-Import mit Vorschau sowie Plan-Analyse über 17 Kategorien",
+                    "Automatische tägliche Lebensmittel-Aufteilung, Schutz vor Doppelabzug und Dateien-Backups",
+                ],
                 "primary_href": "../plusminus/de/marketing.html",
                 "primary_label": "Über PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -338,6 +430,22 @@ ROOT_DATA = {
                 ],
             },
         ],
+        "about_title": "Entwickelt für Klarheit und Datenschutz",
+        "about_intro": "Lightfeet Apps entwickelt fokussierte, verlässliche Werkzeuge für den Alltag &ndash; ohne unnötigen Ballast oder überflüssige Datensammlung.",
+        "pillars": [
+            (
+                "Nativ für iPhone &amp; iPad",
+                "Entwickelt für iOS und iPadOS 26&ndash;27 mit Systemfunktionen wie AlarmKit und Live-Aktivitäten, hellem und dunklem Design sowie Unterstützung für 6 Sprachen.",
+            ),
+            (
+                "Lokal und privat",
+                "Deine Daten bleiben auf deinem Gerät. PlusMinus arbeitet komplett offline ohne Konten oder Tracking, und WakeUp speichert Wecker lokal mit rein optionaler Analyse.",
+            ),
+            (
+                "Offene Beta &amp; direkter Support",
+                "Beide Apps befinden sich vor dem App-Store-Release im öffentlichen TestFlight-Test &ndash; begleitet von ausführlichen FAQs und direktem E-Mail-Support.",
+            ),
+        ],
         "contact_label": "Kontakt:",
         "copyright": "&copy; 2026 Lightfeet Apps",
         "nav_aria": "Sprachauswahl",
@@ -348,12 +456,18 @@ ROOT_DATA = {
         "canonical": f"{BASE_URL}/es/",
         "heading": "Lightfeet Apps",
         "tagline": "Apps centradas y cuidadas al detalle para iPhone y iPad.",
+        "hero_sub": "Utilidades independientes creadas de forma nativa para iOS y iPadOS &mdash; pensadas para organizar tus horarios y tu presupuesto con claridad y privacidad.",
         "apps_aria": "Apps",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
                 "summary": "Despertador flexible para planes que cambian. Omite, ajusta una vez o pausa alarmas recurrentes sin cambiar tu horario habitual.",
+                "highlights": [
+                    "Alarmas del sistema fiables con AlarmKit de Apple y Actividades en vivo",
+                    "Ajuste rápido, Omitir la siguiente y Pausa programada sin alterar tu rutina",
+                    "Categorías, edición múltiple de alarmas, cuenta atrás y sonidos propios",
+                ],
                 "primary_href": "../wakeup/es/marketing.html",
                 "primary_label": "Acerca de WakeUp",
                 "previews": [
@@ -374,6 +488,11 @@ ROOT_DATA = {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
                 "summary": "Presupuesto mensual local en tu dispositivo. Ve de un vistazo lo que tienes disponible para gastar ahora &mdash; sin registrar cada compra. Configúralo a mano o desde un CSV bancario.",
+                "highlights": [
+                    "Cálculo en tiempo real de Disponible para gastar hasta el próximo cobro teniendo en cuenta picos de gastos",
+                    "Importación CSV bancaria local opcional con vista previa y Análisis del plan en 17 categorías",
+                    "Prorrateo diario automático de alimentación, protección contra doble descuento y copias en Archivos",
+                ],
                 "primary_href": "../plusminus/es/marketing.html",
                 "primary_label": "Acerca de PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -386,6 +505,22 @@ ROOT_DATA = {
                 ],
             },
         ],
+        "about_title": "Diseñadas con claridad y privacidad",
+        "about_intro": "Lightfeet Apps crea herramientas sencillas y fiables para resolver necesidades concretas del día a día, sin complicaciones ni recopilación innecesaria de datos.",
+        "pillars": [
+            (
+                "Nativas para iPhone y iPad",
+                "Diseñadas para iOS y iPadOS 26&ndash;27 con integración de AlarmKit y Actividades en vivo, modo claro y oscuro, y soporte completo en 6 idiomas.",
+            ),
+            (
+                "Locales y privadas por defecto",
+                "Tus datos permanecen en tu dispositivo. PlusMinus funciona sin conexión, cuentas ni rastreo, y WakeUp guarda tus alarmas localmente con analítica desactivada salvo permiso expreso.",
+            ),
+            (
+                "Beta abierta y soporte directo",
+                "Ambas apps están abiertas en beta pública de TestFlight antes de llegar al App Store, con preguntas frecuentes detalladas y soporte directo por correo.",
+            ),
+        ],
         "contact_label": "Contacto:",
         "copyright": "&copy; 2026 Lightfeet Apps",
         "nav_aria": "Selección de idioma",
@@ -396,12 +531,18 @@ ROOT_DATA = {
         "canonical": f"{BASE_URL}/fr/",
         "heading": "Lightfeet Apps",
         "tagline": "Des apps ciblées et soigneusement conçues pour iPhone et iPad.",
+        "hero_sub": "Des utilitaires indépendants conçus nativement pour iOS et iPadOS &mdash; pensés pour simplifier vos horaires et votre budget avec clarté et respect de la vie privée.",
         "apps_aria": "Applications",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
                 "summary": "Réveil flexible pour les imprévus. Ignorez, ajustez une fois ou mettez en pause des alarmes récurrentes sans modifier votre routine habituelle.",
+                "highlights": [
+                    "Alarmes système fiables avec AlarmKit d’Apple et les Activités en direct",
+                    "Ajustement rapide, Ignorer la suivante et Pause programmée sans toucher à vos habitudes",
+                    "Catégories, édition groupée d’alarmes, comptes à rebours et sons personnalisés",
+                ],
                 "primary_href": "../wakeup/fr/marketing.html",
                 "primary_label": "À propos de WakeUp",
                 "previews": [
@@ -422,6 +563,11 @@ ROOT_DATA = {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
                 "summary": "Budget mensuel local sur votre appareil. Voyez en un coup d’œil ce qui est disponible à dépenser maintenant &mdash; sans noter chaque achat. Configuration manuelle ou via CSV bancaire.",
+                "highlights": [
+                    "Calcul en temps réel du Disponible à dépenser jusqu’à la prochaine paie selon le point de trésorerie le plus serré",
+                    "Import CSV bancaire local facultatif avec aperçu et Analyse du plan sur 17 catégories",
+                    "Prorata quotidien automatique de l’alimentation, protection anti-double déduction et sauvegardes dans Fichiers",
+                ],
                 "primary_href": "../plusminus/fr/marketing.html",
                 "primary_label": "À propos de PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
@@ -433,6 +579,22 @@ ROOT_DATA = {
                     ("../plusminus/fr/privacy.html", "Politique de confidentialité"),
                 ],
             },
+        ],
+        "about_title": "Conçues pour la clarté et la confidentialité",
+        "about_intro": "Lightfeet Apps crée des outils ciblés et fiables pour le quotidien, sans complexité superflue ni collecte de données inutile.",
+        "pillars": [
+            (
+                "Natives sur iPhone et iPad",
+                "Conçues pour iOS et iPadOS 26&ndash;27 avec AlarmKit et les Activités en direct, les modes clair et sombre, et une prise en charge complète en 6 langues.",
+            ),
+            (
+                "Locales et privées par défaut",
+                "Vos données restent sur votre appareil. PlusMinus fonctionne hors ligne sans compte ni suivi, et WakeUp garde les alarmes en local avec des statistiques purement facultatives.",
+            ),
+            (
+                "Bêta ouverte et assistance directe",
+                "Les deux apps sont actuellement proposées en bêta publique TestFlight avant leur sortie sur l’App Store, avec des FAQ détaillées et une assistance directe par e-mail.",
+            ),
         ],
         "contact_label": "Contact :",
         "copyright": "&copy; 2026 Lightfeet Apps",
@@ -446,7 +608,7 @@ PLUSMINUS_DATA = {
         "home_href": "../",
         "home_label": "Lightfeet Apps",
         "index": {
-            "title": "PlusMinus Support",
+            "title": "PlusMinus Support – Help & Contact",
             "desc": "Get help with PlusMinus, the local-first budget app for iPhone and iPad, or contact PlusMinus support.",
             "heading": "PlusMinus Support",
             "thank_you": "Thank you for using PlusMinus.",
@@ -721,7 +883,7 @@ PLUSMINUS_DATA = {
         "home_href": "../../fi/",
         "home_label": "Lightfeet Apps",
         "index": {
-            "title": "PlusMinus-tuki",
+            "title": "PlusMinus-tuki – Ohjeet ja yhteystiedot",
             "desc": "Hanki apua PlusMinus-budjettisovellukseen iPhonella ja iPadilla tai ota yhteyttä PlusMinus-tukeen.",
             "heading": "PlusMinus-tuki",
             "thank_you": "Kiitos, että käytät PlusMinusta.",
@@ -996,7 +1158,7 @@ PLUSMINUS_DATA = {
         "home_href": "../../sv/",
         "home_label": "Lightfeet Apps",
         "index": {
-            "title": "PlusMinus Support",
+            "title": "PlusMinus Support – Hjälp och kontakt",
             "desc": "Få hjälp med PlusMinus, den lokala budgetappen för iPhone och iPad, eller kontakta PlusMinus-supporten.",
             "heading": "PlusMinus Support",
             "thank_you": "Tack för att du använder PlusMinus.",
@@ -1271,7 +1433,7 @@ PLUSMINUS_DATA = {
         "home_href": "../../de/",
         "home_label": "Lightfeet Apps",
         "index": {
-            "title": "PlusMinus Support",
+            "title": "PlusMinus-Support – Hilfe und Kontakt",
             "desc": "Erhalte Hilfe zu PlusMinus, der lokalen Budget-App für iPhone und iPad, oder kontaktiere den PlusMinus Support.",
             "heading": "PlusMinus Support",
             "thank_you": "Vielen Dank, dass du PlusMinus nutzt.",
@@ -1546,7 +1708,7 @@ PLUSMINUS_DATA = {
         "home_href": "../../es/",
         "home_label": "Lightfeet Apps",
         "index": {
-            "title": "Soporte de PlusMinus",
+            "title": "Soporte de PlusMinus – Ayuda y contacto",
             "desc": "Obtén ayuda con PlusMinus, la app de presupuestos local para iPhone y iPad, o ponte en contacto con el soporte de PlusMinus.",
             "heading": "Soporte de PlusMinus",
             "thank_you": "Gracias por usar PlusMinus.",
@@ -1821,7 +1983,7 @@ PLUSMINUS_DATA = {
         "home_href": "../../fr/",
         "home_label": "Lightfeet Apps",
         "index": {
-            "title": "Assistance PlusMinus",
+            "title": "Assistance PlusMinus – Aide et contact",
             "desc": "Obtenez de l’aide pour PlusMinus, l’app de budget local sur iPhone et iPad, ou contactez l’assistance PlusMinus.",
             "heading": "Assistance PlusMinus",
             "thank_you": "Merci d’utiliser PlusMinus.",
@@ -2100,11 +2262,37 @@ def build_root_index(lang_code: str) -> str:
     lang_links = lang_nav_links("", lang_code)
     root_prefix = "" if lang_code == "en" else "../"
 
+    ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Lightfeet Apps",
+            "url": d["canonical"],
+            "inLanguage": lang_code,
+            "description": d["desc"],
+            "publisher": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": f"{BASE_URL}/",
+                "email": CONTACT_EMAIL,
+            },
+        },
+        ensure_ascii=False,
+        indent=8,
+    )
+
     cards_html = []
     for app in d["apps"]:
         secondary = "\n                    &middot;\n                    ".join(
             f'<a href="{href}">{label}</a>' for href, label in app["links"]
         )
+        highlights_li = "\n                    ".join(
+            f"<li>{item}</li>" for item in app["highlights"]
+        )
+        highlights_block = f"""
+                <ul class="app-highlights">
+                    {highlights_li}
+                </ul>"""
         preview_block = ""
         if app.get("previews"):
             preview_imgs = "\n                    ".join(
@@ -2121,7 +2309,7 @@ def build_root_index(lang_code: str) -> str:
                     <img class="app-icon" src="{app["icon_src"]}" alt="" width="48" height="48">
                     <h2>{app["name"]}</h2>
                 </div>
-                <p>{app["summary"]}</p>{preview_block}
+                <p>{app["summary"]}</p>{highlights_block}{preview_block}
                 <div class="app-actions">
                     <a class="button" href="{app["primary_href"]}">{app["primary_label"]}</a>
                     <a class="button secondary" href="{app["testflight_href"]}" target="_blank" rel="noopener noreferrer">{app["testflight_label"]}</a>
@@ -2133,6 +2321,14 @@ def build_root_index(lang_code: str) -> str:
             </article>"""
         )
     cards_block = "\n\n".join(cards_html)
+
+    pillars_html = "\n".join(
+        f"""                <div class="pillar">
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                </div>"""
+        for title, body in d["pillars"]
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="{lang_code}">
@@ -2155,6 +2351,9 @@ def build_root_index(lang_code: str) -> str:
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{html.escape(d["title"])}">
     <meta name="twitter:description" content="{html.escape(d["desc"])}">
+    <script type="application/ld+json">
+{ld_json}
+    </script>
     <style>
 {THEME_VARS_CSS}
 
@@ -2183,7 +2382,7 @@ def build_root_index(lang_code: str) -> str:
 
         .hero {{
             text-align: center;
-            padding: 20px 0 48px;
+            padding: 20px 0 44px;
         }}
 
         h1 {{
@@ -2196,15 +2395,23 @@ def build_root_index(lang_code: str) -> str:
             font-size: 21px;
             color: var(--text-secondary);
             max-width: 620px;
-            margin: 0 auto;
+            margin: 0 auto 12px;
             line-height: 1.45;
+        }}
+
+        .hero-sub {{
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.55;
         }}
 
         .apps-grid {{
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
-            align-items: start;
+            align-items: stretch;
         }}
 
         .app-card {{
@@ -2243,10 +2450,22 @@ def build_root_index(lang_code: str) -> str:
         }}
 
         .app-card > p {{
-            margin: 0 0 22px;
+            margin: 0 0 14px;
             font-size: 16px;
             color: var(--text-secondary);
+        }}
+
+        .app-highlights {{
+            margin: 0 0 20px;
+            padding-left: 18px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
             flex-grow: 1;
+        }}
+
+        .app-highlights li + li {{
+            margin-top: 6px;
         }}
 
         .app-preview {{
@@ -2332,6 +2551,54 @@ def build_root_index(lang_code: str) -> str:
             text-decoration: underline;
         }}
 
+        .about-section {{
+            margin-top: 24px;
+            background: var(--surface);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--surface-border);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+        }}
+
+        .about-section h2 {{
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: var(--text);
+        }}
+
+        .about-intro {{
+            margin: 0 0 22px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }}
+
+        .pillars-grid {{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }}
+
+        .pillar {{
+            padding: 18px;
+            border-radius: 16px;
+            background: var(--surface-subtle);
+        }}
+
+        .pillar h3 {{
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: var(--text);
+        }}
+
+        .pillar p {{
+            margin: 0;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }}
+
         footer {{
             text-align: center;
             margin-top: 56px;
@@ -2385,7 +2652,9 @@ def build_root_index(lang_code: str) -> str:
         }}
 
         @media (forced-colors: active) {{
-            .app-card {{
+            .app-card,
+            .about-section,
+            .pillar {{
                 border: 1px solid CanvasText;
             }}
         }}
@@ -2403,7 +2672,8 @@ def build_root_index(lang_code: str) -> str:
                 font-size: 18px;
             }}
 
-            .apps-grid {{
+            .apps-grid,
+            .pillars-grid {{
                 grid-template-columns: 1fr;
             }}
         }}
@@ -2416,10 +2686,19 @@ def build_root_index(lang_code: str) -> str:
         <section class="hero">
             <h1>{d["heading"]}</h1>
             <p class="tagline">{d["tagline"]}</p>
+            <p class="hero-sub">{d["hero_sub"]}</p>
         </section>
 
         <section class="apps-grid" aria-label="{d["apps_aria"]}">
 {cards_block}
+        </section>
+
+        <section class="about-section" aria-labelledby="about-heading">
+            <h2 id="about-heading">{d["about_title"]}</h2>
+            <p class="about-intro">{d["about_intro"]}</p>
+            <div class="pillars-grid">
+{pillars_html}
+            </div>
         </section>
 
         <footer>
@@ -3424,7 +3703,7 @@ def build_pm_privacy(lang_code: str) -> str:
     <meta name="color-scheme" content="light dark">
     <title>{d["title"]}</title>
     <meta name="description" content="{html.escape(d["desc"])}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex, follow">
     <link rel="icon" href="{asset_prefix}assets/icons/plusminus-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="{asset_prefix}assets/icons/plusminus-icon-180.png">
     <link rel="canonical" href="{canonical}">
@@ -3580,19 +3859,21 @@ def build_sitemap() -> str:
     # Root landing pages (6)
     for lang in SITE_LANGS:
         prefix = f"{lang['dir']}/" if lang["dir"] else ""
-        urls.append((f"{BASE_URL}/{prefix}", "2026-11-29"))
+        urls.append((f"{BASE_URL}/{prefix}", "2026-11-30"))
 
-    # WakeUp pages under /wakeup/ (24)
-    for page in ["", "faq.html", "marketing.html", "privacy.html"]:
+    # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
+    for page in ["", "faq.html", "marketing.html"]:
+        lastmod = "2026-11-30" if page == "" else "2026-11-27"
         for lang in WAKEUP_LANGS:
             prefix = f"{lang}/" if lang else ""
-            urls.append((f"{BASE_URL}/wakeup/{prefix}{page}", "2026-11-27"))
+            urls.append((f"{BASE_URL}/wakeup/{prefix}{page}", lastmod))
 
-    # PlusMinus pages under /plusminus/ (24)
-    for page in ["", "faq.html", "marketing.html", "privacy.html"]:
+    # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
+    for page in ["", "faq.html", "marketing.html"]:
+        lastmod = "2026-11-30" if page == "" else "2026-11-29"
         for lang in SITE_LANGS:
             prefix = f"{lang['dir']}/" if lang["dir"] else ""
-            urls.append((f"{BASE_URL}/plusminus/{prefix}{page}", "2026-11-29"))
+            urls.append((f"{BASE_URL}/plusminus/{prefix}{page}", lastmod))
 
     entries = "\n".join(
         f"""    <url>

@@ -25,6 +25,22 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Lightfeet Apps – Apps für iPhone und iPad">
     <meta name="twitter:description" content="Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad von Lightfeet Apps: WakeUp und PlusMinus.">
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Lightfeet Apps",
+        "url": "https://lightfeetapps.com/de/",
+        "inLanguage": "de",
+        "description": "Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad von Lightfeet Apps: WakeUp und PlusMinus.",
+        "publisher": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": "https://lightfeetapps.com/",
+                "email": "contact@lightfeetapps.com"
+        }
+}
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -122,7 +138,7 @@
 
         .hero {
             text-align: center;
-            padding: 20px 0 48px;
+            padding: 20px 0 44px;
         }
 
         h1 {
@@ -135,15 +151,23 @@
             font-size: 21px;
             color: var(--text-secondary);
             max-width: 620px;
-            margin: 0 auto;
+            margin: 0 auto 12px;
             line-height: 1.45;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.55;
         }
 
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
-            align-items: start;
+            align-items: stretch;
         }
 
         .app-card {
@@ -182,10 +206,22 @@
         }
 
         .app-card > p {
-            margin: 0 0 22px;
+            margin: 0 0 14px;
             font-size: 16px;
             color: var(--text-secondary);
+        }
+
+        .app-highlights {
+            margin: 0 0 20px;
+            padding-left: 18px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
             flex-grow: 1;
+        }
+
+        .app-highlights li + li {
+            margin-top: 6px;
         }
 
         .app-preview {
@@ -271,6 +307,54 @@
             text-decoration: underline;
         }
 
+        .about-section {
+            margin-top: 24px;
+            background: var(--surface);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--surface-border);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-section h2 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: var(--text);
+        }
+
+        .about-intro {
+            margin: 0 0 22px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .pillar {
+            padding: 18px;
+            border-radius: 16px;
+            background: var(--surface-subtle);
+        }
+
+        .pillar h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .pillar p {
+            margin: 0;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
         footer {
             text-align: center;
             margin-top: 56px;
@@ -324,7 +408,9 @@
         }
 
         @media (forced-colors: active) {
-            .app-card {
+            .app-card,
+            .about-section,
+            .pillar {
                 border: 1px solid CanvasText;
             }
         }
@@ -342,7 +428,8 @@
                 font-size: 18px;
             }
 
-            .apps-grid {
+            .apps-grid,
+            .pillars-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -355,6 +442,7 @@
         <section class="hero">
             <h1>Lightfeet Apps</h1>
             <p class="tagline">Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad.</p>
+            <p class="hero-sub">Unabhängige Utility-Apps, nativ entwickelt für iOS und iPadOS &mdash; für klare Alltagsplanung und persönliche Budgets mit Respekt vor deiner Privatsphäre.</p>
         </section>
 
         <section class="apps-grid" aria-label="Apps">
@@ -364,6 +452,11 @@
                     <h2>WakeUp</h2>
                 </div>
                 <p>Flexibler Wecker für wechselnde Pläne. Nächsten Wecker auslassen, einmalig anpassen oder pausieren, ohne deine normale Routine zu verändern.</p>
+                <ul class="app-highlights">
+                    <li>Zuverlässige Systemwecker mit Apples AlarmKit und Live-Aktivitäten</li>
+                    <li>Schnellanpassung, Nächsten auslassen und geplante Pause ohne Routineänderung</li>
+                    <li>Kategorien, Mehrfachbearbeitung, Countdowns und eigene Wecktöne</li>
+                </ul>
                 <a class="app-preview" href="../wakeup/de/marketing.html" aria-label="WakeUp-Screenshots und Details ansehen">
                     <img src="../wakeup/images/de/iphone/01-dismiss.webp" alt="" width="590" height="1280" fetchpriority="high">
                     <img src="../wakeup/images/de/iphone/03-time-dial.webp" alt="" width="590" height="1280" fetchpriority="high">
@@ -388,6 +481,11 @@
                     <h2>PlusMinus</h2>
                 </div>
                 <p>Lokales Monatsbudget auf deinem Gerät. Sieh auf einen Blick, was jetzt frei verfügbar ist &ndash; ohne jeden Einkauf einzutragen. Starte manuell oder per Bank-CSV.</p>
+                <ul class="app-highlights">
+                    <li>Live-Berechnung des frei verfügbaren Betrags bis zum nächsten Gehalt inklusive Engpass-Prüfung</li>
+                    <li>Optionaler lokaler Bank-CSV-Import mit Vorschau sowie Plan-Analyse über 17 Kategorien</li>
+                    <li>Automatische tägliche Lebensmittel-Aufteilung, Schutz vor Doppelabzug und Dateien-Backups</li>
+                </ul>
                 <div class="app-actions">
                     <a class="button" href="../plusminus/de/marketing.html">Über PlusMinus</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight-Beta</a>
@@ -401,6 +499,25 @@
                     <a href="../plusminus/de/privacy.html">Datenschutzerklärung</a>
                 </p>
             </article>
+        </section>
+
+        <section class="about-section" aria-labelledby="about-heading">
+            <h2 id="about-heading">Entwickelt für Klarheit und Datenschutz</h2>
+            <p class="about-intro">Lightfeet Apps entwickelt fokussierte, verlässliche Werkzeuge für den Alltag &ndash; ohne unnötigen Ballast oder überflüssige Datensammlung.</p>
+            <div class="pillars-grid">
+                <div class="pillar">
+                    <h3>Nativ für iPhone &amp; iPad</h3>
+                    <p>Entwickelt für iOS und iPadOS 26&ndash;27 mit Systemfunktionen wie AlarmKit und Live-Aktivitäten, hellem und dunklem Design sowie Unterstützung für 6 Sprachen.</p>
+                </div>
+                <div class="pillar">
+                    <h3>Lokal und privat</h3>
+                    <p>Deine Daten bleiben auf deinem Gerät. PlusMinus arbeitet komplett offline ohne Konten oder Tracking, und WakeUp speichert Wecker lokal mit rein optionaler Analyse.</p>
+                </div>
+                <div class="pillar">
+                    <h3>Offene Beta &amp; direkter Support</h3>
+                    <p>Beide Apps befinden sich vor dem App-Store-Release im öffentlichen TestFlight-Test &ndash; begleitet von ausführlichen FAQs und direktem E-Mail-Support.</p>
+                </div>
+            </div>
         </section>
 
         <footer>

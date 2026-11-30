@@ -25,6 +25,22 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Lightfeet Apps – Apps para iPhone y iPad">
     <meta name="twitter:description" content="Apps centradas y cuidadas al detalle para iPhone y iPad de Lightfeet Apps: WakeUp y PlusMinus.">
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Lightfeet Apps",
+        "url": "https://lightfeetapps.com/es/",
+        "inLanguage": "es",
+        "description": "Apps centradas y cuidadas al detalle para iPhone y iPad de Lightfeet Apps: WakeUp y PlusMinus.",
+        "publisher": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": "https://lightfeetapps.com/",
+                "email": "contact@lightfeetapps.com"
+        }
+}
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -122,7 +138,7 @@
 
         .hero {
             text-align: center;
-            padding: 20px 0 48px;
+            padding: 20px 0 44px;
         }
 
         h1 {
@@ -135,15 +151,23 @@
             font-size: 21px;
             color: var(--text-secondary);
             max-width: 620px;
-            margin: 0 auto;
+            margin: 0 auto 12px;
             line-height: 1.45;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.55;
         }
 
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
-            align-items: start;
+            align-items: stretch;
         }
 
         .app-card {
@@ -182,10 +206,22 @@
         }
 
         .app-card > p {
-            margin: 0 0 22px;
+            margin: 0 0 14px;
             font-size: 16px;
             color: var(--text-secondary);
+        }
+
+        .app-highlights {
+            margin: 0 0 20px;
+            padding-left: 18px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
             flex-grow: 1;
+        }
+
+        .app-highlights li + li {
+            margin-top: 6px;
         }
 
         .app-preview {
@@ -271,6 +307,54 @@
             text-decoration: underline;
         }
 
+        .about-section {
+            margin-top: 24px;
+            background: var(--surface);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--surface-border);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-section h2 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: var(--text);
+        }
+
+        .about-intro {
+            margin: 0 0 22px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .pillar {
+            padding: 18px;
+            border-radius: 16px;
+            background: var(--surface-subtle);
+        }
+
+        .pillar h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .pillar p {
+            margin: 0;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
         footer {
             text-align: center;
             margin-top: 56px;
@@ -324,7 +408,9 @@
         }
 
         @media (forced-colors: active) {
-            .app-card {
+            .app-card,
+            .about-section,
+            .pillar {
                 border: 1px solid CanvasText;
             }
         }
@@ -342,7 +428,8 @@
                 font-size: 18px;
             }
 
-            .apps-grid {
+            .apps-grid,
+            .pillars-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -355,6 +442,7 @@
         <section class="hero">
             <h1>Lightfeet Apps</h1>
             <p class="tagline">Apps centradas y cuidadas al detalle para iPhone y iPad.</p>
+            <p class="hero-sub">Utilidades independientes creadas de forma nativa para iOS y iPadOS &mdash; pensadas para organizar tus horarios y tu presupuesto con claridad y privacidad.</p>
         </section>
 
         <section class="apps-grid" aria-label="Apps">
@@ -364,6 +452,11 @@
                     <h2>WakeUp</h2>
                 </div>
                 <p>Despertador flexible para planes que cambian. Omite, ajusta una vez o pausa alarmas recurrentes sin cambiar tu horario habitual.</p>
+                <ul class="app-highlights">
+                    <li>Alarmas del sistema fiables con AlarmKit de Apple y Actividades en vivo</li>
+                    <li>Ajuste rápido, Omitir la siguiente y Pausa programada sin alterar tu rutina</li>
+                    <li>Categorías, edición múltiple de alarmas, cuenta atrás y sonidos propios</li>
+                </ul>
                 <a class="app-preview" href="../wakeup/es/marketing.html" aria-label="Ver capturas y detalles de WakeUp">
                     <img src="../wakeup/images/es/iphone/01-dismiss.webp" alt="" width="590" height="1280" fetchpriority="high">
                     <img src="../wakeup/images/es/iphone/03-time-dial.webp" alt="" width="590" height="1280" fetchpriority="high">
@@ -388,6 +481,11 @@
                     <h2>PlusMinus</h2>
                 </div>
                 <p>Presupuesto mensual local en tu dispositivo. Ve de un vistazo lo que tienes disponible para gastar ahora &mdash; sin registrar cada compra. Configúralo a mano o desde un CSV bancario.</p>
+                <ul class="app-highlights">
+                    <li>Cálculo en tiempo real de Disponible para gastar hasta el próximo cobro teniendo en cuenta picos de gastos</li>
+                    <li>Importación CSV bancaria local opcional con vista previa y Análisis del plan en 17 categorías</li>
+                    <li>Prorrateo diario automático de alimentación, protección contra doble descuento y copias en Archivos</li>
+                </ul>
                 <div class="app-actions">
                     <a class="button" href="../plusminus/es/marketing.html">Acerca de PlusMinus</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Beta en TestFlight</a>
@@ -401,6 +499,25 @@
                     <a href="../plusminus/es/privacy.html">Política de privacidad</a>
                 </p>
             </article>
+        </section>
+
+        <section class="about-section" aria-labelledby="about-heading">
+            <h2 id="about-heading">Diseñadas con claridad y privacidad</h2>
+            <p class="about-intro">Lightfeet Apps crea herramientas sencillas y fiables para resolver necesidades concretas del día a día, sin complicaciones ni recopilación innecesaria de datos.</p>
+            <div class="pillars-grid">
+                <div class="pillar">
+                    <h3>Nativas para iPhone y iPad</h3>
+                    <p>Diseñadas para iOS y iPadOS 26&ndash;27 con integración de AlarmKit y Actividades en vivo, modo claro y oscuro, y soporte completo en 6 idiomas.</p>
+                </div>
+                <div class="pillar">
+                    <h3>Locales y privadas por defecto</h3>
+                    <p>Tus datos permanecen en tu dispositivo. PlusMinus funciona sin conexión, cuentas ni rastreo, y WakeUp guarda tus alarmas localmente con analítica desactivada salvo permiso expreso.</p>
+                </div>
+                <div class="pillar">
+                    <h3>Beta abierta y soporte directo</h3>
+                    <p>Ambas apps están abiertas en beta pública de TestFlight antes de llegar al App Store, con preguntas frecuentes detalladas y soporte directo por correo.</p>
+                </div>
+            </div>
         </section>
 
         <footer>
