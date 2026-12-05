@@ -27,7 +27,13 @@
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="fr_FR">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-lightfeet.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lightfeet Apps med appikonerna för WakeUp och PlusMinus">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-lightfeet.jpg">
+    <meta name="twitter:image:alt" content="Lightfeet Apps med appikonerna för WakeUp och PlusMinus">
     <meta name="twitter:title" content="Lightfeet Apps – Genomtänkta appar för iPhone och iPad">
     <meta name="twitter:description" content="Lightfeet Apps skapar genomtänkta, integritetsvänliga appar för iPhone och iPad. Utforska det flexibla alarmet WakeUp och månadsbudgeten PlusMinus.">
     <script type="application/ld+json">
@@ -280,15 +286,19 @@
             padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: #ffffff;
             font-weight: 600;
             font-size: 14.5px;
-            white-space: nowrap;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
         }
 
         .button.secondary {
@@ -458,7 +468,7 @@
         <section class="hero">
             <h1>Lightfeet Apps</h1>
             <p class="tagline">Genomtänkta appar. Enklare vardag.</p>
-            <p class="hero-sub">Appar byggda för iPhone och iPad, med fokus på enkelhet och integritet. Lightfeet Apps är en oberoende appstudio som skapar pålitliga verktyg för vardagen.</p>
+            <p class="hero-sub">Lightfeet Apps är en oberoende studio som utvecklar appar för iPhone och iPad som gör vardagen enklare.</p>
         </section>
 
         <section class="apps-grid" aria-label="Appar">
@@ -469,8 +479,8 @@
                 </div>
                 <p>Ett flexibelt alarm för ändrade planer. Avfärda, flytta en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.</p>
                 <ul class="app-highlights">
-                    <li>Hoppa över morgondagen, flytta en väckning eller pausa under resan med automatisk återgång</li>
-                    <li>Systemalarm som ringer pålitligt även i ljudlöst läge och Fokus, med Live-aktiviteter</li>
+                    <li>Hoppa över nästa alarm när Avfärda visas, flytta det en gång eller pausa det under resan</li>
+                    <li>När du har tillåtit alarm kan systemalarm ringa även i ljudlöst läge och Fokus</li>
                     <li>Kategorier, redigering av flera alarm, egen slumringstid, nedräkning och egna larmljud</li>
                 </ul>
                 <a class="app-preview" href="../wakeup/sv/marketing.html" aria-label="Visa skärmbilder och mer om WakeUp">
@@ -481,7 +491,7 @@
                     <a class="button" href="../wakeup/sv/marketing.html">Utforska WakeUp</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
+                <p class="beta-note">Publik beta &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
                 <p class="app-links">
                     <a href="../wakeup/sv/faq.html">FAQ</a>
                     &middot;
@@ -496,9 +506,9 @@
                     <img class="app-icon" src="../assets/icons/plusminus-icon.webp" alt="" width="48" height="48">
                     <h2>PlusMinus</h2>
                 </div>
-                <p>En framåtblickande månadsbudgetplanerare. Lägg in återkommande inkomster, kommande räkningar och matbudget en gång och se vad som finns kvar till nästa lön, utan att logga varje köp.</p>
+                <p>Planera din månadsbudget utifrån återkommande inkomster, räkningar och mat. Se vad du har kvar att spendera utan att registrera varje köp.</p>
                 <ul class="app-highlights">
-                    <li>Se vad som finns kvar att spendera till lön efter obetalda räkningar, kommande inkomster och matbudget</li>
+                    <li>Se en uppskattning utifrån saldo, obetalda räkningar, väntade inkomster och din kvarvarande matbudget</li>
                     <li>Tydlig månadsplan i 17 kategorier, med valfri skulduppföljning och betalningsjämförelse</li>
                     <li>Kom igång manuellt eller lokalt från bankens CSV-fil på din enhet, helt utan bankkoppling</li>
                 </ul>
@@ -506,7 +516,7 @@
                     <a class="button" href="../plusminus/sv/marketing.html">Utforska PlusMinus</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
+                <p class="beta-note">Publik beta &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
                 <p class="app-links">
                     <a href="../plusminus/sv/faq.html">FAQ</a>
                     &middot;
@@ -519,7 +529,7 @@
 
         <section class="about-section" aria-labelledby="about-heading">
             <h2 id="about-heading">Om Lightfeet Apps</h2>
-            <p class="about-intro">Lightfeet Apps är en oberoende appstudio som utvecklar tydliga och pålitliga appar för vardagen. Varje app byggs med omsorg, rättvis prissättning och direkt support.</p>
+            <p class="about-intro">Vi utformar appar med omsorg, strävar efter tydliga priser och erbjuder direkt support via e-post.</p>
             <div class="pillars-grid">
                 <div class="pillar">
                     <h3>Genomtänkt enkelhet</h3>
@@ -527,7 +537,7 @@
                 </div>
                 <div class="pillar">
                     <h3>Byggt för integritet</h3>
-                    <p>Din data stannar på din enhet utan konton eller reklam. PlusMinus samlar inte in någon analysdata alls, och WakeUp har valfri anonym analys avstängd tills du själv slår på den.</p>
+                    <p>Din budget, dina alarm och dina alarmljud sparas på din enhet. PlusMinus samlar inte in användningsdata för analys. WakeUp använder Firebase Analytics bara om du väljer att aktivera det.</p>
                 </div>
                 <div class="pillar">
                     <h3>Nativ upplevelse</h3>
@@ -542,17 +552,17 @@
                 <a href="mailto:contact@lightfeetapps.com">contact@lightfeetapps.com</a>
             </p>
             <nav class="lang-nav" aria-label="Språkval">
-            <a href="../">English</a>
+            <a href="../" lang="en">English</a>
             &middot;
-            <a href="../fi/">Suomi</a>
+            <a href="../fi/" lang="fi">Suomi</a>
             &middot;
-            <a href="./" class="active" aria-current="page">Svenska</a>
+            <a href="./" lang="sv" class="active" aria-current="page">Svenska</a>
             &middot;
-            <a href="../de/">Deutsch</a>
+            <a href="../de/" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/">Español</a>
+            <a href="../es/" lang="es">Español</a>
             &middot;
-            <a href="../fr/">Français</a>
+            <a href="../fr/" lang="fr">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>

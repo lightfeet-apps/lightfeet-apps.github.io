@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>WakeUp-tietosuojaseloste</title>
-    <meta name="description" content="Lue WakeUpin tietosuojaseloste ja miten herätystiedot tallennetaan paikallisesti laitteellesi ja miten valinnainen anonyymi analytiikka toimii.">
+    <meta name="description" content="Lue WakeUpin tietosuojaseloste ja miten herätystiedot tallennetaan paikallisesti laitteellesi ja miten valinnainen analytiikka toimii.">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -194,7 +194,7 @@
     <h1>WakeUpin tietosuojaseloste</h1>
 
     <p>
-        <strong>Viimeksi päivitetty: 14. marraskuuta 2026</strong>
+        <strong>Viimeksi päivitetty: 5. joulukuuta 2026</strong>
     </p>
 
     <h2>Tietojen kerääminen</h2>
@@ -207,22 +207,26 @@
         Herätysasetukset, kategoriat ja tuodut äänitiedostot tallennetaan paikallisesti laitteellesi sovelluksen toiminnan edellyttämällä tavalla.
     </p>
 
-    <p>
-        <strong>Valinnainen anonyymi käyttöanalytiikka.</strong> Jos sallit sen, WakeUp kerää Google Firebase Analyticsin avulla anonyymia käyttötietoa, jotta voimme ymmärtää sovelluksen käyttöä ja parantaa sitä. Tällaisia tietoja ovat sovelluksen käyttötapahtumat (kuten herätysten luominen, lajittelu, suodatus, useiden herätysten muokkaus, tauko, seuraavan herätyksen ohitus, nopeat ajan säädöt, oman äänen tuonti tai kategorioiden käyttö), herätysten lukumäärä, sovelluksen asetukset (kuten kieli, ulkoasu, oletusäänen lähde ja ajan syöttötapa) sekä laite- ja käyttöistuntotiedot, mukaan lukien asennustunniste ja likimääräinen sijainti.
+    <p id="usage-analytics">
+        <strong>Valinnainen käyttöanalytiikka.</strong> Jos sallit käyttöanalytiikan, WakeUp lähettää käyttötapahtumia ja asetustietoja Google Firebase Analyticsiin, jotta voimme ymmärtää sovelluksen käyttöä ja parantaa sitä. Tällaisia tietoja ovat sovelluksen käyttötapahtumat (kuten herätysten luominen, lajittelu, suodatus, useiden herätysten muokkaus, tauko, seuraavan herätyksen ohitus, nopeat ajan säädöt, oman äänen tuonti tai kategorioiden käyttö), herätysten lukumäärä sekä sovelluksen asetukset (kuten kieli, ulkoasu, oletusäänen lähde ja ajan syöttötapa).
     </p>
 
     <p>
-        Herätysten nimiä, aikoja, aikatauluja tai ääniä ei koskaan kerätä tai jaeta, eikä analytiikkatietoja yhdistetä henkilöllisyyteesi.
+        Googlen Firebase Analytics -kirjasto luo automaattisesti sovelluksen asennuskohtaisen analytiikkatunnisteen ja käyttää sitä saman asennuksen käyttötapahtumien yhdistämiseen. Palvelu kerää myös automaattisia käyttötapahtumia, laite- ja istuntotietoja sekä likimääräisen sijainnin.
     </p>
 
     <p>
-        Analytiikka on pois päältä, kunnes teet valinnan. Voit sallia tai kieltäytyä, kun sovellus kysyy, ja muuttaa valintaasi milloin tahansa kohdassa Asetukset &rarr; Tietosuoja. Kun poistat analytiikan käytöstä, keruu loppuu ja laitteellasi oleva analytiikkatunniste nollataan.
+        WakeUp ei liitä nimeäsi tai sähköpostiosoitettasi lähettämiinsä analytiikkatapahtumiin. Herätysten nimiä, aikoja, aikatauluja tai ääniä ei kerätä eikä jaeta.
+    </p>
+
+    <p>
+        Analytiikka on pois päältä, kunnes teet valinnan. Voit sallia tai kieltäytyä, kun sovellus kysyy, ja muuttaa valintaasi milloin tahansa kohdassa Asetukset &rarr; Tietosuoja. Kun poistat analytiikan käytöstä, keruu loppuu ja laitteellasi oleva analytiikkatunniste nollataan. Analytiikan poistaminen käytöstä ei poista tietoja, jotka Google on jo vastaanottanut.
     </p>
 
     <h2>Kolmansien osapuolten palvelut</h2>
 
     <p>
-        Jos sallit analytiikan, WakeUp lähettää edellä kuvatut anonyymit käyttö-, asetus-, laite-, käyttöistunto-, asennustunniste- ja likimääräiset sijaintitiedot Googlen tarjoamaan Google Firebase Analytics -palveluun, joka käsittelee ne puolestamme. Lisätietoja: <a href="https://policies.google.com/privacy">Googlen tietosuojakäytäntö</a>.
+        Google tarjoaa Firebase Analytics -palvelun ja käsittelee edellä kuvatut analytiikkatiedot puolestamme. Lisätietoja on <a href="https://policies.google.com/privacy">Googlen tietosuojakäytäntö</a>.
     </p>
 
     <p>
@@ -232,13 +236,13 @@
     <h2>Tietojen jakaminen</h2>
 
     <p>
-        WakeUp ei myy, vuokraa tai jaa henkilötietoja kolmansille osapuolille. Edellä kuvattuja anonyymeja käyttötietoja käytetään vain analytiikkaan, eikä niitä yhdistetä henkilöllisyyteesi tai käytetä seurantaan.
+        WakeUp ei myy tai vuokraa henkilötietoja. Jos sallit analytiikan, Google käsittelee edellä kuvatut käyttöanalytiikan tiedot puolestamme. WakeUp käyttää tietoja sovelluksen käytön ymmärtämiseen ja sovelluksen parantamiseen.
     </p>
 
     <h2>Lasten yksityisyys</h2>
 
     <p>
-        WakeUp ei tietoisesti kerää henkilötietoja lapsilta tai muiltakaan käyttäjiltä.
+        WakeUp ei tietoisesti kerää henkilötietoja lapsilta.
     </p>
 
     <h2>Muutokset tähän tietosuojaselosteeseen</h2>
@@ -275,17 +279,17 @@
 
     <footer>
         <nav class="lang-nav" aria-label="Kielivalinta">
-            <a href="../privacy.html">English</a>
+            <a href="../privacy.html" lang="en">English</a>
             &middot;
-            <a href="privacy.html" class="active">Suomi</a>
+            <a href="privacy.html" lang="fi" class="active">Suomi</a>
             &middot;
-            <a href="../sv/privacy.html">Svenska</a>
+            <a href="../sv/privacy.html" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/privacy.html">Deutsch</a>
+            <a href="../de/privacy.html" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/privacy.html">Español</a>
+            <a href="../es/privacy.html" lang="es">Español</a>
             &middot;
-            <a href="../fr/privacy.html">Français</a>
+            <a href="../fr/privacy.html" lang="fr">Français</a>
         </nav>
         <p class="copyright">WakeUp &copy; 2026</p>
     </footer>

@@ -7,7 +7,7 @@
 
     <title>PlusMinus – Monthly Budget Planner for iPhone and iPad</title>
 
-    <meta name="description" content="Plan your monthly budget ahead on iPhone and iPad. See what is left to spend before payday after bills and food, stored privately on your device.">
+    <meta name="description" content="Plan your monthly budget on iPhone and iPad. Get a spending estimate based on your balance, unpaid bills, expected income, and remaining food budget.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../assets/icons/plusminus-icon-180.png" type="image/png">
@@ -24,7 +24,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="PlusMinus – Monthly Budget Planner for iPhone and iPad">
-    <meta property="og:description" content="Plan your monthly budget ahead on iPhone and iPad. See what is left to spend before payday after bills and food, stored privately on your device.">
+    <meta property="og:description" content="Plan your monthly budget on iPhone and iPad. Get a spending estimate based on your balance, unpaid bills, expected income, and remaining food budget.">
     <meta property="og:url" content="https://lightfeetapps.com/plusminus/marketing.html">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="fi_FI">
@@ -32,10 +32,15 @@
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="fr_FR">
-
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PlusMinus with its app icon">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta name="twitter:image:alt" content="PlusMinus with its app icon">
     <meta name="twitter:title" content="PlusMinus – Monthly Budget Planner for iPhone and iPad">
-    <meta name="twitter:description" content="Plan your monthly budget ahead on iPhone and iPad. See what is left to spend before payday after bills and food, stored privately on your device.">
+    <meta name="twitter:description" content="Plan your monthly budget on iPhone and iPad. Get a spending estimate based on your balance, unpaid bills, expected income, and remaining food budget.">
 
     <script type="application/ld+json">
     {
@@ -43,7 +48,7 @@
         "@type": "MobileApplication",
         "name": "PlusMinus",
         "url": "https://lightfeetapps.com/plusminus/marketing.html",
-        "description": "Plan your monthly budget ahead on iPhone and iPad. See what is left to spend before payday after bills and food, stored privately on your device.",
+        "description": "Plan your monthly budget on iPhone and iPad. Get a spending estimate based on your balance, unpaid bills, expected income, and remaining food budget.",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": [
@@ -65,7 +70,7 @@
                 "url": "https://lightfeetapps.com/"
         },
         "featureList": [
-                "Available spending calculation until next primary payday accounting for unpaid bills, scheduled income, and remaining food budget",
+                "Spending estimate based on the entered balance, eligible expected income, unpaid bills, and remaining food budget",
                 "Monthly target budget across 17 optional expense categories with Plan analysis",
                 "Automatic daily remaining food budget estimate with custom period override",
                 "Optional debt tracking for loans, credit cards, and consumer credit with linked repayment plans and extra principal payments",
@@ -265,13 +270,18 @@
             padding: 13px 18px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: white;
             font-weight: 600;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
         }
 
         .secondary {
@@ -406,12 +416,12 @@
             </p>
 
             <p class="subtitle">
-                PlusMinus is a forward-looking monthly budget planner, not a receipt tracker. Set up your recurring income, upcoming bills, and monthly food budget once, manually or from an exported bank CSV file. Update your balance to see what remains available until your next payday without logging every purchase.
+                Plan your month around recurring income, bills, and food. Update your balance in Live to see an estimate of what you can spend now.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Try via TestFlight</a>
-                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
+                <p class="beta-note">Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
             </div>
         </section>
 
@@ -420,13 +430,13 @@
 
             <div class="feature-grid">
                 <article class="feature">
-                    <h3>Available until payday</h3>
-                    <p>Start from your current balance and account for unpaid bills, scheduled upcoming income, and your remaining food budget. Open a clear step-by-step breakdown whenever you want to check the numbers.</p>
+                    <h3>What you can spend now</h3>
+                    <p>See an estimate based on your balance, unpaid bills, money you expect to receive, and your remaining food budget. The estimate can cover a shorter period than the time until payday.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Clear monthly target budget</h3>
-                    <p>Keep your long-term monthly plan separate from today’s balance. Weekly, quarterly, custom-month, and yearly bills are spread into a steady monthly view with category analysis, search, and sorting.</p>
+                    <p>Keep your monthly plan separate from today’s balance. View recurring bills on a monthly basis, including bills in selected months.</p>
                 </article>
 
                 <article class="feature">
@@ -436,17 +446,17 @@
 
                 <article class="feature">
                     <h3>Debt tracking &amp; payoff comparison</h3>
-                    <p>Follow loans, credit cards, and consumer credit with linked payments that never count twice in your budget. Compare different monthly payment options and estimate yearly savings without changing your saved plan.</p>
+                    <p>Follow loans, credit cards, and consumer credit with linked payments. Compare different monthly payment options and estimate the difference in interest and fees without changing your plan.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Optional bank CSV setup</h3>
-                    <p>Speed up setup by scanning 2&ndash;3 months of exported transactions from any bank’s CSV file locally on your device. Preview the format, review every suggestion before saving, and never share bank logins.</p>
+                    <p>Import a supported bank CSV on your device to get suggestions for recurring income and bills. Review the suggestions before saving. Enter your balance and food budget separately.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Private on your device</h3>
-                    <p>All budget data stays on your iPhone or iPad, with manual backups via Files. No user accounts, no automatic bank connections, no analytics, and no ads.</p>
+                    <p>PlusMinus stores your budget on your device. You can export a manual backup to a location you choose in Files. There are no accounts, bank connections, in-app analytics, or ads.</p>
                 </article>
             </div>
         </section>
@@ -456,7 +466,7 @@
 
             <ul class="compact-list">
                 <li>Step-by-step spending breakdown showing dates, reserved bills, upcoming income, and remaining events before payday</li>
-                <li>Built-in balance confirmation and quick undo when marking bills paid, so expenses are never subtracted twice</li>
+                <li>When you mark a bill as paid, tell PlusMinus whether your balance already includes it. You can undo the payment if needed</li>
                 <li>Monthly target budget across 17 optional categories, with Plan analysis showing where your income goes</li>
                 <li>Support for weekly, biweekly, monthly, custom-month, yearly, and one-time income and expenses</li>
                 <li>Optional debt tracking for loans, credit cards, and consumer credit with linked monthly and extra principal payments</li>
@@ -469,15 +479,15 @@
         </section>
 
         <section class="section closing">
-            <h2>Coming to the App Store</h2>
+            <h2>Try the public beta</h2>
 
             <p>
-                PlusMinus is crafted by Lightfeet Apps for iPhone and iPad and is currently in public beta ahead of its App Store release.
+                Install TestFlight on your iPhone or iPad, then open the PlusMinus beta invitation.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Try via TestFlight</a>
-                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
+                <p class="beta-note">Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
             </div>
 
             <div class="links">
@@ -500,17 +510,17 @@
                 <a href="../">Lightfeet Apps</a>
             </p>
             <nav class="lang-nav" aria-label="Language selection">
-            <a href="marketing.html" class="active" aria-current="page">English</a>
+            <a href="marketing.html" lang="en" class="active" aria-current="page">English</a>
             &middot;
-            <a href="fi/marketing.html">Suomi</a>
+            <a href="fi/marketing.html" lang="fi">Suomi</a>
             &middot;
-            <a href="sv/marketing.html">Svenska</a>
+            <a href="sv/marketing.html" lang="sv">Svenska</a>
             &middot;
-            <a href="de/marketing.html">Deutsch</a>
+            <a href="de/marketing.html" lang="de">Deutsch</a>
             &middot;
-            <a href="es/marketing.html">Español</a>
+            <a href="es/marketing.html" lang="es">Español</a>
             &middot;
-            <a href="fr/marketing.html">Français</a>
+            <a href="fr/marketing.html" lang="fr">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>

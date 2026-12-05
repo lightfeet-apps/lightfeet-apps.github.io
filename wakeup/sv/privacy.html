@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>Integritetspolicy för WakeUp</title>
-    <meta name="description" content="Läs WakeUps integritetspolicy och hur alarminformation lagras lokalt på din enhet och hur valfri anonym analys fungerar.">
+    <meta name="description" content="Läs WakeUps integritetspolicy och hur alarminformation lagras lokalt på din enhet och hur valfri analys fungerar.">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -194,7 +194,7 @@
     <h1>Integritetspolicy för WakeUp</h1>
 
     <p>
-        <strong>Senast uppdaterad: 14 november 2026</strong>
+        <strong>Senast uppdaterad: 5 december 2026</strong>
     </p>
 
     <h2>Datainsamling</h2>
@@ -207,22 +207,26 @@
         Alarminställningar, kategorier och importerade ljudfiler lagras lokalt på din enhet så som krävs för att appen ska fungera.
     </p>
 
-    <p>
-        <strong>Valfri anonym användningsanalys.</strong> Om du tillåter det använder WakeUp Google Firebase Analytics för att samla in anonym användningsdata så att vi kan förstå användningen och förbättra appen. Detta inkluderar appinteraktioner (som att skapa alarm, sortera, filtrera, redigera flera alarm, pausa, hoppa över nästa alarm, snabba tidsjusteringar, importera ett eget ljud eller använda kategorier), antal alarm, appinställningar (som språk, utseende, källa för standardljud och tidsinmatningsmetod) samt enhets- och sessionsinformation, inklusive en installationsidentifierare och en ungefärlig plats.
+    <p id="usage-analytics">
+        <strong>Valfri användningsanalys.</strong> Om du tillåter användningsanalys skickar WakeUp användningshändelser och appinställningar till Google Firebase Analytics för att vi ska kunna förstå hur appen används och förbättra den. Det kan vara appinteraktioner (som att skapa alarm, sortera, filtrera, redigera flera alarm, pausa, hoppa över nästa alarm, snabba tidsjusteringar, importera ett eget ljud eller använda kategorier), antal alarm och appinställningar (som språk, utseende, källa för standardljud och tidsinmatningsmetod).
     </p>
 
     <p>
-        Larmnamn, tider, scheman och ljud samlas aldrig in eller delas, och analysdatan kopplas inte till din identitet.
+        Googles Firebase Analytics-bibliotek skapar automatiskt ett analys-ID för varje appinstallation. ID:t används för att koppla samman användningshändelser från samma installation. Tjänsten samlar också in automatiska användningshändelser, enhets- och sessionsinformation samt ungefärlig plats.
     </p>
 
     <p>
-        Analys är avstängd tills du väljer. Du kan tillåta eller avstå när appen frågar och ändra ditt val när som helst under Inställningar &rarr; Integritet. När du stänger av analys upphör insamlingen och analysidentifieraren på din enhet återställs.
+        WakeUp bifogar inte ditt namn eller din e-postadress till de analyshändelser som skickas. Alarmens namn, tider, scheman och ljud samlas inte in eller delas.
+    </p>
+
+    <p>
+        Analys är avstängd tills du väljer. Du kan tillåta eller avstå när appen frågar och ändra ditt val när som helst under Inställningar &rarr; Integritet. När du stänger av analys upphör insamlingen och analysidentifieraren på din enhet återställs. När du stänger av analysen raderas inga uppgifter som Google redan har tagit emot.
     </p>
 
     <h2>Tredjepartstjänster</h2>
 
     <p>
-        Om du tillåter analys skickar WakeUp den anonyma användnings-, inställnings-, enhets-, sessions-, installationsidentifierar- och ungefärliga platsdata som beskrivs ovan till Google Firebase Analytics, en tjänst från Google som behandlar datan för vår räkning. Läs mer i <a href="https://policies.google.com/privacy">Googles integritetspolicy</a>.
+        Google tillhandahåller Firebase Analytics och behandlar de analysuppgifter som beskrivs ovan för vår räkning. Läs mer i <a href="https://policies.google.com/privacy">Googles integritetspolicy</a>.
     </p>
 
     <p>
@@ -232,13 +236,13 @@
     <h2>Datadelning</h2>
 
     <p>
-        WakeUp säljer, hyr ut eller delar inte personuppgifter med tredje part. Den anonyma användningsdata som beskrivs ovan används endast för analys och kopplas inte till din identitet eller används för spårning.
+        WakeUp säljer inte och hyr inte ut personuppgifter. Om du väljer att aktivera analys behandlar Google de användningsuppgifter som beskrivs ovan för vår räkning. WakeUp använder dem för att förstå hur appen används och förbättra den.
     </p>
 
     <h2>Barns integritet</h2>
 
     <p>
-        WakeUp samlar inte medvetet in personuppgifter från barn eller andra användare.
+        WakeUp samlar inte medvetet in personuppgifter från barn.
     </p>
 
     <h2>Ändringar i denna policy</h2>
@@ -275,17 +279,17 @@
 
     <footer>
         <nav class="lang-nav" aria-label="Språkval">
-            <a href="../privacy.html">English</a>
+            <a href="../privacy.html" lang="en">English</a>
             &middot;
-            <a href="../fi/privacy.html">Suomi</a>
+            <a href="../fi/privacy.html" lang="fi">Suomi</a>
             &middot;
-            <a href="privacy.html" class="active">Svenska</a>
+            <a href="privacy.html" lang="sv" class="active">Svenska</a>
             &middot;
-            <a href="../de/privacy.html">Deutsch</a>
+            <a href="../de/privacy.html" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/privacy.html">Español</a>
+            <a href="../es/privacy.html" lang="es">Español</a>
             &middot;
-            <a href="../fr/privacy.html">Français</a>
+            <a href="../fr/privacy.html" lang="fr">Français</a>
         </nav>
         <p class="copyright">WakeUp &copy; 2026</p>
     </footer>

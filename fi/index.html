@@ -27,7 +27,13 @@
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="fr_FR">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-lightfeet.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lightfeet Apps sekä WakeUpin ja PlusMinusin sovelluskuvakkeet">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-lightfeet.jpg">
+    <meta name="twitter:image:alt" content="Lightfeet Apps sekä WakeUpin ja PlusMinusin sovelluskuvakkeet">
     <meta name="twitter:title" content="Lightfeet Apps – Harkittuja iPhone- ja iPad-sovelluksia">
     <meta name="twitter:description" content="Lightfeet Apps kehittää harkittuja ja yksityisiä sovelluksia iPhonelle ja iPadille. Tutustu WakeUp-herätyskelloon ja PlusMinus-budjettisovellukseen.">
     <script type="application/ld+json">
@@ -280,15 +286,19 @@
             padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: #ffffff;
             font-weight: 600;
             font-size: 14.5px;
-            white-space: nowrap;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
         }
 
         .button.secondary {
@@ -458,7 +468,7 @@
         <section class="hero">
             <h1>Lightfeet Apps</h1>
             <p class="tagline">Harkittuja sovelluksia. Yksinkertaisempaa arkea.</p>
-            <p class="hero-sub">Natiiveja sovelluksia iPhonelle ja iPadille. Lightfeet Apps on itsenäinen sovellusstudio, joka rakentaa selkeitä ja yksityisiä työkaluja jokapäiväiseen käyttöön.</p>
+            <p class="hero-sub">Lightfeet Apps on itsenäinen studio, joka kehittää arkea helpottavia natiivisovelluksia iPhonelle ja iPadille.</p>
         </section>
 
         <section class="apps-grid" aria-label="Sovellukset">
@@ -469,8 +479,8 @@
                 </div>
                 <p>Joustava herätyskello muuttuviin suunnitelmiin. Ohita, siirrä kerran tai tauota toistuvia herätyksiä muuttamatta normaalia aikatauluasi.</p>
                 <ul class="app-highlights">
-                    <li>Ohita huominen herätys, siirrä yhtä aamua tai tauota lomalle, ja palaa automaattisesti rutiiniin</li>
-                    <li>Järjestelmäherätykset, jotka soivat myös äänettömällä ja Keskity-tiloissa, Live-toiminnoilla</li>
+                    <li>Ohita seuraava herätys, kun Ohita-painike näkyy, siirrä herätystä kerran tai tauota se loman ajaksi</li>
+                    <li>Kun annat sovellukselle herätysluvan, järjestelmäherätykset voivat soida myös äänettömällä ja Keskity-tiloissa</li>
                     <li>Kategoriat, usean herätyksen muokkaus, mukautettava torkku, laskuri ja omat herätysäänet</li>
                 </ul>
                 <a class="app-preview" href="../wakeup/fi/marketing.html" aria-label="Katso WakeUpin kuvakaappaukset ja tiedot">
@@ -481,7 +491,7 @@
                     <a class="button" href="../wakeup/fi/marketing.html">Tutustu WakeUpiin</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
+                <p class="beta-note">Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
                 <p class="app-links">
                     <a href="../wakeup/fi/faq.html">UKK</a>
                     &middot;
@@ -496,9 +506,9 @@
                     <img class="app-icon" src="../assets/icons/plusminus-icon.webp" alt="" width="48" height="48">
                     <h2>PlusMinus</h2>
                 </div>
-                <p>Eteenpäin katsova kuukausibudjetin suunnittelija. Lisää toistuvat tulot, tulevat laskut ja ruokabudjetti kerran ja näe käytettävissä oleva raha ilman jokaisen ostoksen kirjaamista.</p>
+                <p>Suunnittele kuukausibudjetti toistuvien tulojen, laskujen ja ruokamenojen pohjalta. Näet, paljonko rahaa on käytettävissä nyt, ilman että kirjaat jokaista ostosta.</p>
                 <ul class="app-highlights">
-                    <li>Näe paljonko rahaa on käytettävissä ennen palkkapäivää laskujen, tulevien tulojen ja ruoka-arvion jälkeen</li>
+                    <li>Arvio huomioi saldosi, maksamattomat laskut, odotettavissa olevat tulot ja jäljellä olevan ruokabudjetin</li>
                     <li>Selkeä kuukausisuunnitelma 17 kategoriassa, valinnainen velkojen seuranta ja maksuerien vertailu</li>
                     <li>Aloita käsin tai pankista viedyn CSV-tiedoston avulla paikallisesti ilman pankkiyhteyttä</li>
                 </ul>
@@ -506,7 +516,7 @@
                     <a class="button" href="../plusminus/fi/marketing.html">Tutustu PlusMinusiin</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
+                <p class="beta-note">Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
                 <p class="app-links">
                     <a href="../plusminus/fi/faq.html">UKK</a>
                     &middot;
@@ -519,7 +529,7 @@
 
         <section class="about-section" aria-labelledby="about-heading">
             <h2 id="about-heading">Tietoa Lightfeet Appsista</h2>
-            <p class="about-intro">Lightfeet Apps on itsenäinen sovellusstudio, joka kehittää selkeitä ja luotettavia sovelluksia arjen tarpeisiin. Huolellinen suunnittelu, reilu hinnoittelu ja suora tuki ovat kaiken lähtökohta.</p>
+            <p class="about-intro">Suunnittelemme sovellukset huolella, pyrimme selkeään hinnoitteluun ja tarjoamme tukea suoraan sähköpostilla.</p>
             <div class="pillars-grid">
                 <div class="pillar">
                     <h3>Harkittu yksinkertaisuus</h3>
@@ -527,7 +537,7 @@
                 </div>
                 <div class="pillar">
                     <h3>Yksityisyys edellä</h3>
-                    <p>Tietosi pysyvät laitteellasi ilman käyttäjätilejä tai mainoksia. PlusMinus ei kerää analytiikkaa lainkaan, ja WakeUpissa valinnainen anonyymi analytiikka on oletuksena pois päältä.</p>
+                    <p>Budjetti, herätykset ja herätysäänet tallennetaan laitteellesi. PlusMinus ei kerää sovelluksen käyttöanalytiikkaa. WakeUp käyttää Firebase Analyticsia vain, jos sallit sen.</p>
                 </div>
                 <div class="pillar">
                     <h3>Natiivi käyttökokemus</h3>
@@ -542,17 +552,17 @@
                 <a href="mailto:contact@lightfeetapps.com">contact@lightfeetapps.com</a>
             </p>
             <nav class="lang-nav" aria-label="Kielivalinta">
-            <a href="../">English</a>
+            <a href="../" lang="en">English</a>
             &middot;
-            <a href="./" class="active" aria-current="page">Suomi</a>
+            <a href="./" lang="fi" class="active" aria-current="page">Suomi</a>
             &middot;
-            <a href="../sv/">Svenska</a>
+            <a href="../sv/" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/">Deutsch</a>
+            <a href="../de/" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/">Español</a>
+            <a href="../es/" lang="es">Español</a>
             &middot;
-            <a href="../fr/">Français</a>
+            <a href="../fr/" lang="fr">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>

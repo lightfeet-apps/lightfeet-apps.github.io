@@ -28,162 +28,15 @@
     <meta property="og:locale:alternate" content="sv_SE">
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-wakeup.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="WakeUp avec l’icône de l’app">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-wakeup.jpg">
+    <meta name="twitter:image:alt" content="WakeUp avec l’icône de l’app">
     <meta name="twitter:title" content="WakeUp FAQ – Foire aux questions">
     <meta name="twitter:description" content="Réponses et guides pour WakeUp sur iPhone et iPad : fiabilité, Ignorer, ajustement rapide, pause, rappel, catégories, sons personnalisés et Activités en direct.">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "inLanguage": "fr",
-        "mainEntity": [
-                {
-                        "@type": "Question",
-                        "name": "Mon alarme sonnera-t-elle si mon appareil est en silencieux, en mode Ne pas déranger ou si l'app est fermée ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Oui. WakeUp utilise le framework natif AlarmKit d'Apple, ce qui permet de programmer vos alarmes en tant qu'alarmes système : Application fermée : Vos alarmes sont programmées comme des alarmes système natives iOS et peuvent sonner même lorsque l'application est fermée. Vous n'avez pas besoin de laisser l'application ouverte pendant la nuit. Mode silencieux : Les alarmes système passent outre le mode silencieux et sonnent normalement même si votre appareil est en silencieux. Ne pas déranger et modes Concentration : Vos alarmes retentissent normalement même lorsque Ne pas déranger, Sommeil ou tout autre mode Concentration est activé. Important : Si l'autorisation d'alarme n'a pas été accordée ou est refusée, WakeUp affiche un avertissement en haut de la liste des alarmes et empêche la création ainsi que l'enregistrement d'alarmes tant que l'accès n'est pas autorisé. Vous pouvez accorder l'autorisation directement via le bouton Ouvrir Réglages de l'avertissement ou dans Réglages → WakeUp → Alarmes ."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment suivre les alarmes et le compte à rebours sur l'écran verrouillé ou dans la Dynamic Island ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp intègre les Activités en direct (Live Activities) d'iOS et la Dynamic Island via AlarmKit et ActivityKit pour suivre vos alarmes actives et le compte à rebours du rappel d'alarme sans déverrouiller votre iPhone : Dynamic Island : Affiche une icône d'alarme orange et un compte à rebours en temps réel en haut de l'écran. Touchez et maintenez la Dynamic Island pour l'agrandir et afficher les détails. Écran verrouillé et écran toujours activé : Affiche une bannière claire avec l'état de l'alarme et le temps restant du rappel directement sur votre écran verrouillé. Activation automatique : Se déclenche automatiquement lorsqu'une alarme sonne ou passe en rappel d'alarme. Comment vérifier l'activation des Activités en direct : Sur votre iPhone, accédez à Réglages → WakeUp et assurez-vous que Activités en direct est activé. Vérifiez également dans Réglages → Face ID et code que Activités en direct est autorisé sous Autoriser l'accès en mode verrouillé . Astuce : Vous pouvez suivre ou gérer le rappel d'alarme directement depuis la bannière de l'écran verrouillé ou depuis la Dynamic Island sans ouvrir l'application."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Pourquoi WakeUp nécessite-t-il iOS 26 ou une version ultérieure ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp est conçu spécifiquement autour du framework natif AlarmKit d'Apple, introduit avec iOS 26 : Véritables alarmes système : Avant iOS 26, les applications tierces ne pouvaient pas programmer de véritables alarmes système. Elles devaient s'appuyer sur des notifications classiques (susceptibles d'être coupées par le mode silencieux ou retardées) ou exiger de laisser l'écran allumé toute la nuit. Intégration au niveau du système : AlarmKit permet à WakeUp d'intégrer ses alarmes directement dans iOS afin qu'elles puissent retentir avec leur sonnerie même lorsque votre appareil est en silencieux, en mode Ne pas déranger ou lorsque l'app est fermée. Intégration moderne au système : iOS 26 et AlarmKit alimentent également le compte à rebours sur l'écran verrouillé, les Activités en direct et la Dynamic Island. Remarque : Afin de proposer de véritables alarmes système sans solutions de contournement, WakeUp nécessite un iPhone ou un iPad fonctionnant sous iOS 26 ou une version ultérieure."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment fonctionne la fonction pour ignorer la prochaine alarme ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "La fonction Ignorer la prochaine alarme vous permet de passer uniquement la prochaine sonnerie d'une alarme récurrente (par exemple si vous êtes déjà réveillé ou en congé) sans modifier votre programme habituel : Ignorer une alarme : Lorsque l'heure de l'alarme approche, un bouton Ignorer (icône de croissant de lune) apparaît sur la ligne de l'alarme. En le touchant, la prochaine sonnerie est ignorée et WakeUp reprend automatiquement son rythme normal ensuite. Rétablir l'alarme : Si vos plans changent, touchez La prochaine alarme est ignorée sur la ligne de l'alarme pour la réactiver immédiatement. Délai d'affichage du bouton : Dans l'éditeur d'alarme, vous pouvez régler Afficher le bouton Ignorer pour choisir combien d'heures à l'avance (2, 4, 8, 12 ou 24 heures) le bouton apparaît dans la liste. Astuce : Vous n'avez plus besoin d'éteindre une alarme récurrente puis de penser à la rallumer : l'annulation ne s'applique qu'à la prochaine occurrence."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment fonctionne l’ajustement rapide (+/-) ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "L'ajustement rapide vous permet d'avancer ou de reculer uniquement la prochaine sonnerie d'une alarme récurrente sans modifier votre planning régulier : Ajuster l'heure : Lorsqu'une alarme est prévue pour aujourd'hui ou demain, les boutons - et + apparaissent sur la ligne de l'alarme. Touchez-les pour décaler l'heure pas à pas. Afficher et rétablir : Le décalage (par exemple -10 min ou +20 min ) s'affiche sous forme de badge sur la ligne de l'alarme. Touchez ce badge à tout moment pour rétablir instantanément l'heure d'origine. Retour automatique : Dès que l'alarme a sonné, WakeUp reprend automatiquement votre rythme régulier habituel. Intervalle d’ajustement : Dans l'éditeur d'alarme, vous pouvez régler l' Intervalle d’ajustement sur 5, 10, 15 ou 30 minutes (10 minutes par défaut)."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Je voyage. Que dois-je savoir ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Lorsque vous changez de fuseau horaire, garder vos alarmes à l'heure est très simple : Les alarmes récurrentes habituelles s'adaptent automatiquement à l'heure locale de votre appareil. Les alarmes avec des exceptions temporaires (comme une prochaine alarme décalée, une alarme ignorée ou une pause active) peuvent être programmées dans l'AlarmKit d'Apple à un instant précis. Lorsqu'elles sont programmées ainsi, elles sont signalées dans l'application par une icône d'épingle. Ce qu'il faut faire : À votre arrivée dans un nouveau fuseau horaire, ouvrez simplement WakeUp . L'application détecte automatiquement le nouveau fuseau horaire et met à jour vos alarmes à l'heure locale. Avertissement de fuseau horaire et détails : Lorsque vous arrivez dans un nouveau fuseau horaire, vos alarmes se mettent à jour automatiquement dès l'ouverture de l'application. En guise de sécurité visuelle, si une alarme épinglée est encore programmée sur un autre fuseau horaire (par exemple pendant la mise à jour ou si une nouvelle tentative est nécessaire), WakeUp affiche son fuseau horaire ainsi qu'une icône d'avertissement (un triangle d'alerte) à côté de l'épingle. Une fois la mise à jour terminée, l'avertissement disparaît. Vous pouvez également choisir d'afficher en permanence le fuseau horaire sur les alarmes épinglées dans WakeUp → Réglages → Vous changez de fuseau horaire ? → Toujours afficher le fuseau horaire pour les alarmes épinglées . Astuce : WakeUp affiche une confirmation dans l'application dès que vos alarmes ont été mises à jour pour le nouveau fuseau horaire."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Que sont les catégories d'alarmes et comment les utiliser ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Les catégories d'alarmes vous aident à regrouper et à organiser vos alarmes selon vos différentes routines (comme Travail, Matin, Sport, Médicaments ou Week-end) : Attribuer une catégorie : Lors de la création ou de la modification d'une alarme, sélectionnez le groupe souhaité dans Catégorie . Vous pouvez également attribuer des catégories à plusieurs alarmes à la fois via Modifier les alarmes dans le menu supérieur (•••). Filtrer la liste des alarmes : Dès que vous attribuez des catégories à vos alarmes, une barre de filtres apparaît en haut de l'écran principal. Touchez l'icône d'une catégorie pour n'afficher que ces alarmes, ou touchez l'icône de grille pour afficher toutes les alarmes. Gérer les catégories : Ouvrez le menu (•••) en haut de la liste des alarmes et sélectionnez Catégories d’alarmes pour voir combien d'alarmes appartiennent à chaque groupe et ajuster leur répartition. Astuce : Filtrer par catégorie vous permet de garder une liste d'alarmes claire et d'accéder instantanément aux alarmes dont vous avez besoin."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment fonctionnent la mise en évidence de la prochaine alarme et le compte à rebours ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp peut mettre automatiquement en évidence la prochaine alarme qui sonnera dans votre liste d'alarmes et afficher un compte à rebours en direct du temps restant (par exemple, Prochaine · 7 h 25 min ) : Mise en valeur visuelle : Marque la ligne de la toute prochaine alarme avec un badge distinctif pour la repérer d'un coup d'œil. Compte à rebours en temps réel : Affiche le temps de sommeil restant en heures et minutes, mis à jour chaque minute. Intelligent et dynamique : Si vous ignorez la prochaine alarme, utilisez l'ajustement rapide ou mettez une alarme en pause, WakeUp recalcule instantanément et met en valeur la prochaine alarme active. Comment activer ou désactiver cette fonction : Ouvrez WakeUp → Réglages → Liste des alarmes et activez ou désactivez Mettre en évidence la prochaine alarme (marqué d'une icône d'étoile ⭐️). Astuce : Le compte à rebours prend automatiquement en compte les changements d'heure (heure d'été et d'hiver)."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment fonctionne la mise en pause d'une alarme récurrente ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "La mise en pause vous permet de suspendre temporairement une alarme récurrente pour une plage de dates précise (par exemple pendant vos vacances ou vos déplacements) sans devoir la désactiver entièrement : Programmer une pause : Ouvrez l'éditeur d'une alarme récurrente, développez Réglages avancés et activez Suspendre l’alarme . Sélectionnez les dates de début et de fin dans le calendrier. Suivre l'état de la pause : La liste des alarmes affiche des indicateurs clairs : Pause programmée avant le début de la pause et En pause jusqu’au [date] pendant que la pause est en cours. Reprise automatique : Dès que la période choisie prend fin, WakeUp réactive automatiquement l'alarme selon son horaire habituel. Modifier ou annuler : Vous pouvez modifier les dates ou annuler la pause à tout moment en ouvrant l'alarme et en désactivant Suspendre l’alarme."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment changer le mode de saisie de l'heure (éditeur d'heure) ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp propose trois façons différentes de régler l'heure de vos alarmes pour s'adapter à vos préférences : Molette de défilement (Scroll Wheel) : Le sélecteur défilant classique d'iOS (par défaut). Pavé numérique (Number Pad) : Saisissez directement l'heure exacte avec les chiffres. Cadran d’horloge (Clock Dial) : Un cadran d'horloge visuel et intuitif sur lequel vous réglez l'heure avec les aiguilles. Comment modifier le mode : Ouvrez WakeUp → Réglages → Saisie de l’heure (dans Réglages par défaut des alarmes ) et choisissez votre éditeur préféré. Votre choix s'appliquera chaque fois que vous créez ou modifiez une alarme. Astuce : Vous pouvez changer de mode de saisie à tout moment dans les Réglages pour trouver celui qui vous convient le mieux."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment trier mes alarmes ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Vous pouvez personnaliser l'ordre de vos alarmes dans la liste en touchant le bouton de menu (•••) dans le coin supérieur de l'écran principal et en ouvrant le sous-menu Trier les alarmes (qui affiche également le tri actif sous son nom, comme Heure de l'alarme , Prochaine alarme , Catégorie , Nom ou Personnalisé ) : Heure de l’alarme : Trie les alarmes par ordre chronologique de l'heure programmée (par défaut). Prochaine alarme : Trie les alarmes selon celle qui sonnera en premier. Catégorie : Regroupe les alarmes selon la catégorie attribuée (disponible lorsque des catégories sont utilisées). Nom : Trie les alarmes par ordre alphabétique selon leur nom. Tri avancé : Dans ce même sous-menu, sélectionnez Tri avancé… pour configurer un tri à deux niveaux avec des critères principal et secondaire (par exemple par récurrence d'abord, puis par heure) ainsi que l'ordre croissant ou décroissant. Astuce : Le tri par \"Prochaine alarme\" est particulièrement pratique pour garder en haut de liste l'alarme qui retentira le plus tôt."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment importer votre propre son d'alarme dans WakeUp",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Localisez le fichier audio sur votre Mac ou dans votre application Musique. Si vous utilisez l'application Musique, faites un clic droit sur le morceau et sélectionnez Afficher dans le Finder . Copiez le fichier audio ( .m4a , .mp3 ou .wav ) dans un dossier iCloud Drive ou transférez-le via AirDrop sur votre iPhone ou iPad. Sur votre appareil, ouvrez WakeUp → Réglages → Sons personnalisés , touchez Choisir un fichier audio… et sélectionnez le fichier dans l'application Fichiers . Windows et autres services cloud : Vous pouvez également importer des fichiers audio depuis un PC Windows. Transférez simplement le fichier sur votre iPhone ou iPad via n'importe quel service cloud (comme Google Drive, OneDrive ou Dropbox) ou envoyez-le-vous par e-mail, puis enregistrez-le dans l'application Fichiers . Remarque : Vous devez posséder le fichier audio importé. Seuls les fichiers sans DRM (tels que la musique achetée ou vos propres enregistrements) sont pris en charge. Les morceaux protégés provenant de services de streaming ne peuvent pas être importés."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Quelles sont les exigences et limites pour les sons d'alarme personnalisés ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Vous pouvez personnaliser vos alarmes avec vos propres fichiers audio : Limite de sons : Vous pouvez importer jusqu'à 20 sons personnalisés. Une fois la limite atteinte, supprimez un son avant d'en importer un nouveau. Formats pris en charge : AIF, AIFF, CAF, M4A, MP3 et WAV (sans protection DRM). Raccourcissement automatique et fondu : Les sons de plus de 30 secondes sont automatiquement raccourcis à 30 secondes avec un fondu de sortie fluide de 2 secondes à la fin. Écoute et renommage : Dans Réglages → Sons personnalisés , touchez un son pour l'écouter ou renommez-le à tout moment. Suppression sécurisée (Son en cours d’utilisation) : Vous pouvez supprimer des sons en balayant. Si vous supprimez un son actuellement utilisé par une alarme, WakeUp vous invite à choisir un son de remplacement pour éviter qu'une alarme ne devienne silencieuse. Astuce : Tous les sons importés sont convertis et stockés localement sur votre appareil dans un format optimisé par Apple, permettant une lecture rapide sans dépendance au réseau."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment changer le son par défaut ou mettre à jour toutes les alarmes en une fois ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp vous permet de choisir un son par défaut pour toutes vos nouvelles alarmes et même de mettre à jour toutes vos alarmes existantes en un seul geste : Définir le son par défaut : Ouvrez WakeUp → Réglages → Son par défaut (dans Réglages par défaut des alarmes ) et sélectionnez votre son favori, un son personnalisé ou le Système par défaut . Appliquer à toutes les alarmes existantes : Dans le sélecteur de son, activez Appliquer à toutes les alarmes existantes et appuyez sur Utiliser (ou Appliquer ). WakeUp met à jour toutes vos alarmes immédiatement. Uniquement pour les nouvelles alarmes : Si vous laissez l'option désactivée, le son par défaut ne s'appliquera qu'aux futures alarmes que vous créerez, sans modifier les existantes. Options de son : Vous pouvez choisir parmi les sons intégrés de WakeUp, vos fichiers personnalisés dans Mes sons ou le son par défaut d'iOS. Astuce : Si vous souhaitez modifier le son de quelques alarmes spécifiques seulement, utilisez plutôt l'option Modifier les alarmes dans le menu (•••)."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment modifier plusieurs alarmes à la fois (Modifier les alarmes) ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "La fonction Modifier les alarmes vous permet de mettre à jour les réglages de plusieurs alarmes en une seule fois, sans devoir les modifier individuellement : Ouvrir Modifier les alarmes : Touchez le bouton de menu (•••) dans le coin supérieur de la liste des alarmes et sélectionnez Modifier les alarmes . Choisir les modifications : Activez uniquement les réglages que vous souhaitez appliquer : Changer le son d’alarme : Appliquez un nouveau son intégré ou importé à toutes les alarmes sélectionnées. Changer la durée du rappel : Définissez un nouveau délai de rappel (1 à 30 minutes). Changer la catégorie : Attribuez les alarmes à une catégorie ou supprimez leur catégorie. Pas d’ajustement ou bouton Ignorer : Modifiez le palier d’ajustement rapide ou la visibilité du bouton Ignorer. Sélectionner les alarmes : Cochez les alarmes à modifier ou touchez Tout sélectionner . Appliquer les modifications : Touchez Appliquer pour enregistrer vos modifications sur l'ensemble des alarmes choisies. Remarque : L’option Modifier les alarmes dans le menu (•••) est disponible dès que vous avez au moins une alarme dans votre liste (elle est désactivée si vous n'avez aucune alarme). Astuce : La fonction Modifier les alarmes est particulièrement pratique pour changer la sonnerie de toutes vos alarmes professionnelles d'un coup ou uniformiser les durées de rappel."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment régler la durée du rappel ou désactiver le rappel d'alarme ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Contrairement aux alarmes classiques avec un rappel fixe de 9 minutes, WakeUp vous offre un contrôle total sur la durée du rappel pour chaque alarme, ou vous permet de le désactiver complètement : Durée personnalisée : Choisissez n'importe quelle durée de 1 à 30 minutes à l'aide du sélecteur pas à pas. Désactiver le rappel : Lorsque l'option Rappel est désactivée, l'alarme ne peut plus être répétée et peut uniquement être arrêtée. Modifier les alarmes : Vous pouvez également modifier les réglages de rappel pour plusieurs alarmes simultanément via Modifier les alarmes dans le menu (•••). Comment ajuster la durée : Touchez une alarme pour la modifier, faites défiler jusqu'à la section Rappel , activez l'interrupteur et réglez les minutes sous Durée du rappel (+/-). Astuce : Lorsqu'une alarme est en rappel, WakeUp affiche le compte à rebours en temps réel sur l'écran verrouillé et dans la Dynamic Island. De plus, l'écran de rappel indique l'heure à laquelle l'alarme sonnera à nouveau."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Comment modifier l'apparence de l'application (mode sombre ou clair) ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp est pensée pour offrir une visibilité parfaite de jour comme de nuit. Par défaut, WakeUp utilise le mode sombre, mais vous pouvez changer de thème ou l'adapter à votre appareil à tout moment : Sombre (par défaut) : Verrouille l'application dans un thème sombre reposant pour les yeux, parfait pour la table de chevet. Clair : Conserve une interface claire et lumineuse quel que soit le mode de votre appareil. Système par défaut : S'adapte automatiquement à l'apparence de votre iPhone. Comment modifier le réglage : Ouvrez WakeUp → Réglages → Apparence et choisissez votre thème préféré. Un aperçu visuel en direct vous montre le résultat immédiatement."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Quelles langues sont prises en charge par WakeUp et comment changer la langue ?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp est entièrement traduite en 6 langues. Par défaut, l'application utilise automatiquement la langue de votre iPhone, mais vous pouvez sélectionner une autre langue à tout moment directement dans les réglages de l'application : Français Anglais (English) Finnois (Suomi) Suédois (Svenska) Allemand (Deutsch) Espagnol (Español) Comment changer la langue : Ouvrez WakeUp → Réglages → Général → Langue et sélectionnez votre langue préférée. Choisissez Système par défaut pour suivre automatiquement la langue de votre iPhone. Astuce : Le changement de langue prend effet instantanément dans toute l'application, y compris pour les jours de répétition, les libellés et les Activités en direct, sans redémarrer l'application."
-                        }
-                }
-        ]
-}
-    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -832,17 +685,17 @@
 
     <footer>
         <nav class="lang-nav" aria-label="Choix de la langue">
-            <a href="../faq.html">English</a>
+            <a href="../faq.html" lang="en">English</a>
             &middot;
-            <a href="../fi/faq.html">Suomi</a>
+            <a href="../fi/faq.html" lang="fi">Suomi</a>
             &middot;
-            <a href="../sv/faq.html">Svenska</a>
+            <a href="../sv/faq.html" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/faq.html">Deutsch</a>
+            <a href="../de/faq.html" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/faq.html">Español</a>
+            <a href="../es/faq.html" lang="es">Español</a>
             &middot;
-            <a href="faq.html" class="active" aria-current="page">Français</a>
+            <a href="faq.html" lang="fr" class="active" aria-current="page">Français</a>
         </nav>
         <p class="copyright">&copy; 2026 Lightfeet Apps</p>
     </footer>

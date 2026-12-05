@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>Política de privacidad de WakeUp</title>
-    <meta name="description" content="Lee la política de privacidad de WakeUp y conoce cómo se almacena la información de tus alarmas localmente en tu dispositivo y cómo funciona el análisis anónimo opcional.">
+    <meta name="description" content="Lee la política de privacidad de WakeUp y conoce cómo se almacena la información de tus alarmas localmente en tu dispositivo y cómo funciona el análisis opcional.">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -194,7 +194,7 @@
     <h1>Política de privacidad de WakeUp</h1>
 
     <p>
-        <strong>Última actualización: 14 de noviembre de 2026</strong>
+        <strong>Última actualización: 5 de diciembre de 2026</strong>
     </p>
 
     <h2>Recopilación de datos</h2>
@@ -207,22 +207,26 @@
         Los ajustes de las alarmas, las categorías y los archivos de audio importados se almacenan localmente en tu dispositivo según sea necesario para el funcionamiento de la app.
     </p>
 
-    <p>
-        <strong>Análisis de uso anónimo opcional.</strong> Si lo permites, WakeUp utiliza Google Firebase Analytics para recopilar datos anónimos de uso que nos ayuden a entender cómo se utiliza la app y mejorarla. Esto incluye interacciones con la app (como crear alarmas, ordenar, filtrar, editar varias alarmas, pausar, omitir la siguiente alarma, ajustes rápidos de hora, importar un sonido personalizado o usar categorías), el número de alarmas, ajustes de la app (como idioma, apariencia, fuente del sonido predeterminado y método de entrada de hora) e información del dispositivo y de la sesión, incluidos un identificador de instalación y una ubicación aproximada.
+    <p id="usage-analytics">
+        <strong>Análisis de uso opcional.</strong> Si aceptas el análisis de uso, WakeUp envía eventos de uso y ajustes de la app a Google Firebase Analytics para ayudarnos a entender cómo se utiliza la app y mejorarla. Esto incluye interacciones con la app (como crear alarmas, ordenar, filtrar, editar varias alarmas, pausar, omitir la siguiente alarma, ajustes rápidos de hora, importar un sonido personalizado o usar categorías), el número de alarmas y ajustes de la app (como idioma, apariencia, fuente del sonido predeterminado y método de entrada de hora).
     </p>
 
     <p>
-        Los nombres, las horas, las programaciones y los sonidos de las alarmas nunca se recopilan ni se comparten, y los datos de análisis no se vinculan a tu identidad.
+        La biblioteca de Firebase Analytics de Google genera automáticamente un identificador de análisis para cada instalación de la app. Lo utiliza para asociar eventos de uso de la misma instalación. El servicio también recopila eventos de uso automáticos, información del dispositivo y de la sesión, y la ubicación aproximada.
     </p>
 
     <p>
-        El análisis está desactivado hasta que elijas. Puedes permitirlo o rechazarlo cuando la app lo pregunte y cambiar tu elección en cualquier momento en Ajustes &rarr; Privacidad. Al desactivar el análisis, la recopilación se detiene y el identificador de análisis de tu dispositivo se restablece.
+        WakeUp no incluye tu nombre ni tu correo electrónico en los eventos de análisis que envía. Los nombres, las horas, la programación y los sonidos de las alarmas nunca se recopilan ni se comparten.
+    </p>
+
+    <p>
+        El análisis está desactivado hasta que elijas. Puedes permitirlo o rechazarlo cuando la app lo pregunte y cambiar tu elección en cualquier momento en Ajustes &rarr; Privacidad. Al desactivar el análisis, la recopilación se detiene y el identificador de análisis de tu dispositivo se restablece. Desactivar el análisis no borra los datos que Google ya ha recibido.
     </p>
 
     <h2>Servicios de terceros</h2>
 
     <p>
-        Si permites el análisis, WakeUp envía los datos anónimos de uso, ajustes, dispositivo, sesión, identificador de instalación y ubicación aproximada descritos arriba a Google Firebase Analytics, un servicio de Google que los procesa en nuestro nombre. Más información en la <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.
+        Google proporciona Firebase Analytics y trata en nuestro nombre los datos de análisis descritos arriba. Más información en la <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.
     </p>
 
     <p>
@@ -232,13 +236,13 @@
     <h2>Intercambio de datos</h2>
 
     <p>
-        WakeUp no vende, alquila ni comparte información personal con terceros. Los datos de uso anónimos descritos arriba se usan solo para análisis y no se vinculan a tu identidad ni se usan para el seguimiento.
+        WakeUp no vende ni alquila información personal. Si aceptas el análisis, Google trata en nuestro nombre los datos de uso descritos arriba. WakeUp los utiliza para entender cómo se usa la app y mejorarla.
     </p>
 
     <h2>Privacidad de los menores</h2>
 
     <p>
-        WakeUp no recopila conscientemente información personal de niños ni de ningún otro usuario.
+        WakeUp no recopila conscientemente información personal de menores.
     </p>
 
     <h2>Cambios en esta política</h2>
@@ -275,17 +279,17 @@
 
     <footer>
         <nav class="lang-nav" aria-label="Selección de idioma">
-            <a href="../privacy.html">English</a>
+            <a href="../privacy.html" lang="en">English</a>
             &middot;
-            <a href="../fi/privacy.html">Suomi</a>
+            <a href="../fi/privacy.html" lang="fi">Suomi</a>
             &middot;
-            <a href="../sv/privacy.html">Svenska</a>
+            <a href="../sv/privacy.html" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/privacy.html">Deutsch</a>
+            <a href="../de/privacy.html" lang="de">Deutsch</a>
             &middot;
-            <a href="privacy.html" class="active">Español</a>
+            <a href="privacy.html" lang="es" class="active">Español</a>
             &middot;
-            <a href="../fr/privacy.html">Français</a>
+            <a href="../fr/privacy.html" lang="fr">Français</a>
         </nav>
         <p class="copyright">WakeUp &copy; 2026</p>
     </footer>

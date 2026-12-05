@@ -28,162 +28,15 @@
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="fr_FR">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-wakeup.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="WakeUp ja sen sovelluskuvake">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-wakeup.jpg">
+    <meta name="twitter:image:alt" content="WakeUp ja sen sovelluskuvake">
     <meta name="twitter:title" content="WakeUp UKK – Usein kysytyt kysymykset">
     <meta name="twitter:description" content="Vastaukset ja käyttöohjeet WakeUpiin iPhonella ja iPadilla: luotettavuus, Ohita, pikasäätö, tauotus, torkkuaika, kategoriat, omat äänet ja Live-toiminnot.">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "inLanguage": "fi",
-        "mainEntity": [
-                {
-                        "@type": "Question",
-                        "name": "Soiko herätys, jos laite on äänettömällä, Älä häiritse -tilassa tai sovellus on suljettu?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Kyllä. WakeUp käyttää Applen AlarmKit -kehystä, jonka ansiosta herätykset ajastetaan järjestelmätason herätyksinä: Sovellus suljettuna: Herätykset ajastetaan aitoina iOS-järjestelmäherätyksinä ja ne voivat soida myös silloin, kun sovellus on suljettu. Sovellusta ei tarvitse pitää auki yön yli. Äänetön tila ja mykistyskytkin: Järjestelmäherätykset ohittavat laitteen mykistyksen ja soivat herätysäänellä myös silloin, kun laite on asetettu äänettömälle. Älä häiritse ja Keskity-tilat: Herätykset hälyttävät normaalisti myös silloin, kun Älä häiritse, Nukkuminen tai jokin muu Keskity-tila on päällä. Tärkeää: Jos herätysten käyttöoikeus puuttuu tai se on estetty, WakeUp näyttää herätysluettelon yläreunassa varoituksen ja estää herätysten luomisen sekä tallentamisen, kunnes oikeus on myönnetty. Voit sallia herätykset suoraan varoituksen Avaa Asetukset -painikkeesta tai laitteesi kohdasta Asetukset → WakeUp → Herätykset ."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten herätyksiä ja laskuria voi seurata lukitusnäytöltä tai Dynamic Islandilta?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp hyödyntää iOS:n Live-toimintoja (Live Activities) ja Dynamic Islandia AlarmKitin ja ActivityKitin kautta, jotta näet aktiiviset herätykset ja torkkulaskurit suoraan avaamatta iPhoneasi: Dynamic Island: Näyttää näytön yläreunassa oranssin hälytyskuvakkeen ja reaaliaikaisen laskurin. Koskettamalla ja pitämällä pohjassa Dynamic Island laajenee näyttämään tarkemmat tiedot ja toiminnot. Lukitusnäyttö ja Aina päällä -näyttö: Näyttää selkeän ja tyylikkään herätysbannerin ja tarkan laskurin suoraan lukitusnäytöllä. Automaattinen toiminta: Live-toiminto aktivoituu automaattisesti herätyksen soidessa tai ollessa torkulla. Live-toimintojen käyttöönotto ja tarkistus: Avaa iPhonen Asetukset → WakeUp ja varmista, että Live-toiminnot on sallittu. Varmista myös kohdasta Asetukset → Face ID ja koodi , että Live-toiminnot on sallittu kohdassa Salli pääsy lukittuna . Vinkki: Voit seurata torkkua suoraan lukitusnäytön ilmoituksesta tai Dynamic Islandilta ilman erillistä sovelluksen avaamista."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miksi WakeUp vaatii iOS 26:n tai uudemman?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp on rakennettu hyödyntämään Applen AlarmKit -teknologiaa, joka esiteltiin iOS 26 -käyttöjärjestelmässä: Aidot järjestelmäherätykset: Ennen iOS 26:ta kolmansien osapuolten sovellukset eivät voineet asettaa aitoja järjestelmäherätyksiä. Niiden oli turvauduttava tavallisiin ilmoituksiin (jotka saattoivat vaimentua mykistyksellä tai viivästyä) tai vaadittava näytön pitämistä auki yön yli. Järjestelmätason toiminta: AlarmKit mahdollistaa herätykset, jotka integroituvat suoraan iOS:n herätysjärjestelmään ja voivat soida herätysäänellä myös silloin, kun laite on mykistetty, Älä häiritse -tilassa tai sovellus suljettu. Modernit järjestelmätoiminnot: iOS 26 ja AlarmKit mahdollistavat myös lukitusnäytön ajastimet, Live-toiminnot (Live Activities) ja Dynamic Island -integraation. Huomio: Aitojen järjestelmäherätysten tarjoamiseksi ilman vanhoja kiertotapoja WakeUp vaatii iPhonen tai iPadin, jossa on asennettuna iOS 26 tai uudempi."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten seuraavan herätyksen ohitus toimii?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Seuraavan herätyksen ohituksen avulla voit jättää toistuvan herätyksen seuraavan soittokerran väliin (esimerkiksi silloin, kun olet jo herännyt tai sinulla on vapaapäivä) muuttamatta säännöllistä aikatauluasi: Herätyksen ohittaminen: Kun herätysaika lähestyy, herätysriville ilmestyy Ohita -painike (kuunsirppikuvake). Napauttamalla sitä seuraava herätys ohitetaan, ja sovellus palaa automaattisesti normaaliin aikatauluusi sen jälkeen. Ohituksen peruminen: Jos muutat mielesi, napauta herätysriville ilmestynyttä Seuraava herätys on ohitettu -painiketta palauttaaksesi herätyksen heti takaisin voimaan. Painikkeen näkyvyys: Voit määrittää herätyksen asetuksista ( Näytä ohituspainike ), kuinka monta tuntia ennen herätystä (2, 4, 8, 12 tai 24 h) ohituspainike tulee näkyviin päänäkymään. Vinkki: Sinun ei tarvitse kytkeä toistuvaa herätystä pois päältä ja muistaa kytkeä sitä takaisin päälle – ohitus koskee vain yhtä soittokertaa."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten pikasäätö (+/-) toimii?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Ajan pikasäädön avulla voit siirtää toistuvan herätyksen seuraavaa soittokertaa aiemmaksi tai myöhemmäksi ilman, että perusaikataulusi muuttuu: Ajan siirtäminen: Kun herätys on tänään tai huomenna, herätysriville ilmestyvät - ja + -painikkeet. Niitä napauttamalla voit siirtää seuraavaa herätysaikaa askel kerrallaan aiemmaksi tai myöhemmäksi. Siirron määrä ja palauttaminen: Siirretty aika (kuten -10 min tai +20 min ) näkyy painikkeena herätysrivillä. Napauttamalla merkkiä voit palauttaa herätyksen heti takaisin alkuperäiseen aikaansa. Automaattinen paluu: Soiton jälkeen herätys palaa automaattisesti takaisin normaaliin toistuvaan rutiiniisi. Säätövälin valinta: Voit valita herätyksen asetuksista ( Säätöväli ), kuinka monta minuuttia kukin painallus siirtää herätystä: 5, 10, 15 tai 30 minuuttia (oletus on 10 min)."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Olen matkustamassa. Mitä minun tulee huomioida?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Kun matkustat aikavyöhykkeeltä toiselle, herätysten pitäminen ajantasalla on helppoa: Tavalliset toistuvat herätykset seuraavat automaattisesti laitteesi uutta paikallisaikaa. Toistuvat herätykset, joissa on tilapäinen poikkeus (kuten siirretty herätysaika, ohitettu kerta tai aktiivinen tauotus), saatetaan ajastaa Applen AlarmKitiin kiinteänä ajanhetkenä. Tällöin herätys on merkitty sovelluksessa nuppineulakuvakkeella. Mitä sinun tulee tehdä: Saavuttuasi uudelle aikavyöhykkeelle avaa vain WakeUp-sovellus . Sovellus tunnistaa uuden aikavyöhykkeen automaattisesti ja päivittää herätyksesi uuteen paikallisaikaan. Aikavyöhykevaroitus ja lisätiedot: Saavuttuasi uuteen aikavyöhykkeeseen herätyksesi päivittyvät automaattisesti paikallisaikaan, kun avaat sovelluksen. Visuaalisena turvaverkkona toimii varoituskuvake: jos jokin kiinnitetty herätys on vielä toisessa aikavyöhykkeessä (esimerkiksi päivityksen ollessa kesken tai vaatiessa uudelleenyrityksen), WakeUp näyttää nuppineulan vieressä kyseisen herätyksen aikavyöhykkeen sekä keltaisen varoituskolmion. Kun päivitys valmistuu, varoitus poistuu. Voit myös asettaa aikavyöhykkeen näkymään kiinnitetyissä herätyksissä aina kohdassa WakeUp → Asetukset → Vaihdatko aikavyöhykettä? → Näytä aina aikavyöhyke kiinnitetyissä herätyksissä . Vinkki: WakeUp näyttää sovelluksessa vahvistuksen, kun herätykset on päivitetty uuden aikavyöhykkeen mukaiseksi."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Mitä ovat herätyskategoriat ja kuinka niitä käytetään?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Herätyskategoriat auttavat järjestämään ja ryhmittelemään herätykset eri tilanteiden ja rutiinien mukaan (kuten Työ, Aamu, Kuntoilu, Lääkkeet tai Viikonloppu): Kategorian asettaminen: Valitse herätystä luodessasi tai muokatessasi haluamasi ryhmä kohdasta Kategoria . Voit myös asettaa kategorian useille herätyksille kerralla valitsemalla päänäkymän valikosta (•••) Muokkaa herätyksiä . Herätysluettelon suodattaminen: Kun herätyksille on asetettu kategorioita, päänäkymän yläreunaan ilmestyy suodatinpalkki. Napauttamalla kategorian kuvaketta näet vain kyseisen ryhmän herätykset. Napauttamalla ruudukkopainiketta pääset takaisin kaikkiin herätyksiin. Kategorioiden hallinta: Avaa herätysluettelon yläreunan valikko (•••) ja valitse Herätyskategoriat nähdäksesi yhteenvedon eri ryhmistä ja hallitaksesi, mitkä herätykset kuuluvat mihinkin kategoriaan. Vinkki: Kategoriasuodatuksen avulla pidät herätysluettelosi selkeänä ja löydät nopeasti esimerkiksi vain työ- tai treeniherätykset."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten seuraavan herätyksen korostus ja laskuri toimivat?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp voi automaattisesti korostaa päänäkymän herätyslistasta sen herätyksen, joka soi seuraavaksi, ja näyttää reaaliaikaisen laskurin jäljellä olevasta uniajasta (esimerkiksi Seuraava · 7 t 25 min ): Visuaalinen korostus: Merkitsee seuraavaksi vuorossa olevan herätysrivin selkeällä korostusmerkillä, joten näet heti yhdellä silmäyksellä seuraavan herätyksesi. Reaaliaikainen laskuri: Näyttää jäljellä olevan ajan tunteina ja minuutteina ja päivittyy minuutin välein. Älykäs ja dynaaminen: Jos ohitat seuraavan herätyksen, käytät pikasäätöä (+/-) tai herätys on tauolla, WakeUp laskee tilanteen heti uudelleen ja korostaa seuraavan aktiivisen herätyksen. Kytkeminen päälle tai pois: Avaa WakeUp → Asetukset → Herätyslista (tai Hälytysluettelo ) ja kytke valinta Korosta seuraava herätys (merkitty tähtikuvakkeella ⭐️) päälle tai pois päältä. Vinkki: Laskuri huomioi automaattisesti kellojen siirrot (kesä- ja talviaikaan siirtymiset)."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten toistuvan herätyksen tauottaminen toimii?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Herätyksen tauottamisen avulla voit laittaa toistuvan herätyksen tauolle tietylle ajanjaksolle (esimerkiksi loman, työmatkan tai sairasloman ajaksi) ilman, että sinun tarvitsee kytkeä herätystä kokonaan pois päältä: Tauon ajastaminen: Avaa toistuvan herätyksen muokkausnäkymä, laajenna Lisäasetukset ja kytke päälle Tauota herätys . Valitse kalenterista tauon alkamis- ja päättymispäivämäärä. Herätyksen tilan seuranta: Päänäkymässä herätysrivillä näkyy selkeä merkintä: ennen tauon alkua Tauko ajastettu ja tauon ollessa käynnissä Tauko päättyy [päivämäärä] . Automaattinen paluu: Kun valittu ajanjakso päättyy, WakeUp aktivoi herätyksen automaattisesti takaisin normaaliin toistuvaan aikatauluusi. Tauon muokkaus tai peruminen: Voit milloin tahansa muuttaa päivämääriä tai perua tauon avaamalla herätyksen muokkauksen ja kytkemällä tauotuksen pois päältä."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten vaihdan kellonajan syöttötapaa (aikaeditoria)?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUpissa voit valita kolmesta erilaisesta tavasta asettaa herätysaika sen mukaan, mikä tuntuu sinulle luontevimmalta: Vieritysrulla (Scroll Wheel): Perinteinen rullattava iOS-aikaeditori (oletus). Numeronäppäimistö (Number Pad): Nopea tapa syöttää kellonaika suoraan numeroita naputtelemalla. Kellotaulu (Clock Dial): Visuaalinen ja intuitiivinen pyöreä kellotaulu, josta aika valitaan viisareita kääntämällä. Syöttötavan vaihtaminen: Avaa WakeUp → Asetukset → Ajan syöttötapa (kohdassa Herätysten oletukset ) ja valitse haluamasi editori. Valittu aikaeditori on käytössä aina, kun luot tai muokkaat herätystä. Vinkki: Voit vaihtaa syöttötapaa milloin tahansa Asetuksissa kokeillaksesi, mikä editori sopii nopeimmin sormillesi."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten voin lajitella herätyksiä?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Voit mukauttaa herätysten järjestystä herätysluettelossa napauttamalla päänäkymän yläkulman valikkopainiketta (•••) ja avaamalla Lajittele herätykset -alivalikon (jonka nimen alla näkyy myös aktiivinen lajittelutapa, kuten Herätysaika , Seuraava herätys , Kategoria , Nimi tai Mukautettu ): Herätysaika: Järjestää herätykset kellonajan mukaan (oletus). Seuraava herätys: Järjestää herätykset sen mukaan, mikä niistä soi seuraavaksi. Kategoria: Ryhmittelee herätykset niiden kategorian mukaan (näkyvissä, kun kategorioita on käytössä). Nimi: Aakkostaa herätykset nimen tai tunnisteen mukaan. Lajittelun lisäasetukset: Samasta alivalikosta voit avata Lajittelun lisäasetukset… , jossa voit valita erillisen ensisijaisen ja toissijaisen lajittelukriteerin (esim. ensin toistuvuus ja sitten herätysaika) sekä määrittää järjestyksen (nouseva tai laskeva). Vinkki: \"Seuraava herätys\" -lajittelu on erityisen kätevä, jos sinulla on useita herätyksiä ja haluat nähdä aina ensimmäisenä lähimpänä soivan herätyksen."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Oman herätysäänen tuominen WakeUpiin",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Etsi haluamasi äänitiedosto Mac-tietokoneeltasi tai Musiikki-sovelluksesta. Jos käytät Musiikki-sovellusta, klikkaa kappaletta hiiren oikealla ja valitse Näytä Finderissa . Kopioi äänitiedosto ( .m4a , .mp3 tai .wav ) iCloud Driven kansioon tai lähetä se AirDropilla iPhoneen tai iPadiin. Avaa laitteellasi WakeUp → Asetukset → Omat äänet , napauta Valitse äänitiedosto… ja valitse tiedosto Tiedostot -sovelluksesta. Windows-tietokoneet ja muut pilvipalvelut: Voit tuoda äänitiedostoja myös Windows-tietokoneelta. Siirrä tiedosto iPhoneen tai iPadiin minkä tahansa pilvipalvelun kautta (kuten Google Drive, OneDrive tai Dropbox) tai lähetä se itsellesi sähköpostitse, ja tallenna tiedosto laitteesi Tiedostot -sovellukseen. Huom: Sinun tulee omistaa tuomasi äänitiedosto. Vain DRM-suojaamattomat tiedostot (kuten ostettu musiikki tai omat äänitteet) ovat tuettuja. Suoratoistopalveluiden suojattuja kappaleita ei voi tuoda."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Mitä vaatimuksia ja rajoituksia omilla herätysäänillä on?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Voit personoida herätyksiäsi omilla äänitiedostoillasi: Äänten enimmäismäärä: Voit tuoda enintään 20 omaa ääntä. Jos raja tulee vastaan, poista jokin olemassa oleva ääni ennen uuden tuomista. Tuetut tiedostomuodot: AIF, AIFF, CAF, M4A, MP3 ja WAV (tiedostojen tulee olla DRM-suojaamattomia). Automaattinen lyhennys ja häivytys: Yli 30 sekuntia kestävät äänet lyhennetään automaattisesti 30 sekuntiin, ja äänen loppuun lisätään tasainen 2 sekunnin häivytys (fade-out). Esikuuntelu ja nimeäminen: Valikossa Asetukset → Omat äänet voit esikuunnella ääntä napauttamalla sitä tai nimetä äänen uudelleen. Turvallinen poistaminen (Ääni on käytössä): Voit poistaa ääniä pyyhkäisemällä. Jos poistettava ääni on parhaillaan käytössä jossain herätyksessä, WakeUp pyytää valitsemaan tilalle korvaavan äänen, jotta yksikään herätys ei jää vahingossa äänettömäksi. Vinkki: Tuodut äänet käsitellään ja tallennetaan suoraan laitteesi muistiin Applen optimoimassa muodossa, jolloin ne soivat luotettavasti ilman verkkoyhteyttä."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten vaihdan oletusäänen tai päivitän kaikkien herätysten äänen kerralla?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUpissa voit asettaa oletusäänen kaikille uusille herätyksille sekä päivittää halutessasi kaikkien olemassa olevien herätysten äänen yhdellä napautuksella: Oletusäänen asettaminen: Avaa WakeUp → Asetukset → Oletusääni (kohdassa Herätysten oletukset ) ja valitse haluamasi herätysääni, oma tuotu ääni tai Järjestelmän oletus . Kaikkien nykyisten herätysten päivittäminen: Kytke äänenvalintanäkymässä päälle valinta Käytä kaikissa nykyisissä herätyksissä ja vahvista napauttamalla Käytä . WakeUp päivittää uuden äänen kaikkiin listasi herätyksiin samalla kertaa. Vain uudet herätykset: Jos jätät valitsimen pois päältä, valittu oletusääni tulee käyttöön vain tuleville uusille herätyksille, ja olemassa olevat herätykset säilyttävät omat äänensä. Äänivaihtoehdot: Voit valita minkä tahansa WakeUpin valmiista herätysäänistä, omat tuomasi äänitiedostot ( Omat äänet ) tai iOS-järjestelmän oletusäänen. Vinkki: Jos haluat vaihtaa äänen vain tietyille valituille herätyksille etkä aivan kaikille, käytä päänäkymän valikosta (•••) löytyvää Muokkaa herätyksiä -toimintoa."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten muokkaan useita herätyksiä kerralla (Muokkaa herätyksiä)?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Muokkaa herätyksiä -toiminnon avulla voit muuttaa useiden herätysten asetuksia yhdellä kertaa ilman, että jokaista herätystä tarvitsee muokata erikseen: Muokkaustilan avaaminen: Napauta herätysluettelon yläreunan valikkopainiketta (•••) ja valitse Muokkaa herätyksiä . Muutosten valitseminen: Kytke päälle vain ne asetukset, joita haluat muuttaa: Vaihda herätysääni: Aseta uusi sisäänrakennettu tai oma tuotu ääni kaikille valituille herätyksille. Vaihda torkun kesto: Määritä yhteinen torkkuaika (1–30 min). Vaihda kategoria: Siirrä valitut herätykset tiettyyn kategoriaan tai poista kategoria. Vaihda säätöaskel tai ohituspainike: Mukauta pikasäädön porrastusta tai ohituspainikkeen näkyvyyttä. Herätysten valitseminen: Valitse listalta ne herätykset, joita haluat muokata, tai käytä Valitse kaikki -painiketta. Muutosten tallentaminen: Vahvista ja ota muutokset käyttöön napauttamalla Käytä . Huomio: Muokkaa herätyksiä on käytettävissä valikossa (•••), kun luettelossa on vähintään yksi herätys (toiminto on poissa käytöstä, jos herätyksiä ei ole). Vinkki: Useiden herätysten muokkaus säästää paljon aikaa, jos haluat esimerkiksi vaihtaa kaikkien työherätystesi herätysäänen kerralla tai siirtää useita herätyksiä uuteen kategoriaan sekunneissa."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten säädän torkkuaikaa tai poistan torkun käytöstä?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Toisin kuin perinteinen kiinteä 9 minuutin torkku, WakeUpissa voit määrittää torkkuajan vapaasti jokaiselle herätykselle tai poistaa torkun kokonaan käytöstä: Mukautettava torkun kesto: Voit säätää torkkuajaksi minkä tahansa pituuden 1–30 minuutin väliltä herätyksen muokkausnäkymän säätimellä. Torkun poistaminen käytöstä: Kun Torkku -valinta kytketään pois päältä, herätys voidaan ainoastaan sammuttaa. Muokkaa herätyksiä: Voit päivittää useiden herätysten torkkuasetukset yhdellä kertaa päänäkymän valikosta (•••) löytyvällä Muokkaa herätyksiä -toiminnolla. Näin säädät torkkua: Napauta herätystä muokataksesi sitä, siirry kohtaan Torkku , varmista että valitsin on päällä ja säädä haluamasi minuutit kohdasta Torkun kesto (+/-). Vinkki: Kun herätys on torkulla, näet reaaliaikaisen torkkulaskurin suoraan lukitusnäytön Live-toiminnosta ja Dynamic Islandilta. Lisäksi sovelluksen torkkunäkymä näyttää kellonajan, jolloin herätys soi seuraavaksi."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Miten vaihdan WakeUpin ulkoasua (tumma tai vaalea tila)?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp on suunniteltu näyttämään selkeältä sekä pimeässä että kirkkaassa valaistuksessa. Oletuksena WakeUp käyttää tummaa tilaa, mutta voit vaihtaa teemaa tai asettaa sovelluksen seuraamaan laitteesi ulkoasua: Tumma (oletus): Lukitsee WakeUpin silmille miellyttävään tummaan teemaan, joka on optimaalinen herätysten tarkistamiseen pimeässä makuuhuoneessa. Vaalea: Pitää WakeUpin aina raikkaassa ja kirkkaassa vaaleassa tilassa riippumatta laitteen tilasta. Järjestelmän oletus: Seuraa automaattisesti iPhonesi ulkoasua. Ulkoasun vaihtaminen: Avaa WakeUp → Asetukset → Ulkoasu ja valitse haluamasi tila. Asetusnäkymässä on suora esikatselu, josta näet teeman vaikutuksen heti."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "Mitä kieliä WakeUp tukee ja miten kielen voi vaihtaa?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "WakeUp on täysin lokalisoitu kuudelle eri kielelle. Sovellus noudattaa oletuksena iPhonesi järjestelmäkieltä, mutta voit vaihtaa kielen vapaasti suoraan sovelluksen omista asetuksista: Suomi Englanti (English) Ruotsi (Svenska) Saksa (Deutsch) Espanja (Español) Ranska (Français) Kielen vaihtaminen: Avaa WakeUp → Asetukset → Yleiset → Kieli ja valitse haluamasi kieli. Valitsemalla Järjestelmän oletus sovellus seuraa aina iPhonesi järjestelmäkieltä. Vinkki: Kielen vaihtaminen päivittää välittömästi koko käyttöliittymän, herätysten toistopäivät, ilmoitukset ja Live-toiminnot ilman, että sovellusta tarvitsee käynnistää uudelleen."
-                        }
-                }
-        ]
-}
-    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -832,17 +685,17 @@
 
     <footer>
         <nav class="lang-nav" aria-label="Kielivalinta">
-            <a href="../faq.html">English</a>
+            <a href="../faq.html" lang="en">English</a>
             &middot;
-            <a href="faq.html" class="active" aria-current="page">Suomi</a>
+            <a href="faq.html" lang="fi" class="active" aria-current="page">Suomi</a>
             &middot;
-            <a href="../sv/faq.html">Svenska</a>
+            <a href="../sv/faq.html" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/faq.html">Deutsch</a>
+            <a href="../de/faq.html" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/faq.html">Español</a>
+            <a href="../es/faq.html" lang="es">Español</a>
             &middot;
-            <a href="../fr/faq.html">Français</a>
+            <a href="../fr/faq.html" lang="fr">Français</a>
         </nav>
         <p class="copyright">&copy; 2026 Lightfeet Apps</p>
     </footer>

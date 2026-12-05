@@ -7,7 +7,7 @@
 
     <title>PlusMinus – Planificateur de budget pour iPhone et iPad</title>
 
-    <meta name="description" content="Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.">
+    <meta name="description" content="Préparez votre budget mensuel sur iPhone et iPad. Estimez ce qu’il vous reste à dépenser selon votre solde, vos factures et vos revenus attendus.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
@@ -24,7 +24,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="PlusMinus – Planificateur de budget pour iPhone et iPad">
-    <meta property="og:description" content="Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.">
+    <meta property="og:description" content="Préparez votre budget mensuel sur iPhone et iPad. Estimez ce qu’il vous reste à dépenser selon votre solde, vos factures et vos revenus attendus.">
     <meta property="og:url" content="https://lightfeetapps.com/plusminus/fr/marketing.html">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:locale:alternate" content="en_US">
@@ -32,10 +32,15 @@
     <meta property="og:locale:alternate" content="sv_SE">
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
-
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PlusMinus avec l’icône de l’app">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta name="twitter:image:alt" content="PlusMinus avec l’icône de l’app">
     <meta name="twitter:title" content="PlusMinus – Planificateur de budget pour iPhone et iPad">
-    <meta name="twitter:description" content="Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.">
+    <meta name="twitter:description" content="Préparez votre budget mensuel sur iPhone et iPad. Estimez ce qu’il vous reste à dépenser selon votre solde, vos factures et vos revenus attendus.">
 
     <script type="application/ld+json">
     {
@@ -43,7 +48,7 @@
         "@type": "MobileApplication",
         "name": "PlusMinus",
         "url": "https://lightfeetapps.com/plusminus/fr/marketing.html",
-        "description": "Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.",
+        "description": "Préparez votre budget mensuel sur iPhone et iPad. Estimez ce qu’il vous reste à dépenser selon votre solde, vos factures et vos revenus attendus.",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": [
@@ -65,7 +70,7 @@
                 "url": "https://lightfeetapps.com/"
         },
         "featureList": [
-                "Calcul du montant disponible jusqu’au prochain jour de paie en tenant compte des factures impayées, des revenus prévus et du budget alimentation",
+                "Estimation des dépenses possibles selon le solde, les revenus attendus pris en compte, les factures impayées et le budget alimentaire restant",
                 "Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan",
                 "Estimation automatique du budget alimentation restant avec personnalisation pour la période en cours",
                 "Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités associées et remboursements supplémentaires",
@@ -265,13 +270,18 @@
             padding: 13px 18px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: white;
             font-weight: 600;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
         }
 
         .secondary {
@@ -406,12 +416,12 @@
             </p>
 
             <p class="subtitle">
-                PlusMinus est un planificateur de budget mensuel tourné vers l’avenir, pas un carnet de tickets passés. Configurez une seule fois vos revenus récurrents, vos factures à venir et votre budget alimentation, manuellement ou depuis un fichier CSV bancaire. Mettez à jour votre solde pour voir ce qu’il vous reste jusqu’à la prochaine paie sans noter chaque achat.
+                Préparez votre mois en fonction des revenus réguliers, des factures et du budget alimentaire. Actualisez votre solde dans Actuel pour estimer ce qu’il vous reste à dépenser.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Essayer sur TestFlight</a>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
+                <p class="beta-note">Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
             </div>
         </section>
 
@@ -420,33 +430,33 @@
 
             <div class="feature-grid">
                 <article class="feature">
-                    <h3>Disponible jusqu’à la paie</h3>
-                    <p>Partez de votre solde actuel en tenant compte des factures impayées, des revenus futurs prévus et de votre budget alimentation restant. Ouvrez le détail étape par étape dès que vous souhaitez vérifier les chiffres.</p>
+                    <h3>Combien vous reste-t-il à dépenser ?</h3>
+                    <p>L’estimation tient compte de votre solde, des factures impayées, des revenus attendus et du budget restant pour l’alimentation. Elle peut couvrir une période plus courte que celle qui vous sépare de la prochaine paie.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Plan mensuel clair</h3>
-                    <p>Gardez votre budget mensuel de référence distinct du solde du jour. Les dépenses hebdomadaires, trimestrielles, de mois choisis et annuelles sont réparties en une vue mensuelle stable avec analyse par catégorie, recherche et tri.</p>
+                    <p>Gardez le budget mensuel distinct du solde du jour. Retrouvez vos factures récurrentes dans une vue mensuelle, y compris celles prévues certains mois seulement.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Budget alimentation flexible</h3>
-                    <p>Inutile de saisir chaque ticket de caisse. Votre estimation alimentation restante s’ajuste automatiquement chaque jour jusqu’à la paie, et vous pouvez la remplacer par un montant libre pour le cycle en cours.</p>
+                    <p>L’estimation du budget alimentaire restant s’ajuste chaque jour jusqu’à la paie. Vous pouvez définir votre propre montant pour la période en cours.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Suivi des dettes et comparaison des mensualités</h3>
-                    <p>Suivez prêts, cartes de crédit et crédits à la consommation avec des paiements associés qui ne comptent jamais deux fois. Comparez différentes mensualités et estimez vos économies annuelles sans modifier votre plan enregistré.</p>
+                    <p>Suivez vos prêts, vos cartes de crédit et vos crédits à la consommation avec les paiements associés. Comparez les mensualités et estimez l’écart d’intérêts et de frais sans modifier votre plan.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Configuration facultative par CSV bancaire</h3>
-                    <p>Accélérez la mise en place en analysant 2&ndash;3 mois d’opérations exportées depuis le CSV de n’importe quelle banque localement sur votre appareil. Vérifiez le format et chaque suggestion avant d’enregistrer, sans partager vos identifiants bancaires.</p>
+                    <p>Importez un CSV bancaire compatible sur votre appareil pour obtenir des suggestions de revenus et factures récurrents. Vérifiez-les avant d’enregistrer. Saisissez votre solde et votre budget alimentaire séparément.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Privé sur votre appareil</h3>
-                    <p>Toutes vos données budgétaires restent sur votre iPhone ou iPad, avec sauvegardes manuelles via Fichiers. Aucun compte, aucune connexion bancaire automatique, aucune statistique et aucune publicité.</p>
+                    <p>PlusMinus stocke votre budget sur votre appareil. Vous pouvez exporter manuellement une sauvegarde vers l’emplacement de votre choix dans Fichiers. L’app ne comporte ni compte, ni connexion bancaire, ni analyse d’utilisation, ni publicité.</p>
                 </article>
             </div>
         </section>
@@ -456,7 +466,7 @@
 
             <ul class="compact-list">
                 <li>Calcul détaillé étape par étape avec dates exactes, factures réservées, revenus prévus et échéances jusqu’à la paie</li>
-                <li>Confirmation du solde intégrée et annulation rapide au paiement des dépenses, pour éviter toute double soustraction</li>
+                <li>Lorsque vous marquez une facture comme payée, indiquez si le paiement figure déjà dans votre solde. Vous pouvez annuler l’opération si besoin</li>
                 <li>Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan montrant la répartition de vos revenus</li>
                 <li>Prise en charge des revenus et dépenses hebdomadaires, bimensuels, mensuels, de mois sélectionnés, annuels et ponctuels</li>
                 <li>Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités et remboursements supplémentaires</li>
@@ -469,15 +479,15 @@
         </section>
 
         <section class="section closing">
-            <h2>Bientôt sur l’App Store</h2>
+            <h2>Essayez la bêta publique</h2>
 
             <p>
-                PlusMinus est conçue par Lightfeet Apps pour iPhone et iPad et est actuellement en bêta publique avant sa sortie sur l’App Store.
+                Installez TestFlight sur votre iPhone ou iPad, puis ouvrez l’invitation à la bêta de PlusMinus.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Essayer sur TestFlight</a>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
+                <p class="beta-note">Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
             </div>
 
             <div class="links">
@@ -500,17 +510,17 @@
                 <a href="../../fr/">Lightfeet Apps</a>
             </p>
             <nav class="lang-nav" aria-label="Choix de la langue">
-            <a href="../marketing.html">English</a>
+            <a href="../marketing.html" lang="en">English</a>
             &middot;
-            <a href="../fi/marketing.html">Suomi</a>
+            <a href="../fi/marketing.html" lang="fi">Suomi</a>
             &middot;
-            <a href="../sv/marketing.html">Svenska</a>
+            <a href="../sv/marketing.html" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/marketing.html">Deutsch</a>
+            <a href="../de/marketing.html" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/marketing.html">Español</a>
+            <a href="../es/marketing.html" lang="es">Español</a>
             &middot;
-            <a href="marketing.html" class="active" aria-current="page">Français</a>
+            <a href="marketing.html" lang="fr" class="active" aria-current="page">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>

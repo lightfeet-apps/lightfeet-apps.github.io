@@ -7,7 +7,7 @@
 
     <title>PlusMinus – Monatsbudget-Planer für iPhone und iPad</title>
 
-    <meta name="description" content="Plane dein Monatsbudget vorausschauend auf iPhone und iPad. Sieh, was nach offenen Rechnungen und Essensbudget frei bleibt, ganz ohne Bankverbindung.">
+    <meta name="description" content="Plane dein Monatsbudget auf iPhone und iPad. Sieh, was nach offenen Rechnungen, erwarteten Einnahmen und dem Lebensmittelbudget frei verfügbar ist.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
@@ -24,7 +24,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="PlusMinus – Monatsbudget-Planer für iPhone und iPad">
-    <meta property="og:description" content="Plane dein Monatsbudget vorausschauend auf iPhone und iPad. Sieh, was nach offenen Rechnungen und Essensbudget frei bleibt, ganz ohne Bankverbindung.">
+    <meta property="og:description" content="Plane dein Monatsbudget auf iPhone und iPad. Sieh, was nach offenen Rechnungen, erwarteten Einnahmen und dem Lebensmittelbudget frei verfügbar ist.">
     <meta property="og:url" content="https://lightfeetapps.com/plusminus/de/marketing.html">
     <meta property="og:locale" content="de_DE">
     <meta property="og:locale:alternate" content="en_US">
@@ -32,10 +32,15 @@
     <meta property="og:locale:alternate" content="sv_SE">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="fr_FR">
-
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PlusMinus mit seinem App-Symbol">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta name="twitter:image:alt" content="PlusMinus mit seinem App-Symbol">
     <meta name="twitter:title" content="PlusMinus – Monatsbudget-Planer für iPhone und iPad">
-    <meta name="twitter:description" content="Plane dein Monatsbudget vorausschauend auf iPhone und iPad. Sieh, was nach offenen Rechnungen und Essensbudget frei bleibt, ganz ohne Bankverbindung.">
+    <meta name="twitter:description" content="Plane dein Monatsbudget auf iPhone und iPad. Sieh, was nach offenen Rechnungen, erwarteten Einnahmen und dem Lebensmittelbudget frei verfügbar ist.">
 
     <script type="application/ld+json">
     {
@@ -43,7 +48,7 @@
         "@type": "MobileApplication",
         "name": "PlusMinus",
         "url": "https://lightfeetapps.com/plusminus/de/marketing.html",
-        "description": "Plane dein Monatsbudget vorausschauend auf iPhone und iPad. Sieh, was nach offenen Rechnungen und Essensbudget frei bleibt, ganz ohne Bankverbindung.",
+        "description": "Plane dein Monatsbudget auf iPhone und iPad. Sieh, was nach offenen Rechnungen, erwarteten Einnahmen und dem Lebensmittelbudget frei verfügbar ist.",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": [
@@ -65,7 +70,7 @@
                 "url": "https://lightfeetapps.com/"
         },
         "featureList": [
-                "Berechnung des frei verfügbaren Betrags bis zum nächsten Hauptzahltag unter Berücksichtigung offener Rechnungen, kommender Einnahmen und des Essensbudgets",
+                "Schätzung aus Kontostand, berücksichtigten künftigen Einnahmen, offenen Rechnungen und restlichem Lebensmittelbudget",
                 "Monatliches Zielbudget über 17 optionale Ausgabenkategorien mit Plananalyse",
                 "Automatische verbleibende Essensschätzung mit individueller Zeitraum-Anpassung",
                 "Optionale Schuldenübersicht für Darlehen, Kreditkarten und Konsumkredite mit verknüpften Raten und Sondertilgungen",
@@ -265,13 +270,18 @@
             padding: 13px 18px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: white;
             font-weight: 600;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
         }
 
         .secondary {
@@ -406,12 +416,12 @@
             </p>
 
             <p class="subtitle">
-                PlusMinus ist ein vorausschauender Monatsbudget-Planer, kein Ausgabenbuch für jeden Kassenbon. Lege wiederkehrende Einnahmen, anstehende Rechnungen und dein monatliches Essensbudget einmal fest, manuell oder aus einer exportierten Bank-CSV. Aktualisiere deinen Saldo und sieh, was bis zum nächsten Zahltag frei bleibt, ohne jeden Einkauf einzutragen.
+                Plane deinen Monat mit regelmäßigen Einnahmen, Rechnungen und Lebensmitteln. Aktualisiere deinen Kontostand unter „Aktuell“, um zu sehen, was du jetzt voraussichtlich ausgeben kannst.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Über TestFlight testen</a>
-                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
+                <p class="beta-note">Öffentliche Beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
             </div>
         </section>
 
@@ -420,13 +430,13 @@
 
             <div class="feature-grid">
                 <article class="feature">
-                    <h3>Frei verfügbar bis zum Zahltag</h3>
-                    <p>Gehe von deinem aktuellen Saldo aus und berücksichtige offene Rechnungen, geplante kommende Einnahmen und dein verbleibendes Essensbudget. Eine schrittweise Aufschlüsselung zeigt dir jederzeit genau, wie der Betrag zustande kommt.</p>
+                    <h3>Was ist jetzt frei verfügbar?</h3>
+                    <p>Die Schätzung berücksichtigt deinen Kontostand, offene Rechnungen, erwartete Einnahmen und dein restliches Lebensmittelbudget. Sie kann für einen kürzeren Zeitraum als bis zum nächsten Zahltag gelten.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Klarer Monatsplan</h3>
-                    <p>Trenne dein langfristiges Zielbudget sauber vom heutigen Kontostand. Wöchentliche, quartalsweise, saisonale und jährliche Ausgaben werden zu einer übersichtlichen Monatsbasis zusammengefasst, inklusive Plananalyse, Suche und Sortierung.</p>
+                    <p>Halte den Monatsplan vom heutigen Kontostand getrennt. Sieh wiederkehrende Rechnungen auf Monatsbasis, auch wenn sie nur in ausgewählten Monaten anfallen.</p>
                 </article>
 
                 <article class="feature">
@@ -436,17 +446,17 @@
 
                 <article class="feature">
                     <h3>Schuldenübersicht &amp; Ratenvergleich</h3>
-                    <p>Behalte Darlehen, Kreditkarten und Konsumkredite mit verknüpften Zahlungen im Blick, ohne dass Beträge doppelt abgezogen werden. Vergleiche verschiedene Monatsraten und schätze jährliche Ersparnisse, ohne deinen gespeicherten Plan zu ändern.</p>
+                    <p>Behalte Darlehen, Kreditkarten und Konsumkredite mit verknüpften Zahlungen im Blick. Vergleiche Monatsraten und schätze die Unterschiede bei Zinsen und Gebühren, ohne deinen Plan zu ändern.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Optionaler Bank-CSV-Import</h3>
-                    <p>Beschleunige die Einrichtung, indem du 2&ndash;3 Monate exportierter Umsätze aus einer beliebigen Bank-CSV lokal auf deinem Gerät prüfst. Kontrolliere Format und Vorschläge vor dem Speichern, ganz ohne Bank-Login.</p>
+                    <p>Importiere eine unterstützte Bank-CSV auf deinem Gerät, um Vorschläge für wiederkehrende Einnahmen und Rechnungen zu erhalten. Prüfe sie vor dem Speichern. Kontostand und Lebensmittelbudget gibst du separat ein.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Privat auf deinem Gerät</h3>
-                    <p>Alle Budgetdaten bleiben auf deinem iPhone oder iPad, mit manuellem Backup über „Dateien“. Keine Konten, keine automatische Bankverbindung, keine Analysen und keine Werbung.</p>
+                    <p>PlusMinus speichert dein Budget auf deinem Gerät. Du kannst dein Backup an einem Ort deiner Wahl in „Dateien“ ablegen. Die App hat keine Konten, Bankverbindungen, Nutzungsanalyse oder Werbung.</p>
                 </article>
             </div>
         </section>
@@ -456,7 +466,7 @@
 
             <ul class="compact-list">
                 <li>Schrittweise Berechnung mit genauen Terminen, offenen Rechnungen, kommenden Einnahmen und Ereignissen bis zum Zahltag</li>
-                <li>Integrierte Saldoabfrage und schnelles Widerrufen beim Bezahlen von Rechnungen, damit nichts doppelt abgezogen wird</li>
+                <li>Beim Markieren einer Rechnung als bezahlt gibst du an, ob die Zahlung schon im Kontostand enthalten ist. Bei Bedarf kannst du den Vorgang rückgängig machen</li>
                 <li>Monatliches Zielbudget über 17 optionale Kategorien sowie Plananalyse zur Einkommensverteilung</li>
                 <li>Unterstützung für wöchentliche, zweiwöchentliche, monatliche, jährliche, einmalige und für bestimmte Monate geplante Posten</li>
                 <li>Optionale Schuldenübersicht für Darlehen, Kreditkarten und Konsumkredite mit verknüpften Monats- und Sondertilgungen</li>
@@ -469,15 +479,15 @@
         </section>
 
         <section class="section closing">
-            <h2>Demnächst im App Store</h2>
+            <h2>Öffentliche Beta ausprobieren</h2>
 
             <p>
-                PlusMinus wird von Lightfeet Apps für iPhone und iPad entwickelt und befindet sich vor dem App-Store-Start in der öffentlichen Beta.
+                Installiere TestFlight auf deinem iPhone oder iPad und öffne dann die Beta-Einladung für PlusMinus.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Über TestFlight testen</a>
-                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
+                <p class="beta-note">Öffentliche Beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
             </div>
 
             <div class="links">
@@ -500,17 +510,17 @@
                 <a href="../../de/">Lightfeet Apps</a>
             </p>
             <nav class="lang-nav" aria-label="Sprachauswahl">
-            <a href="../marketing.html">English</a>
+            <a href="../marketing.html" lang="en">English</a>
             &middot;
-            <a href="../fi/marketing.html">Suomi</a>
+            <a href="../fi/marketing.html" lang="fi">Suomi</a>
             &middot;
-            <a href="../sv/marketing.html">Svenska</a>
+            <a href="../sv/marketing.html" lang="sv">Svenska</a>
             &middot;
-            <a href="marketing.html" class="active" aria-current="page">Deutsch</a>
+            <a href="marketing.html" lang="de" class="active" aria-current="page">Deutsch</a>
             &middot;
-            <a href="../es/marketing.html">Español</a>
+            <a href="../es/marketing.html" lang="es">Español</a>
             &middot;
-            <a href="../fr/marketing.html">Français</a>
+            <a href="../fr/marketing.html" lang="fr">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>

@@ -7,7 +7,7 @@
 
     <title>WakeUp – Flexible Alarm Clock for iPhone and iPad</title>
 
-    <meta name="description" content="WakeUp is a flexible alarm clock for iPhone and iPad. Skip tomorrow, adjust one alarm earlier or later, or pause for trips without changing your schedule.">
+    <meta name="description" content="WakeUp is a flexible alarm clock for iPhone and iPad. Adjust or skip one recurring alarm, or pause it for a trip, while keeping your regular schedule.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../assets/icons/wakeup-icon-180.png" type="image/png">
@@ -24,7 +24,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="WakeUp – Flexible Alarm Clock for iPhone and iPad">
-    <meta property="og:description" content="WakeUp is a flexible alarm clock for iPhone and iPad. Skip tomorrow, adjust one alarm earlier or later, or pause for trips without changing your schedule.">
+    <meta property="og:description" content="WakeUp is a flexible alarm clock for iPhone and iPad. Adjust or skip one recurring alarm, or pause it for a trip, while keeping your regular schedule.">
     <meta property="og:url" content="https://lightfeetapps.com/wakeup/marketing.html">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="fi_FI">
@@ -33,14 +33,16 @@
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="fr_FR">
 
+
     <meta property="og:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-
+    <meta property="og:image:alt" content="WakeUp on iPad showing the option to dismiss the next alarm">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
+    <meta name="twitter:image:alt" content="WakeUp on iPad showing the option to dismiss the next alarm">
     <meta name="twitter:title" content="WakeUp – Flexible Alarm Clock for iPhone and iPad">
-    <meta name="twitter:description" content="WakeUp is a flexible alarm clock for iPhone and iPad. Skip tomorrow, adjust one alarm earlier or later, or pause for trips without changing your schedule.">
+    <meta name="twitter:description" content="WakeUp is a flexible alarm clock for iPhone and iPad. Adjust or skip one recurring alarm, or pause it for a trip, while keeping your regular schedule.">
 
     <script type="application/ld+json">
     {
@@ -48,7 +50,7 @@
         "@type": "MobileApplication",
         "name": "WakeUp",
         "url": "https://lightfeetapps.com/wakeup/marketing.html",
-        "description": "WakeUp is a flexible alarm clock for iPhone and iPad. Skip tomorrow, adjust one alarm earlier or later, or pause for trips without changing your schedule.",
+        "description": "WakeUp is a flexible alarm clock for iPhone and iPad. Adjust or skip one recurring alarm, or pause it for a trip, while keeping your regular schedule.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": ["en", "fi", "sv", "de", "es", "fr"],
@@ -63,11 +65,11 @@
             "url": "https://lightfeetapps.com/"
         },
         "featureList": [
-            "Skip only the next occurrence of a repeating alarm without changing your schedule",
-            "Adjust the next alarm earlier or later in quick steps with automatic reset",
+            "Skips the next occurrence when Dismiss is available",
+            "Adjusts one eligible occurrence without changing the repeating schedule",
             "Pause repeating alarms for vacations or days off with automatic resumption",
-            "Reliable system alarms that ring even in Silent Mode or Focus via Apple AlarmKit",
-            "Live Activities and Dynamic Island support for active and snoozed alarms",
+            "AlarmKit system alarms can sound in Silent Mode and Focus with alarm permission enabled",
+            "Live Activities on the Lock Screen and on iPhone models with Dynamic Island",
             "Custom snooze duration from 1 to 30 minutes or disabled per alarm",
             "Alarm categories, quick filters, multi-alarm editing, and custom imported sounds"
         ]
@@ -267,13 +269,13 @@
             padding: 13px 18px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: white;
             font-weight: 600;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
         }
 
         .secondary {
@@ -673,12 +675,12 @@
             </p>
 
             <p class="subtitle">
-                Skip tomorrow, shift one wake-up earlier or later, or pause a repeating alarm for a trip. WakeUp automatically returns to your regular schedule afterward.
+                Adjust the next recurring alarm earlier or later, skip it when Dismiss is available, or schedule a pause for a trip. Your regular schedule stays in place.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Try via TestFlight</a>
-                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
+                <p class="beta-note">Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
             </div>
         </section>
 
@@ -688,8 +690,8 @@
 
                 <div class="screenshots-controls">
                     <div class="device-switch" role="tablist" aria-label="Device screenshots">
-                        <button type="button" class="device-tab" id="tab-iphone" role="tab" aria-selected="true" data-device="iphone" tabindex="0">iPhone</button>
-                        <button type="button" class="device-tab" id="tab-ipad" role="tab" aria-selected="false" data-device="ipad" tabindex="-1">iPad</button>
+                        <button type="button" class="device-tab" id="tab-iphone" role="tab" aria-controls="panel-iphone" aria-selected="true" data-device="iphone" tabindex="0">iPhone</button>
+                        <button type="button" class="device-tab" id="tab-ipad" role="tab" aria-controls="panel-ipad" aria-selected="false" data-device="ipad" tabindex="-1">iPad</button>
                     </div>
 
                     <div class="gallery-nav">
@@ -796,12 +798,12 @@
             <div class="feature-grid">
                 <article class="feature">
                     <h3>Skip the next alarm</h3>
-                    <p>Sleeping in tomorrow or already awake early? Tap Dismiss to skip just the next alarm while your repeating schedule stays on for the days ahead.</p>
+                    <p>Already awake? When Dismiss appears, tap it to skip just the next alarm. In the alarm editor, you can choose how early the button appears. Later occurrences stay on schedule. <a href="faq.html#faq-4">How skipping works</a>.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Adjust it once</h3>
-                    <p>Early departure tomorrow or need 20 extra minutes of sleep? Shift only the next alarm earlier or later in quick steps, then automatically return to your normal time.</p>
+                    <p>When a repeating alarm is due today or tomorrow and the + and − buttons appear, use them to move just that occurrence. Your regular time resumes afterward. <a href="faq.html#faq-5">How Quick Adjust works</a>.</p>
                 </article>
 
                 <article class="feature">
@@ -812,11 +814,11 @@
         </section>
 
         <section class="section">
-            <h2>Everything you need to wake up your way</h2>
+            <h2>More ways to set your alarms</h2>
 
             <ul class="compact-list">
-                <li>System alarms that ring reliably even in Silent Mode, Focus, or when the app is closed, powered by Apple's AlarmKit</li>
-                <li>Follow active and snoozed alarms on your Lock Screen and Dynamic Island with Live Activities</li>
+                <li>With alarm permission enabled, WakeUp’s system alarms can ring in Silent Mode and Focus, even when the app is closed</li>
+                <li>Follow active alarms and snooze countdowns on the Lock Screen when Live Activities are enabled, and in Dynamic Island on supported iPhone models</li>
                 <li>Set a custom snooze duration from 1 to 30 minutes, or turn snooze off per alarm</li>
                 <li>Organize routines with alarm categories and one-tap filters</li>
                 <li>Edit multiple alarms at once to update sound, snooze, category, or quick-adjust settings</li>
@@ -824,20 +826,20 @@
                 <li>Use built-in sounds or import up to 20 of your own DRM-free audio files</li>
                 <li>Choose from three time editors: scroll wheel, number pad, or interactive clock dial</li>
                 <li>Available in six languages with Dark Mode, Light Mode, or System Default</li>
-                <li>Alarms and sounds stay locally on your device, with optional anonymous usage analytics off by default</li>
+                <li>Alarms and sounds are stored on your device. Firebase Analytics is optional and off by default <a href="privacy.html#usage-analytics">About usage analytics</a>.</li>
             </ul>
         </section>
 
         <section class="section closing">
-            <h2>Coming to the App Store</h2>
+            <h2>Try the public beta</h2>
 
             <p>
-                WakeUp is crafted by Lightfeet Apps for iPhone and iPad and is currently in public beta ahead of its App Store release.
+                Install TestFlight on your iPhone or iPad, then open the WakeUp beta invitation.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Try via TestFlight</a>
-                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
+                <p class="beta-note">Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
             </div>
 
             <div class="links">
@@ -860,17 +862,17 @@
                 <a href="../">Lightfeet Apps</a>
             </p>
             <nav class="lang-nav" aria-label="Language selection">
-            <a href="marketing.html" class="active" aria-current="page">English</a>
+            <a href="marketing.html" lang="en" class="active" aria-current="page">English</a>
             &middot;
-            <a href="fi/marketing.html">Suomi</a>
+            <a href="fi/marketing.html" lang="fi">Suomi</a>
             &middot;
-            <a href="sv/marketing.html">Svenska</a>
+            <a href="sv/marketing.html" lang="sv">Svenska</a>
             &middot;
-            <a href="de/marketing.html">Deutsch</a>
+            <a href="de/marketing.html" lang="de">Deutsch</a>
             &middot;
-            <a href="es/marketing.html">Español</a>
+            <a href="es/marketing.html" lang="es">Español</a>
             &middot;
-            <a href="fr/marketing.html">Français</a>
+            <a href="fr/marketing.html" lang="fr">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>

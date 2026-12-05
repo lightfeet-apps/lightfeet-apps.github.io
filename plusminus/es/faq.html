@@ -28,138 +28,15 @@
     <meta property="og:locale:alternate" content="sv_SE">
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="fr_FR">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PlusMinus con el icono de la app">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta name="twitter:image:alt" content="PlusMinus con el icono de la app">
     <meta name="twitter:title" content="PlusMinus FAQ – Preguntas frecuentes">
     <meta name="twitter:description" content="Respuestas y guías de PlusMinus para iPhone y iPad: Disponible para gastar, Actual y Plan, comida, deudas, CSV local, copias de seguridad y privacidad.">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "inLanguage": "es",
-        "mainEntity": [
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo se calcula Disponible para gastar?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Actual responde a una pregunta práctica: ¿Cuánto dinero tengo disponible para gastar ahora mismo hasta mi próximo día de cobro principal? Parte de una fórmula clara y contempla automáticamente los ingresos futuros programados: Saldo: Tu saldo bancario o en efectivo actualizado manualmente ahora mismo, junto con la fecha relativa de su última actualización. Menos gastos pendientes: Los gastos recurrentes pendientes y los gastos puntuales que vencen antes de tu próximo día de cobro principal, además de los gastos pendientes vencidos del ciclo de cobro inmediatamente anterior. Menos estimación de comida restante: Tu presupuesto de comida restante estimado para el horizonte de flujo de caja activo. Punto más ajustado del flujo de caja con ingresos próximos: Los ingresos futuros programados antes de tu próximo día de cobro principal se evalúan en cada punto de control y al final del ciclo para elegir el punto más ajustado, de modo que los gastos posteriores no generen déficits falsos ni gastes dinero por adelantado. Consulta ¿Cómo afectan los ingresos próximos a Disponible para gastar? para ver el desglose completo. Nota: Los importes se redondean al céntimo más cercano para que las líneas visibles cuadren con el total, mientras que la estimación automática de comida se redondea al alza a una unidad monetaria entera. Todas las reglas están en Ajustes → Funcionamiento de PlusMinus → Cómo funcionan los cálculos."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cuál es la diferencia entre Actual y Plan?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "PlusMinus separa el margen del día a día de tu referencia mensual estable en dos pestañas distintas: Actual: Abarca desde ahora mismo hasta tu próximo día de cobro principal. Parte de tu Saldo real, evalúa los gastos pendientes, la comida restante y cualquier ingreso futuro programado según el punto más ajustado del flujo de caja, y muestra tu importe Disponible para gastar junto con listas desplegables de Ingresos próximos, Gastos pendientes y el resumen opcional de Deudas. También puedes tocar cualquier ingreso o gasto en Actual para editarlo directamente. Plan: Muestra tu margen mensual normalizado (Restante al mes: ingresos mensuales normalizados menos gastos mensuales normalizados menos tu presupuesto mensual de comida), totalmente independiente del saldo bancario de hoy o de la duración del ciclo. Incluye Análisis del plan (con su desglose A dónde van tus ingresos por categorías y comida), secciones desplegables de Ingresos recurrentes y Deudas, Gastos recurrentes con búsqueda y Movimientos puntuales con búsqueda y ordenación. ¿Por qué dos vistas? Un seguro anual o un febrero más corto afecta al efectivo disponible hoy en Actual, mientras que Plan te confirma si tus ingresos habituales cubren tus gastos periódicos a largo plazo."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funciona el presupuesto de comida y puedo ajustarlo para este período?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "En lugar de registrar cada ticket del supermercado, PlusMinus modela la comida como una única estimación mensual que disminuye automáticamente conforme se acerca el cobro: Prorrateo diario automático: PlusMinus calcula Presupuesto mensual de comida × (días restantes hasta el próximo día de cobro ÷ días totales del ciclo de cobro actual), redondeado al alza a una unidad monetaria entera. Se incluye el día de hoy y se excluye el día de cobro. Estimación personalizada para este período: En Actual, toca Estimación de comida para fijar un importe fijo para el período en curso (incluido cero) si ya hiciste una compra grande o estás de viaje. Tu presupuesto mensual de comida en Plan no cambia. Restaurar el cálculo automático: Abre la hoja de Estimación de comida y toca Restaurar el cálculo automático en cualquier momento, o deja que empiece una nueva reserva automáticamente en tu próximo día de cobro principal. Nota: Las fechas de ingresos secundarios nunca restablecen el presupuesto de comida — solo tu Día de cobro principal ancla el ciclo e inicia una nueva reserva."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo evita PlusMinus restar el mismo gasto dos veces?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Como actualizas tu saldo manualmente sin conexión bancaria, PlusMinus incorpora controles para que un gasto pagado nunca se descuente dos veces: Confirmación de dos opciones al marcar como pagado: Al tocar Marcar como pagado, PlusMinus pregunta si quieres Restar [importe] del saldo o dejar el saldo igual porque El saldo ya lo refleja (destacando esta opción si actualizaste tu saldo en los últimos 5 minutos). Chips de conciliación rápida: Tras una actualización manual del saldo, los chips rápidos te permiten marcar como saldados los gastos vencidos recientemente sin volver a restarlos del saldo. Deshacer seguro: Si te equivocas de opción, toca Deshacer al instante para restaurar tanto el gasto como cualquier cambio automático de saldo."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo afectan los ingresos próximos a Disponible para gastar?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "PlusMinus admite una nómina principal, varios ingresos recurrentes en distintas fechas e ingresos puntuales programados: Ingresos futuros programados (cuello de botella automático): Los ingresos activos recurrentes y puntuales programados estrictamente después de hoy (y después del día de cobro nominal del ciclo actual cuando se aplica el adelanto por fin de semana) y antes del próximo día de cobro principal se incluyen automáticamente en Disponible para gastar mediante el punto más ajustado — evitando déficits falsos por gastos posteriores sin gastar dinero por adelantado. Etiquetas claras y desglose exacto: Cuando los ingresos próximos elevan la cifra respecto al efectivo disponible, el título se actualiza a DISPONIBLE · CONSIDERANDO LOS PRÓXIMOS INGRESOS (con la línea Estimación del período completo hasta el … debajo si el punto limitante llega antes). Toca el botón de información para abrir Cálculo del disponible y revisar Ingresos añadidos a este cálculo, Reservado para gastos anteriores al [fecha] y la lista cronológica Después, antes del día de cobro. Ingresos vencidos y de hoy: Los ingresos vencidos o previstos para hoy (tanto recurrentes como puntuales) nunca se proyectan por adelantado — aparecen como recordatorios y cuentan solo cuando los marcas como Recibido (o los reflejas en tu Saldo). Un ingreso no recibido puede marcarse como Ingreso cancelado sin cambiar el saldo. Sin doble cómputo al recibirlos: Al marcar un ingreso próximo incluido como Recibido y sumarlo al saldo, pasa limpiamente a tu saldo sin contarse dos veces."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funcionan Meses seleccionados, Anual, Semanal, Cada 2 semanas y Puntual?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "PlusMinus gestiona frecuencias periódicas, intervalos irregulares y elementos puntuales por separado en Plan y Actual: Normalización en Plan: Los conceptos semanales se normalizan mediante × 52 ÷ 12, los quincenales mediante × 26 ÷ 12, Meses seleccionados (como enero y octubre o trimestrales) mediante × meses seleccionados ÷ 12 y los anuales mediante ÷ 12. Deducción íntegra en Actual: Los gastos anuales y de meses seleccionados se descuentan íntegramente durante el ciclo en el que vencen. En gastos recurrentes también es posible elegir Sin día específico. Elementos puntuales y edición rápida: Los ingresos y gastos de tipo Puntual (por ejemplo una devolución fiscal o una reparación del coche) tienen una fecha exacta y quedan fuera de la base mensual de Plan; en Plan se gestionan en Movimientos puntuales con búsqueda y los filtros Pendientes, Completados y Todos. En Actual, los gastos puntuales se descuentan íntegramente al vencer, los ingresos puntuales futuros antes del próximo día de cobro participan en la comprobación de flujo de caja de Disponible para gastar sin gastarse por adelantado, y tocar cualquier fila recurrente o puntual permite editarla al instante."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funcionan las categorías y el Análisis del plan?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Las categorías te muestran en Plan cómo se distribuyen tus ingresos mensuales: 17 categorías opcionales: Los gastos pueden asignarse a 17 categorías opcionales como Vivienda, Suministros, Suscripciones, Seguros, Préstamos, Tarjetas de crédito y crédito al consumo y Transporte. Los totales por categoría reflejan cuotas mensuales planificadas, no saldos pendientes de deuda. Análisis del plan: Toca Análisis del plan bajo el resumen mensual en Plan para abrir A dónde van tus ingresos, que compara los gastos recurrentes activos por categoría (más Sin categoría y Presupuesto de comida) por importe mensual y porcentaje sobre ingresos."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funciona el seguimiento de deudas?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "El seguimiento opcional de deudas te permite llevar el control de préstamos, tarjetas de crédito y créditos al consumo dentro de tu presupuesto sin duplicar pagos: Seguimiento opcional en Plan y Actual: Añade una deuda en Plan → Deudas dentro de Préstamos o Tarjetas de crédito y crédito al consumo con su capital pendiente, tipo de interés nominal anual, comisión fija mensual opcional y porcentaje mínimo de amortización opcional. Cuando sigues deudas, Actual muestra también una sección desplegable Deudas (agrupada por categoría) debajo de Estimación de comida sin añadir deducciones extra a Disponible para gastar. Pagos vinculados sin doble cómputo: Desde el detalle de una deuda puedes vincular como máximo un plan de pagos mensual (Añadir plan de pagos) y todas las amortizaciones extra puntuales que quieras (Añadir amortización extra). El pago completo cuenta una sola vez como un gasto normal del presupuesto, mientras que solo la amortización del capital reduce la deuda; las amortizaciones extra son 100 % capital sin intereses ni comisiones. También puedes tocar los pagos vinculados en Actual para editarlos o pausarlos (y eliminar amortizaciones extra). Marcar como pagado, editar y Deshacer: Al marcar un pago mensual vinculado como pagado, PlusMinus aplica por defecto la amortización planificada y permite ajustar el total o el capital en ¿Has pagado un importe diferente?. Deshacer restaura el capital de la deuda con independencia de tu elección sobre el saldo. Al editar el capital, interés, comisión o porcentaje mínimo de una deuda, la app pregunta si prefieres Actualizar cuota o Mantener cuota actual para su plan mensual; al eliminar una deuda puedes elegir si conservar o eliminar sus gastos vinculados. Intereses estimados transparentes: Cada deuda muestra Intereses estimados mensuales y anuales según el saldo y tipo actuales. Los intereses nunca se acumulan automáticamente y los ajustes manuales de capital nunca alteran tu Saldo."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funciona Comparar cuotas para estimar la liquidación de una deuda?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Dentro de cualquier deuda registrada, Comparar cuotas te permite comprobar cómo distintas cuotas mensuales influyen en el plazo y el coste total: Tres tipos de amortización: Alterna entre Cuota mensual fija, Amortización constante y Porcentaje mínimo. Cambiar de modo solo afecta a la simulación y nunca convierte ni modifica tu plan de pagos guardado. Plazo y desglose de costes: Compara tu plan actual con una cuota hipotética para ver número de pagos mensuales, fecha estimada de liquidación, total pagado, intereses totales, intereses de los primeros 12 meses, comisiones totales, intereses y comisiones combinados y ahorro o coste adicional (incluidas amortizaciones extra futuras activas y pendientes). Encontrarás todo el detalle en Desglose de costes y Supuestos del cálculo. Ahorro por año: Cuando ambas estimaciones se completan, toca la fila de ahorro del primer año para abrir Ahorro por año con barras anuales seleccionables, ahorro acumulado y lista exacta año por año. Seguro para probar: Las comparaciones son de solo lectura y nunca modifican tu plan de pagos guardado, el saldo de la deuda ni tu presupuesto."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funcionan el Día de cobro principal y el ajuste por fin de semana?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Tu Día de cobro principal en Ajustes → Ciclo del presupuesto marca el inicio y reinicio de tus ciclos y del presupuesto de comida: Días 1–31 con ajuste en meses cortos: Elige tu día principal de cobro del 1 al 31. En meses más cortos (como febrero o meses de 30 días), PlusMinus ajusta la fecha automáticamente al último día del mes. Adelanto al viernes en fin de semana: Activa Pasar el día de cobro al viernes si cae en fin de semana si cobras el viernes anterior cuando tu día de cobro cae en sábado o domingo. Vista previa del ciclo: En el selector de Día de cobro principal puedes consultar los próximos días efectivos de cobro antes de guardar."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Qué son Próximo período, el pago anticipado y Marcar facturas antiguas como omitidas?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "PlusMinus te ayuda a anticiparte al siguiente ciclo y mantener limpios los períodos anteriores: Próximo período y pago anticipado: Despliega Próximo período en Actual para previsualizar los gastos que vencen después de tu próximo día de cobro principal. Si ya pagaste uno por adelantado, márcalo ahí mismo con la misma comprobación de saldo. Gastos antiguos sin saldar (Marcar facturas antiguas como omitidas): Los gastos impagados anteriores al ciclo previo (hasta 24 meses atrás) no se descuentan de tu Disponible para gastar actual y se muestran en un aviso específico con el botón Marcar facturas antiguas como omitidas (sin modificar tu saldo)."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funciona la búsqueda de ingresos y facturas desde un CSV bancario?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "PlusMinus puede analizar localmente en tu dispositivo un archivo CSV de movimientos exportado de tu banco para ayudarte a configurar ingresos y facturas mensuales recurrentes sin conexión bancaria: Dónde abrirlo: Elige Empezar importando un CSV en la bienvenida, o abre Buscar ingresos y facturas en CSV en el paso 2 de la configuración o en Ajustes → Datos y privacidad. Cualquier banco, hasta 2 MB: Exporta 2–3 meses completos de movimientos bancarios en formato CSV (sin seleccionar banco ni iniciar sesión) y confirma que los importes coinciden con la moneda de tu presupuesto (no se realiza conversión de divisas). Vista previa del CSV y validación estricta: Antes de analizar, la Vista previa del CSV muestra hasta 10 transacciones de ejemplo y los totales del archivo (transacciones, retenciones pendientes, importes cero y errores). Puedes ajustar la codificación (UTF-8, Windows-1252, UTF-16 LE/BE), el separador (punto y coma, coma, tabulación, barra vertical), la fila de encabezado y primera fila de datos, las columnas (importe con signo o débito/crédito separados, nombre alternativo y moneda opcional), el orden de fecha y los separadores decimal y de miles. Nunca se omiten filas inválidas en silencio. Revisión antes de guardar: PlusMinus propone patrones mensuales coherentes con sus movimientos correspondientes como referencia temporal. Cada sugerencia abre el editor estándar para ajustar los datos antes de guardar; se evitan duplicados, los elementos guardados empiezan en su próxima fecha futura, tu Saldo se introduce aparte y los datos brutos del CSV se descartan al salir."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿PlusMinus se conecta a mi banco, recopila analíticas o sincroniza en la nube?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "No. PlusMinus es una app local y sin rastreo: Guardado en tu dispositivo: Saldos, ingresos, gastos, deudas registradas, historial de pagos y preferencias permanecen localmente en tu iPhone o iPad. Incluso al usar Buscar ingresos y facturas en CSV, el análisis se ejecuta solo en el dispositivo y no se guarda ningún historial de movimientos. Sin cuentas ni enlaces bancarios: PlusMinus no requiere ninguna cuenta y nunca solicita credenciales bancarias ni acceso Open Banking. Cero rastreo ni anuncios: No hay SDK de analítica, identificadores publicitarios ni sincronización automática en la nube en segundo plano."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Cómo funcionan Copia de seguridad y restauración y Restablecer todos los datos?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "Puedes hacer copias de seguridad, restaurar o borrar los datos locales de tu presupuesto desde Ajustes, desde el recordatorio en Plan o restaurar directamente desde la pantalla de bienvenida: Crear copia de seguridad y recordatorio: Abre Ajustes → Datos y privacidad → Copia de seguridad y restauración y toca Crear copia de seguridad para exportar un archivo JSON legible (.plusminusbackup, sin contraseña) con tu presupuesto, deudas registradas e historial a iCloud Drive, almacenamiento local o cualquier ubicación de Archivos. Cuando tienes al menos un ingreso y un gasto recurrente activos, Plan también muestra un recordatorio discreto hasta que crees o restaures una copia o toques Descartar recordatorio. Restaurar desde copia de seguridad: Toca Restaurar desde copia de seguridad en Ajustes o directamente en la pantalla de bienvenida durante la configuración inicial y selecciona un archivo .plusminusbackup válido (hasta 50 MB). Al restaurar se reemplazan todos los datos actuales del presupuesto (incluidas las deudas) y se restablece el saldo desde el momento de la copia, manteniendo sin cambios el idioma y el aspecto de la app. Restablecer todos los datos: En Ajustes → Datos y privacidad, Restablecer todos los datos utiliza una confirmación en dos pasos para borrar todo el presupuesto (incluidas las deudas) y preferencias locales en este dispositivo (incluidos los recordatorios descartados y la ordenación de listas) y volver a la configuración inicial con aspecto Oscuro e idioma Predeterminado del sistema. Las copias exportadas y las copias del sistema iOS no se eliminan."
-                        }
-                },
-                {
-                        "@type": "Question",
-                        "name": "¿Qué idiomas, monedas, aspectos y dispositivos son compatibles?",
-                        "acceptedAnswer": {
-                                "@type": "Answer",
-                                "text": "PlusMinus se adapta a tu idioma, moneda y aspecto preferidos: Idiomas: Cambia directamente en Ajustes → Idioma entre Predeterminado del sistema, English, Suomi, Svenska, Deutsch, Español y Français sin reiniciar la app. Monedas: Compatible con EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD y JPY en Ajustes → Moneda. Aspecto: Oscuro por defecto, con opciones Predeterminado del sistema, Oscuro y Claro en Ajustes → Aspecto. Dispositivos compatibles: Diseñada para iPhone y iPad con iOS y iPadOS 26 o posterior."
-                        }
-                }
-        ]
-}
-    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -516,12 +393,12 @@
 
     <div class="faq-item" id="faq-1">
         <h2>¿Cómo se calcula Disponible para gastar?</h2>
-        <p><strong>Actual</strong> responde a una pregunta práctica: <em>¿Cuánto dinero tengo disponible para gastar ahora mismo hasta mi próximo día de cobro principal?</em> Parte de una fórmula clara y contempla automáticamente los ingresos futuros programados:</p>
+        <p><strong>Actual</strong> estima cuánto dinero tienes disponible para gastar ahora. La estimación puede cubrir solo una parte del periodo de cobro. Consulta la fecha de fin en el cálculo del disponible.</p>
         <ul>
             <li><strong>Saldo:</strong> Tu saldo bancario o en efectivo actualizado manualmente ahora mismo, junto con la fecha relativa de su última actualización.</li>
             <li><strong>Menos gastos pendientes:</strong> Los gastos recurrentes pendientes y los gastos puntuales que vencen antes de tu próximo día de cobro principal, además de los gastos pendientes vencidos del ciclo de cobro inmediatamente anterior.</li>
             <li><strong>Menos estimación de comida restante:</strong> Tu presupuesto de comida restante estimado para el horizonte de flujo de caja activo.</li>
-            <li><strong>Punto más ajustado del flujo de caja con ingresos próximos:</strong> Los ingresos futuros programados antes de tu próximo día de cobro principal se evalúan en cada punto de control y al final del ciclo para elegir el punto más ajustado, de modo que los gastos posteriores no generen déficits falsos ni gastes dinero por adelantado. Consulta <a href="#faq-5">¿Cómo afectan los ingresos próximos a Disponible para gastar?</a> para ver el desglose completo.</li>
+            <li><strong>Cuándo llegan los ingresos previstos:</strong> PlusMinus comprueba el importe antes de las fechas de ingreso que cuentan para el cálculo y al final del periodo. La estimación puede terminar antes de tu próximo cobro y supone que los ingresos llegan según lo previsto. Consulta <a href="#faq-5">¿Cómo afectan los ingresos próximos a Disponible para gastar?</a>.</li>
         </ul>
         <div class="note">
             <strong>Nota:</strong> Los importes se redondean al céntimo más cercano para que las líneas visibles cuadren con el total, mientras que la estimación automática de comida se redondea al alza a una unidad monetaria entera. Todas las reglas están en <strong>Ajustes &rarr; Funcionamiento de PlusMinus &rarr; Cómo funcionan los cálculos</strong>.
@@ -533,7 +410,7 @@
         <h2>¿Cuál es la diferencia entre Actual y Plan?</h2>
         <p>PlusMinus separa el margen del día a día de tu referencia mensual estable en dos pestañas distintas:</p>
         <ul>
-            <li><strong>Actual:</strong> Abarca desde ahora mismo hasta tu próximo día de cobro principal. Parte de tu <strong>Saldo</strong> real, evalúa los gastos pendientes, la comida restante y cualquier ingreso futuro programado según el punto más ajustado del flujo de caja, y muestra tu importe <strong>Disponible para gastar</strong> junto con listas desplegables de <strong>Ingresos próximos</strong>, <strong>Gastos pendientes</strong> y el resumen opcional de <strong>Deudas</strong>. También puedes tocar cualquier ingreso o gasto en Actual para editarlo directamente.</li>
+            <li><strong>Actual:</strong> Actual muestra el periodo de cobro en curso. La estimación Disponible para gastar puede cubrir un periodo más corto. Consulta la fecha de fin en el cálculo. También puedes consultar ingresos, facturas y deudas en Actual.</li>
             <li><strong>Plan:</strong> Muestra tu margen mensual normalizado (<strong>Restante al mes</strong>: ingresos mensuales normalizados menos gastos mensuales normalizados menos tu presupuesto mensual de comida), totalmente independiente del saldo bancario de hoy o de la duración del ciclo. Incluye <strong>Análisis del plan</strong> (con su desglose <strong>A dónde van tus ingresos</strong> por categorías y comida), secciones desplegables de <strong>Ingresos recurrentes</strong> y <strong>Deudas</strong>, <strong>Gastos recurrentes</strong> con búsqueda y <strong>Movimientos puntuales</strong> con búsqueda y ordenación.</li>
         </ul>
         <div class="note">
@@ -558,7 +435,7 @@
 
     <div class="faq-item" id="faq-4">
         <h2>¿Cómo evita PlusMinus restar el mismo gasto dos veces?</h2>
-        <p>Como actualizas tu saldo manualmente sin conexión bancaria, PlusMinus incorpora controles para que un gasto pagado nunca se descuente dos veces:</p>
+        <p>Al marcar una factura como pagada, indica si el pago ya se refleja en el saldo que actualizas a mano. Así puedes evitar que se descuente dos veces:</p>
         <ul>
             <li><strong>Confirmación de dos opciones al marcar como pagado:</strong> Al tocar <strong>Marcar como pagado</strong>, PlusMinus pregunta si quieres <strong>Restar [importe] del saldo</strong> o dejar el saldo igual porque <strong>El saldo ya lo refleja</strong> (destacando esta opción si actualizaste tu saldo en los últimos 5 minutos).</li>
             <li><strong>Chips de conciliación rápida:</strong> Tras una actualización manual del saldo, los chips rápidos te permiten marcar como saldados los gastos vencidos recientemente sin volver a restarlos del saldo.</li>
@@ -571,7 +448,7 @@
         <h2>¿Cómo afectan los ingresos próximos a Disponible para gastar?</h2>
         <p>PlusMinus admite una nómina principal, varios ingresos recurrentes en distintas fechas e ingresos puntuales programados:</p>
         <ul>
-            <li><strong>Ingresos futuros programados (cuello de botella automático):</strong> Los ingresos activos recurrentes y puntuales programados estrictamente después de hoy (y después del día de cobro nominal del ciclo actual cuando se aplica el adelanto por fin de semana) y antes del próximo día de cobro principal se incluyen automáticamente en <strong>Disponible para gastar</strong> mediante el punto más ajustado &mdash; evitando déficits falsos por gastos posteriores sin gastar dinero por adelantado.</li>
+            <li><strong>Ingresos futuros que cuentan para el cálculo:</strong> PlusMinus tiene en cuenta los ingresos recurrentes y puntuales que cumplen los requisitos antes de tu próximo cobro principal. Los ingresos vencidos o previstos para hoy quedan fuera de la previsión. Si el día de cobro se adelanta al viernes, también se excluyen los ingresos previstos para la fecha original o antes. La estimación supone que los ingresos incluidos llegan según lo previsto.</li>
             <li><strong>Etiquetas claras y desglose exacto:</strong> Cuando los ingresos próximos elevan la cifra respecto al efectivo disponible, el título se actualiza a <code>DISPONIBLE &middot; CONSIDERANDO LOS PRÓXIMOS INGRESOS</code> (con la línea <code>Estimación del período completo hasta el &hellip;</code> debajo si el punto limitante llega antes). Toca el botón de información para abrir <strong>Cálculo del disponible</strong> y revisar <strong>Ingresos añadidos a este cálculo</strong>, <strong>Reservado para gastos anteriores al [fecha]</strong> y la lista cronológica <strong>Después, antes del día de cobro</strong>.</li>
             <li><strong>Ingresos vencidos y de hoy:</strong> Los ingresos vencidos o previstos para hoy (tanto recurrentes como puntuales) nunca se proyectan por adelantado &mdash; aparecen como recordatorios y cuentan solo cuando los marcas como <strong>Recibido</strong> (o los reflejas en tu <strong>Saldo</strong>). Un ingreso no recibido puede marcarse como <strong>Ingreso cancelado</strong> sin cambiar el saldo.</li>
             <li><strong>Sin doble cómputo al recibirlos:</strong> Al marcar un ingreso próximo incluido como <strong>Recibido</strong> y sumarlo al <strong>saldo</strong>, pasa limpiamente a tu saldo sin contarse dos veces.</li>
@@ -650,7 +527,7 @@
         <p>PlusMinus puede analizar localmente en tu dispositivo un archivo CSV de movimientos exportado de tu banco para ayudarte a configurar ingresos y facturas mensuales recurrentes sin conexión bancaria:</p>
         <ul>
             <li><strong>Dónde abrirlo:</strong> Elige <strong>Empezar importando un CSV</strong> en la bienvenida, o abre <strong>Buscar ingresos y facturas en CSV</strong> en el paso 2 de la configuración o en <strong>Ajustes &rarr; Datos y privacidad</strong>.</li>
-            <li><strong>Cualquier banco, hasta 2 MB:</strong> Exporta 2&ndash;3 meses completos de movimientos bancarios en formato CSV (sin seleccionar banco ni iniciar sesión) y confirma que los importes coinciden con la moneda de tu presupuesto (no se realiza conversión de divisas).</li>
+            <li><strong>Archivos CSV compatibles de hasta 2 MB:</strong> Exporta 2&ndash;3 meses completos de movimientos bancarios en formato CSV (sin seleccionar banco ni iniciar sesión) y confirma que los importes coinciden con la moneda de tu presupuesto (no se realiza conversión de divisas).</li>
             <li><strong>Vista previa del CSV y validación estricta:</strong> Antes de analizar, la <strong>Vista previa del CSV</strong> muestra hasta 10 transacciones de ejemplo y los totales del archivo (transacciones, retenciones pendientes, importes cero y errores). Puedes ajustar la codificación (UTF-8, Windows-1252, UTF-16 LE/BE), el separador (punto y coma, coma, tabulación, barra vertical), la fila de encabezado y primera fila de datos, las columnas (importe con signo o débito/crédito separados, nombre alternativo y moneda opcional), el orden de fecha y los separadores decimal y de miles. Nunca se omiten filas inválidas en silencio.</li>
             <li><strong>Revisión antes de guardar:</strong> PlusMinus propone patrones mensuales coherentes con sus movimientos correspondientes como referencia temporal. Cada sugerencia abre el editor estándar para ajustar los datos antes de guardar; se evitan duplicados, los elementos guardados empiezan en su próxima fecha futura, tu <strong>Saldo</strong> se introduce aparte y los datos brutos del CSV se descartan al salir.</li>
         </ul>
@@ -705,17 +582,17 @@
 
     <footer>
         <nav class="lang-nav" aria-label="Selección de idioma">
-            <a href="../faq.html">English</a>
+            <a href="../faq.html" lang="en">English</a>
             &middot;
-            <a href="../fi/faq.html">Suomi</a>
+            <a href="../fi/faq.html" lang="fi">Suomi</a>
             &middot;
-            <a href="../sv/faq.html">Svenska</a>
+            <a href="../sv/faq.html" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/faq.html">Deutsch</a>
+            <a href="../de/faq.html" lang="de">Deutsch</a>
             &middot;
-            <a href="faq.html" class="active" aria-current="page">Español</a>
+            <a href="faq.html" lang="es" class="active" aria-current="page">Español</a>
             &middot;
-            <a href="../fr/faq.html">Français</a>
+            <a href="../fr/faq.html" lang="fr">Français</a>
         </nav>
         <p class="copyright">&copy; 2026 Lightfeet Apps</p>
     </footer>

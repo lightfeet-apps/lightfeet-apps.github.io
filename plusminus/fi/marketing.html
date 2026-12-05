@@ -7,7 +7,7 @@
 
     <title>PlusMinus – Kuukausibudjetti iPhonelle ja iPadille</title>
 
-    <meta name="description" content="Suunnittele kuukausibudjettisi eteenpäin iPhonella ja iPadilla. Näe käytettävissä oleva raha tulevien laskujen ja ruokabudjetin jälkeen ilman pankkiyhteyttä.">
+    <meta name="description" content="Suunnittele kuukausibudjettisi iPhonella ja iPadilla. Käyttövaran arvio huomioi saldon, laskut, odotettavissa olevat tulot ja ruokabudjetin.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
@@ -24,7 +24,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="PlusMinus – Kuukausibudjetti iPhonelle ja iPadille">
-    <meta property="og:description" content="Suunnittele kuukausibudjettisi eteenpäin iPhonella ja iPadilla. Näe käytettävissä oleva raha tulevien laskujen ja ruokabudjetin jälkeen ilman pankkiyhteyttä.">
+    <meta property="og:description" content="Suunnittele kuukausibudjettisi iPhonella ja iPadilla. Käyttövaran arvio huomioi saldon, laskut, odotettavissa olevat tulot ja ruokabudjetin.">
     <meta property="og:url" content="https://lightfeetapps.com/plusminus/fi/marketing.html">
     <meta property="og:locale" content="fi_FI">
     <meta property="og:locale:alternate" content="en_US">
@@ -32,10 +32,15 @@
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="fr_FR">
-
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PlusMinus ja sen sovelluskuvake">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-plusminus.jpg">
+    <meta name="twitter:image:alt" content="PlusMinus ja sen sovelluskuvake">
     <meta name="twitter:title" content="PlusMinus – Kuukausibudjetti iPhonelle ja iPadille">
-    <meta name="twitter:description" content="Suunnittele kuukausibudjettisi eteenpäin iPhonella ja iPadilla. Näe käytettävissä oleva raha tulevien laskujen ja ruokabudjetin jälkeen ilman pankkiyhteyttä.">
+    <meta name="twitter:description" content="Suunnittele kuukausibudjettisi iPhonella ja iPadilla. Käyttövaran arvio huomioi saldon, laskut, odotettavissa olevat tulot ja ruokabudjetin.">
 
     <script type="application/ld+json">
     {
@@ -43,7 +48,7 @@
         "@type": "MobileApplication",
         "name": "PlusMinus",
         "url": "https://lightfeetapps.com/plusminus/fi/marketing.html",
-        "description": "Suunnittele kuukausibudjettisi eteenpäin iPhonella ja iPadilla. Näe käytettävissä oleva raha tulevien laskujen ja ruokabudjetin jälkeen ilman pankkiyhteyttä.",
+        "description": "Suunnittele kuukausibudjettisi iPhonella ja iPadilla. Käyttövaran arvio huomioi saldon, laskut, odotettavissa olevat tulot ja ruokabudjetin.",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": [
@@ -65,7 +70,7 @@
                 "url": "https://lightfeetapps.com/"
         },
         "featureList": [
-                "Käytettävissä olevan rahan laskenta seuraavaan pääpalkkapäivään huomioiden maksamattomat laskut, tulevat tulot ja ruokabudjetin",
+                "Arvio käyttövarasta saldon, huomioitavien tulevien tulojen, maksamattomien laskujen ja jäljellä olevan ruokabudjetin pohjalta",
                 "Kuukausittainen tavoitebudjetti 17 valinnaisessa menokategoriassa ja Suunnitelman analyysi",
                 "Automaattisesti päivittyvä jäljellä oleva ruoka-arvio sekä oman summan valinta",
                 "Valinnainen velkojen seuranta lainoille, luottokorteille ja kulutusluotoille liitetyillä takaisinmaksusuunnitelmilla ja ylimääräisillä lyhennyksillä",
@@ -265,13 +270,18 @@
             padding: 13px 18px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: white;
             font-weight: 600;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
         }
 
         .secondary {
@@ -406,12 +416,12 @@
             </p>
 
             <p class="subtitle">
-                PlusMinus on eteenpäin katsova kuukausibudjetin suunnittelija, ei menneiden ostosten kuittipäiväkirja. Lisää toistuvat tulot, tulevat laskut ja kuukauden ruokabudjetti kerran käsin tai pankista viedystä CSV-tiedostosta. Päivitä saldosi ja näe, paljonko rahaa on käytettävissä ennen seuraavaa palkkapäivää ilman jokaisen ostoksen kirjaamista.
+                Suunnittele kuukausi toistuvien tulojen, laskujen ja ruokamenojen pohjalta. Päivitä saldosi Tilanne-näkymässä, niin näet arvion siitä, paljonko rahaa voit käyttää nyt.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Kokeile TestFlightissa</a>
-                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
+                <p class="beta-note">Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
             </div>
         </section>
 
@@ -420,13 +430,13 @@
 
             <div class="feature-grid">
                 <article class="feature">
-                    <h3>Käytettävissä ennen palkkapäivää</h3>
-                    <p>Laskelma lähtee tämänhetkisestä saldostasi ja huomioi maksamattomat laskut, ajastetut tulevat tulot ja jäljellä olevan ruokabudjetin. Halutessasi näet selkeän vaiheittaisen erittelyn.</p>
+                    <h3>Paljonko voit käyttää nyt?</h3>
+                    <p>Arvio huomioi saldosi, maksamattomat laskut, odotettavissa olevat tulot ja jäljellä olevan ruokabudjetin. Arvion tarkastelujakso voi päättyä ennen palkkapäivää.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Selkeä kuukausisuunnitelma</h3>
-                    <p>Pidä pitkän aikavälin tavoitebudjetti erillään päivän saldosta. Viikoittaiset, valittujen kuukausien ja vuosittaiset laskut tasautuvat selkeäksi kuukausinäkymäksi kategoriaerittelyineen, hakuineen ja lajitteluineen.</p>
+                    <p>Pidä kuukausisuunnitelma erillään päivän saldosta. Näet toistuvat laskut kuukausitasolla myös silloin, kun ne erääntyvät vain valittuina kuukausina.</p>
                 </article>
 
                 <article class="feature">
@@ -436,17 +446,17 @@
 
                 <article class="feature">
                     <h3>Velkojen seuranta ja maksuerien vertailu</h3>
-                    <p>Seuraa lainoja, luottokortteja ja kulutusluottoja budjettiin liitetyillä maksuerillä ilman päällekkäistä laskentaa. Vertaile eri kuukausieriä ja arvioi vuosittaisia säästöjä muuttamatta tallennettua suunnitelmaa.</p>
+                    <p>Seuraa lainoja, luottokortteja ja kulutusluottoja sekä niihin liitettyjä maksueriä. Vertaile kuukausimaksuja ja arvioi korkojen ja kulujen eroa muuttamatta suunnitelmaasi.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Valinnainen pankin CSV-tuonti</h3>
-                    <p>Nopeuta käyttöönottoa lukemalla 2&ndash;3 kuukauden tilitapahtumat minkä tahansa pankin CSV-tiedostosta paikallisesti laitteellasi. Tarkista esikatselu ja valitse tallennettavat erät ilman pankkitunnuksia.</p>
+                    <p>Tuo tuettu pankin CSV-tiedosto laitteellasi, niin saat ehdotuksia toistuviksi tuloiksi ja laskuiksi. Tarkista ehdotukset ennen tallentamista. Syötä saldo ja ruokabudjetti erikseen.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Yksityinen omalla laitteellasi</h3>
-                    <p>Kaikki budjettitiedot pysyvät iPhonellasi tai iPadillasi, ja varmuuskopiot tallentuvat halutessasi Tiedostot-appiin. Ei käyttäjätilejä, ei automaattista pankkiyhteyttä, ei analytiikkaa eikä mainoksia.</p>
+                    <p>PlusMinus tallentaa budjettisi laitteelle. Voit viedä varmuuskopion valitsemaasi paikkaan Tiedostot-apissa. Sovelluksessa ei ole käyttäjätilejä, pankkiyhteyttä, käyttöanalytiikkaa tai mainoksia.</p>
                 </article>
             </div>
         </section>
@@ -456,7 +466,7 @@
 
             <ul class="compact-list">
                 <li>Vaiheittainen käyttövaran erittely päivämäärineen, varattuine laskuineen ja tulevine tuloineen ennen palkkapäivää</li>
-                <li>Selkeä saldovahvistus ja nopea Kumoa-toiminto laskuja kuitattaessa, jotta menoja ei vähennetä kahdesti</li>
+                <li>Kun merkitset laskun maksetuksi, valitse, näkyykö maksu saldossasi jo. Voit tarvittaessa kumota kuittauksen</li>
                 <li>Kuukausittainen tavoitebudjetti 17 valinnaisessa kategoriassa sekä Suunnitelman analyysi tulojen jakautumisesta</li>
                 <li>Tuki viikoittaisille, joka 2. viikko toistuville, kuukausittaisille, valittujen kuukausien, vuosittaisille ja kertaluontoisille erille</li>
                 <li>Valinnainen velkojen seuranta lainoille, luottokorteille ja kulutusluotoille liitetyillä kuukausi- ja ylimääräisillä lyhennyksillä</li>
@@ -469,15 +479,15 @@
         </section>
 
         <section class="section closing">
-            <h2>Tulossa App Storeen</h2>
+            <h2>Kokeile julkista betaa</h2>
 
             <p>
-                PlusMinus on Lightfeet Appsin kehittämä sovellus iPhonelle ja iPadille, ja se on nyt julkisessa betatestissä ennen App Store -julkaisua.
+                Asenna TestFlight iPhonelle tai iPadille ja avaa sitten PlusMinusin betakutsu.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Kokeile TestFlightissa</a>
-                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
+                <p class="beta-note">Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
             </div>
 
             <div class="links">
@@ -500,17 +510,17 @@
                 <a href="../../fi/">Lightfeet Apps</a>
             </p>
             <nav class="lang-nav" aria-label="Kielivalinta">
-            <a href="../marketing.html">English</a>
+            <a href="../marketing.html" lang="en">English</a>
             &middot;
-            <a href="marketing.html" class="active" aria-current="page">Suomi</a>
+            <a href="marketing.html" lang="fi" class="active" aria-current="page">Suomi</a>
             &middot;
-            <a href="../sv/marketing.html">Svenska</a>
+            <a href="../sv/marketing.html" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/marketing.html">Deutsch</a>
+            <a href="../de/marketing.html" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/marketing.html">Español</a>
+            <a href="../es/marketing.html" lang="es">Español</a>
             &middot;
-            <a href="../fr/marketing.html">Français</a>
+            <a href="../fr/marketing.html" lang="fr">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>

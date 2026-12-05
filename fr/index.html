@@ -27,7 +27,13 @@
     <meta property="og:locale:alternate" content="sv_SE">
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://lightfeetapps.com/assets/og-lightfeet.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lightfeet Apps avec les icônes de WakeUp et de PlusMinus">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lightfeetapps.com/assets/og-lightfeet.jpg">
+    <meta name="twitter:image:alt" content="Lightfeet Apps avec les icônes de WakeUp et de PlusMinus">
     <meta name="twitter:title" content="Lightfeet Apps – Apps bien pensées pour iPhone et iPad">
     <meta name="twitter:description" content="Lightfeet Apps conçoit des apps simples et privées pour iPhone et iPad. Découvrez le réveil flexible WakeUp et le planificateur de budget PlusMinus.">
     <script type="application/ld+json">
@@ -280,15 +286,19 @@
             padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
-            background: var(--accent);
+            background: #0066d6;
             color: #ffffff;
             font-weight: 600;
             font-size: 14.5px;
-            white-space: nowrap;
         }
 
         .button:hover {
-            background: var(--accent-hover);
+            background: #005ec4;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 3px;
         }
 
         .button.secondary {
@@ -458,7 +468,7 @@
         <section class="hero">
             <h1>Lightfeet Apps</h1>
             <p class="tagline">Des apps bien pensées. Un quotidien plus simple.</p>
-            <p class="hero-sub">Des apps natives pour iPhone et iPad, conçues pour la simplicité et la confidentialité. Lightfeet Apps est un studio indépendant qui crée des outils fiables pour le quotidien.</p>
+            <p class="hero-sub">Lightfeet Apps est un studio indépendant qui crée des apps natives pour iPhone et iPad afin de simplifier le quotidien.</p>
         </section>
 
         <section class="apps-grid" aria-label="Applications">
@@ -469,8 +479,8 @@
                 </div>
                 <p>Un réveil flexible pour les imprévus. Ignorez, ajustez une fois ou mettez en pause des alarmes récurrentes sans modifier votre rythme habituel.</p>
                 <ul class="app-highlights">
-                    <li>Ignorez l’alarme de demain, décalez un réveil ou mettez en pause pour vos vacances avec retour automatique</li>
-                    <li>Alarmes système fiables même en mode silencieux ou Concentration, avec Activités en direct</li>
+                    <li>Ignorez la prochaine alarme quand le bouton Ignorer s’affiche, décalez-la une seule fois ou suspendez-la pendant vos vacances</li>
+                    <li>Avec votre autorisation, les alarmes système peuvent sonner en mode silencieux ou en mode Concentration</li>
                     <li>Catégories, édition groupée, rappel personnalisable, comptes à rebours et vos propres sons</li>
                 </ul>
                 <a class="app-preview" href="../wakeup/fr/marketing.html" aria-label="Voir les captures d’écran et les détails de WakeUp">
@@ -481,7 +491,7 @@
                     <a class="button" href="../wakeup/fr/marketing.html">Découvrir WakeUp</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Bêta TestFlight</a>
                 </div>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
+                <p class="beta-note">Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
                 <p class="app-links">
                     <a href="../wakeup/fr/faq.html">FAQ</a>
                     &middot;
@@ -496,9 +506,9 @@
                     <img class="app-icon" src="../assets/icons/plusminus-icon.webp" alt="" width="48" height="48">
                     <h2>PlusMinus</h2>
                 </div>
-                <p>Un planificateur de budget mensuel tourné vers l’avenir. Configurez une fois vos revenus, vos factures à venir et votre budget alimentation pour voir ce qu’il vous reste jusqu’à la paie, sans noter chaque achat.</p>
+                <p>Préparez votre budget du mois en fonction de vos revenus réguliers, de vos factures et de votre budget alimentaire. Voyez ce qu’il vous reste à dépenser sans noter chaque achat.</p>
                 <ul class="app-highlights">
-                    <li>Voyez ce qu’il reste disponible avant la paie après factures impayées, revenus prévus et alimentation</li>
+                    <li>L’estimation tient compte de votre solde, des factures impayées, des revenus attendus et du budget restant pour l’alimentation</li>
                     <li>Plan mensuel clair sur 17 catégories, avec suivi facultatif des dettes et comparaison des mensualités</li>
                     <li>Configuration manuelle ou locale à partir d’un fichier CSV bancaire sur votre appareil, sans connexion bancaire</li>
                 </ul>
@@ -506,7 +516,7 @@
                     <a class="button" href="../plusminus/fr/marketing.html">Découvrir PlusMinus</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Bêta TestFlight</a>
                 </div>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
+                <p class="beta-note">Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
                 <p class="app-links">
                     <a href="../plusminus/fr/faq.html">FAQ</a>
                     &middot;
@@ -519,7 +529,7 @@
 
         <section class="about-section" aria-labelledby="about-heading">
             <h2 id="about-heading">À propos de Lightfeet Apps</h2>
-            <p class="about-intro">Lightfeet Apps est un studio indépendant qui conçoit des apps claires et fiables pour le quotidien. Chaque application repose sur un design soigné, des tarifs justes et une assistance directe.</p>
+            <p class="about-intro">Nous soignons la conception de nos apps, privilégions des tarifs clairs et répondons directement par e-mail.</p>
             <div class="pillars-grid">
                 <div class="pillar">
                     <h3>Simplicité réfléchie</h3>
@@ -527,7 +537,7 @@
                 </div>
                 <div class="pillar">
                     <h3>Pensé pour la confidentialité</h3>
-                    <p>Vos données restent sur votre appareil, sans compte ni publicité. PlusMinus ne collecte aucune statistique et WakeUp garde l’analyse anonyme facultative désactivée par défaut.</p>
+                    <p>Votre budget, vos alarmes et leurs sons sont stockés sur votre appareil. PlusMinus ne collecte pas de données d’utilisation à des fins d’analyse. WakeUp utilise Firebase Analytics uniquement avec votre accord.</p>
                 </div>
                 <div class="pillar">
                     <h3>Expérience native</h3>
@@ -542,17 +552,17 @@
                 <a href="mailto:contact@lightfeetapps.com">contact@lightfeetapps.com</a>
             </p>
             <nav class="lang-nav" aria-label="Choix de la langue">
-            <a href="../">English</a>
+            <a href="../" lang="en">English</a>
             &middot;
-            <a href="../fi/">Suomi</a>
+            <a href="../fi/" lang="fi">Suomi</a>
             &middot;
-            <a href="../sv/">Svenska</a>
+            <a href="../sv/" lang="sv">Svenska</a>
             &middot;
-            <a href="../de/">Deutsch</a>
+            <a href="../de/" lang="de">Deutsch</a>
             &middot;
-            <a href="../es/">Español</a>
+            <a href="../es/" lang="es">Español</a>
             &middot;
-            <a href="./" class="active" aria-current="page">Français</a>
+            <a href="./" lang="fr" class="active" aria-current="page">Français</a>
             </nav>
             <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>
