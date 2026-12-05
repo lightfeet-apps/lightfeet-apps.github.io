@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
 
-    <title>PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad</title>
+    <title>PlusMinus – Månadsbudgetplanerare för iPhone och iPad</title>
 
-    <meta name="description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri skulduppföljning och betalningsjämförelse, CSV-import, plananalys, automatisk matbudget och utan bankkoppling.">
+    <meta name="description" content="Planera din månadsbudget framåt på iPhone och iPad. Se vad du har kvar att spendera efter kommande räkningar och matbudget, helt privat på din enhet.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
@@ -22,15 +22,20 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/plusminus/fr/marketing.html">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PlusMinus">
-    <meta property="og:title" content="PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad">
-    <meta property="og:description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri skulduppföljning och betalningsjämförelse, CSV-import, plananalys, automatisk matbudget och utan bankkoppling.">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="PlusMinus – Månadsbudgetplanerare för iPhone och iPad">
+    <meta property="og:description" content="Planera din månadsbudget framåt på iPhone och iPad. Se vad du har kvar att spendera efter kommande räkningar och matbudget, helt privat på din enhet.">
     <meta property="og:url" content="https://lightfeetapps.com/plusminus/sv/marketing.html">
-    <meta property="og:locale" content="sv">
+    <meta property="og:locale" content="sv_SE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad">
-    <meta name="twitter:description" content="Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri skulduppföljning och betalningsjämförelse, CSV-import, plananalys, automatisk matbudget och utan bankkoppling.">
+    <meta name="twitter:title" content="PlusMinus – Månadsbudgetplanerare för iPhone och iPad">
+    <meta name="twitter:description" content="Planera din månadsbudget framåt på iPhone och iPad. Se vad du har kvar att spendera efter kommande räkningar och matbudget, helt privat på din enhet.">
 
     <script type="application/ld+json">
     {
@@ -38,9 +43,9 @@
         "@type": "MobileApplication",
         "name": "PlusMinus",
         "url": "https://lightfeetapps.com/plusminus/sv/marketing.html",
-        "description": "Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri skulduppföljning och betalningsjämförelse, CSV-import, plananalys, automatisk matbudget och utan bankkoppling.",
+        "description": "Planera din månadsbudget framåt på iPhone och iPad. Se vad du har kvar att spendera efter kommande räkningar och matbudget, helt privat på din enhet.",
         "applicationCategory": "FinanceApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": [
                 "en",
                 "fi",
@@ -49,16 +54,26 @@
                 "es",
                 "fr"
         ],
+        "author": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": "https://lightfeetapps.com/"
+        },
+        "publisher": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": "https://lightfeetapps.com/"
+        },
         "featureList": [
-                "Beräkning av Kvar att spendera till nästa huvudsakliga lönedag med stöd för flera och engångsinkomster",
-                "Valfri skulduppföljning med kopplade månatliga återbetalningsplaner, extra amorteringar och ränteuppskattningar",
-                "Jämför betalningar (Fast månadsbetalning, Rak amortering, Minsta procentandel) med Besparing per år",
-                "Lokal CSV-import från banken (Hitta inkomster och räkningar i CSV) med förhandsvisning och manuell granskning",
-                "Normaliserad månadsbudget och plananalys i 17 utgiftskategorier",
-                "Automatisk daglig matuppskattning med egen periodöverskrivning",
-                "Tvåvalsbekräftelse mot dubbelavdrag när utgifter betalas",
-                "Stöd för valda månader, årligen, veckovis, varannan vecka och engångsposter",
-                "Lokal lagring med manuell säkerhetskopiering och återställning via Filer"
+                "Beräkning av kvarvarande belopp till nästa huvudsakliga lönedag med hänsyn till obetalda räkningar, kommande inkomster och matbudget",
+                "Månatlig målbudget i 17 valfria utgiftskategorier med Plananalys",
+                "Automatisk kvarvarande matuppskattning med möjlighet till egen periodanpassning",
+                "Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade betalningar och extra amorteringar",
+                "Betalningsjämförelse med beräknad besparing per år utan att ändra din sparade budget",
+                "Valfri lokal import av bankens CSV-fil med förhandsvisning och manuell granskning (ingen bankkoppling)",
+                "Inbyggd saldokontroll och Ångra-funktion när utgifter markeras som betalda",
+                "Stöd för vecko-, varannan vecka-, månads-, valda månaders-, års- och engångsposter",
+                "Privat lokal lagring med manuell säkerhetskopiering och återställning via Filer"
         ]
 }
     </script>
@@ -387,16 +402,16 @@
             <h1>PlusMinus</h1>
 
             <p class="tagline">
-                Se vad du tryggt kan spendera just nu.
+                Planera framåt. Se vad du har kvar att spendera.
             </p>
 
             <p class="subtitle">
-                Ställ in återkommande inkomster, utgifter, lönedag och månatlig matbudget en gång &mdash; manuellt eller från bankens CSV-fil. Titta på saldot och se vad som är tillgängligt att spendera utan att logga varje kaffe.
+                PlusMinus är en framåtblickande månadsbudgetplanerare, inte en kvittoapp för historiska köp. Lägg in återkommande inkomster, kommande räkningar och din matbudget en gång, manuellt eller från en exporterad CSV-fil från banken. Uppdatera saldot och se vad som finns kvar fram till nästa lön utan att logga varje köp.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Testa via TestFlight</a>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
             </div>
         </section>
 
@@ -405,33 +420,33 @@
 
             <div class="feature-grid">
                 <article class="feature">
-                    <h3>Kvar att spendera i realtid</h3>
-                    <p>Saldo, obetalda utgifter, kvarvarande matuppskattning och kommande planerade inkomster utvärderade vid den snävaste kassaflödespunkten, steg för steg.</p>
+                    <h3>Kvar till nästa lön</h3>
+                    <p>Utgå från ditt nuvarande saldo med hänsyn till obetalda räkningar, planerade framtida inkomster och din kvarvarande matbudget. Öppna den stegvisa uppställningen när du vill se hur siffran räknas fram.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Stabil månadsplan</h3>
-                    <p>Separat månadsöversikt som normaliserar utgifter för varje vecka, varannan vecka, valda månader och årligen &mdash; med plananalys, sökning och sortering &mdash; utan att dagens saldo stör bilden.</p>
+                    <h3>Tydlig månadsplan</h3>
+                    <p>Håll din långsiktiga målbudget skild från dagens kontosaldo. Vecko-, kvartals-, säsongs- och årsräkningar fördelas till en jämn månadsöversikt med kategoriöversikt, sökning och sortering.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Skulduppföljning</h3>
-                    <p>Följ lån, kreditkort och konsumentkrediter med kopplade månadsbetalningar, extra amorteringar, ränteuppskattningar och saldoöversikt i Läget utan dubbelräkning.</p>
+                    <h3>Flexibel matbudget</h3>
+                    <p>Slipp registrera varje matkvitto. Din uppskattade kvarvarande matbudget anpassas automatiskt dag för dag fram till lön, och du kan när som helst ange ett eget belopp för innevarande period.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Jämför betalningar</h3>
-                    <p>Testa Fast månadsbetalning, Rak amortering och Minsta procentandel med Besparing per år &mdash; utan att ändra din sparade budget eller plan.</p>
+                    <h3>Skulduppföljning &amp; betalningsjämförelse</h3>
+                    <p>Följ lån, kreditkort och konsumentkrediter med kopplade betalningar som aldrig räknas dubbelt i budgeten. Jämför olika månadsbelopp och beräkna årlig besparing utan att ändra din sparade plan.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Import från bank-CSV</h3>
-                    <p>Skanna 2&ndash;3 månaders kontotransaktioner från valfri banks CSV-fil lokalt på enheten med förhandsvisning och granskning innan du sparar.</p>
+                    <h3>Valfri import från bank-CSV</h3>
+                    <p>Kom igång snabbare genom att läsa in 2&ndash;3 månaders exporterade transaktioner från valfri banks CSV-fil lokalt på din enhet. Förhandsgranska formatet, granska förslagen innan du sparar och slipp dela bankinloggningar.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Privat och lokal först</h3>
-                    <p>Allt stannar på din enhet. Inga konton, inga bankinloggningar, ingen analys och ingen spårning.</p>
+                    <h3>Privat på din enhet</h3>
+                    <p>All budgetdata stannar på din iPhone eller iPad, med manuell säkerhetskopiering via Filer. Inga användarkonton, inga automatiska bankkopplingar, ingen analys och ingen reklam.</p>
                 </article>
             </div>
         </section>
@@ -440,16 +455,16 @@
             <h2>Viktiga funktioner</h2>
 
             <ul class="compact-list">
-                <li>Stegvis Beräkning med exakta datum, reserveringar, kommande inkomster och periodens återstående händelser</li>
-                <li>Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade månads- och engångsamorteringar</li>
-                <li>Jämför betalningar med Fast månadsbetalning, Rak amortering och Minsta procentandel samt Besparing per år</li>
-                <li>Lokal CSV-import (Hitta inkomster och räkningar i CSV) med CSV-förhandsvisning, formatval och granskning innan sparande</li>
-                <li>Automatisk daglig matuppskattning med möjlighet till egen perioduppskattning</li>
-                <li>Skydd mot dubbelavdrag när utgifter markeras som betalda eller saldot uppdateras</li>
-                <li>Posttyper för varje vecka, varannan vecka, månadsvis, valda månader, årligen och engångsposter redigerbara i Plan eller Läget</li>
-                <li>Plananalys över 17 kategorier och matbudget samt sökbara och sorterbara listor i Plan</li>
-                <li>Helgjustering av lönedag till fredag, anpassning för korta månader och Kommer nästa period</li>
-                <li>Manuell säkerhetskopiering och återställning via Filer (även vid start), 6 språk, 10 valutor samt mörkt och ljust läge</li>
+                <li>Stegvis uppställning som visar datum, reserverade räkningar, kommande inkomster och periodens händelser till lön</li>
+                <li>Inbyggd saldokontroll och snabb Ångra-funktion vid betalning, så att utgifter aldrig dras av två gånger</li>
+                <li>Månatlig målbudget i 17 valfria kategorier samt Plananalys som visar vad din inkomst går till</li>
+                <li>Stöd för vecko-, varannan vecka-, månads-, valda månaders-, års- och engångsposter</li>
+                <li>Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade månads- och extraamorteringar</li>
+                <li>Skrivskyddad betalningsjämförelse för Fast månadsbetalning, Rak amortering och Minsta procentandel med besparing per år</li>
+                <li>Valfri lokal CSV-import med interaktiv förhandsvisning och manuell granskning före sparande</li>
+                <li>Automatisk kvarvarande matuppskattning med möjlighet att sätta ett eget belopp för perioden</li>
+                <li>Huvudsaklig lönedag med fredagsjustering vid helger, anpassning för korta månader och förhandsvisning av nästa period</li>
+                <li>Manuell säkerhetskopiering och återställning via Filer, sex språk, tio valutor samt mörkt och ljust läge</li>
             </ul>
         </section>
 
@@ -457,12 +472,12 @@
             <h2>Kommer snart till App Store</h2>
 
             <p>
-                PlusMinus är designat för iPhone och iPad och förbereds för lansering.
+                PlusMinus utvecklas av Lightfeet Apps för iPhone och iPad och finns nu i publik beta inför lanseringen på App Store.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Testa via TestFlight</a>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
             </div>
 
             <div class="links">
@@ -489,7 +504,7 @@
             &middot;
             <a href="../fi/marketing.html">Suomi</a>
             &middot;
-            <a href="marketing.html" class="active">Svenska</a>
+            <a href="marketing.html" class="active" aria-current="page">Svenska</a>
             &middot;
             <a href="../de/marketing.html">Deutsch</a>
             &middot;
@@ -497,7 +512,7 @@
             &middot;
             <a href="../fr/marketing.html">Français</a>
             </nav>
-            <p class="copyright">&copy; 2026 PlusMinus</p>
+            <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>
 
     </main>

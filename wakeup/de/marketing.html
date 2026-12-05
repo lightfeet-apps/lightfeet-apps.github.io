@@ -7,7 +7,7 @@
 
     <title>WakeUp – Flexibler Wecker für iPhone und iPad</title>
 
-    <meta name="description" content="WakeUp ist ein Wecker für flexible Pläne. Überspringe, passe an oder pausiere wiederkehrende Wecker, ohne deine Routine zu verändern.">
+    <meta name="description" content="WakeUp ist ein flexibler Wecker für iPhone und iPad. Lass morgen aus, verschiebe einmalig oder pausiere im Urlaub, ohne deinen Zeitplan zu ändern.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
@@ -22,11 +22,16 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/wakeup/fr/marketing.html">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="WakeUp">
+    <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="WakeUp – Flexibler Wecker für iPhone und iPad">
-    <meta property="og:description" content="WakeUp ist ein Wecker für flexible Pläne. Überspringe, passe an oder pausiere wiederkehrende Wecker, ohne deine Routine zu verändern.">
+    <meta property="og:description" content="WakeUp ist ein flexibler Wecker für iPhone und iPad. Lass morgen aus, verschiebe einmalig oder pausiere im Urlaub, ohne deinen Zeitplan zu ändern.">
     <meta property="og:url" content="https://lightfeetapps.com/wakeup/de/marketing.html">
-    <meta property="og:locale" content="de">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
 
     <meta property="og:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
     <meta property="og:image:width" content="1200">
@@ -35,7 +40,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
     <meta name="twitter:title" content="WakeUp – Flexibler Wecker für iPhone und iPad">
-    <meta name="twitter:description" content="WakeUp ist ein Wecker für flexible Pläne. Überspringe, passe an oder pausiere wiederkehrende Wecker, ohne deine Routine zu verändern.">
+    <meta name="twitter:description" content="WakeUp ist ein flexibler Wecker für iPhone und iPad. Lass morgen aus, verschiebe einmalig oder pausiere im Urlaub, ohne deinen Zeitplan zu ändern.">
 
     <script type="application/ld+json">
     {
@@ -43,17 +48,28 @@
         "@type": "MobileApplication",
         "name": "WakeUp",
         "url": "https://lightfeetapps.com/wakeup/de/marketing.html",
-        "description": "WakeUp ist ein Wecker für flexible Pläne. Überspringe, passe an oder pausiere wiederkehrende Wecker, ohne deine Routine zu verändern.",
+        "description": "WakeUp ist ein flexibler Wecker für iPhone und iPad. Lass morgen aus, verschiebe einmalig oder pausiere im Urlaub, ohne deinen Zeitplan zu ändern.",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": ["en", "fi", "sv", "de", "es", "fr"],
+        "author": {
+            "@type": "Organization",
+            "name": "Lightfeet Apps",
+            "url": "https://lightfeetapps.com/"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Lightfeet Apps",
+            "url": "https://lightfeetapps.com/"
+        },
         "featureList": [
-            "Zuverlässige Systemwecker mit Apples AlarmKit",
-            "Nächsten Termin eines Weckers auslassen",
-            "Nur den nächsten Wecker ohne Planänderung anpassen",
-            "Einen Wecker für einen Zeitraum pausieren",
-            "Wecker mit Kategorien und Mehrfachbearbeitung organisieren",
-            "Wecker mit Live-Aktivitäten und Dynamic Island verfolgen"
+            "Nur den nächsten Termin eines wiederkehrenden Weckers auslassen, ohne den Zeitplan zu ändern",
+            "Die nächste Weckzeit in schnellen Schritten vor- oder zurückschieben mit automatischer Rückkehr",
+            "Wiederkehrende Wecker für Urlaub oder freie Tage pausieren mit automatischer Fortsetzung",
+            "Zuverlässige Systemwecker mit Apples AlarmKit, die auch im Stumm- und Fokusmodus klingeln",
+            "Live-Aktivitäten und Dynamic Island für aktive und schlummernde Wecker",
+            "Individuelle Schlummerdauer von 1 bis 30 Minuten oder pro Wecker deaktivierbar",
+            "Weckerkategorien, Schnellfilter, Mehrfachbearbeitung und eigene importierte Wecktöne"
         ]
     }
     </script>
@@ -653,16 +669,16 @@
             <h1>WakeUp</h1>
 
             <p class="tagline">
-                Ändere den nächsten Wecker. Behalte deine Routine.
+                Ändere den nächsten Wecker. Behalte deinen Zeitplan.
             </p>
 
             <p class="subtitle">
-                Auslassen, einmalig anpassen oder pausieren. WakeUp kehrt danach automatisch zu deinem gewohnten Zeitplan zurück.
+                Lass morgen einen Wecker aus, verschiebe ihn einmalig nach vorne oder hinten oder pausiere einen wiederkehrenden Wecker im Urlaub. Dein gewohnter Zeitplan kehrt automatisch zurück.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Über TestFlight testen</a>
-                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
             </div>
         </section>
 
@@ -686,43 +702,43 @@
             <div class="shot-panel shot-panel--iphone" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone">
                 <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPhone">
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="1 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="0" aria-label="Größere Ansicht öffnen: iPhone — Nächsten Wecker auslassen, ohne deine Routine zu ändern">
-                            <img src="../images/de/iphone/01-dismiss.webp" alt="iPhone — Nächsten Wecker auslassen, ohne deine Routine zu ändern" width="590" height="1280" fetchpriority="high">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="0" aria-label="Größere Ansicht öffnen: iPhone: Nächsten Wecker auslassen, ohne deine Routine zu ändern">
+                            <img src="../images/de/iphone/01-dismiss.webp" alt="iPhone: Nächsten Wecker auslassen, ohne deine Routine zu ändern" width="590" height="1280" fetchpriority="high">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="2 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="1" aria-label="Größere Ansicht öffnen: iPhone — Nächste Weckzeit in schnellen Schritten anpassen">
-                            <img src="../images/de/iphone/02-quick-adjust.webp" alt="iPhone — Nächste Weckzeit in schnellen Schritten anpassen" width="590" height="1280" fetchpriority="high">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="1" aria-label="Größere Ansicht öffnen: iPhone: Nächste Weckzeit in schnellen Schritten anpassen">
+                            <img src="../images/de/iphone/02-quick-adjust.webp" alt="iPhone: Nächste Weckzeit in schnellen Schritten anpassen" width="590" height="1280" fetchpriority="high">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="3 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="2" aria-label="Größere Ansicht öffnen: iPhone — Weckzeit mit dem interaktiven Zifferblatt einstellen">
-                            <img src="../images/de/iphone/03-time-dial.webp" alt="iPhone — Weckzeit mit dem interaktiven Zifferblatt einstellen" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="2" aria-label="Größere Ansicht öffnen: iPhone: Weckzeit mit dem interaktiven Zifferblatt einstellen">
+                            <img src="../images/de/iphone/03-time-dial.webp" alt="iPhone: Weckzeit mit dem interaktiven Zifferblatt einstellen" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="4 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="3" aria-label="Größere Ansicht öffnen: iPhone — Ausgelassenen Wecker mit einem Tipp wiederherstellen">
-                            <img src="../images/de/iphone/04-dismissed.webp" alt="iPhone — Ausgelassenen Wecker mit einem Tipp wiederherstellen" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="3" aria-label="Größere Ansicht öffnen: iPhone: Ausgelassenen Wecker mit einem Tipp wiederherstellen">
+                            <img src="../images/de/iphone/04-dismissed.webp" alt="iPhone: Ausgelassenen Wecker mit einem Tipp wiederherstellen" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="5 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="4" aria-label="Größere Ansicht öffnen: iPhone — Wecker mit einem Tipp nach Kategorie filtern">
-                            <img src="../images/de/iphone/05-exercise-filter.webp" alt="iPhone — Wecker mit einem Tipp nach Kategorie filtern" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="4" aria-label="Größere Ansicht öffnen: iPhone: Wecker mit einem Tipp nach Kategorie filtern">
+                            <img src="../images/de/iphone/05-exercise-filter.webp" alt="iPhone: Wecker mit einem Tipp nach Kategorie filtern" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="6 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="5" aria-label="Größere Ansicht öffnen: iPhone — Routinen mit Wecker-Kategorien organisieren">
-                            <img src="../images/de/iphone/06-categories.webp" alt="iPhone — Routinen mit Wecker-Kategorien organisieren" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="5" aria-label="Größere Ansicht öffnen: iPhone: Routinen mit Wecker-Kategorien organisieren">
+                            <img src="../images/de/iphone/06-categories.webp" alt="iPhone: Routinen mit Wecker-Kategorien organisieren" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="7 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="6" aria-label="Größere Ansicht öffnen: iPhone — Eigene Audiodateien als Weckton importieren">
-                            <img src="../images/de/iphone/07-custom-sounds.webp" alt="iPhone — Eigene Audiodateien als Weckton importieren" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="6" aria-label="Größere Ansicht öffnen: iPhone: Eigene Audiodateien als Weckton importieren">
+                            <img src="../images/de/iphone/07-custom-sounds.webp" alt="iPhone: Eigene Audiodateien als Weckton importieren" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="7" aria-label="Größere Ansicht öffnen: iPhone — Erscheinungsbild, Standardwerte und Datenschutz anpassen">
-                            <img src="../images/de/iphone/08-settings-privacy.webp" alt="iPhone — Erscheinungsbild, Standardwerte und Datenschutz anpassen" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="7" aria-label="Größere Ansicht öffnen: iPhone: Erscheinungsbild, Standardwerte und Datenschutz anpassen">
+                            <img src="../images/de/iphone/08-settings-privacy.webp" alt="iPhone: Erscheinungsbild, Standardwerte und Datenschutz anpassen" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                 </div>
@@ -731,43 +747,43 @@
             <div class="shot-panel shot-panel--ipad" id="panel-ipad" role="tabpanel" aria-labelledby="tab-ipad" hidden>
                 <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPad">
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="1 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="0" aria-label="Größere Ansicht öffnen: iPad — Nächsten Wecker auslassen, ohne deine Routine zu ändern">
-                            <img src="../images/de/ipad/01-dismiss.webp" alt="iPad — Nächsten Wecker auslassen, ohne deine Routine zu ändern" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="0" aria-label="Größere Ansicht öffnen: iPad: Nächsten Wecker auslassen, ohne deine Routine zu ändern">
+                            <img src="../images/de/ipad/01-dismiss.webp" alt="iPad: Nächsten Wecker auslassen, ohne deine Routine zu ändern" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="2 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="1" aria-label="Größere Ansicht öffnen: iPad — Nächste Weckzeit in schnellen Schritten anpassen">
-                            <img src="../images/de/ipad/02-quick-adjust.webp" alt="iPad — Nächste Weckzeit in schnellen Schritten anpassen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="1" aria-label="Größere Ansicht öffnen: iPad: Nächste Weckzeit in schnellen Schritten anpassen">
+                            <img src="../images/de/ipad/02-quick-adjust.webp" alt="iPad: Nächste Weckzeit in schnellen Schritten anpassen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="3 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="2" aria-label="Größere Ansicht öffnen: iPad — Weckzeit mit dem interaktiven Zifferblatt einstellen">
-                            <img src="../images/de/ipad/03-time-dial.webp" alt="iPad — Weckzeit mit dem interaktiven Zifferblatt einstellen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="2" aria-label="Größere Ansicht öffnen: iPad: Weckzeit mit dem interaktiven Zifferblatt einstellen">
+                            <img src="../images/de/ipad/03-time-dial.webp" alt="iPad: Weckzeit mit dem interaktiven Zifferblatt einstellen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="4 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="3" aria-label="Größere Ansicht öffnen: iPad — Ausgelassenen Wecker mit einem Tipp wiederherstellen">
-                            <img src="../images/de/ipad/04-dismissed.webp" alt="iPad — Ausgelassenen Wecker mit einem Tipp wiederherstellen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="3" aria-label="Größere Ansicht öffnen: iPad: Ausgelassenen Wecker mit einem Tipp wiederherstellen">
+                            <img src="../images/de/ipad/04-dismissed.webp" alt="iPad: Ausgelassenen Wecker mit einem Tipp wiederherstellen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="5 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="4" aria-label="Größere Ansicht öffnen: iPad — Wecker mit einem Tipp nach Kategorie filtern">
-                            <img src="../images/de/ipad/05-exercise-filter.webp" alt="iPad — Wecker mit einem Tipp nach Kategorie filtern" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="4" aria-label="Größere Ansicht öffnen: iPad: Wecker mit einem Tipp nach Kategorie filtern">
+                            <img src="../images/de/ipad/05-exercise-filter.webp" alt="iPad: Wecker mit einem Tipp nach Kategorie filtern" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="6 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="5" aria-label="Größere Ansicht öffnen: iPad — Routinen mit Wecker-Kategorien organisieren">
-                            <img src="../images/de/ipad/06-categories.webp" alt="iPad — Routinen mit Wecker-Kategorien organisieren" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="5" aria-label="Größere Ansicht öffnen: iPad: Routinen mit Wecker-Kategorien organisieren">
+                            <img src="../images/de/ipad/06-categories.webp" alt="iPad: Routinen mit Wecker-Kategorien organisieren" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="7 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="6" aria-label="Größere Ansicht öffnen: iPad — Eigene Audiodateien als Weckton importieren">
-                            <img src="../images/de/ipad/07-custom-sounds.webp" alt="iPad — Eigene Audiodateien als Weckton importieren" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="6" aria-label="Größere Ansicht öffnen: iPad: Eigene Audiodateien als Weckton importieren">
+                            <img src="../images/de/ipad/07-custom-sounds.webp" alt="iPad: Eigene Audiodateien als Weckton importieren" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="7" aria-label="Größere Ansicht öffnen: iPad — Erscheinungsbild, Standardwerte und Datenschutz anpassen">
-                            <img src="../images/de/ipad/08-settings-privacy.webp" alt="iPad — Erscheinungsbild, Standardwerte und Datenschutz anpassen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="7" aria-label="Größere Ansicht öffnen: iPad: Erscheinungsbild, Standardwerte und Datenschutz anpassen">
+                            <img src="../images/de/ipad/08-settings-privacy.webp" alt="iPad: Erscheinungsbild, Standardwerte und Datenschutz anpassen" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                 </div>
@@ -775,22 +791,22 @@
         </section>
 
         <section class="section">
-            <h2>Pläne ändern sich. Deine Routine muss es nicht.</h2>
+            <h2>Pläne ändern sich. Dein Zeitplan muss es nicht.</h2>
 
             <div class="feature-grid">
                 <article class="feature">
                     <h3>Nächsten Wecker auslassen</h3>
-                    <p>Ausschlafen oder ausschalten, wenn du bereits wach bist.</p>
+                    <p>Morgen ausschlafen oder schon früher wach? Tippe auf Auslassen, um nur den nächsten Wecker zu überspringen. Dein wiederkehrender Zeitplan bleibt unverändert aktiv.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Einmalig anpassen</h3>
-                    <p>Verschiebe den nächsten Wecker in flexiblen Schritten nach vorne oder hinten.</p>
+                    <p>Früher Termin am Morgen oder 20 Minuten länger schlafen? Verschiebe nur die nächste Weckzeit in flexiblen Schritten und kehre danach automatisch zu deiner normalen Zeit zurück.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Für eine Weile pausieren</h3>
-                    <p>Pausiere einen Wecker zwischen ausgewählten Daten.</p>
+                    <p>Im Urlaub oder an freien Tagen brauchst du keine Arbeitswecker. Pausiere wiederkehrende Wecker für einen gewählten Zeitraum, danach starten sie automatisch wieder.</p>
                 </article>
             </div>
         </section>
@@ -799,14 +815,16 @@
             <h2>Alles, was du für dein persönliches Aufwachen brauchst</h2>
 
             <ul class="compact-list">
-                <li>Zuverlässige Systemwecker powered by Apples AlarmKit</li>
-                <li>Wecker mit Kategorien organisieren und filtern</li>
-                <li>Mehrere Wecker gleichzeitig bearbeiten</li>
-                <li>Nächste Weckzeit und Countdown im Blick</li>
-                <li>Wecker mit Live-Aktivitäten und Dynamic Island verfolgen</li>
-                <li>Integrierte Töne nutzen oder eigene Audiodateien importieren</li>
-                <li>Wähle aus drei Eingabemethoden: Auswahlrad, Ziffernblock oder Zifferblatt</li>
-                <li>Verfügbar in sechs Sprachen mit hellem und dunklem Modus</li>
+                <li>Systemwecker, die auch im Stumm- und Fokusmodus oder bei geschlossener App zuverlässig klingeln, basierend auf Apples AlarmKit</li>
+                <li>Verfolge aktive und schlummernde Wecker auf dem Sperrbildschirm und in der Dynamic Island mit Live-Aktivitäten</li>
+                <li>Stelle die Schlummerdauer pro Wecker frei zwischen 1 und 30 Minuten ein oder deaktiviere das Schlummern</li>
+                <li>Organisiere Routinen mit Weckerkategorien und Schnellfiltern mit einem Tipp</li>
+                <li>Bearbeite mehrere Wecker gleichzeitig für Ton, Schlummerdauer, Kategorie oder Schnellanpassung</li>
+                <li>Sieh deinen nächsten aktiven Wecker hervorgehoben mit einem Live-Countdown</li>
+                <li>Nutze integrierte Wecktöne oder importiere bis zu 20 eigene DRM-freie Audiodateien</li>
+                <li>Wähle aus drei Eingabemethoden: Auswahlrad, Ziffernblock oder interaktives Zifferblatt</li>
+                <li>Verfügbar in sechs Sprachen mit Dunkelmodus, Hellmodus oder Systemstandard</li>
+                <li>Wecker und Töne bleiben lokal auf deinem Gerät; optionale anonyme Nutzungsanalysen sind standardmäßig aus</li>
             </ul>
         </section>
 
@@ -814,12 +832,12 @@
             <h2>Demnächst im App Store</h2>
 
             <p>
-                WakeUp wurde für iPhone und iPad entwickelt und wird für die Veröffentlichung vorbereitet.
+                WakeUp wird von Lightfeet Apps für iPhone und iPad entwickelt und befindet sich vor dem App-Store-Start in der öffentlichen Beta.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Über TestFlight testen</a>
-                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
             </div>
 
             <div class="links">
@@ -848,13 +866,13 @@
             &middot;
             <a href="../sv/marketing.html">Svenska</a>
             &middot;
-            <a href="marketing.html" class="active">Deutsch</a>
+            <a href="marketing.html" class="active" aria-current="page">Deutsch</a>
             &middot;
             <a href="../es/marketing.html">Español</a>
             &middot;
             <a href="../fr/marketing.html">Français</a>
             </nav>
-            <p class="copyright">&copy; 2026 WakeUp</p>
+            <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>
 
     </main>

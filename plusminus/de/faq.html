@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>PlusMinus FAQ – Häufig gestellte Fragen</title>
-    <meta name="description" content="Häufig gestellte Fragen und Anleitungen für PlusMinus auf iPhone und iPad: Frei verfügbar, Aktuell vs. Plan, Plananalyse, Schuldenübersicht und Ratenvergleich, Essensbudget, doppelter Abzug, bestimmte Monate, lokaler CSV-Import, Backups, Datenschutz und Sprachen.">
+    <meta name="description" content="Antworten und Anleitungen zu PlusMinus für iPhone und iPad: Frei verfügbar, Aktuell und Plan, Essensbudget, Schulden, CSV-Import, Backups und Datenschutz.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/plusminus-icon-180.png">
@@ -17,6 +17,149 @@
     <link rel="alternate" hreflang="de" href="https://lightfeetapps.com/plusminus/de/faq.html">
     <link rel="alternate" hreflang="es" href="https://lightfeetapps.com/plusminus/es/faq.html">
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/plusminus/fr/faq.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="PlusMinus FAQ – Häufig gestellte Fragen">
+    <meta property="og:description" content="Antworten und Anleitungen zu PlusMinus für iPhone und iPad: Frei verfügbar, Aktuell und Plan, Essensbudget, Schulden, CSV-Import, Backups und Datenschutz.">
+    <meta property="og:url" content="https://lightfeetapps.com/plusminus/de/faq.html">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="PlusMinus FAQ – Häufig gestellte Fragen">
+    <meta name="twitter:description" content="Antworten und Anleitungen zu PlusMinus für iPhone und iPad: Frei verfügbar, Aktuell und Plan, Essensbudget, Schulden, CSV-Import, Backups und Datenschutz.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": "de",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "Wie wird „Frei verfügbar“ berechnet?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Aktuell beantwortet eine praktische Frage: Wie viel Geld habe ich bis zu meinem nächsten Hauptzahltag aktuell frei verfügbar? Die Berechnung folgt einer klaren Formel und berücksichtigt automatisch geplante kommende Einnahmen: Saldo: Dein manuell gepflegter Giro- oder Bargeldbestand im Moment, inklusive relativer Aktualisierungszeit. Minus offene Ausgaben: Offene wiederkehrende und einmalige Ausgaben, die vor deinem nächsten Hauptzahltag fällig sind, sowie unbezahlte überfällige Ausgaben aus dem unmittelbar vorherigen Zeitraum. Minus geschätztes verbleibendes Essensbudget: Dein geschätztes Restbudget für Essen im aktiven Cashflow-Horizont. Engster Cashflow-Punkt bei kommenden Einnahmen: Geplante zukünftige Einnahmen vor deinem nächsten Hauptzahltag werden an jedem Stichtag sowie am Periodenende geprüft, um den engsten Punkt zu ermitteln – so lösen spätere Ausgaben keinen falschen Fehlbetrag aus und Geld wird nicht vorab ausgegeben. Siehe Wie wirken sich kommende Einnahmen auf „Frei verfügbar“ aus? für alle Details. Hinweis: Geldbeträge werden auf den nächsten Cent gerundet, sodass angezeigte Zeilen exakt aufgehen, während die automatische Essensschätzung auf eine ganze Währungseinheit aufrundet. Alle Regeln stehen unter Einstellungen → PlusMinus verstehen → So funktionieren die Berechnungen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Was ist der Unterschied zwischen Aktuell und Plan?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus trennt deinen alltäglichen Spielraum sauber von deiner langfristigen Monatsbasis in zwei Tabs: Aktuell: Deckt den Zeitraum von jetzt bis zu deinem nächsten Hauptzahltag ab. Es startet bei deinem echten Saldo, prüft offene Ausgaben, das verbleibende Essensbudget sowie zukünftige geplante Einnahmen am engsten Cashflow-Punkt und nennt dir deinen Betrag Frei verfügbar samt ausklappbaren Listen für Kommendes Einkommen, Offene Ausgaben und optionale Schulden. Durch Tippen auf eine Einnahme oder Ausgabe kannst du sie auch direkt aus Aktuell bearbeiten. Plan: Zeigt deinen normalisierten Monatsüberschuss (Übrig pro Monat: normalisiertes Monatseinkommen minus normalisierte Monatsausgaben minus monatliches Essensbudget), völlig unabhängig vom heutigen Kontostand oder der Länge des aktuellen Zahlungszeitraums. Er bietet die Plananalyse (mit der Aufschlüsselung Wohin deine Einnahmen fließen nach Kategorien und Essensbudget), ausklappbare Wiederkehrende Einnahmen und Schulden, durchsuchbare Wiederkehrende Ausgaben sowie durchsuchbare Einmalige Buchungen mit Sortierung. Warum beide Ansichten? Eine jährliche Versicherungsausgabe oder ein kürzerer Februar-Zeitraum beeinflusst, wie viel Bargeld dir jetzt in Aktuell zur Verfügung steht, während Plan dir zeigt, ob dein normales Einkommen deine regulären Ausgaben dauerhaft deckt."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktioniert das Essensbudget, und kann ich es für diesen Zeitraum anpassen?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Statt jeden Supermarktbon einzutragen, behandelt PlusMinus Essen als ein einziges monatliches Budget, das bis zum Zahltag automatisch abnimmt: Automatische tägliche Anteilung: PlusMinus rechnet Monatliches Essensbudget × (verbleibende Tage bis zum nächsten Zahltag ÷ Gesamttage im aktuellen Zahlungszeitraum), aufgerundet auf eine ganze Währungseinheit. Der heutige Tag zählt mit, der Zahltag nicht. Eigene Schätzung für diesen Zeitraum: Tippe in Aktuell auf Essensschätzung, um für den aktuellen Zeitraum einen festen Betrag (auch null) festzulegen, wenn du zum Beispiel schon groß eingekauft hast oder verreist bist. Dein monatliches Essensbudget in Plan bleibt unverändert. Automatische Berechnung wiederherstellen: Öffne die Essensschätzung und tippe jederzeit auf Automatische Berechnung wiederherstellen, oder lass am nächsten Hauptzahltag automatisch eine frische Rücklage starten. Hinweis: Termine weiterer Einnahmen setzen dein Essensbudget niemals zurück – nur dein Hauptzahltag verankert den Zeitraum und startet eine neue Essensschätzung."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie verhindert PlusMinus, dass dieselbe Ausgabe zweimal abgezogen wird?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Da du deinen Saldo manuell ohne Bankverbindung pflegst, schützt PlusMinus dich gezielt vor doppeltem Abzug: Zwei-Optionen-Abfrage bei Als bezahlt markieren: Wenn du eine Ausgabe als bezahlt markierst, fragt PlusMinus, ob der Betrag vom Saldo abgezogen werden soll oder dein Kontostand unverändert bleibt, weil er bereits im Saldo berücksichtigt ist (mit automatischer Empfehlung, wenn du deinen Saldo innerhalb der letzten 5 Minuten aktualisiert hast). Schnellabgleich per Chip: Nach einer manuellen Saldoaktualisierung kannst du kürzlich fällige Ausgaben direkt per Chip als erledigt markieren, ohne sie erneut vom Saldo abzuziehen. Sicheres Widerrufen: Wenn du die falsche Option antippst, nutze sofort Widerrufen, um Ausgabe und Saldoänderung sauber zurückzusetzen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie wirken sich kommende Einnahmen auf „Frei verfügbar“ aus?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus unterstützt ein Hauptgehalt, mehrere wiederkehrende Einnahmen an verschiedenen Tagen sowie geplante Einmaleinnahmen: Zukünftige geplante Einnahmen (automatischer Cashflow-Engpass): Aktive wiederkehrende und einmalige Einnahmen mit Fälligkeit strikt nach heute (und bei Wochenendverschiebung nach dem nominellen Hauptzahltag des Zeitraums) sowie vor dem nächsten Hauptzahltag werden automatisch anhand des engsten Prüfpunkts einbezogen — spätere Ausgaben lösen keinen Fehlbetrag aus und du gibst nie Geld vor Eingang aus. Klare Beschriftung und exakte Aufschlüsselung: Sobald kommendes Einkommen den Betrag über den reinen Kassenbestand hebt, wechselt die Überschrift zu FREI VERFÜGBAR · KOMMENDES EINKOMMEN BERÜCKSICHTIGT (mit dem Hinweis Prognose für den gesamten Zeitraum bis … darunter, falls der Engpass früher endet). Tippe auf die Info-Taste für die Berechnung, um Hier addierte Einnahmen, Für Ausgaben vor dem [Datum] zurückgelegt und die chronologische Liste Danach, bis zum Zahltag einzusehen. Überfällige und heute fällige Einnahmen: Überfällige oder heute erwartete Einnahmen (wiederkehrend wie einmalig) werden nie im Voraus eingerechnet — sie erscheinen als Erinnerung und zählen erst, wenn du sie als Erhalten markierst (oder in deinen Saldo übernimmst). Ausgefallene Einnahmen lassen sich ohne Saldoänderung als Einnahme ausgefallen markieren. Keine Doppelzählung bei Erhalt: Wenn du eine einbezogene kommende Einnahme als Erhalten markierst und zum Saldo addierst, geht sie sauber ohne Doppelzählung in deinen Kontostand über."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktionieren Bestimmte Monate, Jährlich, Wöchentlich, Alle 2 Wochen und Einmalig?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus bildet regelmäßige Intervalle, unregelmäßige Rhythmen und einmalige Posten in Plan und Aktuell getrennt ab: Monatliche Normalisierung in Plan: Wöchentliche Posten werden mit × 52 ÷ 12 normalisiert, zweiwöchentliche mit × 26 ÷ 12, Bestimmte Monate (z. B. Januar & Oktober oder Quartalsvorlagen) mit × ausgewählte Monate ÷ 12 und jährliche mit ÷ 12. Voller Abzug in Aktuell: Jährliche Ausgaben und Ausgaben für bestimmte Monate werden in dem Zahlungszeitraum voll abgezogen, in dem sie fällig werden. Bei wiederkehrenden Ausgaben kann bei Bedarf auch Kein bestimmter Tag gewählt werden. Einmalige Posten & Direktbearbeitung: Einmalige Einnahmen und Ausgaben (z. B. eine Steuerrückzahlung oder Autoreparatur) erhalten ein genaues Datum und bleiben aus der Monatsbasis in Plan außen vor; in Plan findest du sie unter Einmalige Buchungen mit Suche und den Filtern Offen, Erledigt und Alle. In Aktuell werden einmalige Ausgaben bei Fälligkeit voll abgezogen, geplante zukünftige Einmaleinnahmen vor dem nächsten Zahltag fließen in die Cashflow-Prüfung von Frei verfügbar ein, ohne vorab ausgegeben zu werden, und jede wiederkehrende oder einmalige Zeile lässt sich dort direkt durch Tippen bearbeiten."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktionieren Kategorien und die Plananalyse?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Kategorien zeigen dir in Plan, wie sich deine monatlichen Einnahmen verteilen: 17 optionale Kategorien: Ausgaben lassen sich 17 optionalen Kategorien zuordnen, etwa Wohnen, Nebenkosten, Abos, Versicherungen, Darlehen, Kreditkarten & Konsumkredite und Mobilität. Kategoriesummen zeigen geplante Monatszahlungen, nicht offene Schuldenstände. Plananalyse: Tippe unter der Monatsübersicht in Plan auf Plananalyse, um Wohin deine Einnahmen fließen zu öffnen und aktive wiederkehrende Kategorien (sowie Ohne Kategorie und Essensbudget) nach Monatsbetrag und Einkommensanteil zu vergleichen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktioniert die Schuldenübersicht?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Mit der optionalen Schuldenübersicht verfolgst du Darlehen, Kreditkarten und Konsumkredite direkt in deinem Budget ohne doppelte Zählung: Optionale Erfassung in Plan & Aktuell: Lege eine Schuld unter Plan → Schulden in der Kategorie Darlehen oder Kreditkarten & Konsumkredite mit Restschuld, nominalem Jahreszins, optionaler fester Gebühr pro Monatsrate und optionalem Mindesttilgungs-Prozentsatz an. Sobald Schulden erfasst sind, zeigt auch Aktuell unterhalb der Essensschätzung eine ausklappbare Übersicht Schulden (nach Kategorie gruppiert), ohne zusätzliche Abzüge bei „Frei verfügbar“. Verknüpfte Zahlungen ohne Doppelzählung: In der Detailansicht einer Schuld kannst du höchstens einen monatlichen Rückzahlungsplan (Rückzahlungsplan hinzufügen) sowie beliebig viele einmalige Sondertilgungen (Sondertilgung hinzufügen) verknüpfen. Die gesamte Rate zählt einmalig als normale Budgetausgabe, während nur der Tilgungsanteil die Schuld senkt; Sondertilgungen bestehen zu 100 % aus Tilgung ohne Zinsen oder Gebühren. Verknüpfte Zahlungen lassen sich auch per Tipp in Aktuell bearbeiten oder pausieren (Sondertilgungen können dort ebenfalls gelöscht werden). Als bezahlt markieren, bearbeiten und Widerrufen: Beim Markieren einer verknüpften Monatsrate als bezahlt verwendet PlusMinus standardmäßig die geplante Tilgung; unter Einen anderen Betrag bezahlt? kannst du Gesamtbetrag und Tilgung anpassen. Widerrufen stellt die Restschuld unabhängig von deiner Saldo-Auswahl wieder her. Wenn du Restschuld, Zinssatz, Gebühr oder Mindestprozentsatz änderst, fragt PlusMinus für einen verknüpften Monatsplan nach Rate aktualisieren oder Aktuelle Rate beibehalten; beim Löschen einer Schuld entscheidest du, ob verknüpfte Ausgaben behalten oder gelöscht werden. Transparente Zinsschätzungen: Jede Schuld zeigt monatliche und jährliche Geschätzte Zinsen bei aktuellem Stand und Zinssatz. Zinsen werden nie automatisch aufgeschlagen, und manuelle Schuldenkorrekturen verändern niemals deinen Saldo."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktioniert „Raten vergleichen“ zur Rückzahlungs-Schätzung?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "In jeder erfassten Schuld zeigt dir Raten vergleichen, wie sich unterschiedliche Monatsraten auf Laufzeit und Gesamtkosten auswirken: Drei Rückzahlungsarten: Wechsle zwischen Feste Monatsrate, Feste Tilgung und Mindestprozentsatz. Die Auswahl gilt nur für die Simulation und verändert niemals deinen gespeicherten Rückzahlungsplan. Laufzeit und Kostenübersicht: Vergleiche deinen aktuellen Plan mit einer Testrate und sieh Anzahl der Monatsraten, geschätztes Rückzahlungsdatum, Gesamtzahlung, Gesamtzinsen, Zinsen in den ersten 12 Monaten, Gesamtgebühren, kombinierte Zinsen und Gebühren sowie Ersparnis oder Mehrkosten (inklusive aktiver offener zukünftiger Sondertilgungen). Alle Details stehen unter Kostenübersicht und Annahmen zur Berechnung. Ersparnis nach Jahr: Sobald beide Berechnungen vorliegen, öffnet ein Tipp auf die Ersparnis im ersten Jahr Ersparnis nach Jahr mit auswählbaren Jahresbalken, kumulierter Ersparnis und exakter Jahresliste. Gefahrlos ausprobieren: Vergleiche sind rein schreibgeschützt und verändern weder deinen Rückzahlungsplan noch deinen Schuldenstand oder dein Budget."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktionieren Hauptzahltag und die Verschiebung aufs Wochenende?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Dein Hauptzahltag unter Einstellungen → Budgetzeitraum verankert deine Zahlungszeiträume und die Zurücksetzung des Essensbudgets: Tage 1–31 mit Monatslängen-Anpassung: Wähle deinen Hauptzahltag von Tag 1 bis 31. In kürzeren Monaten (z. B. Februar oder Monate mit 30 Tagen) wird das Datum automatisch auf den letzten Tag des Monats gekürzt. Wochenendverschiebung auf Freitag: Aktiviere Am Freitag auszahlen, wenn der Zahltag auf ein Wochenende fällt, wenn dein Gehalt bei einem Samstag oder Sonntag bereits am vorherigen Freitag eingeht. Vorschau der nächsten Zahltage: Direkt in der Auswahl für den Hauptzahltag siehst du die nächsten effektiven Zahltage vor dem Speichern."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Was sind Im nächsten Zeitraum, vorzeitiges Bezahlen und Ältere Rechnungen als übersprungen markieren?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus hilft dir, vorauszuschauen und vergangene Zeiträume aufgeräumt zu halten: Im nächsten Zeitraum & vorzeitiges Bezahlen: Klappe in Aktuell den Bereich Im nächsten Zeitraum auf, um Ausgaben nach deinem nächsten Hauptzahltag anzusehen. Wenn du eine davon schon vorab bezahlt hast, hake sie dort mit demselben Saldoabgleich ab. Ältere offene Ausgaben (Ältere Rechnungen als übersprungen markieren): Unbezahlte Ausgaben von vor dem vorherigen Zeitraum (bis zu 24 Monate zurück) verringern nicht dein aktuelles Frei verfügbar, sondern erscheinen in einem Hinweisbanner mit der Aktion Ältere Rechnungen als übersprungen markieren (ohne deinen Saldo zu verändern)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktioniert das Finden von Einnahmen und Rechnungen aus einer Bank-CSV?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus kann eine aus deinem Online-Banking exportierte CSV-Datei lokal auf deinem Gerät auswerten und wiederkehrende monatliche Einnahmen sowie Rechnungen ganz ohne Bankverbindung vorschlagen: Wo du die Funktion findest: Wähle beim ersten Start Mit CSV-Import starten oder öffne Einnahmen und Rechnungen in CSV finden in Schritt 2 der Einrichtung bzw. unter Einstellungen → Daten & Datenschutz. Jede Bank, bis zu 2 MB: Exportiere 2–3 vollständige Monate deiner Kontoumsätze als CSV-Datei (ohne Bankauswahl oder Login) und bestätige, dass die Beträge deiner Budgetwährung entsprechen (es erfolgt keine Währungsumrechnung). Interaktive CSV-Vorschau & strenge Prüfung: Vor der Analyse zeigt die CSV-Vorschau bis zu 10 erkannte Beispielbuchungen sowie Gesamtzahlen für Buchungen, vorgemerkte Reservierungen, Nullbeträge und Fehler. Du kannst Zeichencodierung (UTF-8, Windows-1252, UTF-16 LE/BE), Trennzeichen (Semikolon, Komma, Tab, senkrechter Strich), Kopf- und erste Datenzeile, Spaltenzuordnung (vorzeichenbehafteter Betrag oder getrennte Soll-/Haben-Spalten, Ausweichname, optionale Währung), Datumsreihenfolge sowie Dezimal- und Tausendertrennzeichen anpassen. Fehlerhafte Zeilen werden niemals stillschweigend übersprungen. Prüfen vor dem Speichern: PlusMinus schlägt regelmäßige monatliche Muster samt passender Einzelumsätze als temporären Nachweis vor. Jeder Vorschlag öffnet den gewohnten Editor zum Anpassen vor dem Speichern; Duplikate werden verhindert, gespeicherte Posten starten beim nächsten zukünftigen Termin, dein Saldo wird stets separat eingetragen und alle CSV-Rohdaten werden beim Verlassen verworfen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Verbindet sich PlusMinus mit meiner Bank, erfasst es Analysen oder synchronisiert es in die Cloud?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Nein. PlusMinus ist eine lokale App ohne Tracking: Speicherung auf deinem Gerät: Kontostände, Einnahmen, Ausgaben, erfasste Schulden, Zahlungsverlauf und Einstellungen bleiben lokal auf deinem iPhone oder iPad. Auch Einnahmen und Rechnungen in CSV finden arbeitet ausschließlich lokal auf dem Gerät und speichert keine Transaktionshistorie. Keine Konten oder Bankverbindungen: PlusMinus erfordert keinen Account und fragt niemals nach Bankzugängen oder Open-Banking-Zugriff. Kein Tracking und keine Werbung: Es gibt keine Analyse-SDKs, keine Werbe-IDs und keine automatische Cloud-Synchronisierung im Hintergrund."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktionieren Backup & Wiederherstellung sowie Alle Daten zurücksetzen?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Du kannst deine lokalen Budgetdaten in den Einstellungen, über die Erinnerung in Plan oder direkt beim ersten Start sichern, wiederherstellen oder zurücksetzen: Backup erstellen & Erinnerung: Öffne Einstellungen → Daten & Datenschutz → Backup & Wiederherstellung und tippe auf Backup erstellen, um eine lesbare JSON-Datei (.plusminusbackup, nicht passwortgeschützt) mit deinem Budget, erfassten Schulden und Verlauf in iCloud Drive, lokal oder an einem beliebigen Ort in „Dateien“ zu speichern. Sobald mindestens eine aktive wiederkehrende Einnahme und Ausgabe vorhanden sind, zeigt Plan zudem eine dezente Backup-Erinnerung, bis du ein Backup erstellst/wiederherstellst oder auf Erinnerung ausblenden tippst. Aus Backup wiederherstellen: Tippe in den Einstellungen oder direkt auf dem Willkommensbildschirm der Ersteinrichtung auf Aus Backup wiederherstellen und wähle eine gültige .plusminusbackup-Datei (bis zu 50 MB). Dabei werden alle aktuellen Budgetdaten (inklusive Schulden) ersetzt und der Saldo vom Erstellungszeitpunkt des Backups wiederhergestellt; App-Sprache und Erscheinungsbild bleiben unverändert. Alle Daten zurücksetzen: Unter Einstellungen → Daten & Datenschutz löscht Alle Daten zurücksetzen nach doppelter Bestätigung alle lokalen Budgetdaten (inklusive Schulden) und Einstellungen auf diesem Gerät (inklusive ausgeblendeter Erinnerungen und Listensortierungen) und kehrt mit dunklem Erscheinungsbild und Systemstandard-Sprache zur Ersteinrichtung zurück. Exportierte Backupdateien und System-Backups von iOS werden nicht gelöscht."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Welche Sprachen, Währungen, Erscheinungsbilder und Geräte werden unterstützt?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus passt sich an deine bevorzugte Sprache, Währung und Optik an: Sprachen: Direkt unter Einstellungen → Sprache umschaltbar zwischen Systemstandard, English, Suomi, Svenska, Deutsch, Español und Français – ohne App-Neustart. Währungen: Unterstützt EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD und JPY unter Einstellungen → Währung. Erscheinungsbild: Standardmäßig Dunkel, wählbar zwischen Systemstandard, Dunkel und Hell unter Einstellungen → Erscheinungsbild. Unterstützte Geräte: Entwickelt für iPhone und iPad mit iOS & iPadOS 26 oder neuer."
+                        }
+                }
+        ]
+}
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -373,7 +516,7 @@
 
     <div class="faq-item" id="faq-1">
         <h2>Wie wird „Frei verfügbar“ berechnet?</h2>
-        <p><strong>Aktuell</strong> beantwortet eine praktische Frage: <em>Wie viel Geld kann ich bis zu meinem nächsten Hauptzahltag bedenkenlos ausgeben?</em> Die Berechnung folgt einer klaren Formel und berücksichtigt automatisch geplante kommende Einnahmen:</p>
+        <p><strong>Aktuell</strong> beantwortet eine praktische Frage: <em>Wie viel Geld habe ich bis zu meinem nächsten Hauptzahltag aktuell frei verfügbar?</em> Die Berechnung folgt einer klaren Formel und berücksichtigt automatisch geplante kommende Einnahmen:</p>
         <ul>
             <li><strong>Saldo:</strong> Dein manuell gepflegter Giro- oder Bargeldbestand im Moment, inklusive relativer Aktualisierungszeit.</li>
             <li><strong>Minus offene Ausgaben:</strong> Offene wiederkehrende und einmalige Ausgaben, die vor deinem nächsten Hauptzahltag fällig sind, sowie unbezahlte überfällige Ausgaben aus dem unmittelbar vorherigen Zeitraum.</li>
@@ -401,7 +544,7 @@
 
     <div class="faq-item" id="faq-3">
         <h2>Wie funktioniert das Essensbudget, und kann ich es für diesen Zeitraum anpassen?</h2>
-        <p>Statt jeden Supermarktbong einzutragen, behandelt PlusMinus Essen als ein einziges monatliches Budget, das bis zum Zahltag automatisch abnimmt:</p>
+        <p>Statt jeden Supermarktbon einzutragen, behandelt PlusMinus Essen als ein einziges monatliches Budget, das bis zum Zahltag automatisch abnimmt:</p>
         <ul>
             <li><strong>Automatische tägliche Anteilung:</strong> PlusMinus rechnet <code>Monatliches Essensbudget &times; (verbleibende Tage bis zum nächsten Zahltag &divide; Gesamttage im aktuellen Zahlungszeitraum)</code>, aufgerundet auf eine ganze Währungseinheit. Der heutige Tag zählt mit, der Zahltag nicht.</li>
             <li><strong>Eigene Schätzung für diesen Zeitraum:</strong> Tippe in <strong>Aktuell</strong> auf <strong>Essensschätzung</strong>, um für den aktuellen Zeitraum einen festen Betrag (auch null) festzulegen, wenn du zum Beispiel schon groß eingekauft hast oder verreist bist. Dein monatliches Essensbudget in <strong>Plan</strong> bleibt unverändert.</li>
@@ -543,7 +686,7 @@
             <li><strong>Sprachen:</strong> Direkt unter <strong>Einstellungen &rarr; Sprache</strong> umschaltbar zwischen <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> und <strong>Fran&ccedil;ais</strong> – ohne App-Neustart.</li>
             <li><strong>Währungen:</strong> Unterstützt <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> und <strong>JPY</strong> unter <strong>Einstellungen &rarr; Währung</strong>.</li>
             <li><strong>Erscheinungsbild:</strong> Standardmäßig <strong>Dunkel</strong>, wählbar zwischen <strong>Systemstandard</strong>, <strong>Dunkel</strong> und <strong>Hell</strong> unter <strong>Einstellungen &rarr; Erscheinungsbild</strong>.</li>
-            <li><strong>Unterstützte Geräte:</strong> Entwickelt für iPhone und iPad mit <strong>iOS 26 oder neuer</strong>.</li>
+            <li><strong>Unterstützte Geräte:</strong> Entwickelt für iPhone und iPad mit <strong>iOS &amp; iPadOS 26 oder neuer</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Zurück nach oben</a>
     </div>
@@ -568,13 +711,13 @@
             &middot;
             <a href="../sv/faq.html">Svenska</a>
             &middot;
-            <a href="faq.html" class="active">Deutsch</a>
+            <a href="faq.html" class="active" aria-current="page">Deutsch</a>
             &middot;
             <a href="../es/faq.html">Español</a>
             &middot;
             <a href="../fr/faq.html">Français</a>
         </nav>
-        <p class="copyright">PlusMinus &copy; 2026</p>
+        <p class="copyright">&copy; 2026 Lightfeet Apps</p>
     </footer>
 
 </body>

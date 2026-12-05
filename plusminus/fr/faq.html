@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>PlusMinus FAQ – Foire aux questions</title>
-    <meta name="description" content="Questions fréquentes et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, analyse du plan, suivi des dettes et comparaison des mensualités, budget alimentation, double déduction, mois sélectionnés, importation CSV locale, sauvegardes, confidentialité et langues.">
+    <meta name="description" content="Réponses et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, alimentation, dettes, CSV local, sauvegardes et vie privée.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/plusminus-icon-180.png">
@@ -17,6 +17,149 @@
     <link rel="alternate" hreflang="de" href="https://lightfeetapps.com/plusminus/de/faq.html">
     <link rel="alternate" hreflang="es" href="https://lightfeetapps.com/plusminus/es/faq.html">
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/plusminus/fr/faq.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="PlusMinus FAQ – Foire aux questions">
+    <meta property="og:description" content="Réponses et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, alimentation, dettes, CSV local, sauvegardes et vie privée.">
+    <meta property="og:url" content="https://lightfeetapps.com/plusminus/fr/faq.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="PlusMinus FAQ – Foire aux questions">
+    <meta name="twitter:description" content="Réponses et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, alimentation, dettes, CSV local, sauvegardes et vie privée.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": "fr",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "Comment est calculé le montant Disponible à dépenser ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Actuel répond à une question pratique : Quel montant me reste-t-il disponible à dépenser dès maintenant jusqu’à mon prochain jour de paie principal ? Le calcul part d’une formule limpide et gère automatiquement les revenus futurs prévus : Solde : Le solde de votre compte ou de vos espèces mis à jour manuellement à cet instant, avec un horodatage relatif de la dernière mise à jour. Moins les dépenses impayées : Les dépenses récurrentes impayées et les dépenses ponctuelles arrivant à échéance avant votre prochain jour de paie principal, ainsi que les dépenses impayées en retard du cycle de paie immédiatement précédent. Moins l’estimation alimentation restante : Votre budget alimentation restant estimé sur l’horizon de trésorerie actif. Point de trésorerie le plus serré avec des revenus à venir : Les revenus futurs prévus avant votre prochain jour de paie principal sont évalués à chaque échéance et en fin de cycle pour retenir le point le plus serré, afin d’éviter de faux déficits dus aux dépenses ultérieures sans dépenser l’argent d’avance. Consultez Quel est l’impact des revenus à venir sur Disponible à dépenser ? pour le détail complet. Remarque : Les montants sont arrondis au centime le plus proche pour que les lignes affichées correspondent au total, tandis que l’estimation alimentation automatique est arrondie à l’unité monétaire supérieure. Toutes les règles figurent sous Réglages → Comprendre PlusMinus → Fonctionnement des calculs."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Quelle est la différence entre Actuel et Plan ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus sépare clairement votre marge de manœuvre immédiate de votre référence mensuelle régulière dans deux onglets distincts : Actuel : Couvre la période de maintenant jusqu’à votre prochain jour de paie principal. Cet onglet part de votre vrai Solde, examine les dépenses impayées, l’alimentation restante et les éventuels revenus futurs prévus au point de trésorerie le plus serré pour afficher votre Disponible à dépenser avec les listes dépliables Revenus à venir, Dépenses impayées et l’aperçu facultatif Dettes. Vous pouvez aussi toucher n’importe quel revenu ou dépense dans Actuel pour le modifier directement. Plan : Affiche votre reste mensuel normalisé (Reste par mois : revenus mensuels normalisés moins dépenses mensuelles normalisées moins votre budget alimentation mensuel), totalement indépendant du solde du jour ou de la durée du cycle de paie. Il donne accès à l’Analyse du plan (avec sa répartition Où vont vos revenus par catégorie et alimentation), aux sections dépliables Revenus récurrents et Dettes, aux Dépenses récurrentes avec recherche et aux Opérations ponctuelles avec recherche et tri. Pourquoi deux vues ? Une dépense d’assurance annuelle ou un mois de février plus court influe directement sur le cash disponible aujourd’hui dans Actuel, tandis que Plan vérifie si vos revenus habituels couvrent vos dépenses régulières dans la durée."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionne le budget alimentation et puis-je le modifier pour ce cycle ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Plutôt que de saisir chaque ticket de caisse, PlusMinus modélise l’alimentation comme une estimation mensuelle unique qui décroît automatiquement à mesure que la paie approche : Prorata quotidien automatique : PlusMinus calcule Budget alimentation mensuel × (jours restants jusqu’au prochain jour de paie ÷ nombre total de jours du cycle de paie en cours), arrondi à l’unité monétaire supérieure. Aujourd’hui est inclus et le jour de paie est exclu. Estimation personnalisée pour cette période : Dans Actuel, touchez Estimation alimentation pour fixer un montant fixe pour le cycle en cours (y compris zéro) si vous avez déjà fait le plein de courses ou si vous voyagez. Votre budget mensuel dans Plan ne change pas. Rétablir le calcul automatique : Ouvrez la fiche Estimation alimentation et touchez Rétablir le calcul automatique à tout moment, ou laissez une nouvelle réserve démarrer automatiquement à la prochaine paie principale. Remarque : Les dates de revenus secondaires ne réinitialisent jamais votre budget alimentation — seul votre Jour de paie principal délimite le cycle et réinitialise l’estimation."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment PlusMinus évite-t-il de déduire deux fois la même dépense ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Comme vous mettez à jour votre solde manuellement sans connexion bancaire, PlusMinus intègre plusieurs garde-fous contre les doubles déductions : Confirmation à deux choix sur Marquer comme payée : Lorsque vous marquez une dépense comme payée, PlusMinus demande s’il faut Soustraire [montant] du solde ou garder le solde tel quel parce que Déjà pris en compte dans le solde (avec mise en avant intelligente si vous avez mis à jour votre solde dans les 5 dernières minutes). Raccourcis de rapprochement rapide : Après une mise à jour manuelle du solde, des pastilles rapides permettent de valider les dépenses récemment échues sans les soustraire de nouveau de votre solde. Annulation sûre : En cas d’erreur, touchez aussitôt Annuler pour rétablir proprement la dépense et tout ajustement automatique du solde."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Quel est l’impact des revenus à venir sur Disponible à dépenser ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus gère un salaire principal unique, plusieurs revenus récurrents à des dates différentes ainsi que des revenus ponctuels prévus : Revenus futurs prévus (goulot de trésorerie automatique) : Les revenus récurrents et ponctuels actifs prévus strictement après aujourd’hui (et après le jour de paie nominal du cycle en cours en cas d’avance au vendredi) et avant le prochain jour de paie principal sont pris en compte automatiquement via le point de contrôle le plus serré — évitant de faux déficits dus aux dépenses ultérieures sans jamais dépenser d’argent à l’avance. Libellés clairs et détail exact : Lorsque des revenus à venir relèvent le disponible par rapport à la seule trésorerie en main, le titre passe à DISPONIBLE · REVENUS À VENIR PRIS EN COMPTE (avec la mention Estimation de la période complète jusqu’au … dessous si le point contraignant arrive plus tôt). Touchez le bouton d’information pour ouvrir le Calcul du disponible et consulter Revenus ajoutés à ce calcul, Réservé aux dépenses avant le [date] et la liste chronologique Ensuite, avant le jour de paie. Revenus en retard et prévus aujourd’hui : Les revenus en retard ou attendus aujourd’hui (récurrents comme ponctuels) ne sont jamais anticipés — ils figurent en rappel et comptent uniquement une fois marqués comme Reçu (ou intégrés dans votre Solde). Un revenu annulé peut être marqué comme Revenu annulé sans modifier votre solde. Aucun double comptage à la réception : Lorsque vous marquez un revenu à venir inclus comme Reçu et l’ajoutez au solde, il rejoint votre solde sans être compté deux fois."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionnent Mois sélectionnés, Annuel, Hebdomadaire, Toutes les 2 semaines et Ponctuel ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus gère séparément les fréquences régulières, les échéances espacées et les éléments ponctuels dans Plan et Actuel : Normalisation dans Plan : Les éléments hebdomadaires sont normalisés via × 52 ÷ 12, toutes les 2 semaines via × 26 ÷ 12, Mois sélectionnés (comme janvier & octobre ou trimestriels) via × mois sélectionnés ÷ 12, et les éléments annuels via ÷ 12. Déduction intégrale dans Actuel : Les dépenses annuelles et des mois sélectionnés sont déduites en entier durant le cycle où elles arrivent à échéance. Pour les dépenses récurrentes, il est aussi possible de choisir Aucun jour précis. Éléments ponctuels et édition directe : Les revenus et dépenses de type Ponctuel (par exemple un remboursement fiscal ou une réparation auto) ont une date précise et restent exclus de la base mensuelle de Plan ; dans Plan, ils figurent dans Opérations ponctuelles avec recherche et filtres En attente, Traitées et Toutes. Dans Actuel, les dépenses ponctuelles sont déduites intégralement à échéance, les revenus ponctuels futurs avant le prochain jour de paie participent au contrôle de trésorerie de Disponible à dépenser sans être dépensés d’avance, et toucher une ligne récurrente ou ponctuelle permet de la modifier directement."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionnent les catégories et l’Analyse du plan ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Les catégories vous montrent dans Plan comment se répartissent vos revenus mensuels : 17 catégories facultatives : Les dépenses peuvent être classées parmi 17 catégories facultatives telles que Logement, Eau et énergie, Abonnements, Assurance, Prêts, Cartes de crédit et crédit à la consommation et Transport. Les totaux par catégorie reflètent les mensualités planifiées, et non les soldes de dettes restants. Analyse du plan : Touchez Analyse du plan sous le résumé mensuel dans Plan pour ouvrir Où vont vos revenus, qui compare les dépenses récurrentes actives par catégorie (plus Sans catégorie et Budget alimentation) par montant mensuel et part des revenus."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionne le suivi des dettes ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Le suivi facultatif des dettes permet de suivre vos prêts, cartes de crédit et crédits à la consommation dans votre budget sans double comptage : Suivi facultatif dans Plan et Actuel : Ajoutez une dette sous Plan → Dettes dans Prêts ou Cartes de crédit et crédit à la consommation avec son capital restant, son taux d’intérêt nominal annuel, des frais fixes mensuels facultatifs et un pourcentage minimal de remboursement du capital facultatif. Dès qu’une dette est suivie, Actuel affiche aussi un aperçu dépliable Dettes (groupé par catégorie) sous Estimation alimentation sans déduction supplémentaire sur Disponible à dépenser. Paiements associés sans double comptage : Depuis la fiche d’une dette, associez au plus un plan de remboursement mensuel (Ajouter un plan de remboursement) et autant de remboursements supplémentaires ponctuels que souhaité (Ajouter un remboursement supplémentaire du capital). Le paiement complet compte une seule fois comme une dépense budgétaire ordinaire, tandis que seul le capital remboursé réduit la dette ; un remboursement supplémentaire est composé à 100 % de capital, sans intérêts ni frais. Vous pouvez aussi toucher les paiements associés dans Actuel pour les modifier ou les suspendre (et supprimer un remboursement supplémentaire). Marquer payée, modifier et Annuler : Lorsqu’une mensualité associée est marquée payée, PlusMinus applique par défaut le capital prévu et permet d’ajuster le total ou le capital dans Vous avez payé un autre montant ?. Annuler rétablit le capital de la dette quel que soit le choix appliqué au solde. Modifier le capital, le taux, les frais ou le pourcentage minimal demande s’il faut Mettre à jour la mensualité ou Conserver la mensualité actuelle du plan mensuel ; supprimer une dette permet de choisir de conserver ou de supprimer les dépenses associées. Estimations d’intérêts transparentes : Chaque dette affiche des Intérêts estimés mensuels et annuels au solde et au taux actuels. Les intérêts ne s’accumulent jamais automatiquement et les corrections manuelles du capital ne modifient jamais votre Solde."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionne Comparer les mensualités pour estimer le remboursement ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Dans toute dette suivie, Comparer les mensualités vous permet de simuler l’impact de différents versements sur la durée et le coût total : Trois modes de remboursement : Basculez entre Mensualité fixe, Amortissement constant et Pourcentage minimal. Changer de mode s’applique uniquement à la simulation et ne modifie jamais votre plan de remboursement enregistré. Durée et détail des coûts : Comparez votre plan actuel à un versement hypothétique pour voir le nombre de mensualités, la date estimée de remboursement complet, le total payé, les intérêts totaux, les intérêts des 12 premiers mois, les frais totaux, le cumul intérêts et frais ainsi que les économies ou coûts supplémentaires (y compris les remboursements supplémentaires futurs actifs et impayés). Retrouvez toutes les valeurs dans Détail des coûts et Hypothèses de calcul. Économies par année : Lorsque les deux estimations aboutissent, touchez la ligne d’économies de la première année pour ouvrir Économies par année avec barres annuelles sélectionnables, économies cumulées et détail exact par année. Simulation sans risque : Les comparaisons sont en lecture seule et ne modifient jamais votre plan enregistré, votre dette ni votre budget."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionnent le Jour de paie principal et le décalage du week-end ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Votre Jour de paie principal dans Réglages → Cycle budgétaire rythme vos cycles de paie et la réinitialisation de l’estimation alimentation : Jours 1–31 avec adaptation aux mois courts : Choisissez votre jour de paie principal entre 1 et 31. Lors des mois plus courts (comme février ou les mois de 30 jours), PlusMinus cale automatiquement la date sur le dernier jour du mois. Décalage au vendredi en cas de week-end : Activez Avancer au vendredi si la paie tombe un week-end si votre employeur vous verse le salaire le vendredi précédent lorsque le jour de paie tombe un samedi ou un dimanche. Aperçu du cycle : Dans le sélecteur de Jour de paie principal, vous pouvez prévisualiser les prochaines dates de paie effectives avant d’enregistrer."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Que sont À venir pour la prochaine période, le paiement anticipé et Marquer les factures anciennes comme ignorées ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus vous aide à anticiper les cycles suivants tout en gardant les anciens cycles bien ordonnés : À venir pour la prochaine période et paiement anticipé : Dépliez À venir pour la prochaine période dans Actuel pour voir les dépenses échues après votre prochain jour de paie principal. Si vous avez déjà payé l’une d’elles à l’avance, marquez-la payée ici avec la même vérification du solde. Anciennes dépenses non réglées (Marquer les factures anciennes comme ignorées) : Les dépenses impayées antérieures au cycle précédent (jusqu’à 24 mois en arrière) ne sont pas déduites de votre Disponible à dépenser actuel et apparaissent dans un bandeau dédié avec l’action Marquer les factures anciennes comme ignorées (sans modifier votre solde)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionne la recherche de revenus et de factures depuis un CSV bancaire ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus peut analyser localement sur votre appareil un fichier CSV d’opérations exporté depuis votre banque afin de vous aider à configurer vos revenus et factures mensuels récurrents sans connexion bancaire : Où y accéder : Choisissez Commencer par importer un CSV dès l’accueil, ou ouvrez Rechercher des revenus et des factures dans un CSV à l’étape 2 de la configuration ou sous Réglages → Données et confidentialité. Toute banque, jusqu’à 2 Mo : Exportez 2–3 mois complets de mouvements bancaires au format CSV (aucune sélection de banque ni connexion requise) et confirmez que les montants correspondent à la devise de votre budget (aucune conversion de devise n’est effectuée). Aperçu du CSV et validation stricte : Avant l’analyse, Aperçu du CSV affiche jusqu’à 10 opérations détectées ainsi que les totaux du fichier (opérations, réservations en attente, montants nuls et erreurs). Vous pouvez ajuster l’encodage (UTF-8, Windows-1252, UTF-16 LE/BE), le séparateur (point-virgule, virgule, tabulation, barre verticale), la ligne d’en-tête et la première ligne de données, le mappage des colonnes (montant signé ou débit/crédit séparés, nom de secours, devise facultative), l’ordre de date et les séparateurs décimal et de milliers. Aucune ligne invalide n’est ignorée silencieusement. Vérifier avant d’enregistrer : PlusMinus propose des schémas mensuels réguliers accompagnés des transactions correspondantes à titre temporaire. Chaque suggestion ouvre l’éditeur habituel pour ajuster les détails avant enregistrement ; les doublons sont bloqués, les éléments enregistrés commencent à leur prochaine échéance future, votre Solde est toujours saisi séparément et toutes les données CSV brutes sont supprimées dès que vous quittez l’écran."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "PlusMinus se connecte-t-elle à ma banque, collecte-t-elle des statistiques ou synchronise-t-elle dans le cloud ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Non. PlusMinus est une app locale et sans suivi : Stocké sur votre appareil : Soldes, revenus, dépenses, dettes suivies, historique des paiements et réglages restent localement sur votre iPhone ou iPad. Même avec Rechercher des revenus et des factures dans un CSV, l’analyse reste uniquement sur l’appareil et aucun historique de transactions n’est enregistré. Aucun compte ni connexion bancaire : PlusMinus ne demande aucun compte et n’exige jamais vos identifiants bancaires ni un accès Open Banking. Zéro pistage ni publicité : L’app n’intègre aucun SDK analytique, aucun identifiant publicitaire et aucune synchronisation cloud automatique en arrière-plan."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Comment fonctionnent Sauvegarde et restauration ainsi que Réinitialiser toutes les données ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Vous pouvez sauvegarder, restaurer ou effacer vos données budgétaires locales depuis Réglages, depuis le rappel dans Plan ou restaurer directement depuis l’écran d’accueil : Créer une sauvegarde et rappel : Ouvrez Réglages → Données et confidentialité → Sauvegarde et restauration et touchez Créer une sauvegarde pour exporter une archive JSON lisible (.plusminusbackup, non protégée par mot de passe) contenant votre budget, vos dettes suivies et leur historique vers iCloud Drive, le stockage local ou n’importe quel dossier de Fichiers. Dès que vous avez au moins un revenu et une dépense récurrents actifs, Plan affiche également un rappel discret jusqu’à ce que vous créiez ou restauriez une sauvegarde ou touchiez Ignorer le rappel. Restaurer à partir d’une sauvegarde : Touchez Restaurer à partir d’une sauvegarde dans Réglages ou directement sur l’écran d’accueil de la configuration initiale et sélectionnez un fichier .plusminusbackup valide (jusqu’à 50 Mo). La restauration remplace toutes les données budgétaires actuelles (dettes comprises) et rétablit le solde tel qu’il était lors de la sauvegarde, tout en conservant la langue et l’apparence actuelles de l’app. Réinitialiser toutes les données : Sous Réglages → Données et confidentialité, Réinitialiser toutes les données efface après double confirmation toutes les données budgétaires (dettes comprises) et préférences locales sur cet appareil (y compris les rappels ignorés et le tri des listes) et revient à la configuration initiale avec l’apparence Sombre et la langue Par défaut du système. Les sauvegardes exportées et les sauvegardes système iOS ne sont pas supprimées."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Quels sont les langues, devises, thèmes et appareils pris en charge ?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "PlusMinus s’adapte à votre langue, à votre devise et à votre thème préférés : Langues : Modifiable directement dans Réglages → Langue entre Par défaut du système, English, Suomi, Svenska, Deutsch, Español et Français sans redémarrer l’app. Devises : Prend en charge EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD et JPY dans Réglages → Devise. Apparence : Sombre par défaut, avec les options Par défaut du système, Sombre et Clair dans Réglages → Apparence. Appareils compatibles : Conçue pour iPhone et iPad sous iOS et iPadOS 26 ou ultérieur."
+                        }
+                }
+        ]
+}
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -373,7 +516,7 @@
 
     <div class="faq-item" id="faq-1">
         <h2>Comment est calculé le montant Disponible à dépenser ?</h2>
-        <p><strong>Actuel</strong> répond à une question pratique : <em>De combien puis-je disposer sereinement dès maintenant jusqu’à mon prochain jour de paie principal ?</em> Le calcul part d’une formule limpide et gère automatiquement les revenus futurs prévus :</p>
+        <p><strong>Actuel</strong> répond à une question pratique : <em>Quel montant me reste-t-il disponible à dépenser dès maintenant jusqu’à mon prochain jour de paie principal ?</em> Le calcul part d’une formule limpide et gère automatiquement les revenus futurs prévus :</p>
         <ul>
             <li><strong>Solde :</strong> Le solde de votre compte ou de vos espèces mis à jour manuellement à cet instant, avec un horodatage relatif de la dernière mise à jour.</li>
             <li><strong>Moins les dépenses impayées :</strong> Les dépenses récurrentes impayées et les dépenses ponctuelles arrivant à échéance avant votre prochain jour de paie principal, ainsi que les dépenses impayées en retard du cycle de paie immédiatement précédent.</li>
@@ -543,7 +686,7 @@
             <li><strong>Langues :</strong> Modifiable directement dans <strong>Réglages &rarr; Langue</strong> entre <strong>Par défaut du système</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> et <strong>Fran&ccedil;ais</strong> sans redémarrer l’app.</li>
             <li><strong>Devises :</strong> Prend en charge <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> et <strong>JPY</strong> dans <strong>Réglages &rarr; Devise</strong>.</li>
             <li><strong>Apparence :</strong> <strong>Sombre</strong> par défaut, avec les options <strong>Par défaut du système</strong>, <strong>Sombre</strong> et <strong>Clair</strong> dans <strong>Réglages &rarr; Apparence</strong>.</li>
-            <li><strong>Appareils compatibles :</strong> Conçue pour iPhone et iPad sous <strong>iOS 26 ou ultérieur</strong>.</li>
+            <li><strong>Appareils compatibles :</strong> Conçue pour iPhone et iPad sous <strong>iOS et iPadOS 26 ou ultérieur</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Haut de page</a>
     </div>
@@ -572,9 +715,9 @@
             &middot;
             <a href="../es/faq.html">Español</a>
             &middot;
-            <a href="faq.html" class="active">Français</a>
+            <a href="faq.html" class="active" aria-current="page">Français</a>
         </nav>
-        <p class="copyright">PlusMinus &copy; 2026</p>
+        <p class="copyright">&copy; 2026 Lightfeet Apps</p>
     </footer>
 
 </body>

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Lightfeet Apps – Appar för iPhone och iPad</title>
-    <meta name="description" content="Fokuserade, omsorgsfullt skapade appar för iPhone och iPad från Lightfeet Apps: WakeUp och PlusMinus.">
+    <title>Lightfeet Apps – Genomtänkta appar för iPhone och iPad</title>
+    <meta name="description" content="Lightfeet Apps skapar genomtänkta, integritetsvänliga appar för iPhone och iPad. Utforska det flexibla alarmet WakeUp och månadsbudgeten PlusMinus.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://lightfeetapps.com/sv/">
@@ -18,27 +18,42 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/fr/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
-    <meta property="og:title" content="Lightfeet Apps – Appar för iPhone och iPad">
-    <meta property="og:description" content="Fokuserade, omsorgsfullt skapade appar för iPhone och iPad från Lightfeet Apps: WakeUp och PlusMinus.">
+    <meta property="og:title" content="Lightfeet Apps – Genomtänkta appar för iPhone och iPad">
+    <meta property="og:description" content="Lightfeet Apps skapar genomtänkta, integritetsvänliga appar för iPhone och iPad. Utforska det flexibla alarmet WakeUp och månadsbudgeten PlusMinus.">
     <meta property="og:url" content="https://lightfeetapps.com/sv/">
-    <meta property="og:locale" content="sv">
+    <meta property="og:locale" content="sv_SE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Lightfeet Apps – Appar för iPhone och iPad">
-    <meta name="twitter:description" content="Fokuserade, omsorgsfullt skapade appar för iPhone och iPad från Lightfeet Apps: WakeUp och PlusMinus.">
+    <meta name="twitter:title" content="Lightfeet Apps – Genomtänkta appar för iPhone och iPad">
+    <meta name="twitter:description" content="Lightfeet Apps skapar genomtänkta, integritetsvänliga appar för iPhone och iPad. Utforska det flexibla alarmet WakeUp och månadsbudgeten PlusMinus.">
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Lightfeet Apps",
-        "url": "https://lightfeetapps.com/sv/",
-        "inLanguage": "sv",
-        "description": "Fokuserade, omsorgsfullt skapade appar för iPhone och iPad från Lightfeet Apps: WakeUp och PlusMinus.",
-        "publisher": {
-                "@type": "Organization",
-                "name": "Lightfeet Apps",
-                "url": "https://lightfeetapps.com/",
-                "email": "contact@lightfeetapps.com"
-        }
+        "@graph": [
+                {
+                        "@type": "Organization",
+                        "@id": "https://lightfeetapps.com/#organization",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/",
+                        "email": "contact@lightfeetapps.com",
+                        "description": "Oberoende appstudio som utvecklar genomtänkta, integritetsvänliga appar för Apples plattformar."
+                },
+                {
+                        "@type": "WebSite",
+                        "@id": "https://lightfeetapps.com/#website",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/sv/",
+                        "inLanguage": "sv",
+                        "description": "Lightfeet Apps skapar genomtänkta, integritetsvänliga appar för iPhone och iPad. Utforska det flexibla alarmet WakeUp och månadsbudgeten PlusMinus.",
+                        "publisher": {
+                                "@id": "https://lightfeetapps.com/#organization"
+                        }
+                }
+        ]
 }
     </script>
     <style>
@@ -255,20 +270,21 @@
 
         .app-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 12px;
         }
 
         .button {
             display: inline-block;
-            padding: 12px 18px;
+            padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
             background: var(--accent);
             color: #ffffff;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14.5px;
+            white-space: nowrap;
         }
 
         .button:hover {
@@ -441,8 +457,8 @@
 
         <section class="hero">
             <h1>Lightfeet Apps</h1>
-            <p class="tagline">Fokuserade, omsorgsfullt skapade appar för iPhone och iPad.</p>
-            <p class="hero-sub">Oberoende nyttoappar byggda direkt för iOS och iPadOS &mdash; skapade för att ge klarhet i vardagens planer och ekonomi med respekt för din integritet.</p>
+            <p class="tagline">Genomtänkta appar. Enklare vardag.</p>
+            <p class="hero-sub">Appar byggda för iPhone och iPad, med fokus på enkelhet och integritet. Lightfeet Apps är en oberoende appstudio som skapar pålitliga verktyg för vardagen.</p>
         </section>
 
         <section class="apps-grid" aria-label="Appar">
@@ -451,21 +467,21 @@
                     <img class="app-icon" src="../assets/icons/wakeup-icon.webp" alt="" width="48" height="48">
                     <h2>WakeUp</h2>
                 </div>
-                <p>Flexibelt alarm för ändrade planer. Hoppa över, justera en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.</p>
+                <p>Ett flexibelt alarm för ändrade planer. Avfärda, flytta en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.</p>
                 <ul class="app-highlights">
-                    <li>Tillförlitliga systemalarm med Apples AlarmKit och Live-aktiviteter</li>
-                    <li>Snabbjustering, Hoppa över nästa och schemalagd paus utan att ändra rutinen</li>
-                    <li>Kategorier, redigering av flera alarm, nedräkning och egna larmljud</li>
+                    <li>Hoppa över morgondagen, flytta en väckning eller pausa under resan med automatisk återgång</li>
+                    <li>Systemalarm som ringer pålitligt även i ljudlöst läge och Fokus, med Live-aktiviteter</li>
+                    <li>Kategorier, redigering av flera alarm, egen slumringstid, nedräkning och egna larmljud</li>
                 </ul>
                 <a class="app-preview" href="../wakeup/sv/marketing.html" aria-label="Visa skärmbilder och mer om WakeUp">
                     <img src="../wakeup/images/sv/iphone/01-dismiss.webp" alt="" width="590" height="1280" fetchpriority="high">
                     <img src="../wakeup/images/sv/iphone/03-time-dial.webp" alt="" width="590" height="1280" fetchpriority="high">
                 </a>
                 <div class="app-actions">
-                    <a class="button" href="../wakeup/sv/marketing.html">Om WakeUp</a>
+                    <a class="button" href="../wakeup/sv/marketing.html">Utforska WakeUp</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
                 <p class="app-links">
                     <a href="../wakeup/sv/faq.html">FAQ</a>
                     &middot;
@@ -480,17 +496,17 @@
                     <img class="app-icon" src="../assets/icons/plusminus-icon.webp" alt="" width="48" height="48">
                     <h2>PlusMinus</h2>
                 </div>
-                <p>Lokal månadsbudget på din enhet. Se med en blick vad du har kvar att spendera just nu &mdash; utan att logga varje köp. Kom igång manuellt eller från bankens CSV-fil.</p>
+                <p>En framåtblickande månadsbudgetplanerare. Lägg in återkommande inkomster, kommande räkningar och matbudget en gång och se vad som finns kvar till nästa lön, utan att logga varje köp.</p>
                 <ul class="app-highlights">
-                    <li>Beräkning av Kvar att spendera i realtid fram till nästa lön inklusive kassaflödets flaskhalsar</li>
-                    <li>Valfri skulduppföljning med kopplade betalningar, betalningsjämförelse och plananalys över 17 kategorier</li>
-                    <li>Lokal CSV-import från bank med förhandsvisning, daglig matbudgetfördelning, skydd mot dubbelavdrag och Filer-kopior</li>
+                    <li>Se vad som finns kvar att spendera till lön efter obetalda räkningar, kommande inkomster och matbudget</li>
+                    <li>Tydlig månadsplan i 17 kategorier, med valfri skulduppföljning och betalningsjämförelse</li>
+                    <li>Kom igång manuellt eller lokalt från bankens CSV-fil på din enhet, helt utan bankkoppling</li>
                 </ul>
                 <div class="app-actions">
-                    <a class="button" href="../plusminus/sv/marketing.html">Om PlusMinus</a>
+                    <a class="button" href="../plusminus/sv/marketing.html">Utforska PlusMinus</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
                 <p class="app-links">
                     <a href="../plusminus/sv/faq.html">FAQ</a>
                     &middot;
@@ -502,20 +518,20 @@
         </section>
 
         <section class="about-section" aria-labelledby="about-heading">
-            <h2 id="about-heading">Skapade för tydlighet och integritet</h2>
-            <p class="about-intro">Lightfeet Apps utvecklar fokuserade, pålitliga verktyg som löser ett konkret behov utan onödigt krångel eller datainsamling.</p>
+            <h2 id="about-heading">Om Lightfeet Apps</h2>
+            <p class="about-intro">Lightfeet Apps är en oberoende appstudio som utvecklar tydliga och pålitliga appar för vardagen. Varje app byggs med omsorg, rättvis prissättning och direkt support.</p>
             <div class="pillars-grid">
                 <div class="pillar">
-                    <h3>Byggda för iPhone och iPad</h3>
-                    <p>Anpassade för iOS och iPadOS 26&ndash;27 med systemstöd som AlarmKit och Live-aktiviteter, ljust och mörkt läge samt fullt stöd för 6 språk.</p>
+                    <h3>Genomtänkt enkelhet</h3>
+                    <p>Fokuserade verktyg skapade för verkliga vardagsbehov, utan onödigt krångel och brus.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Lokalt och privat i grunden</h3>
-                    <p>Din data stannar på enheten. PlusMinus fungerar helt lokalt utan konton eller spårning, och WakeUp lagrar alarm på enheten med valfri analys avstängd som standard.</p>
+                    <h3>Byggt för integritet</h3>
+                    <p>Din data stannar på din enhet utan konton eller reklam. PlusMinus samlar inte in någon analysdata alls, och WakeUp har valfri anonym analys avstängd tills du själv slår på den.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Publik beta och direkt support</h3>
-                    <p>Båda apparna finns nu i publik TestFlight-beta inför lanseringen på App Store, med utförliga FAQ-guider och direkt e-postsupport.</p>
+                    <h3>Nativ upplevelse</h3>
+                    <p>Utvecklade för Apples plattformar med systemintegration, ljust och mörkt läge samt fullt stöd för sex språk.</p>
                 </div>
             </div>
         </section>
@@ -530,7 +546,7 @@
             &middot;
             <a href="../fi/">Suomi</a>
             &middot;
-            <a href="./" class="active">Svenska</a>
+            <a href="./" class="active" aria-current="page">Svenska</a>
             &middot;
             <a href="../de/">Deutsch</a>
             &middot;

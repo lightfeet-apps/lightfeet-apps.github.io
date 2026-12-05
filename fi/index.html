@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Lightfeet Apps – Sovelluksia iPhonelle ja iPadille</title>
-    <meta name="description" content="Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille Lightfeet Appsilta: WakeUp ja PlusMinus.">
+    <title>Lightfeet Apps – Harkittuja iPhone- ja iPad-sovelluksia</title>
+    <meta name="description" content="Lightfeet Apps kehittää harkittuja ja yksityisiä sovelluksia iPhonelle ja iPadille. Tutustu WakeUp-herätyskelloon ja PlusMinus-budjettisovellukseen.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://lightfeetapps.com/fi/">
@@ -18,27 +18,42 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/fr/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
-    <meta property="og:title" content="Lightfeet Apps – Sovelluksia iPhonelle ja iPadille">
-    <meta property="og:description" content="Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille Lightfeet Appsilta: WakeUp ja PlusMinus.">
+    <meta property="og:title" content="Lightfeet Apps – Harkittuja iPhone- ja iPad-sovelluksia">
+    <meta property="og:description" content="Lightfeet Apps kehittää harkittuja ja yksityisiä sovelluksia iPhonelle ja iPadille. Tutustu WakeUp-herätyskelloon ja PlusMinus-budjettisovellukseen.">
     <meta property="og:url" content="https://lightfeetapps.com/fi/">
-    <meta property="og:locale" content="fi">
+    <meta property="og:locale" content="fi_FI">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Lightfeet Apps – Sovelluksia iPhonelle ja iPadille">
-    <meta name="twitter:description" content="Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille Lightfeet Appsilta: WakeUp ja PlusMinus.">
+    <meta name="twitter:title" content="Lightfeet Apps – Harkittuja iPhone- ja iPad-sovelluksia">
+    <meta name="twitter:description" content="Lightfeet Apps kehittää harkittuja ja yksityisiä sovelluksia iPhonelle ja iPadille. Tutustu WakeUp-herätyskelloon ja PlusMinus-budjettisovellukseen.">
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Lightfeet Apps",
-        "url": "https://lightfeetapps.com/fi/",
-        "inLanguage": "fi",
-        "description": "Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille Lightfeet Appsilta: WakeUp ja PlusMinus.",
-        "publisher": {
-                "@type": "Organization",
-                "name": "Lightfeet Apps",
-                "url": "https://lightfeetapps.com/",
-                "email": "contact@lightfeetapps.com"
-        }
+        "@graph": [
+                {
+                        "@type": "Organization",
+                        "@id": "https://lightfeetapps.com/#organization",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/",
+                        "email": "contact@lightfeetapps.com",
+                        "description": "Itsenäinen sovellusstudio, joka kehittää harkittuja ja yksityisiä natiivisovelluksia Applen alustoille."
+                },
+                {
+                        "@type": "WebSite",
+                        "@id": "https://lightfeetapps.com/#website",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/fi/",
+                        "inLanguage": "fi",
+                        "description": "Lightfeet Apps kehittää harkittuja ja yksityisiä sovelluksia iPhonelle ja iPadille. Tutustu WakeUp-herätyskelloon ja PlusMinus-budjettisovellukseen.",
+                        "publisher": {
+                                "@id": "https://lightfeetapps.com/#organization"
+                        }
+                }
+        ]
 }
     </script>
     <style>
@@ -255,20 +270,21 @@
 
         .app-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 12px;
         }
 
         .button {
             display: inline-block;
-            padding: 12px 18px;
+            padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
             background: var(--accent);
             color: #ffffff;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14.5px;
+            white-space: nowrap;
         }
 
         .button:hover {
@@ -441,8 +457,8 @@
 
         <section class="hero">
             <h1>Lightfeet Apps</h1>
-            <p class="tagline">Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille.</p>
-            <p class="hero-sub">Itsenäisesti kehitettyjä iOS- ja iPadOS-hyötysovelluksia, jotka selkeyttävät arjen aikatauluja ja omaa taloutta yksityisyyttä kunnioittaen.</p>
+            <p class="tagline">Harkittuja sovelluksia. Yksinkertaisempaa arkea.</p>
+            <p class="hero-sub">Natiiveja sovelluksia iPhonelle ja iPadille. Lightfeet Apps on itsenäinen sovellusstudio, joka rakentaa selkeitä ja yksityisiä työkaluja jokapäiväiseen käyttöön.</p>
         </section>
 
         <section class="apps-grid" aria-label="Sovellukset">
@@ -451,21 +467,21 @@
                     <img class="app-icon" src="../assets/icons/wakeup-icon.webp" alt="" width="48" height="48">
                     <h2>WakeUp</h2>
                 </div>
-                <p>Joustava herätyskello muuttuviin suunnitelmiin. Ohita, säädä kerran tai tauota toistuvia herätyksiä muuttamatta normaalia aikatauluasi.</p>
+                <p>Joustava herätyskello muuttuviin suunnitelmiin. Ohita, siirrä kerran tai tauota toistuvia herätyksiä muuttamatta normaalia aikatauluasi.</p>
                 <ul class="app-highlights">
-                    <li>Luotettavat järjestelmäherätykset Applen AlarmKit-rajapinnalla ja Live-aktiviteeteilla</li>
-                    <li>Pikamuokkaus, seuraavan ohitus ja tauotus rikkomatta vakiorutiinia</li>
-                    <li>Kategoriat, usean herätyksen muokkaus, ajastin-näkymä ja omat herätysäänet</li>
+                    <li>Ohita huominen herätys, siirrä yhtä aamua tai tauota lomalle, ja palaa automaattisesti rutiiniin</li>
+                    <li>Järjestelmäherätykset, jotka soivat myös äänettömällä ja Keskity-tiloissa, Live-toiminnoilla</li>
+                    <li>Kategoriat, usean herätyksen muokkaus, mukautettava torkku, laskuri ja omat herätysäänet</li>
                 </ul>
                 <a class="app-preview" href="../wakeup/fi/marketing.html" aria-label="Katso WakeUpin kuvakaappaukset ja tiedot">
                     <img src="../wakeup/images/fi/iphone/01-dismiss.webp" alt="" width="590" height="1280" fetchpriority="high">
                     <img src="../wakeup/images/fi/iphone/03-time-dial.webp" alt="" width="590" height="1280" fetchpriority="high">
                 </a>
                 <div class="app-actions">
-                    <a class="button" href="../wakeup/fi/marketing.html">Tietoa WakeUpista</a>
+                    <a class="button" href="../wakeup/fi/marketing.html">Tutustu WakeUpiin</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
                 <p class="app-links">
                     <a href="../wakeup/fi/faq.html">UKK</a>
                     &middot;
@@ -480,17 +496,17 @@
                     <img class="app-icon" src="../assets/icons/plusminus-icon.webp" alt="" width="48" height="48">
                     <h2>PlusMinus</h2>
                 </div>
-                <p>Paikallisesti toimiva kuukausibudjetti. Näe yhdellä silmäyksellä, paljonko sinulla on käytettävissä juuri nyt &mdash; ilman jokaisen ostoksen kirjaamista. Aloita käsin tai pankin CSV-tiedostosta.</p>
+                <p>Eteenpäin katsova kuukausibudjetin suunnittelija. Lisää toistuvat tulot, tulevat laskut ja ruokabudjetti kerran ja näe käytettävissä oleva raha ilman jokaisen ostoksen kirjaamista.</p>
                 <ul class="app-highlights">
-                    <li>Reaaliaikainen Käytettävissä nyt -laskenta seuraavaan palkkapäivään asti kassavirran tiukimman kohdan mukaan</li>
-                    <li>Valinnainen velkojen seuranta liitetyillä lyhennyksillä, maksuerien vertailulla sekä 17 kategorian suunnitelma-analyysillä</li>
-                    <li>Paikallinen pankin CSV-tuonti esikatselulla, päivittäinen ruoka-arvio, kaksoisvähennysten esto ja Tiedostot-varmuuskopiot</li>
+                    <li>Näe paljonko rahaa on käytettävissä ennen palkkapäivää laskujen, tulevien tulojen ja ruoka-arvion jälkeen</li>
+                    <li>Selkeä kuukausisuunnitelma 17 kategoriassa, valinnainen velkojen seuranta ja maksuerien vertailu</li>
+                    <li>Aloita käsin tai pankista viedyn CSV-tiedoston avulla paikallisesti ilman pankkiyhteyttä</li>
                 </ul>
                 <div class="app-actions">
-                    <a class="button" href="../plusminus/fi/marketing.html">Tietoa PlusMinusista</a>
+                    <a class="button" href="../plusminus/fi/marketing.html">Tutustu PlusMinusiin</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight-beta</a>
                 </div>
-                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)</p>
                 <p class="app-links">
                     <a href="../plusminus/fi/faq.html">UKK</a>
                     &middot;
@@ -502,20 +518,20 @@
         </section>
 
         <section class="about-section" aria-labelledby="about-heading">
-            <h2 id="about-heading">Suunniteltu selkeyteen ja yksityisyyteen</h2>
-            <p class="about-intro">Lightfeet Apps rakentaa selkeitä ja luotettavia työkaluja arjen tarpeisiin ilman turhaa monimutkaisuutta tai tarpeetonta tiedonkeruuta.</p>
+            <h2 id="about-heading">Tietoa Lightfeet Appsista</h2>
+            <p class="about-intro">Lightfeet Apps on itsenäinen sovellusstudio, joka kehittää selkeitä ja luotettavia sovelluksia arjen tarpeisiin. Huolellinen suunnittelu, reilu hinnoittelu ja suora tuki ovat kaiken lähtökohta.</p>
             <div class="pillars-grid">
                 <div class="pillar">
-                    <h3>Natiivi iPhonelle ja iPadille</h3>
-                    <p>Tehty iOS- ja iPadOS 26&ndash;27 -järjestelmille natiiveilla ominaisuuksilla, kuten AlarmKit ja Live-aktiviteetit, vaalealla ja tummalla teemalla sekä 6 kielellä.</p>
+                    <h3>Harkittu yksinkertaisuus</h3>
+                    <p>Keskittyneitä sovelluksia todellisiin arjen ongelmiin, ilman turhaa monimutkaisuutta ja hälyä.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Paikallinen ja yksityinen</h3>
-                    <p>Tietosi pysyvät laitteellasi. PlusMinus toimii täysin ilman tilejä, pankkiyhteyksiä tai analytiikkaa, ja WakeUpissa valinnainen analytiikka on oletuksena pois päältä.</p>
+                    <h3>Yksityisyys edellä</h3>
+                    <p>Tietosi pysyvät laitteellasi ilman käyttäjätilejä tai mainoksia. PlusMinus ei kerää analytiikkaa lainkaan, ja WakeUpissa valinnainen anonyymi analytiikka on oletuksena pois päältä.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Avoin beta ja suora tuki</h3>
-                    <p>Molemmat sovellukset ovat nyt julkisessa TestFlight-testissä ennen App Store -julkaisua. Kattavat UKK-ohjeet ja suora sähköpostituki auttavat tarvittaessa.</p>
+                    <h3>Natiivi käyttökokemus</h3>
+                    <p>Suunniteltu Applen alustoille natiiveja järjestelmäominaisuuksia hyödyntäen, vaalealla ja tummalla teemalla sekä kuudella kielellä.</p>
                 </div>
             </div>
         </section>
@@ -528,7 +544,7 @@
             <nav class="lang-nav" aria-label="Kielivalinta">
             <a href="../">English</a>
             &middot;
-            <a href="./" class="active">Suomi</a>
+            <a href="./" class="active" aria-current="page">Suomi</a>
             &middot;
             <a href="../sv/">Svenska</a>
             &middot;

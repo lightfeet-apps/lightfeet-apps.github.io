@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Lightfeet Apps – Apps for iPhone and iPad</title>
-    <meta name="description" content="Focused, thoughtfully crafted apps for iPhone and iPad by Lightfeet Apps: WakeUp and PlusMinus.">
+    <title>Lightfeet Apps – Thoughtful Apps for iPhone and iPad</title>
+    <meta name="description" content="Lightfeet Apps crafts thoughtful, private apps for iPhone and iPad. Explore WakeUp, a flexible alarm clock, and PlusMinus, a monthly budget planner.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://lightfeetapps.com/">
@@ -18,27 +18,42 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/fr/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
-    <meta property="og:title" content="Lightfeet Apps – Apps for iPhone and iPad">
-    <meta property="og:description" content="Focused, thoughtfully crafted apps for iPhone and iPad by Lightfeet Apps: WakeUp and PlusMinus.">
+    <meta property="og:title" content="Lightfeet Apps – Thoughtful Apps for iPhone and iPad">
+    <meta property="og:description" content="Lightfeet Apps crafts thoughtful, private apps for iPhone and iPad. Explore WakeUp, a flexible alarm clock, and PlusMinus, a monthly budget planner.">
     <meta property="og:url" content="https://lightfeetapps.com/">
-    <meta property="og:locale" content="en">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Lightfeet Apps – Apps for iPhone and iPad">
-    <meta name="twitter:description" content="Focused, thoughtfully crafted apps for iPhone and iPad by Lightfeet Apps: WakeUp and PlusMinus.">
+    <meta name="twitter:title" content="Lightfeet Apps – Thoughtful Apps for iPhone and iPad">
+    <meta name="twitter:description" content="Lightfeet Apps crafts thoughtful, private apps for iPhone and iPad. Explore WakeUp, a flexible alarm clock, and PlusMinus, a monthly budget planner.">
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Lightfeet Apps",
-        "url": "https://lightfeetapps.com/",
-        "inLanguage": "en",
-        "description": "Focused, thoughtfully crafted apps for iPhone and iPad by Lightfeet Apps: WakeUp and PlusMinus.",
-        "publisher": {
-                "@type": "Organization",
-                "name": "Lightfeet Apps",
-                "url": "https://lightfeetapps.com/",
-                "email": "contact@lightfeetapps.com"
-        }
+        "@graph": [
+                {
+                        "@type": "Organization",
+                        "@id": "https://lightfeetapps.com/#organization",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/",
+                        "email": "contact@lightfeetapps.com",
+                        "description": "Independent app studio crafting thoughtful, private native apps for Apple platforms."
+                },
+                {
+                        "@type": "WebSite",
+                        "@id": "https://lightfeetapps.com/#website",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/",
+                        "inLanguage": "en",
+                        "description": "Lightfeet Apps crafts thoughtful, private apps for iPhone and iPad. Explore WakeUp, a flexible alarm clock, and PlusMinus, a monthly budget planner.",
+                        "publisher": {
+                                "@id": "https://lightfeetapps.com/#organization"
+                        }
+                }
+        ]
 }
     </script>
     <style>
@@ -255,20 +270,21 @@
 
         .app-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 12px;
         }
 
         .button {
             display: inline-block;
-            padding: 12px 18px;
+            padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
             background: var(--accent);
             color: #ffffff;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14.5px;
+            white-space: nowrap;
         }
 
         .button:hover {
@@ -441,8 +457,8 @@
 
         <section class="hero">
             <h1>Lightfeet Apps</h1>
-            <p class="tagline">Focused, thoughtfully crafted apps for iPhone and iPad.</p>
-            <p class="hero-sub">Independent utility apps built natively for iOS and iPadOS &mdash; designed to handle everyday plans and personal budgets with clarity and respect for your privacy.</p>
+            <p class="tagline">Thoughtful apps. Simpler everyday life.</p>
+            <p class="hero-sub">Native apps for iPhone and iPad, built for simplicity and privacy. Lightfeet Apps is an independent studio crafting dependable tools for everyday life.</p>
         </section>
 
         <section class="apps-grid" aria-label="Apps">
@@ -451,21 +467,21 @@
                     <img class="app-icon" src="assets/icons/wakeup-icon.webp" alt="" width="48" height="48">
                     <h2>WakeUp</h2>
                 </div>
-                <p>Flexible alarm clock for changing plans. Skip, adjust once, or pause repeating alarms without changing your regular schedule.</p>
+                <p>A flexible alarm clock for changing plans. Skip, adjust once, or pause repeating alarms without changing your regular schedule.</p>
                 <ul class="app-highlights">
-                    <li>Reliable system alarms powered by Apple AlarmKit and Live Activities</li>
-                    <li>Quick Adjust, Skip Next, and scheduled Pause without breaking routines</li>
-                    <li>Categories, multi-alarm editing, countdowns, and custom alarm sounds</li>
+                    <li>Skip tomorrow, shift one wake-up earlier or later, or pause for trips with automatic return to your schedule</li>
+                    <li>System alarms that ring reliably even in Silent Mode or Focus, with Live Activities on your Lock Screen</li>
+                    <li>Categories, multi-alarm editing, custom snooze, countdowns, and your own alarm sounds</li>
                 </ul>
                 <a class="app-preview" href="wakeup/marketing.html" aria-label="View WakeUp screenshots and details">
                     <img src="wakeup/images/en/iphone/01-dismiss.webp" alt="" width="590" height="1280" fetchpriority="high">
                     <img src="wakeup/images/en/iphone/03-time-dial.webp" alt="" width="590" height="1280" fetchpriority="high">
                 </a>
                 <div class="app-actions">
-                    <a class="button" href="wakeup/marketing.html">About WakeUp</a>
+                    <a class="button" href="wakeup/marketing.html">Explore WakeUp</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">TestFlight Beta</a>
                 </div>
-                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
                 <p class="app-links">
                     <a href="wakeup/faq.html">FAQ</a>
                     &middot;
@@ -480,17 +496,17 @@
                     <img class="app-icon" src="assets/icons/plusminus-icon.webp" alt="" width="48" height="48">
                     <h2>PlusMinus</h2>
                 </div>
-                <p>Local-first monthly budget and live safe-to-spend view. See what you can spend right now without logging every purchase &mdash; set up manually or from a bank CSV.</p>
+                <p>A forward-looking monthly budget planner. Plan recurring income, upcoming bills, and food once to see what remains available until payday, without logging every purchase.</p>
                 <ul class="app-highlights">
-                    <li>Live Safe to Spend calculation until your next payday, including cash-flow bottlenecks</li>
-                    <li>Optional debt tracking with linked repayments, payment comparison, and Plan analysis across 17 categories</li>
-                    <li>Local bank CSV import with preview, daily food proration, double-deduction protection, and Files backups</li>
+                    <li>See what is left to spend before payday after unpaid bills, scheduled income, and remaining food</li>
+                    <li>Clear monthly target budget across 17 categories, with optional debt tracking and payment comparison</li>
+                    <li>Set up manually or from an exported bank CSV file on your device, with no bank connection</li>
                 </ul>
                 <div class="app-actions">
-                    <a class="button" href="plusminus/marketing.html">About PlusMinus</a>
+                    <a class="button" href="plusminus/marketing.html">Explore PlusMinus</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight Beta</a>
                 </div>
-                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)</p>
                 <p class="app-links">
                     <a href="plusminus/faq.html">FAQ</a>
                     &middot;
@@ -502,20 +518,20 @@
         </section>
 
         <section class="about-section" aria-labelledby="about-heading">
-            <h2 id="about-heading">Built with care for everyday life</h2>
-            <p class="about-intro">Lightfeet Apps creates small, dependable tools that solve one problem well without subscriptions, clutter, or unnecessary data collection.</p>
+            <h2 id="about-heading">About Lightfeet Apps</h2>
+            <p class="about-intro">Lightfeet Apps is an independent studio focused on clear, dependable software for everyday life. Every app is built with care, straightforward pricing, and direct support.</p>
             <div class="pillars-grid">
                 <div class="pillar">
-                    <h3>Native to iPhone &amp; iPad</h3>
-                    <p>Designed for iOS and iPadOS 26&ndash;27 with system integrations like AlarmKit and Live Activities, Light and Dark Mode, and full support for 6 languages.</p>
+                    <h3>Thoughtful simplicity</h3>
+                    <p>Focused tools designed for real everyday needs, free from clutter and unnecessary complexity.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Local-first &amp; private</h3>
-                    <p>Your data stays on your device. PlusMinus works completely offline with zero analytics or tracking, and WakeUp keeps alarms local with optional opt-in analytics.</p>
+                    <h3>Built for privacy</h3>
+                    <p>Your data stays on your device with no accounts or ads. PlusMinus collects no analytics at all, and WakeUp keeps optional anonymous analytics off unless you turn it on.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Open beta &amp; direct support</h3>
-                    <p>Both apps are currently available in public TestFlight beta ahead of their App Store release, backed by detailed FAQs and direct email support.</p>
+                    <h3>Native experience</h3>
+                    <p>Crafted specifically for Apple platforms with native system integration, Light and Dark Mode, and full support for six languages.</p>
                 </div>
             </div>
         </section>
@@ -526,7 +542,7 @@
                 <a href="mailto:contact@lightfeetapps.com">contact@lightfeetapps.com</a>
             </p>
             <nav class="lang-nav" aria-label="Language selection">
-            <a href="./" class="active">English</a>
+            <a href="./" class="active" aria-current="page">English</a>
             &middot;
             <a href="fi/">Suomi</a>
             &middot;

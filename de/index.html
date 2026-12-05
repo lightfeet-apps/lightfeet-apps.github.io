@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>Lightfeet Apps – Apps für iPhone und iPad</title>
-    <meta name="description" content="Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad von Lightfeet Apps: WakeUp und PlusMinus.">
+    <title>Lightfeet Apps – Durchdachte Apps für iPhone und iPad</title>
+    <meta name="description" content="Lightfeet Apps entwickelt durchdachte, datenschutzfreundliche Apps für iPhone und iPad. Entdecke den flexiblen Wecker WakeUp und den Budgetplaner PlusMinus.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://lightfeetapps.com/de/">
@@ -18,27 +18,42 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/fr/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lightfeet Apps">
-    <meta property="og:title" content="Lightfeet Apps – Apps für iPhone und iPad">
-    <meta property="og:description" content="Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad von Lightfeet Apps: WakeUp und PlusMinus.">
+    <meta property="og:title" content="Lightfeet Apps – Durchdachte Apps für iPhone und iPad">
+    <meta property="og:description" content="Lightfeet Apps entwickelt durchdachte, datenschutzfreundliche Apps für iPhone und iPad. Entdecke den flexiblen Wecker WakeUp und den Budgetplaner PlusMinus.">
     <meta property="og:url" content="https://lightfeetapps.com/de/">
-    <meta property="og:locale" content="de">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Lightfeet Apps – Apps für iPhone und iPad">
-    <meta name="twitter:description" content="Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad von Lightfeet Apps: WakeUp und PlusMinus.">
+    <meta name="twitter:title" content="Lightfeet Apps – Durchdachte Apps für iPhone und iPad">
+    <meta name="twitter:description" content="Lightfeet Apps entwickelt durchdachte, datenschutzfreundliche Apps für iPhone und iPad. Entdecke den flexiblen Wecker WakeUp und den Budgetplaner PlusMinus.">
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Lightfeet Apps",
-        "url": "https://lightfeetapps.com/de/",
-        "inLanguage": "de",
-        "description": "Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad von Lightfeet Apps: WakeUp und PlusMinus.",
-        "publisher": {
-                "@type": "Organization",
-                "name": "Lightfeet Apps",
-                "url": "https://lightfeetapps.com/",
-                "email": "contact@lightfeetapps.com"
-        }
+        "@graph": [
+                {
+                        "@type": "Organization",
+                        "@id": "https://lightfeetapps.com/#organization",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/",
+                        "email": "contact@lightfeetapps.com",
+                        "description": "Unabhängiges App-Studio für durchdachte, datenschutzfreundliche native Apps auf Apple-Plattformen."
+                },
+                {
+                        "@type": "WebSite",
+                        "@id": "https://lightfeetapps.com/#website",
+                        "name": "Lightfeet Apps",
+                        "url": "https://lightfeetapps.com/de/",
+                        "inLanguage": "de",
+                        "description": "Lightfeet Apps entwickelt durchdachte, datenschutzfreundliche Apps für iPhone und iPad. Entdecke den flexiblen Wecker WakeUp und den Budgetplaner PlusMinus.",
+                        "publisher": {
+                                "@id": "https://lightfeetapps.com/#organization"
+                        }
+                }
+        ]
 }
     </script>
     <style>
@@ -255,20 +270,21 @@
 
         .app-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 12px;
         }
 
         .button {
             display: inline-block;
-            padding: 12px 18px;
+            padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
             background: var(--accent);
             color: #ffffff;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14.5px;
+            white-space: nowrap;
         }
 
         .button:hover {
@@ -441,8 +457,8 @@
 
         <section class="hero">
             <h1>Lightfeet Apps</h1>
-            <p class="tagline">Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad.</p>
-            <p class="hero-sub">Unabhängige Utility-Apps, nativ entwickelt für iOS und iPadOS &mdash; für klare Alltagsplanung und persönliche Budgets mit Respekt vor deiner Privatsphäre.</p>
+            <p class="tagline">Durchdachte Apps. Ein einfacherer Alltag.</p>
+            <p class="hero-sub">Native Apps für iPhone und iPad, entwickelt für Einfachheit und Datenschutz. Lightfeet Apps ist ein unabhängiges Studio für verlässliche Alltagshelfer.</p>
         </section>
 
         <section class="apps-grid" aria-label="Apps">
@@ -451,21 +467,21 @@
                     <img class="app-icon" src="../assets/icons/wakeup-icon.webp" alt="" width="48" height="48">
                     <h2>WakeUp</h2>
                 </div>
-                <p>Flexibler Wecker für wechselnde Pläne. Nächsten Wecker auslassen, einmalig anpassen oder pausieren, ohne deine normale Routine zu verändern.</p>
+                <p>Ein flexibler Wecker für wechselnde Pläne. Lass den nächsten Wecker aus, verschiebe ihn einmalig oder pausiere wiederkehrende Wecker, ohne deine Routine zu ändern.</p>
                 <ul class="app-highlights">
-                    <li>Zuverlässige Systemwecker mit Apples AlarmKit und Live-Aktivitäten</li>
-                    <li>Schnellanpassung, Nächsten auslassen und geplante Pause ohne Routineänderung</li>
-                    <li>Kategorien, Mehrfachbearbeitung, Countdowns und eigene Wecktöne</li>
+                    <li>Morgen ausschlafen, einmal früher aufstehen oder für den Urlaub pausieren mit automatischer Rückkehr</li>
+                    <li>Systemwecker, die auch im Stumm- und Fokusmodus zuverlässig klingeln, inklusive Live-Aktivitäten</li>
+                    <li>Kategorien, Mehrfachbearbeitung, flexible Schlummerdauer, Countdowns und eigene Wecktöne</li>
                 </ul>
                 <a class="app-preview" href="../wakeup/de/marketing.html" aria-label="WakeUp-Screenshots und Details ansehen">
                     <img src="../wakeup/images/de/iphone/01-dismiss.webp" alt="" width="590" height="1280" fetchpriority="high">
                     <img src="../wakeup/images/de/iphone/03-time-dial.webp" alt="" width="590" height="1280" fetchpriority="high">
                 </a>
                 <div class="app-actions">
-                    <a class="button" href="../wakeup/de/marketing.html">Über WakeUp</a>
+                    <a class="button" href="../wakeup/de/marketing.html">WakeUp entdecken</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">TestFlight-Beta</a>
                 </div>
-                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
                 <p class="app-links">
                     <a href="../wakeup/de/faq.html">FAQ</a>
                     &middot;
@@ -480,17 +496,17 @@
                     <img class="app-icon" src="../assets/icons/plusminus-icon.webp" alt="" width="48" height="48">
                     <h2>PlusMinus</h2>
                 </div>
-                <p>Lokales Monatsbudget auf deinem Gerät. Sieh auf einen Blick, was jetzt frei verfügbar ist &ndash; ohne jeden Einkauf einzutragen. Starte manuell oder per Bank-CSV.</p>
+                <p>Ein vorausschauender Monatsbudget-Planer. Lege wiederkehrende Einnahmen, offene Rechnungen und dein Essensbudget einmal fest und sieh, was bis zum Zahltag frei bleibt, ohne jeden Einkauf einzutragen.</p>
                 <ul class="app-highlights">
-                    <li>Live-Berechnung des frei verfügbaren Betrags bis zum nächsten Gehalt inklusive Engpass-Prüfung</li>
-                    <li>Optionale Schuldenübersicht mit verknüpften Raten, Ratenvergleich und Plan-Analyse über 17 Kategorien</li>
-                    <li>Lokaler Bank-CSV-Import mit Vorschau, tägliche Essensbudget-Anteilung, Schutz vor Doppelabzug und Dateien-Backups</li>
+                    <li>Sieh bis zum nächsten Zahltag, was nach offenen Rechnungen, kommenden Einnahmen und Essensbudget bleibt</li>
+                    <li>Klarer Monatsplan in 17 Kategorien, mit optionaler Schuldenübersicht und Ratenvergleich</li>
+                    <li>Manuell oder lokal aus einer exportierten Bank-CSV einrichten, ganz ohne Bankverbindung</li>
                 </ul>
                 <div class="app-actions">
-                    <a class="button" href="../plusminus/de/marketing.html">Über PlusMinus</a>
+                    <a class="button" href="../plusminus/de/marketing.html">PlusMinus entdecken</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">TestFlight-Beta</a>
                 </div>
-                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)</p>
                 <p class="app-links">
                     <a href="../plusminus/de/faq.html">FAQ</a>
                     &middot;
@@ -502,20 +518,20 @@
         </section>
 
         <section class="about-section" aria-labelledby="about-heading">
-            <h2 id="about-heading">Entwickelt für Klarheit und Datenschutz</h2>
-            <p class="about-intro">Lightfeet Apps entwickelt fokussierte, verlässliche Werkzeuge für den Alltag &ndash; ohne unnötigen Ballast oder überflüssige Datensammlung.</p>
+            <h2 id="about-heading">Über Lightfeet Apps</h2>
+            <p class="about-intro">Lightfeet Apps ist ein unabhängiges App-Studio für klare, verlässliche Software im Alltag. Jede App entsteht mit Sorgfalt, fairer Preisgestaltung und direktem Support.</p>
             <div class="pillars-grid">
                 <div class="pillar">
-                    <h3>Nativ für iPhone &amp; iPad</h3>
-                    <p>Entwickelt für iOS und iPadOS 26&ndash;27 mit Systemfunktionen wie AlarmKit und Live-Aktivitäten, hellem und dunklem Design sowie Unterstützung für 6 Sprachen.</p>
+                    <h3>Durchdachte Einfachheit</h3>
+                    <p>Fokussierte Werkzeuge für echte Alltagsaufgaben, frei von Ballast und unnötiger Komplexität.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Lokal und privat</h3>
-                    <p>Deine Daten bleiben auf deinem Gerät. PlusMinus arbeitet komplett offline ohne Konten oder Tracking, und WakeUp speichert Wecker lokal mit rein optionaler Analyse.</p>
+                    <h3>Gemacht für Datenschutz</h3>
+                    <p>Deine Daten bleiben auf deinem Gerät, ohne Konten oder Werbung. PlusMinus erfasst keinerlei Analysen, und in WakeUp bleibt die optionale anonyme Analyse aus, sofern du sie nicht aktivierst.</p>
                 </div>
                 <div class="pillar">
-                    <h3>Offene Beta &amp; direkter Support</h3>
-                    <p>Beide Apps befinden sich vor dem App-Store-Release im öffentlichen TestFlight-Test &ndash; begleitet von ausführlichen FAQs und direktem E-Mail-Support.</p>
+                    <h3>Natives Erlebnis</h3>
+                    <p>Speziell für Apple-Plattformen entwickelt, mit Systemintegration, hellem und dunklem Modus sowie sechs Sprachen.</p>
                 </div>
             </div>
         </section>
@@ -532,7 +548,7 @@
             &middot;
             <a href="../sv/">Svenska</a>
             &middot;
-            <a href="./" class="active">Deutsch</a>
+            <a href="./" class="active" aria-current="page">Deutsch</a>
             &middot;
             <a href="../es/">Español</a>
             &middot;

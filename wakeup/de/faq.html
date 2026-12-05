@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>WakeUp FAQ – Häufig gestellte Fragen</title>
-    <meta name="description" content="Häufig gestellte Fragen und Anleitungen für WakeUp auf iPhone und iPad: Zuverlässigkeit, eigene Wecktöne, Standardton, Zeitzonen, Kategorien, Sortierung, Auslassen, Schnellanpassung, Pausieren, Schlummerdauer, Zeiteditoren, Countdown, Live-Aktivitäten, Hell-/Dunkelmodus und Sprachunterstützung.">
+    <meta name="description" content="Antworten und Anleitungen zu WakeUp für iPhone und iPad: Zuverlässigkeit, Auslassen, Schnellanpassung, Pause, Schlummerdauer, Kategorien und eigene Töne.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -17,6 +17,173 @@
     <link rel="alternate" hreflang="de" href="https://lightfeetapps.com/wakeup/de/faq.html">
     <link rel="alternate" hreflang="es" href="https://lightfeetapps.com/wakeup/es/faq.html">
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/wakeup/fr/faq.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="WakeUp FAQ – Häufig gestellte Fragen">
+    <meta property="og:description" content="Antworten und Anleitungen zu WakeUp für iPhone und iPad: Zuverlässigkeit, Auslassen, Schnellanpassung, Pause, Schlummerdauer, Kategorien und eigene Töne.">
+    <meta property="og:url" content="https://lightfeetapps.com/wakeup/de/faq.html">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WakeUp FAQ – Häufig gestellte Fragen">
+    <meta name="twitter:description" content="Antworten und Anleitungen zu WakeUp für iPhone und iPad: Zuverlässigkeit, Auslassen, Schnellanpassung, Pause, Schlummerdauer, Kategorien und eigene Töne.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": "de",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "Klingelt der Wecker, wenn das Gerät stummgeschaltet ist, im „Nicht stören“-Modus ist oder die App geschlossen ist?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Ja. WakeUp nutzt das native AlarmKit von Apple, wodurch deine Wecker als Systemwecker geplant werden: App geschlossen: Deine Wecker werden als native iOS-Systemwecker geplant und können auch bei geschlossener App klingeln. Du musst die App nachts nicht geöffnet lassen. Stummschaltung: Systemwecker setzen sich über den Stummschalter und den Lautlos-Modus hinweg und ertönen auch dann hörbar, wenn dein Gerät stummgeschaltet ist. „Nicht stören“ & Fokus-Modi: Wecker klingeln ganz normal, selbst wenn „Nicht stören“, Schlafen oder ein anderer Fokus aktiv ist. Wichtig: Wenn die Weckerberechtigung fehlt oder verweigert wurde, blendet WakeUp oben in der Weckerliste einen Warnhinweis ein und verhindert das Erstellen sowie Speichern von Weckern, bis der Zugriff gestattet wird. Du kannst die Berechtigung direkt über die Schaltfläche Einstellungen öffnen im Hinweis oder unter Einstellungen → WakeUp → Wecker aktivieren."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie verfolge ich Wecker und den Countdown auf dem Sperrbildschirm oder in der Dynamic Island?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp nutzt die iOS Live-Aktivitäten (Live Activities) und die Dynamic Island über AlarmKit und ActivityKit, sodass du aktive Wecker und Schlummer-Countdowns direkt im Blick hast, ohne dein iPhone zu entsperren: Dynamic Island: Zeigt ein kompaktes Weckersymbol und einen Live-Countdown oben auf dem Display. Halte die Dynamic Island gedrückt, um sie zu erweitern und Wecker-Details zu sehen. Sperrbildschirm & Always-On-Display: Zeigt ein übersichtliches Banner mit dem Weckerstatus und der verbleibenden Schlummerzeit direkt auf dem Sperrbildschirm. Automatische Aktivierung: Startet automatisch, wenn ein Wecker klingelt oder auf Schlummern gestellt wird. So überprüfst du die Einstellungen: Öffne auf deinem iPhone Einstellungen → WakeUp und vergewissere dich, dass Live-Aktivitäten aktiviert ist. Prüfe zudem unter Einstellungen → Face ID & Code , dass Live-Aktivitäten im Bereich Im Sperrzustand Zugriff erlauben eingeschaltet ist. Tipp: Du kannst die Schlummerfunktion direkt über das Banner auf dem Sperrbildschirm oder in der erweiterten Dynamic Island steuern, ohne die App zu öffnen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Warum setzt WakeUp mindestens iOS 26 voraus?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp wurde speziell auf Basis von Apples nativem AlarmKit -Framework entwickelt, das mit iOS 26 eingeführt wurde: Echte Systemwecker: Vor iOS 26 konnten Drittanbieter-Apps keine echten Systemwecker planen. Sie mussten auf herkömmliche Mitteilungen zurückgreifen (die im Stummmodus lautlos bleiben oder sich verzögern können) oder verlangen, dass das Display über Nacht eingeschaltet bleibt. Systemweite Integration: AlarmKit ermöglicht es WakeUp, Wecker direkt im iOS-System zu verankern, sodass sie auch bei Stummschaltung, im „Nicht stören“-Modus oder bei geschlossener App mit Ton klingeln können. Moderne Systemintegration: iOS 26 und AlarmKit ermöglichen zudem die Wecker-Countdowns auf dem Sperrbildschirm, Live-Aktivitäten und die Dynamic Island. Hinweis: Um echte Systemwecker ohne Notlösungen nutzen zu können, erfordert WakeUp ein iPhone oder iPad mit iOS 26 oder neuer."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktioniert die Funktion „Nächsten Wecker auslassen“?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Mit „Nächsten Wecker auslassen“ kannst du ein einzelnes Klingeln eines wiederkehrenden Weckers überspringen (z. B. wenn du bereits wach bist oder frei hast), ohne deinen regulären Weckplan zu verändern: Wecker auslassen: Sobald die Weckzeit näher rückt, erscheint auf dem Weckereintrag die Taste Auslassen (Mondsichel-Symbol). Ein Fingertipp genügt, um das nächste Klingeln zu überspringen. WakeUp kehrt danach automatisch zum normalen Zeitplan zurück. Auslassen rückgängig machen: Wenn sich deine Pläne ändern, tippe auf der Weckerzeile auf Nächster Wecker wird ausgelassen , um den Wecker sofort wieder zu aktivieren. Sichtbarkeit der Taste: In den Weckereinstellungen kannst du unter Taste „Auslassen“ anzeigen festlegen, wie viele Stunden vor der Weckzeit (2, 4, 8, 12 oder 24 Stunden) die Taste in der Liste erscheint. Tipp: Du musst wiederkehrende Wecker nicht komplett deaktivieren und daran denken, sie wieder einzuschalten – das Auslassen betrifft nur das nächste Mal."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktioniert die Schnellanpassung (+/-)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Mit der Schnellanpassung kannst du die nächste Weckzeit eines wiederkehrenden Weckers einmalig vorverlegen oder nach hinten verschieben, ohne deinen regulären Zeitplan zu verändern: Weckzeit anpassen: Wenn ein Wecker für heute oder morgen geplant ist, erscheinen die Tasten - und + auf der Weckerzeile. Tippe darauf, um die Weckzeit schrittweise anzupassen. Anzeige und Zurücksetzen: Die Zeitverschiebung (z. B. -10 min oder +20 min ) wird als Plakette auf der Weckerzeile angezeigt. Tippe darauf, um den Wecker sofort wieder auf die ursprüngliche Zeit zurückzusetzen. Automatischer Reset: Sobald der Wecker geklingelt hat, kehrt WakeUp für zukünftige Weckzeiten automatisch zum regulären Zeitplan zurück. Schrittgröße festlegen: In den Weckereinstellungen kannst du unter Schrittgröße bestimmen, um wie viele Minuten jeder Tastendruck die Zeit verschiebt: 5, 10, 15 oder 30 Minuten (Standard: 10 Minuten)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Ich verreise. Was muss ich beachten?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Wenn du in eine andere Zeitzone reist, bleiben deine Wecker ganz unkompliziert aktuell: Normale wiederkehrende Wecker folgen automatisch der lokalen Uhrzeit deines Geräts. Wecker mit vorübergehenden Ausnahmen (wie einer angepassten Weckzeit, einem ausgelassenen Wecker oder einer aktiven Pause) werden in Apples AlarmKit unter Umständen zu einem festen Zeitpunkt geplant. In diesem Fall werden sie in der App mit einer Stecknadel markiert. Was du tun musst: Nach der Ankunft in einer neuen Zeitzone öffne einfach WakeUp . Die App erkennt die neue Zeitzone automatisch und passt deine Wecker an die lokale Zeit an. Zeitzonen-Warnung und Details: Nach der Ankunft in einer neuen Zeitzone werden deine Wecker automatisch aktualisiert, sobald du die App öffnest. Als optisches Sicherheitsnetz zeigt WakeUp neben der Stecknadel die geplante Zeitzone und ein Warnsymbol (ein Warndreieck) an, falls ein fixierter Wecker noch auf eine andere Zeitzone eingestellt ist (z. B. während die Aktualisierung läuft oder wiederholt werden muss). Sobald die Aktualisierung abgeschlossen ist, verschwindet die Warnung. Du kannst die Zeitzone bei fixierten Weckern auch dauerhaft anzeigen lassen unter WakeUp → Einstellungen → Wechselst du die Zeitzone? → Zeitzone bei angehefteten Weckern immer anzeigen . Tipp: WakeUp zeigt in der App eine kurze Bestätigung an, sobald deine Wecker für die neue Zeitzone aktualisiert wurden."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Was sind Weckerkategorien und wie verwende ich sie?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Weckerkategorien helfen dir, deine Wecker nach Lebensbereichen und Routinen zu organisieren (z. B. Arbeit, Morgen, Sport, Medikamente oder Wochenende): Kategorie zuweisen: Wähle beim Erstellen oder Bearbeiten eines Weckers die gewünschte Gruppe unter Kategorie aus. Du kannst Kategorien auch mehreren Weckern gleichzeitig zuweisen, indem du im oberen Menü (•••) die Option Wecker bearbeiten wählst. Weckerliste filtern: Sobald du deinen Weckern Kategorien zugewiesen hast, erscheint oben in der Hauptansicht eine Filterleiste. Tippe auf ein Kategoriesymbol, um nur diese Wecker anzuzeigen, oder auf das Rastersymbol, um alle Wecker zu sehen. Kategorien verwalten: Öffne das Menü (•••) oben in der Weckerliste und wähle Weckerkategorien , um eine Übersicht aller Gruppen zu erhalten und Wecker zuzuordnen. Tipp: Das Filtern nach Kategorien sorgt für eine aufgeräumte Weckerliste und hilft dir, schnell die Wecker zu finden, die du gerade brauchst."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktionieren die Hervorhebung des nächsten Weckers und der Countdown?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp kann den Wecker, der als Nächstes klingelt, in deiner Weckerliste automatisch hervorheben und einen Live-Countdown mit der verbleibenden Zeit anzeigen (z. B. Nächster · 7 Std. 25 Min. ): Visuelle Hervorhebung: Hebt die Zeile des nächsten anstehenden Weckers mit einem Akzent-Badge hervor, damit du ihn sofort im Blick hast. Live-Countdown: Zeigt die verbleibende Schlafzeit übersichtlich in Stunden und Minuten an und aktualisiert sich minütlich. Dynamisch und intelligent: Wenn du das nächste Klingeln auslässt, die Schnellanpassung verwendest oder ein Wecker pausiert ist, berechnet WakeUp die Zeit sofort neu und hebt den nächsten aktiven Wecker hervor. So aktivierst oder deaktivierst du die Funktion: Öffne WakeUp → Einstellungen → Weckerliste und schalte Nächsten Wecker hervorheben (gekennzeichnet durch ein Stern-Symbol ⭐️) ein oder aus. Tipp: Der Countdown berücksichtigt automatisch die Zeitumstellung (Sommer- und Winterzeit)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie funktioniert das Pausieren eines wiederkehrenden Weckers?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Mit der Pause-Funktion kannst du einen wiederkehrenden Wecker für einen bestimmten Zeitraum (z. B. während des Urlaubs oder auf Reisen) vorübergehend aussetzen, ohne ihn dauerhaft ausschalten zu müssen: Pause planen: Öffne die Bearbeitungsansicht eines wiederkehrenden Weckers, klappe Erweiterte Einstellungen auf und aktiviere Wecker pausieren . Wähle das Start- und Enddatum im Kalender aus. Statusanzeige: In der Weckerliste wird der aktuelle Status angezeigt: Pause geplant vor Beginn der Pause und Pausiert bis einschließlich [Datum] , solange die Pause aktiv ist. Automatische Reaktivierung: Sobald der gewählte Zeitraum vorüber ist, nimmt WakeUp den Wecker ganz automatisch nach dem regulären Zeitplan wieder auf. Pause anpassen oder beenden: Du kannst die Daten jederzeit ändern oder die Pause beenden, indem du den Wecker öffnest und „Wecker pausieren“ ausschaltest."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie ändere ich die Methode zur Uhrzeiteingabe (Zeiteditor)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp bietet drei verschiedene Möglichkeiten zur Eingabe der Weckzeit, sodass du die für dich angenehmste Methode wählen kannst: Auswahlrad (Scroll Wheel): Das vertraute scrollbare iOS-Eingaberad (Standard). Ziffernblock (Number Pad): Die Weckzeit schnell und präzise direkt über Ziffern eingeben. Zifferblatt (Clock Dial): Ein anschauliches, rundes Zifferblatt, auf dem du die Zeit interaktiv einstellst. So änderst du die Methode: Öffne WakeUp → Einstellungen → Uhrzeiteingabe (unter Weckervorgaben ) und wähle deinen bevorzugten Editor. Die Einstellung wird bei jedem Erstellen und Bearbeiten von Weckern verwendet. Tipp: Du kannst die Eingabemethode jederzeit in den Einstellungen wechseln, um auszuprobieren, was für dich am schnellsten funktioniert."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie kann ich meine Wecker sortieren?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Du kannst die Reihenfolge deiner Wecker in der Weckerliste anpassen, indem du oben rechts auf die Menüschaltfläche (•••) tippst und das Untermenü Wecker sortieren öffnest (unter dessen Namen auch die aktive Sortierung wie Weckzeit , Nächster Wecker , Kategorie , Name oder Benutzerdefiniert angezeigt wird): Weckzeit: Sortiert Wecker nach der eingestellten Uhrzeit (Standard). Nächster Wecker: Sortiert Wecker danach, welcher als Nächstes klingelt. Kategorie: Gruppiert Wecker nach ihrer zugewiesenen Kategorie (verfügbar, wenn Kategorien verwendet werden). Name: Sortiert Wecker alphabetisch nach Namen. Erweiterte Sortierung: Wähle im selben Untermenü Erweiterte Sortierung … , um eine primäre und sekundäre Sortierung (z. B. zuerst nach Wiederholung und dann nach Weckzeit) sowie die Reihenfolge (aufsteigend oder absteigend) festzulegen. Tipp: Die Sortierung nach \"Nächster Wecker\" ist besonders praktisch, um bei vielen Weckern immer den unmittelbar bevorstehenden Wecker ganz oben zu sehen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Eigenen Weckton in WakeUp importieren",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Suche die Audiodatei auf deinem Mac oder in der Musik-App. Klicke in der Musik-App mit der rechten Maustaste auf den Titel und wähle Im Finder zeigen . Kopiere die Audiodatei ( .m4a , .mp3 oder .wav ) in einen iCloud Drive -Ordner oder sende sie per AirDrop an dein iPhone oder iPad. Öffne auf deinem Gerät WakeUp → Einstellungen → Eigene Töne , tippe auf Audiodatei auswählen… und wähle die Datei in der Dateien -App aus. Windows und andere Cloud-Dienste: Du kannst Audiodateien auch von einem Windows-PC importieren. Übertrage die Datei einfach über einen beliebigen Cloud-Dienst (z. B. Google Drive, OneDrive oder Dropbox) oder sende sie per E-Mail an dich selbst und sichere sie in der Dateien -App. Hinweis: Du musst die importierte Audiodatei besitzen. Es werden nur DRM-freie Dateien unterstützt (z. B. gekaufte Musik oder eigene Aufnahmen). Geschützte Titel von Streaming-Diensten können nicht importiert werden."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Welche Anforderungen und Beschränkungen gelten für eigene Wecktöne?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Du kannst deine Wecker mit deinen eigenen Audiodateien personalisieren: Ton-Limit: Du kannst bis zu 20 eigene Töne importieren. Wenn das Limit erreicht ist, lösche einen vorhandenen Ton, bevor du einen weiteren importierst. Unterstützte Formate: AIF, AIFF, CAF, M4A, MP3 und WAV (müssen DRM-frei sein). Automatisches Kürzen & Ausblenden: Töne, die länger als 30 Sekunden sind, werden automatisch auf 30 Sekunden gekürzt und am Ende mit einer sanften 2-Sekunden-Ausblendung (Fade-Out) versehen. Probehören & Umbenennen: Unter Einstellungen → Eigene Töne kannst du jeden Ton antippen, um ihn anzuhören, oder umbenennen. Sicheres Löschen (Ton in Verwendung): Du kannst Töne jederzeit per Wischgeste löschen. Wenn ein zu löschender Ton aktuell für einen Wecker verwendet wird, fordert WakeUp dich auf, einen Ersatzton zu wählen, damit kein Wecker stumm bleibt. Tipp: Alle importierten Töne werden lokal in einem von Apple optimierten Audioformat gespeichert – für zuverlässige Wiedergabe ohne Internetverbindung."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie ändere ich den Standardton oder aktualisiere alle Wecker auf einmal?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "In WakeUp kannst du einen Standardton für alle neu erstellten Wecker festlegen und auf Wunsch alle vorhandenen Wecker mit einem Fingertipp aktualisieren: Standardton festlegen: Öffne WakeUp → Einstellungen → Standardton (unter Weckervorgaben ) und wähle deinen gewünschten Ton, einen eigenen importierten Ton oder den Systemstandard . Auf alle vorhandenen Wecker anwenden: Aktiviere in der Tonauswahl die Option Auf alle vorhandenen Wecker anwenden und tippe auf Verwenden (oder Anwenden ). WakeUp aktualisiert alle deine Wecker sofort. Nur für neue Wecker: Wenn du den Schalter deaktiviert lässt, gilt der neue Standardton nur für künftig erstellte Wecker; vorhandene Wecker bleiben unverändert. Tonauswahl: Du kannst aus den integrierten WakeUp-Tönen, deinen importierten eigenen Tönen ( Meine Töne ) oder dem iOS-Systemstandard wählen. Tipp: Wenn du den Ton nur für bestimmte ausgewählte Wecker ändern möchtest, nutze stattdessen Wecker bearbeiten im Menü (•••)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie bearbeite ich mehrere Wecker gleichzeitig (Wecker bearbeiten)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Mit der Funktion Wecker bearbeiten kannst du Einstellungen für mehrere Wecker gleichzeitig anpassen, ohne jeden Wecker einzeln öffnen zu müssen: Wecker bearbeiten öffnen: Tippe oben rechts in der Weckerliste auf die Menüschaltfläche (•••) und wähle Wecker bearbeiten . Änderungen festlegen: Aktiviere nur die Einstellungen, die du ändern möchtest: Weckerton ändern: Wähle einen neuen integrierten oder eigenen Ton für alle ausgewählten Wecker. Schlummerdauer ändern: Lege eine neue Schlummerdauer fest (1–30 Minuten). Kategorie ändern: Ordne die Wecker einer neuen Kategorie zu oder entferne die Kategoriezuweisung. Schrittweite oder Taste anpassen: Ändere das Schrittintervall für die Schnellanpassung oder die Sichtbarkeit der Auslassen-Taste. Wecker auswählen: Wähle die gewünschten Wecker aus der Liste aus oder tippe auf Alle auswählen . Änderungen anwenden: Tippe auf Anwenden , um die Einstellungen für alle ausgewählten Wecker zu speichern. Hinweis: Die Option Wecker bearbeiten im Menü (•••) ist verfügbar, wenn du mindestens einen Wecker in deiner Liste hast (sie ist deaktiviert, wenn keine Wecker vorhanden sind). Tipp: Mehrere Wecker gleichzeitig zu bearbeiten spart viel Zeit, wenn du beispielsweise den Weckton für alle deine Arbeitswecker auf einmal ändern möchtest."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie passe ich die Schlummerdauer an oder deaktiviere das Schlummern?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Im Gegensatz zu herkömmlichen Weckern mit einer festen 9-Minuten-Schlummerzeit bietet WakeUp volle Flexibilität für jeden einzelnen Wecker oder ermöglicht das komplette Deaktivieren: Individuelle Schlummerdauer: Wähle eine beliebige Dauer zwischen 1 und 30 Minuten über den Stepper im Wecker-Editor. Schlummern deaktivieren: Wenn der Schalter Schlummern deaktiviert ist, kann der Wecker nicht mehr geschlummert, sondern nur noch beendet werden. Wecker bearbeiten: Du kannst die Schlummereinstellungen auch für mehrere Wecker gleichzeitig über Wecker bearbeiten im Menü (•••) anpassen. So stellst du die Dauer ein: Tippe auf einen Wecker zum Bearbeiten, scrolle zum Bereich Schlummern , stelle sicher, dass der Schalter aktiv ist, und wähle die gewünschten Minuten unter Schlummerdauer (+/-). Tipp: Während des Schlummerns zeigt WakeUp den Live-Countdown direkt in der Sperrbildschirm-Live-Aktivität und in der Dynamic Island an. Zudem zeigt der Schlummer-Bildschirm die Uhrzeit an, zu der der Wecker als Nächstes klingelt."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Wie ändere ich das Erscheinungsbild der App (Dunkel- oder Hellmodus)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp sieht sowohl in dunklen als auch in hellen Umgebungen übersichtlich und elegant aus. Standardmäßig verwendet WakeUp den Dunkelmodus, du kannst das Design jedoch jederzeit ändern oder an dein System anpassen: Dunkel (Standard): Aktiviert ein augenschonendes dunkles Design, das sich perfekt für das nächtliche Schlafzimmer eignet. Hell: Behält ein klares, helles Design bei, unabhängig vom Gerätemodus. Systemstandard: Passt sich automatisch dem Erscheinungsbild deines iPhones an. So stellst du es ein: Öffne WakeUp → Einstellungen → Erscheinungsbild und wähle dein bevorzugtes Design. Eine Live-Vorschau zeigt dir das Ergebnis sofort an."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Welche Sprachen unterstützt WakeUp und wie ändere ich die Sprache?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp ist vollständig in 6 Sprachen lokalisiert. Standardmäßig passt sich die App automatisch der Sprache deines iPhones an, du kannst die Sprache jedoch jederzeit direkt in den App-Einstellungen anpassen: Deutsch Englisch (English) Finnisch (Suomi) Schwedisch (Svenska) Spanisch (Español) Französisch (Français) So änderst du die Sprache: Öffne WakeUp → Einstellungen → Allgemein → Sprache und wähle deine bevorzugte Sprache aus. Wähle Systemstandard , damit WakeUp immer der Spracheinstellung deines iOS-Systems folgt. Tipp: Die Sprachänderung wird sofort in der gesamten Benutzeroberfläche, den Wiederholungstagen, Weckerbeschriftungen und Live-Aktivitäten aktiv, ohne dass ein Neustart erforderlich ist."
+                        }
+                }
+        ]
+}
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -361,8 +528,8 @@
             <li><a href="#faq-1">Klingelt der Wecker, wenn das Gerät stummgeschaltet ist, im „Nicht stören“-Modus ist oder die App geschlossen ist?</a></li>
             <li><a href="#faq-2">Wie verfolge ich Wecker und den Countdown auf dem Sperrbildschirm oder in der Dynamic Island?</a></li>
             <li><a href="#faq-3">Warum setzt WakeUp mindestens iOS 26 voraus?</a></li>
-            <li><a href="#faq-4">Wie funktioniert die Funktion „Nächsten Wecker auslassen“ (Dismiss)?</a></li>
-            <li><a href="#faq-5">Wie funktioniert die Schnellanpassung (Quick Adjust +/-)?</a></li>
+            <li><a href="#faq-4">Wie funktioniert die Funktion „Nächsten Wecker auslassen“?</a></li>
+            <li><a href="#faq-5">Wie funktioniert die Schnellanpassung (+/-)?</a></li>
             <li><a href="#faq-6">Ich verreise. Was muss ich beachten?</a></li>
             <li><a href="#faq-7">Was sind Weckerkategorien und wie verwende ich sie?</a></li>
             <li><a href="#faq-8">Wie funktionieren die Hervorhebung des nächsten Weckers und der Countdown?</a></li>
@@ -426,7 +593,7 @@
     </div>
 
     <div class="faq-item" id="faq-4">
-        <h2>Wie funktioniert die Funktion „Nächsten Wecker auslassen“ (Dismiss)?</h2>
+        <h2>Wie funktioniert die Funktion „Nächsten Wecker auslassen“?</h2>
         <p>Mit „Nächsten Wecker auslassen“ kannst du ein einzelnes Klingeln eines wiederkehrenden Weckers überspringen (z. B. wenn du bereits wach bist oder frei hast), ohne deinen regulären Weckplan zu verändern:</p>
         <ul>
             <li><strong>Wecker auslassen:</strong> Sobald die Weckzeit näher rückt, erscheint auf dem Weckereintrag die Taste <strong>Auslassen</strong> (Mondsichel-Symbol). Ein Fingertipp genügt, um das nächste Klingeln zu überspringen. WakeUp kehrt danach automatisch zum normalen Zeitplan zurück.</li>
@@ -440,7 +607,7 @@
     </div>
 
     <div class="faq-item" id="faq-5">
-        <h2>Wie funktioniert die Schnellanpassung (Quick Adjust +/-)?</h2>
+        <h2>Wie funktioniert die Schnellanpassung (+/-)?</h2>
         <p>Mit der Schnellanpassung kannst du die nächste Weckzeit eines wiederkehrenden Weckers einmalig vorverlegen oder nach hinten verschieben, ohne deinen regulären Zeitplan zu verändern:</p>
         <ul>
             <li><strong>Weckzeit anpassen:</strong> Wenn ein Wecker für heute oder morgen geplant ist, erscheinen die Tasten <strong>-</strong> und <strong>+</strong> auf der Weckerzeile. Tippe darauf, um die Weckzeit schrittweise anzupassen.</li>
@@ -592,9 +759,9 @@
             <li><strong>Änderungen festlegen:</strong> Aktiviere nur die Einstellungen, die du ändern möchtest:
                 <ul>
                     <li><strong>Weckerton ändern:</strong> Wähle einen neuen integrierten oder eigenen Ton für alle ausgewählten Wecker.</li>
-                    <li><strong>Schlummerdauer ändern:</strong> Lege eine neue Schlummerdauer fest (5–30 Minuten).</li>
+                    <li><strong>Schlummerdauer ändern:</strong> Lege eine neue Schlummerdauer fest (1–30 Minuten).</li>
                     <li><strong>Kategorie ändern:</strong> Ordne die Wecker einer neuen Kategorie zu oder entferne die Kategoriezuweisung.</li>
-                    <li><strong>Schrittweite oder Taste anpassen:</strong> Ändere das Schrittintervall für die Schnellanpassung oder die Sichtbarkeit der Beenden-Taste.</li>
+                    <li><strong>Schrittweite oder Taste anpassen:</strong> Ändere das Schrittintervall für die Schnellanpassung oder die Sichtbarkeit der Auslassen-Taste.</li>
                 </ul>
             </li>
             <li><strong>Wecker auswählen:</strong> Wähle die gewünschten Wecker aus der Liste aus oder tippe auf <strong>Alle auswählen</strong>.</li>
@@ -671,13 +838,13 @@
             &middot;
             <a href="../sv/faq.html">Svenska</a>
             &middot;
-            <a href="faq.html" class="active">Deutsch</a>
+            <a href="faq.html" class="active" aria-current="page">Deutsch</a>
             &middot;
             <a href="../es/faq.html">Español</a>
             &middot;
             <a href="../fr/faq.html">Français</a>
         </nav>
-        <p class="copyright">WakeUp &copy; 2026</p>
+        <p class="copyright">&copy; 2026 Lightfeet Apps</p>
     </footer>
 
 </body>

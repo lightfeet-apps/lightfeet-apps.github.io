@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>WakeUp FAQ – Vanliga frågor</title>
-    <meta name="description" content="Vanliga frågor och guider för WakeUp på iPhone och iPad: alarmens tillförlitlighet, egna larmljud, standardljud, tidszoner, kategorier, sortering, avfärda, snabbjustering, pausa, slumringstid, tidsredigerare, nedräkning, Live-aktiviteter, mörkt/ljust läge och språkstöd.">
+    <meta name="description" content="Svar och guider för WakeUp på iPhone och iPad: tillförlitlighet, Avfärda, snabbjustering, pausa, slumringstid, kategorier, egna ljud och Live-aktiviteter.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -17,6 +17,173 @@
     <link rel="alternate" hreflang="de" href="https://lightfeetapps.com/wakeup/de/faq.html">
     <link rel="alternate" hreflang="es" href="https://lightfeetapps.com/wakeup/es/faq.html">
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/wakeup/fr/faq.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="WakeUp FAQ – Vanliga frågor">
+    <meta property="og:description" content="Svar och guider för WakeUp på iPhone och iPad: tillförlitlighet, Avfärda, snabbjustering, pausa, slumringstid, kategorier, egna ljud och Live-aktiviteter.">
+    <meta property="og:url" content="https://lightfeetapps.com/wakeup/sv/faq.html">
+    <meta property="og:locale" content="sv_SE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WakeUp FAQ – Vanliga frågor">
+    <meta name="twitter:description" content="Svar och guider för WakeUp på iPhone och iPad: tillförlitlighet, Avfärda, snabbjustering, pausa, slumringstid, kategorier, egna ljud och Live-aktiviteter.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": "sv",
+        "mainEntity": [
+                {
+                        "@type": "Question",
+                        "name": "Ringer alarmet om enheten är i ljudlöst läge, i Stör ej eller om appen är stängd?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Ja. WakeUp använder Apples inbyggda AlarmKit , vilket innebär att dina alarm schemaläggs som systemalarm: Stängd app: Dina alarm schemaläggs som inbyggda iOS-systemalarm och kan ringa även när appen är stängd. Du behöver inte ha appen öppen över natten. Ljudlöst läge och tyst reglage: Systemalarm åsidosätter ljudlöst läge och ringer med full ljudvolym även när enheten är satt på ljudlös. Stör ej och Fokus-lägen: Alarm ringer som vanligt även när Stör ej, Stilla natt eller något annat Fokus-läge är aktivt. Viktigt: Om larmbehörighet saknas eller har nekats visar WakeUp en varning överst i alarmlistan och förhindrar att larm skapas eller sparas tills behörigheten har beviljats. Du kan aktivera behörigheten direkt via varningens Öppna Inställningar -knapp eller i enhetens Inställningar → WakeUp → Alarm ."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur följer jag alarm och nedräkning på låsskärmen eller i Dynamic Island?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp använder iOS Live-aktiviteter (Live Activities) och Dynamic Island via AlarmKit och ActivityKit, så att du kan hålla koll på aktiva alarm och snoozenedräkningar utan att låsa upp din iPhone: Dynamic Island: Visar en orange larmsymbol och realtidsnedräkning högst upp på skärmen. Håll ned fingret på Dynamic Island för att expandera vyn och se fler detaljer. Låsskärm och Alltid på-skärm: Visar en stilren banner med alarmstatus och exakt återstående snoozetid direkt på låsskärmen. Automatisk aktivering: Startar automatiskt när ett alarm ringer eller snoozas. Så här kontrollerar du inställningarna: Öppna Inställningar → WakeUp på din iPhone och kontrollera att Live-aktiviteter är aktiverat. Kontrollera även under Inställningar → Face ID och kod att Live-aktiviteter är tillåtet under Tillåt åtkomst när enheten är låst . Tips: Du kan följa och hantera snoozenedräkningen direkt från låsskärmens banner eller Dynamic Island utan att behöva öppna appen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Varför kräver WakeUp iOS 26 eller senare?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp är särskilt utvecklat för att använda Apples inbyggda AlarmKit -ramverk, som introducerades i iOS 26: Äkta systemalarm: Före iOS 26 kunde tredjepartsappar inte schemalägga riktiga systemalarm. De tvingades använda vanliga notiser (som kan tystas av ljudlöst läge eller fördröjas) eller kräva att skärmen lämnades på över natten. Systemintegrerade alarm: AlarmKit gör att WakeUp kan schemalägga alarm som integreras direkt i iOS, så att de kan ringa med ljud även när enheten är i ljudlöst läge, Stör ej är aktivt eller appen är stängd. Modern systemintegration: iOS 26 och AlarmKit driver även WakeUps nedräkningar på låsskärmen, Live-aktiviteter och Dynamic Island. Obs: För att kunna erbjuda äkta systemalarm utan föråldrade nödlösningar kräver WakeUp en iPhone eller iPad med iOS 26 eller senare."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur fungerar funktionen för att avfärda nästa alarm?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Funktionen Avfärda nästa alarm låter dig hoppa över endast nästa förekomst av ett återkommande alarm (till exempel om du redan är vaken eller har en ledig dag) utan att ändra ditt vanliga schema: Avfärda ett alarm: När alarmtiden närmar sig visas knappen Avfärda (månskäreikon) på alarmraden. Tryck på den för att hoppa över nästa alarm; WakeUp återgår därefter automatiskt till ditt vanliga schema. Återställa alarmet: Om planerna ändras trycker du bara på Nästa alarm är avfärdat på alarmraden för att återställa alarmet direkt. Anpassa knappens synlighet: I alarminställningarna under Visa knapp för att avfärda kan du välja hur många timmar i förväg (2, 4, 8, 12 eller 24 timmar) knappen ska dyka upp i listan. Tips: Du behöver aldrig stänga av ett återkommande alarm och komma ihåg att slå på det igen – avfärdandet gäller enbart nästa tillfälle."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur fungerar snabbjustering (+/-)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Snabbjustering låter dig flytta endast nästa tillfälle av ett återkommande alarm tidigare eller senare utan att ändra ditt vanliga schema: Justera tiden: När ett alarm är schemalagt för idag eller imorgon visas knapparna - och + på alarmraden. Tryck på dem för att stegvis flytta nästa alarmtid. Visa och återställa: Den justerade tiden (t.ex. -10 min eller +20 min ) visas som en knapp på alarmraden. Tryck på knappen för att direkt återställa alarmet till ordinarie tid. Automatisk återgång: När alarmet har ringt återgår WakeUp automatiskt till ditt vanliga återkommande schema. Justeringsintervall: I alarminställningarna under Justeringsintervall kan du välja hur många minuter varje tryck ska flytta tiden: 5, 10, 15 eller 30 minuter (10 min är standard)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Jag ska resa. Vad behöver jag tänka på?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "När du reser mellan tidszoner är det enkelt att hålla dina alarm i fas: Vanliga återkommande alarm följer automatiskt enhetens lokala tid. Alarm med tillfälliga undantag (som ett justerat nästa alarm, ett avfärdat alarm eller en aktiv paus) kan schemaläggas i Apples AlarmKit vid en fast tidpunkt. När de är schemalagda på detta sätt markeras de i appen med en knappnål. Vad du ska göra: När du anländer till en ny tidszon, öppna bara WakeUp . Appen känner automatiskt av den nya tidszonen och uppdaterar dina alarm till lokal tid. Tidszonsvarning och detaljer: När du anländer till en ny tidszon uppdateras dina alarm automatiskt när du öppnar appen. Som en visuell säkerhetsåtgärd visar WakeUp dessutom dess schemalagda tidszon och en varningsikon (en varningstriangel) bredvid knappnålen om ett fäst alarm fortfarande är schemalagt i en annan tidszon (till exempel medan en uppdatering pågår eller behöver göras om). När uppdateringen är klar försvinner varningen. Du kan även välja att alltid visa tidszonen för fästa alarm under WakeUp → Inställningar → Byter du tidszon? → Visa alltid tidszon för nålade alarm . Tips: WakeUp visar en kort bekräftelse i appen när dina alarm har uppdaterats för den nya tidszonen."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Vad är alarmkategorier och hur använder jag dem?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Alarmkategorier hjälper dig att gruppera och organisera dina alarm efter sammanhang och rutiner (som Arbete, Morgon, Träning, Medicin eller Helg): Tilldela en kategori: Välj önskad grupp under Kategori när du skapar eller redigerar ett alarm. Du kan också tilldela kategorier till flera alarm samtidigt via Redigera alarm i toppmenyn (•••). Filtrera alarmlistan: När du har tilldelat kategorier till dina alarm visas ett filterfält överst på huvudskärmen. Tryck på en kategoriikon för att visa endast de alarmen, eller tryck på rutnätsikonen för att se alla alarm. Hantera kategorier: Öppna menyn (•••) överst i alarmlistan och välj Alarmkategorier för att se en översikt över hur många alarm som tillhör varje kategori och justera indelningen. Tips: Genom att filtrera på kategorier håller du alarmlistan överskådlig och fokuserar snabbt på bara de alarm du behöver för stunden."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur fungerar markering av nästa alarm och nedräkning?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp kan automatiskt markera det alarm som ringer härnäst i din alarmlista och visa en live-nedräkning med återstående tid (till exempel Nästa · 7 tim 25 min ): Visuell markering: Framhäver raden för nästa schemalagda alarm med ett särskilt märke så att du direkt ser vilket alarm som står på tur. Realtidsnedräkning: Visar återstående sovtid i timmar och minuter och uppdateras automatiskt varje minut. Smart och dynamisk: Om du avfärdar nästa förekomst, snabbjusterar tiden eller har ett alarm pausat, räknar WakeUp omedelbart om och markerar nästa aktiva alarm. Så här slår du på eller av funktionen: Öppna WakeUp → Inställningar → Alarmlista och aktivera eller inaktivera Markera nästa alarm (märkt med en stjärnikon ⭐️). Tips: Nedräkningen tar automatiskt hänsyn till omställningar för sommar- och vintertid."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur fungerar det att pausa ett återkommande alarm?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Att pausa låter dig tillfälligt stänga av ett återkommande alarm under ett valt datumintervall (till exempel under semestern eller en resa) utan att behöva stänga av alarmet helt: Schemalägg en paus: Öppna redigeringen för ett återkommande alarm, fäll ut Avancerade inställningar och aktivera Pausa alarm . Välj start- och slutdatum i kalendern. Se pausstatus: I alarmlistan visas tydliga statusetiketter: Paus schemalagd innan pausen har börjat och Pausad till och med [datum] medan pausen pågår. Automatisk återgång: När pausperioden är slut aktiverar WakeUp automatiskt alarmet igen enligt ditt vanliga schema. Ändra eller avbryta: Du kan när som helst ändra datumen eller avbryta pausen genom att öppna alarmredigeringen och stänga av Pausa alarm."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur ändrar jag tidsinmatningsmetod (tidsredigerare)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp erbjuder tre olika sätt att ställa in larmtiden så att du kan välja det som passar dig bäst: Rullhjul (Scroll Wheel): Det klassiska rullande iOS-reglaget (standard). Sifferknappar (Number Pad): Knappa snabbt in den exakta alarmtiden med siffror. Urtavla (Clock Dial): En visuell och intuitiv rund urtavla där du ställer in tiden med visare. Så här byter du: Öppna WakeUp → Inställningar → Tidsinmatning (under Standardinställningar för alarm ) och välj önskat alternativ. Valet används varje gång du skapar eller redigerar alarm. Tips: Du kan när som helst växla mellan inmatningsmetoderna i Inställningar för att hitta den som känns smidigast för dig."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur kan jag sortera mina alarm?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Du kan anpassa ordningen på dina alarm i alarmlistan genom att trycka på menyknappen (•••) i det övre hörnet och öppna undermenyn Sortera alarm (där den aktiva sorteringen visas under rubriken, såsom Alarmtid , Nästa alarm , Kategori , Namn eller Anpassad ): Alarmtid: Sorterar alarm efter klockslag (standard). Nästa alarm: Sorterar alarm efter vilket som ringer nästa gång. Kategori: Grupperar alarm efter tilldelad kategori (visas när kategorier används). Namn: Sorterar alarm i bokstavsordning efter namn. Avancerad sortering: Från samma undermeny kan du välja Avancerad sortering… för att ställa in primär och sekundär sortering (t.ex. först upprepning och sedan alarmtid) samt stigande eller fallande ordning. Tips: Att sortera efter \"Nästa alarm\" är särskilt praktiskt om du har många alarm och alltid vill se det som ringer först högst upp."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Importera ett eget larmljud till WakeUp",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Leta upp ljudfilen på din Mac eller i appen Musik. Om du använder appen Musik, högerklicka på låten och välj Visa i Finder . Kopiera ljudfilen ( .m4a , .mp3 eller .wav ) till en mapp på iCloud Drive eller skicka den med AirDrop till din iPhone eller iPad. Öppna WakeUp → Inställningar → Anpassade ljud på din enhet, tryck på Välj ljudfil… och välj filen från appen Filer . Windows och andra molntjänster: Du kan även importera ljudfiler från en Windows-dator. Överför filen till din iPhone eller iPad via valfri molntjänst (som Google Drive, OneDrive eller Dropbox) eller mejla den till dig själv, och spara den i appen Filer . Obs: Du måste äga ljudfilen du importerar. Endast DRM-fria filer (såsom köpt musik eller egna inspelningar) stöds. Skyddade låtar från strömningstjänster kan inte importeras."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Vilka krav och begränsningar gäller för anpassade larmljud?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Du kan anpassa dina alarm med egna ljudfiler: Maximalt antal ljud: Du kan importera upp till 20 anpassade ljud. Om gränsen nås måste du ta bort ett befintligt ljud innan du kan importera ett nytt. Format som stöds: AIF, AIFF, CAF, M4A, MP3 och WAV (måste vara DRM-fria ljudfiler). Automatisk kortning och uttoning: Ljud som är längre än 30 sekunder kortas automatiskt till 30 sekunder med en mjuk 2-sekunders uttoning (fade-out) i slutet. Förhandslyssning och namnbyte: Under Inställningar → Anpassade ljud kan du trycka på ett ljud för att förhandslyssna eller byta namn på det. Säker borttagning (Ljudet används): Du kan när som helst ta bort ljud genom att svepa. Om ett ljud du tar bort används av ett aktivt alarm ber WakeUp dig välja ett ersättande ljud så att alarmet aldrig förblir tyst. Tips: Importerade ljud optimeras och sparas lokalt på din enhet, vilket ger snabb uppspelning utan nätverksberoende."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur ändrar jag standardljudet eller uppdaterar alla alarm samtidigt?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp låter dig välja ett standardljud för alla nya alarm, och till och med uppdatera alla befintliga alarm i listan med ett enda tryck: Välja standardljud: Öppna WakeUp → Inställningar → Standardljud (under Standardinställningar för alarm ) och välj önskad signal, ett eget ljud eller Systemstandard . Uppdatera alla befintliga alarm: Slå på Använd på alla befintliga alarm i ljudväljaren och tryck på Använd (eller Tillämpa ). WakeUp uppdaterar alla dina sparade alarm direkt. Endast nya alarm: Om du lämnar reglaget avstängt används det nya standardljudet bara för framtida alarm som du skapar, medan dina befintliga alarm behåller sina inställningar. Ljudalternativ: Du kan välja bland WakeUp:s inbyggda alarmsignaler, dina importerade egna ljud under Mina ljud eller iOS-systemets standardljud. Tips: Om du bara vill ändra ljud på några specifika alarm istället för alla, använd Redigera alarm i toppmenyn (•••)."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur redigerar jag flera alarm samtidigt (Redigera alarm)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Med funktionen Redigera alarm kan du uppdatera inställningar för flera alarm samtidigt utan att behöva ändra varje alarm för sig: Öppna Redigera alarm: Tryck på menyknappen (•••) i övre hörnet av alarmlistan och välj Redigera alarm . Välj vad som ska ändras: Slå på endast de inställningar du vill uppdatera: Ändra alarmsignal: Tillämpa ett nytt inbyggt eller anpassat ljud på alla markerade alarm. Ändra slumringstid: Välj en gemensam slumringstid (1–30 minuter). Ändra kategori: Tilldela markerade alarm till en kategori eller ta bort kategorin. Ändra justeringssteg eller avfärdandeknapp: Anpassa tidssteget vid snabbjustering eller knappens synlighet. Välj alarm: Markera de alarm du vill ändra, eller tryck på Välj alla för att markera samtliga. Spara ändringar: Tryck på Tillämpa för att spara dina ändringar för alla valda alarm. Obs: Alternativet Redigera alarm i menyn (•••) är tillgängligt när du har minst ett alarm i listan (det är inaktiverat om du inte har några alarm). Tips: Att redigera flera alarm samtidigt sparar mycket tid när du till exempel vill byta ringsignal för alla dina jobbalarm samtidigt."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur justerar jag slumringstiden eller stänger av slumra?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Till skillnad från traditionella alarm med en fast 9-minuters slumringstid, ger WakeUp dig full kontroll över slumringstiden för varje enskilt alarm, eller låter dig stänga av den helt: Anpassad slumringstid: Välj valfri tid mellan 1 och 30 minuter med stegreglaget i larmredigeraren. Stänga av slumra: När reglaget för Slumra slås av kan alarmet inte slumras, utan endast stängas av. Redigera alarm: Du kan även uppdatera slumringsinställningar för flera alarm samtidigt via Redigera alarm i toppmenyn (•••). Så här ändrar du tiden: Tryck på ett alarm för att redigera det, gå till sektionen Slumra , se till att funktionen är på och justera minuterna under Slumringstid (+/-). Tips: När ett alarm slumrar visas nedräkningen i realtid direkt på låsskärmens Live-aktivitet och i Dynamic Island. Dessutom visar snoozenyn klockslaget då larmet ringer nästa gång."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Hur ändrar jag appens utseende (mörkt eller ljust läge)?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp är utformad för att se fantastisk ut i både mörka och ljusa miljöer. Som standard använder WakeUp mörkt läge, men du kan när som helst byta tema eller välja att följa enhetens utseende: Mörkt (standard): Låser WakeUp till ett behagligt mörkt tema som är skonsamt för ögonen i ett mörkt sovrum. Ljust: Håller WakeUp i ett ljust och tydligt utseende oavsett enhetens inställning. Systemstandard: Följer automatiskt din iPhones utseende. Så här byter du: Öppna WakeUp → Inställningar → Utseende och välj önskat alternativ. Vyn innehåller en förhandsgranskning som visar temat direkt."
+                        }
+                },
+                {
+                        "@type": "Question",
+                        "name": "Vilka språk stöds i WakeUp och hur byter jag språk?",
+                        "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "WakeUp är fullt lokaliserad till 6 språk. Som standard följer appen automatiskt systemets språk på din iPhone, men du kan när som helst välja ett annat språk direkt i appens inställningar: Svenska Engelska (English) Finska (Suomi) Tyska (Deutsch) Spanska (Español) Franska (Français) Så här byter du språk: Öppna WakeUp → Inställningar → Allmänt → Språk och välj önskat språk. Välj Systemstandard om du vill att appen automatiskt ska följa språket på din iPhone. Tips: Språkbytet slår igenom omedelbart i hela appen, inklusive veckodagar, alarmetiketter och Live-aktiviteter, utan att du behöver starta om appen."
+                        }
+                }
+        ]
+}
+    </script>
     <style>
         :root {
             color-scheme: light dark;
@@ -361,8 +528,8 @@
             <li><a href="#faq-1">Ringer alarmet om enheten är i ljudlöst läge, i Stör ej eller om appen är stängd?</a></li>
             <li><a href="#faq-2">Hur följer jag alarm och nedräkning på låsskärmen eller i Dynamic Island?</a></li>
             <li><a href="#faq-3">Varför kräver WakeUp iOS 26 eller senare?</a></li>
-            <li><a href="#faq-4">Hur fungerar funktionen för att avfärda nästa alarm (Dismiss)?</a></li>
-            <li><a href="#faq-5">Hur fungerar snabbjustering (Quick Adjust +/-)?</a></li>
+            <li><a href="#faq-4">Hur fungerar funktionen för att avfärda nästa alarm?</a></li>
+            <li><a href="#faq-5">Hur fungerar snabbjustering (+/-)?</a></li>
             <li><a href="#faq-6">Jag ska resa. Vad behöver jag tänka på?</a></li>
             <li><a href="#faq-7">Vad är alarmkategorier och hur använder jag dem?</a></li>
             <li><a href="#faq-8">Hur fungerar markering av nästa alarm och nedräkning?</a></li>
@@ -426,7 +593,7 @@
     </div>
 
     <div class="faq-item" id="faq-4">
-        <h2>Hur fungerar funktionen för att avfärda nästa alarm (Dismiss)?</h2>
+        <h2>Hur fungerar funktionen för att avfärda nästa alarm?</h2>
         <p>Funktionen Avfärda nästa alarm låter dig hoppa över endast nästa förekomst av ett återkommande alarm (till exempel om du redan är vaken eller har en ledig dag) utan att ändra ditt vanliga schema:</p>
         <ul>
             <li><strong>Avfärda ett alarm:</strong> När alarmtiden närmar sig visas knappen <strong>Avfärda</strong> (månskäreikon) på alarmraden. Tryck på den för att hoppa över nästa alarm; WakeUp återgår därefter automatiskt till ditt vanliga schema.</li>
@@ -440,7 +607,7 @@
     </div>
 
     <div class="faq-item" id="faq-5">
-        <h2>Hur fungerar snabbjustering (Quick Adjust +/-)?</h2>
+        <h2>Hur fungerar snabbjustering (+/-)?</h2>
         <p>Snabbjustering låter dig flytta endast nästa tillfälle av ett återkommande alarm tidigare eller senare utan att ändra ditt vanliga schema:</p>
         <ul>
             <li><strong>Justera tiden:</strong> När ett alarm är schemalagt för idag eller imorgon visas knapparna <strong>-</strong> och <strong>+</strong> på alarmraden. Tryck på dem för att stegvis flytta nästa alarmtid.</li>
@@ -502,7 +669,7 @@
             <li><strong>Schemalägg en paus:</strong> Öppna redigeringen för ett återkommande alarm, fäll ut <strong>Avancerade inställningar</strong> och aktivera <strong>Pausa alarm</strong>. Välj start- och slutdatum i kalendern.</li>
             <li><strong>Se pausstatus:</strong> I alarmlistan visas tydliga statusetiketter: <strong>Paus schemalagd</strong> innan pausen har börjat och <strong>Pausad till och med [datum]</strong> medan pausen pågår.</li>
             <li><strong>Automatisk återgång:</strong> När pausperioden är slut aktiverar WakeUp automatiskt alarmet igen enligt ditt vanliga schema.</li>
-            <li><strong>Ändra eller avbryta:</strong> Du kan när som helst ändra datumen eller avbryta pausen genom att öppna larmredigeringen och stänga av Pausa alarm.</li>
+            <li><strong>Ändra eller avbryta:</strong> Du kan när som helst ändra datumen eller avbryta pausen genom att öppna alarmredigeringen och stänga av Pausa alarm.</li>
         </ul>
         <a href="#top" class="back-to-top">↑ Tillbaka till toppen</a>
     </div>
@@ -592,7 +759,7 @@
             <li><strong>Välj vad som ska ändras:</strong> Slå på endast de inställningar du vill uppdatera:
                 <ul>
                     <li><strong>Ändra alarmsignal:</strong> Tillämpa ett nytt inbyggt eller anpassat ljud på alla markerade alarm.</li>
-                    <li><strong>Ändra slumringstid:</strong> Välj en gemensam slumringstid (5–30 minuter).</li>
+                    <li><strong>Ändra slumringstid:</strong> Välj en gemensam slumringstid (1–30 minuter).</li>
                     <li><strong>Ändra kategori:</strong> Tilldela markerade alarm till en kategori eller ta bort kategorin.</li>
                     <li><strong>Ändra justeringssteg eller avfärdandeknapp:</strong> Anpassa tidssteget vid snabbjustering eller knappens synlighet.</li>
                 </ul>
@@ -669,7 +836,7 @@
             &middot;
             <a href="../fi/faq.html">Suomi</a>
             &middot;
-            <a href="faq.html" class="active">Svenska</a>
+            <a href="faq.html" class="active" aria-current="page">Svenska</a>
             &middot;
             <a href="../de/faq.html">Deutsch</a>
             &middot;
@@ -677,7 +844,7 @@
             &middot;
             <a href="../fr/faq.html">Français</a>
         </nav>
-        <p class="copyright">WakeUp &copy; 2026</p>
+        <p class="copyright">&copy; 2026 Lightfeet Apps</p>
     </footer>
 
 </body>

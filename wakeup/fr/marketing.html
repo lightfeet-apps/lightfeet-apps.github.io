@@ -7,7 +7,7 @@
 
     <title>WakeUp – Réveil flexible pour iPhone et iPad</title>
 
-    <meta name="description" content="WakeUp est un réveil conçu pour les imprévus. Ignorez, ajustez ou suspendez les alarmes répétitives sans modifier votre routine habituelle.">
+    <meta name="description" content="WakeUp est un réveil flexible pour iPhone et iPad. Ignorez demain, décalez une alarme une fois ou suspendez-la en vacances sans changer votre rythme.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
@@ -22,11 +22,16 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/wakeup/fr/marketing.html">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="WakeUp">
+    <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="WakeUp – Réveil flexible pour iPhone et iPad">
-    <meta property="og:description" content="WakeUp est un réveil conçu pour les imprévus. Ignorez, ajustez ou suspendez les alarmes répétitives sans modifier votre routine habituelle.">
+    <meta property="og:description" content="WakeUp est un réveil flexible pour iPhone et iPad. Ignorez demain, décalez une alarme une fois ou suspendez-la en vacances sans changer votre rythme.">
     <meta property="og:url" content="https://lightfeetapps.com/wakeup/fr/marketing.html">
-    <meta property="og:locale" content="fr">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
 
     <meta property="og:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
     <meta property="og:image:width" content="1200">
@@ -35,7 +40,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
     <meta name="twitter:title" content="WakeUp – Réveil flexible pour iPhone et iPad">
-    <meta name="twitter:description" content="WakeUp est un réveil conçu pour les imprévus. Ignorez, ajustez ou suspendez les alarmes répétitives sans modifier votre routine habituelle.">
+    <meta name="twitter:description" content="WakeUp est un réveil flexible pour iPhone et iPad. Ignorez demain, décalez une alarme une fois ou suspendez-la en vacances sans changer votre rythme.">
 
     <script type="application/ld+json">
     {
@@ -43,17 +48,28 @@
         "@type": "MobileApplication",
         "name": "WakeUp",
         "url": "https://lightfeetapps.com/wakeup/fr/marketing.html",
-        "description": "WakeUp est un réveil conçu pour les imprévus. Ignorez, ajustez ou suspendez les alarmes répétitives sans modifier votre routine habituelle.",
+        "description": "WakeUp est un réveil flexible pour iPhone et iPad. Ignorez demain, décalez une alarme une fois ou suspendez-la en vacances sans changer votre rythme.",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": ["en", "fi", "sv", "de", "es", "fr"],
+        "author": {
+            "@type": "Organization",
+            "name": "Lightfeet Apps",
+            "url": "https://lightfeetapps.com/"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Lightfeet Apps",
+            "url": "https://lightfeetapps.com/"
+        },
         "featureList": [
-            "Alarmes système fiables avec AlarmKit d'Apple",
-            "Ignorer la prochaine occurrence d'une alarme répétitive",
-            "Ajuster uniquement la prochaine alarme sans modifier l'horaire régulier",
-            "Mettre une alarme répétitive en pause pendant une période donnée",
-            "Organiser les alarmes avec des catégories et modification de plusieurs alarmes",
-            "Suivre les alarmes avec les Activités en direct et Dynamic Island"
+            "Ignorer uniquement la prochaine occurrence d’une alarme récurrente sans modifier votre rythme",
+            "Avancer ou décaler la prochaine alarme par paliers rapides avec retour automatique",
+            "Suspendre une alarme récurrente pendant vos vacances avec reprise automatique",
+            "Alarmes système fiables qui sonnent même en mode silencieux ou Concentration grâce à AlarmKit",
+            "Activités en direct et Dynamic Island pour suivre les alarmes actives et en rappel",
+            "Durée de rappel personnalisable de 1 à 30 minutes ou désactivable par alarme",
+            "Catégories d’alarmes, filtres rapides, édition groupée et sons personnalisés importés"
         ]
     }
     </script>
@@ -653,16 +669,16 @@
             <h1>WakeUp</h1>
 
             <p class="tagline">
-                Modifiez la prochaine alarme. Gardez votre routine.
+                Modifiez la prochaine alarme. Gardez votre rythme.
             </p>
 
             <p class="subtitle">
-                Ignorez-la, ajustez-la une fois ou mettez-la en pause. WakeUp reprend automatiquement votre routine normale par la suite.
+                Ignorez l’alarme de demain, avancez ou décalez un seul réveil ou suspendez une alarme récurrente pendant vos vacances. Votre horaire habituel reprend automatiquement.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Essayer sur TestFlight</a>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
             </div>
         </section>
 
@@ -686,43 +702,43 @@
             <div class="shot-panel shot-panel--iphone" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone">
                 <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPhone">
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="1 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="0" aria-label="Afficher en grand : iPhone — Ignorez la prochaine alarme sans changer votre routine">
-                            <img src="../images/fr/iphone/01-dismiss.webp" alt="iPhone — Ignorez la prochaine alarme sans changer votre routine" width="590" height="1280" fetchpriority="high">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="0" aria-label="Afficher en grand : iPhone : Ignorez la prochaine alarme sans changer votre routine">
+                            <img src="../images/fr/iphone/01-dismiss.webp" alt="iPhone : Ignorez la prochaine alarme sans changer votre routine" width="590" height="1280" fetchpriority="high">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="2 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="1" aria-label="Afficher en grand : iPhone — Ajustez la prochaine alarme par paliers rapides">
-                            <img src="../images/fr/iphone/02-quick-adjust.webp" alt="iPhone — Ajustez la prochaine alarme par paliers rapides" width="590" height="1280" fetchpriority="high">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="1" aria-label="Afficher en grand : iPhone : Ajustez la prochaine alarme par paliers rapides">
+                            <img src="../images/fr/iphone/02-quick-adjust.webp" alt="iPhone : Ajustez la prochaine alarme par paliers rapides" width="590" height="1280" fetchpriority="high">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="3 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="2" aria-label="Afficher en grand : iPhone — Réglez l’heure avec le cadran interactif">
-                            <img src="../images/fr/iphone/03-time-dial.webp" alt="iPhone — Réglez l’heure avec le cadran interactif" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="2" aria-label="Afficher en grand : iPhone : Réglez l’heure avec le cadran interactif">
+                            <img src="../images/fr/iphone/03-time-dial.webp" alt="iPhone : Réglez l’heure avec le cadran interactif" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="4 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="3" aria-label="Afficher en grand : iPhone — Restaurez une alarme ignorée en un toucher">
-                            <img src="../images/fr/iphone/04-dismissed.webp" alt="iPhone — Restaurez une alarme ignorée en un toucher" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="3" aria-label="Afficher en grand : iPhone : Restaurez une alarme ignorée en un toucher">
+                            <img src="../images/fr/iphone/04-dismissed.webp" alt="iPhone : Restaurez une alarme ignorée en un toucher" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="5 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="4" aria-label="Afficher en grand : iPhone — Filtrez vos alarmes par catégorie en un toucher">
-                            <img src="../images/fr/iphone/05-exercise-filter.webp" alt="iPhone — Filtrez vos alarmes par catégorie en un toucher" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="4" aria-label="Afficher en grand : iPhone : Filtrez vos alarmes par catégorie en un toucher">
+                            <img src="../images/fr/iphone/05-exercise-filter.webp" alt="iPhone : Filtrez vos alarmes par catégorie en un toucher" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="6 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="5" aria-label="Afficher en grand : iPhone — Organisez vos routines avec des catégories d’alarmes">
-                            <img src="../images/fr/iphone/06-categories.webp" alt="iPhone — Organisez vos routines avec des catégories d’alarmes" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="5" aria-label="Afficher en grand : iPhone : Organisez vos routines avec des catégories d’alarmes">
+                            <img src="../images/fr/iphone/06-categories.webp" alt="iPhone : Organisez vos routines avec des catégories d’alarmes" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="7 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="6" aria-label="Afficher en grand : iPhone — Importez vos propres fichiers audio comme sonnerie">
-                            <img src="../images/fr/iphone/07-custom-sounds.webp" alt="iPhone — Importez vos propres fichiers audio comme sonnerie" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="6" aria-label="Afficher en grand : iPhone : Importez vos propres fichiers audio comme sonnerie">
+                            <img src="../images/fr/iphone/07-custom-sounds.webp" alt="iPhone : Importez vos propres fichiers audio comme sonnerie" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="7" aria-label="Afficher en grand : iPhone — Personnalisez l’apparence, les réglages par défaut et la confidentialité">
-                            <img src="../images/fr/iphone/08-settings-privacy.webp" alt="iPhone — Personnalisez l’apparence, les réglages par défaut et la confidentialité" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="7" aria-label="Afficher en grand : iPhone : Personnalisez l’apparence, les réglages par défaut et la confidentialité">
+                            <img src="../images/fr/iphone/08-settings-privacy.webp" alt="iPhone : Personnalisez l’apparence, les réglages par défaut et la confidentialité" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                 </div>
@@ -731,43 +747,43 @@
             <div class="shot-panel shot-panel--ipad" id="panel-ipad" role="tabpanel" aria-labelledby="tab-ipad" hidden>
                 <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPad">
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="1 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="0" aria-label="Afficher en grand : iPad — Ignorez la prochaine alarme sans changer votre routine">
-                            <img src="../images/fr/ipad/01-dismiss.webp" alt="iPad — Ignorez la prochaine alarme sans changer votre routine" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="0" aria-label="Afficher en grand : iPad : Ignorez la prochaine alarme sans changer votre routine">
+                            <img src="../images/fr/ipad/01-dismiss.webp" alt="iPad : Ignorez la prochaine alarme sans changer votre routine" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="2 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="1" aria-label="Afficher en grand : iPad — Ajustez la prochaine alarme par paliers rapides">
-                            <img src="../images/fr/ipad/02-quick-adjust.webp" alt="iPad — Ajustez la prochaine alarme par paliers rapides" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="1" aria-label="Afficher en grand : iPad : Ajustez la prochaine alarme par paliers rapides">
+                            <img src="../images/fr/ipad/02-quick-adjust.webp" alt="iPad : Ajustez la prochaine alarme par paliers rapides" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="3 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="2" aria-label="Afficher en grand : iPad — Réglez l’heure avec le cadran interactif">
-                            <img src="../images/fr/ipad/03-time-dial.webp" alt="iPad — Réglez l’heure avec le cadran interactif" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="2" aria-label="Afficher en grand : iPad : Réglez l’heure avec le cadran interactif">
+                            <img src="../images/fr/ipad/03-time-dial.webp" alt="iPad : Réglez l’heure avec le cadran interactif" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="4 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="3" aria-label="Afficher en grand : iPad — Restaurez une alarme ignorée en un toucher">
-                            <img src="../images/fr/ipad/04-dismissed.webp" alt="iPad — Restaurez une alarme ignorée en un toucher" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="3" aria-label="Afficher en grand : iPad : Restaurez une alarme ignorée en un toucher">
+                            <img src="../images/fr/ipad/04-dismissed.webp" alt="iPad : Restaurez une alarme ignorée en un toucher" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="5 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="4" aria-label="Afficher en grand : iPad — Filtrez vos alarmes par catégorie en un toucher">
-                            <img src="../images/fr/ipad/05-exercise-filter.webp" alt="iPad — Filtrez vos alarmes par catégorie en un toucher" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="4" aria-label="Afficher en grand : iPad : Filtrez vos alarmes par catégorie en un toucher">
+                            <img src="../images/fr/ipad/05-exercise-filter.webp" alt="iPad : Filtrez vos alarmes par catégorie en un toucher" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="6 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="5" aria-label="Afficher en grand : iPad — Organisez vos routines avec des catégories d’alarmes">
-                            <img src="../images/fr/ipad/06-categories.webp" alt="iPad — Organisez vos routines avec des catégories d’alarmes" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="5" aria-label="Afficher en grand : iPad : Organisez vos routines avec des catégories d’alarmes">
+                            <img src="../images/fr/ipad/06-categories.webp" alt="iPad : Organisez vos routines avec des catégories d’alarmes" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="7 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="6" aria-label="Afficher en grand : iPad — Importez vos propres fichiers audio comme sonnerie">
-                            <img src="../images/fr/ipad/07-custom-sounds.webp" alt="iPad — Importez vos propres fichiers audio comme sonnerie" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="6" aria-label="Afficher en grand : iPad : Importez vos propres fichiers audio comme sonnerie">
+                            <img src="../images/fr/ipad/07-custom-sounds.webp" alt="iPad : Importez vos propres fichiers audio comme sonnerie" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="7" aria-label="Afficher en grand : iPad — Personnalisez l’apparence, les réglages par défaut et la confidentialité">
-                            <img src="../images/fr/ipad/08-settings-privacy.webp" alt="iPad — Personnalisez l’apparence, les réglages par défaut et la confidentialité" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="7" aria-label="Afficher en grand : iPad : Personnalisez l’apparence, les réglages par défaut et la confidentialité">
+                            <img src="../images/fr/ipad/08-settings-privacy.webp" alt="iPad : Personnalisez l’apparence, les réglages par défaut et la confidentialité" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                 </div>
@@ -775,22 +791,22 @@
         </section>
 
         <section class="section">
-            <h2>Les plans changent. Votre routine n'a pas à changer.</h2>
+            <h2>Les plans changent. Votre rythme n’a pas à changer.</h2>
 
             <div class="feature-grid">
                 <article class="feature">
                     <h3>Ignorer la prochaine alarme</h3>
-                    <p>Faites la grasse matinée ou désactivez-la si vous êtes déjà réveillé.</p>
+                    <p>Grasse matinée demain ou déjà réveillé en avance ? Touchez Ignorer pour passer uniquement la prochaine alarme tout en gardant votre programme récurrent intact.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Ajuster une seule fois</h3>
-                    <p>Avancez ou décalez la prochaine alarme par paliers ajustables.</p>
+                    <p>Départ matinal demain ou envie de 20 minutes de sommeil en plus ? Avancez ou décalez seulement la prochaine alarme par paliers rapides, puis retrouvez automatiquement votre heure habituelle.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Mettre en pause un moment</h3>
-                    <p>Mettez une alarme en pause entre les dates sélectionnées.</p>
+                    <p>En vacances ou en congé sans besoin de vos alarmes de semaine ? Suspendez une alarme récurrente entre deux dates pour qu’elle reprenne automatiquement à votre retour.</p>
                 </article>
             </div>
         </section>
@@ -799,27 +815,29 @@
             <h2>Tout ce dont vous avez besoin pour vous réveiller à votre façon</h2>
 
             <ul class="compact-list">
-                <li>Alarmes système fiables optimisées par AlarmKit d'Apple</li>
-                <li>Organisez vos alarmes avec des catégories et filtres rapides</li>
-                <li>Modifiez plusieurs alarmes en même temps</li>
-                <li>Consultez l'heure de la prochaine alarme et le compte à rebours</li>
-                <li>Suivez les alarmes avec les Activités en direct et Dynamic Island</li>
-                <li>Sons intégrés ou importez vos propres fichiers audio</li>
-                <li>Trois modes de saisie : molette, pavé numérique ou cadran</li>
-                <li>Disponible en six langues avec mode clair et sombre</li>
+                <li>Alarmes système fiables qui sonnent même en mode silencieux, Concentration ou app fermée, grâce à AlarmKit d’Apple</li>
+                <li>Suivez les alarmes actives et en rappel sur l’écran verrouillé et la Dynamic Island avec les Activités en direct</li>
+                <li>Réglez la durée du rappel de 1 à 30 minutes ou désactivez-le alarme par alarme</li>
+                <li>Organisez vos routines avec des catégories d’alarmes et des filtres rapides</li>
+                <li>Modifiez plusieurs alarmes à la fois pour changer le son, le rappel, la catégorie ou les options d’ajustement</li>
+                <li>Repérez immédiatement votre prochaine alarme mise en avant avec son compte à rebours</li>
+                <li>Utilisez les sons intégrés ou importez jusqu’à 20 fichiers audio sans DRM</li>
+                <li>Choisissez parmi trois modes de saisie : molette, pavé numérique ou cadran interactif</li>
+                <li>Disponible en six langues avec mode sombre, clair ou selon les réglages du système</li>
+                <li>Vos alarmes et sons restent en local sur votre appareil, avec des statistiques anonymes facultatives désactivées par défaut</li>
             </ul>
         </section>
 
         <section class="section closing">
-            <h2>Bientôt sur l'App Store</h2>
+            <h2>Bientôt sur l’App Store</h2>
 
             <p>
-                WakeUp est conçu pour iPhone et iPad et est en cours de préparation pour sa sortie.
+                WakeUp est conçu par Lightfeet Apps pour iPhone et iPad et est actuellement en bêta publique avant sa sortie sur l’App Store.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Essayer sur TestFlight</a>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
             </div>
 
             <div class="links">
@@ -852,9 +870,9 @@
             &middot;
             <a href="../es/marketing.html">Español</a>
             &middot;
-            <a href="marketing.html" class="active">Français</a>
+            <a href="marketing.html" class="active" aria-current="page">Français</a>
             </nav>
-            <p class="copyright">&copy; 2026 WakeUp</p>
+            <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>
 
     </main>

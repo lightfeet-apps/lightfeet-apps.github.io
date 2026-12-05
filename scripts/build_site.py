@@ -9,6 +9,7 @@ are not overwritten by this script.
 import html
 import json
 import os
+import re
 from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
 
@@ -106,16 +107,34 @@ PLUSMINUS_EMAIL_SUBJECTS = {
 }
 WAKEUP_LANGS = ["", "fi", "sv", "de", "es", "fr"]
 SITE_LANGS = [
-    {"code": "en", "name": "English", "dir": ""},
-    {"code": "fi", "name": "Suomi", "dir": "fi"},
-    {"code": "sv", "name": "Svenska", "dir": "sv"},
-    {"code": "de", "name": "Deutsch", "dir": "de"},
-    {"code": "es", "name": "Español", "dir": "es"},
-    {"code": "fr", "name": "Français", "dir": "fr"},
+    {"code": "en", "og_locale": "en_US", "name": "English", "dir": ""},
+    {"code": "fi", "og_locale": "fi_FI", "name": "Suomi", "dir": "fi"},
+    {"code": "sv", "og_locale": "sv_SE", "name": "Svenska", "dir": "sv"},
+    {"code": "de", "og_locale": "de_DE", "name": "Deutsch", "dir": "de"},
+    {"code": "es", "og_locale": "es_ES", "name": "Español", "dir": "es"},
+    {"code": "fr", "og_locale": "fr_FR", "name": "Français", "dir": "fr"},
 ]
+OG_LOCALE_BY_CODE = {lang["code"]: lang["og_locale"] for lang in SITE_LANGS}
 
 
-def lang_nav_links(page_name: str, current_lang: str) -> str:
+def og_locale_tags(lang_code: str) -> str:
+    """Build og:locale and og:locale:alternate meta tags for all 6 languages."""
+    lines = [f'    <meta property="og:locale" content="{OG_LOCALE_BY_CODE[lang_code]}">']
+    for lang in SITE_LANGS:
+        if lang["code"] != lang_code:
+            lines.append(
+                f'    <meta property="og:locale:alternate" content="{lang["og_locale"]}">'
+            )
+    return "\n".join(lines)
+
+
+def strip_html_tags(text: str) -> str:
+    """Convert inline HTML snippets to clean plain text for FAQPage JSON-LD."""
+    no_tags = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
+
+
+def lang_nav_links(page_name: str, current_lang: str, include_aria_current: bool = True) -> str:
     """Build language switcher HTML for 6-language sections (Root and PlusMinus)."""
     parts = []
     for lang in SITE_LANGS:
@@ -132,8 +151,11 @@ def lang_nav_links(page_name: str, current_lang: str) -> str:
             href = page_name or "./"
         else:
             href = f"../{lang['dir']}/{page_name}"
-        cls = ' class="active"' if is_active else ""
-        parts.append(f'<a href="{href}"{cls}>{lang["name"]}</a>')
+        if is_active:
+            attrs = ' class="active" aria-current="page"' if include_aria_current else ' class="active"'
+        else:
+            attrs = ""
+        parts.append(f'<a href="{href}"{attrs}>{lang["name"]}</a>')
     return "\n            &middot;\n            ".join(parts)
 
 
@@ -151,25 +173,26 @@ def hreflang_links(section_prefix: str, page_name: str = "") -> str:
 
 ROOT_DATA = {
     "en": {
-        "title": "Lightfeet Apps – Apps for iPhone and iPad",
-        "desc": "Focused, thoughtfully crafted apps for iPhone and iPad by Lightfeet Apps: WakeUp and PlusMinus.",
+        "title": "Lightfeet Apps – Thoughtful Apps for iPhone and iPad",
+        "desc": "Lightfeet Apps crafts thoughtful, private apps for iPhone and iPad. Explore WakeUp, a flexible alarm clock, and PlusMinus, a monthly budget planner.",
+        "org_desc": "Independent app studio crafting thoughtful, private native apps for Apple platforms.",
         "canonical": f"{BASE_URL}/",
         "heading": "Lightfeet Apps",
-        "tagline": "Focused, thoughtfully crafted apps for iPhone and iPad.",
-        "hero_sub": "Independent utility apps built natively for iOS and iPadOS &mdash; designed to handle everyday plans and personal budgets with clarity and respect for your privacy.",
+        "tagline": "Thoughtful apps. Simpler everyday life.",
+        "hero_sub": "Native apps for iPhone and iPad, built for simplicity and privacy. Lightfeet Apps is an independent studio crafting dependable tools for everyday life.",
         "apps_aria": "Apps",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "assets/icons/wakeup-icon.webp",
-                "summary": "Flexible alarm clock for changing plans. Skip, adjust once, or pause repeating alarms without changing your regular schedule.",
+                "summary": "A flexible alarm clock for changing plans. Skip, adjust once, or pause repeating alarms without changing your regular schedule.",
                 "highlights": [
-                    "Reliable system alarms powered by Apple AlarmKit and Live Activities",
-                    "Quick Adjust, Skip Next, and scheduled Pause without breaking routines",
-                    "Categories, multi-alarm editing, countdowns, and custom alarm sounds",
+                    "Skip tomorrow, shift one wake-up earlier or later, or pause for trips with automatic return to your schedule",
+                    "System alarms that ring reliably even in Silent Mode or Focus, with Live Activities on your Lock Screen",
+                    "Categories, multi-alarm editing, custom snooze, countdowns, and your own alarm sounds",
                 ],
                 "primary_href": "wakeup/marketing.html",
-                "primary_label": "About WakeUp",
+                "primary_label": "Explore WakeUp",
                 "previews": [
                     "wakeup/images/en/iphone/01-dismiss.webp",
                     "wakeup/images/en/iphone/03-time-dial.webp",
@@ -177,7 +200,7 @@ ROOT_DATA = {
                 "preview_aria": "View WakeUp screenshots and details",
                 "testflight_href": WAKEUP_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight Beta",
-                "beta_note": "Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
                 "links": [
                     ("wakeup/faq.html", "FAQ"),
                     ("wakeup/", "Support"),
@@ -187,17 +210,17 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "assets/icons/plusminus-icon.webp",
-                "summary": "Local-first monthly budget and live safe-to-spend view. See what you can spend right now without logging every purchase &mdash; set up manually or from a bank CSV.",
+                "summary": "A forward-looking monthly budget planner. Plan recurring income, upcoming bills, and food once to see what remains available until payday, without logging every purchase.",
                 "highlights": [
-                    "Live Safe to Spend calculation until your next payday, including cash-flow bottlenecks",
-                    "Optional debt tracking with linked repayments, payment comparison, and Plan analysis across 17 categories",
-                    "Local bank CSV import with preview, daily food proration, double-deduction protection, and Files backups",
+                    "See what is left to spend before payday after unpaid bills, scheduled income, and remaining food",
+                    "Clear monthly target budget across 17 categories, with optional debt tracking and payment comparison",
+                    "Set up manually or from an exported bank CSV file on your device, with no bank connection",
                 ],
                 "primary_href": "plusminus/marketing.html",
-                "primary_label": "About PlusMinus",
+                "primary_label": "Explore PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight Beta",
-                "beta_note": "Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
                 "links": [
                     ("plusminus/faq.html", "FAQ"),
                     ("plusminus/", "Support"),
@@ -205,20 +228,20 @@ ROOT_DATA = {
                 ],
             },
         ],
-        "about_title": "Built with care for everyday life",
-        "about_intro": "Lightfeet Apps creates small, dependable tools that solve one problem well without subscriptions, clutter, or unnecessary data collection.",
+        "about_title": "About Lightfeet Apps",
+        "about_intro": "Lightfeet Apps is an independent studio focused on clear, dependable software for everyday life. Every app is built with care, straightforward pricing, and direct support.",
         "pillars": [
             (
-                "Native to iPhone &amp; iPad",
-                "Designed for iOS and iPadOS 26&ndash;27 with system integrations like AlarmKit and Live Activities, Light and Dark Mode, and full support for 6 languages.",
+                "Thoughtful simplicity",
+                "Focused tools designed for real everyday needs, free from clutter and unnecessary complexity.",
             ),
             (
-                "Local-first &amp; private",
-                "Your data stays on your device. PlusMinus works completely offline with zero analytics or tracking, and WakeUp keeps alarms local with optional opt-in analytics.",
+                "Built for privacy",
+                "Your data stays on your device with no accounts or ads. PlusMinus collects no analytics at all, and WakeUp keeps optional anonymous analytics off unless you turn it on.",
             ),
             (
-                "Open beta &amp; direct support",
-                "Both apps are currently available in public TestFlight beta ahead of their App Store release, backed by detailed FAQs and direct email support.",
+                "Native experience",
+                "Crafted specifically for Apple platforms with native system integration, Light and Dark Mode, and full support for six languages.",
             ),
         ],
         "contact_label": "Contact:",
@@ -226,25 +249,26 @@ ROOT_DATA = {
         "nav_aria": "Language selection",
     },
     "fi": {
-        "title": "Lightfeet Apps – Sovelluksia iPhonelle ja iPadille",
-        "desc": "Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille Lightfeet Appsilta: WakeUp ja PlusMinus.",
+        "title": "Lightfeet Apps – Harkittuja iPhone- ja iPad-sovelluksia",
+        "desc": "Lightfeet Apps kehittää harkittuja ja yksityisiä sovelluksia iPhonelle ja iPadille. Tutustu WakeUp-herätyskelloon ja PlusMinus-budjettisovellukseen.",
+        "org_desc": "Itsenäinen sovellusstudio, joka kehittää harkittuja ja yksityisiä natiivisovelluksia Applen alustoille.",
         "canonical": f"{BASE_URL}/fi/",
         "heading": "Lightfeet Apps",
-        "tagline": "Huolellisesti viimeisteltyjä sovelluksia iPhonelle ja iPadille.",
-        "hero_sub": "Itsenäisesti kehitettyjä iOS- ja iPadOS-hyötysovelluksia, jotka selkeyttävät arjen aikatauluja ja omaa taloutta yksityisyyttä kunnioittaen.",
+        "tagline": "Harkittuja sovelluksia. Yksinkertaisempaa arkea.",
+        "hero_sub": "Natiiveja sovelluksia iPhonelle ja iPadille. Lightfeet Apps on itsenäinen sovellusstudio, joka rakentaa selkeitä ja yksityisiä työkaluja jokapäiväiseen käyttöön.",
         "apps_aria": "Sovellukset",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
-                "summary": "Joustava herätyskello muuttuviin suunnitelmiin. Ohita, säädä kerran tai tauota toistuvia herätyksiä muuttamatta normaalia aikatauluasi.",
+                "summary": "Joustava herätyskello muuttuviin suunnitelmiin. Ohita, siirrä kerran tai tauota toistuvia herätyksiä muuttamatta normaalia aikatauluasi.",
                 "highlights": [
-                    "Luotettavat järjestelmäherätykset Applen AlarmKit-rajapinnalla ja Live-aktiviteeteilla",
-                    "Pikamuokkaus, seuraavan ohitus ja tauotus rikkomatta vakiorutiinia",
-                    "Kategoriat, usean herätyksen muokkaus, ajastin-näkymä ja omat herätysäänet",
+                    "Ohita huominen herätys, siirrä yhtä aamua tai tauota lomalle, ja palaa automaattisesti rutiiniin",
+                    "Järjestelmäherätykset, jotka soivat myös äänettömällä ja Keskity-tiloissa, Live-toiminnoilla",
+                    "Kategoriat, usean herätyksen muokkaus, mukautettava torkku, laskuri ja omat herätysäänet",
                 ],
                 "primary_href": "../wakeup/fi/marketing.html",
-                "primary_label": "Tietoa WakeUpista",
+                "primary_label": "Tutustu WakeUpiin",
                 "previews": [
                     "../wakeup/images/fi/iphone/01-dismiss.webp",
                     "../wakeup/images/fi/iphone/03-time-dial.webp",
@@ -252,7 +276,7 @@ ROOT_DATA = {
                 "preview_aria": "Katso WakeUpin kuvakaappaukset ja tiedot",
                 "testflight_href": WAKEUP_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-beta",
-                "beta_note": "Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
                 "links": [
                     ("../wakeup/fi/faq.html", "UKK"),
                     ("../wakeup/fi/", "Tuki"),
@@ -262,17 +286,17 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Paikallisesti toimiva kuukausibudjetti. Näe yhdellä silmäyksellä, paljonko sinulla on käytettävissä juuri nyt &mdash; ilman jokaisen ostoksen kirjaamista. Aloita käsin tai pankin CSV-tiedostosta.",
+                "summary": "Eteenpäin katsova kuukausibudjetin suunnittelija. Lisää toistuvat tulot, tulevat laskut ja ruokabudjetti kerran ja näe käytettävissä oleva raha ilman jokaisen ostoksen kirjaamista.",
                 "highlights": [
-                    "Reaaliaikainen Käytettävissä nyt -laskenta seuraavaan palkkapäivään asti kassavirran tiukimman kohdan mukaan",
-                    "Valinnainen velkojen seuranta liitetyillä lyhennyksillä, maksuerien vertailulla sekä 17 kategorian suunnitelma-analyysillä",
-                    "Paikallinen pankin CSV-tuonti esikatselulla, päivittäinen ruoka-arvio, kaksoisvähennysten esto ja Tiedostot-varmuuskopiot",
+                    "Näe paljonko rahaa on käytettävissä ennen palkkapäivää laskujen, tulevien tulojen ja ruoka-arvion jälkeen",
+                    "Selkeä kuukausisuunnitelma 17 kategoriassa, valinnainen velkojen seuranta ja maksuerien vertailu",
+                    "Aloita käsin tai pankista viedyn CSV-tiedoston avulla paikallisesti ilman pankkiyhteyttä",
                 ],
                 "primary_href": "../plusminus/fi/marketing.html",
-                "primary_label": "Tietoa PlusMinusista",
+                "primary_label": "Tutustu PlusMinusiin",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-beta",
-                "beta_note": "Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
                 "links": [
                     ("../plusminus/fi/faq.html", "UKK"),
                     ("../plusminus/fi/", "Tuki"),
@@ -280,20 +304,20 @@ ROOT_DATA = {
                 ],
             },
         ],
-        "about_title": "Suunniteltu selkeyteen ja yksityisyyteen",
-        "about_intro": "Lightfeet Apps rakentaa selkeitä ja luotettavia työkaluja arjen tarpeisiin ilman turhaa monimutkaisuutta tai tarpeetonta tiedonkeruuta.",
+        "about_title": "Tietoa Lightfeet Appsista",
+        "about_intro": "Lightfeet Apps on itsenäinen sovellusstudio, joka kehittää selkeitä ja luotettavia sovelluksia arjen tarpeisiin. Huolellinen suunnittelu, reilu hinnoittelu ja suora tuki ovat kaiken lähtökohta.",
         "pillars": [
             (
-                "Natiivi iPhonelle ja iPadille",
-                "Tehty iOS- ja iPadOS 26&ndash;27 -järjestelmille natiiveilla ominaisuuksilla, kuten AlarmKit ja Live-aktiviteetit, vaalealla ja tummalla teemalla sekä 6 kielellä.",
+                "Harkittu yksinkertaisuus",
+                "Keskittyneitä sovelluksia todellisiin arjen ongelmiin, ilman turhaa monimutkaisuutta ja hälyä.",
             ),
             (
-                "Paikallinen ja yksityinen",
-                "Tietosi pysyvät laitteellasi. PlusMinus toimii täysin ilman tilejä, pankkiyhteyksiä tai analytiikkaa, ja WakeUpissa valinnainen analytiikka on oletuksena pois päältä.",
+                "Yksityisyys edellä",
+                "Tietosi pysyvät laitteellasi ilman käyttäjätilejä tai mainoksia. PlusMinus ei kerää analytiikkaa lainkaan, ja WakeUpissa valinnainen anonyymi analytiikka on oletuksena pois päältä.",
             ),
             (
-                "Avoin beta ja suora tuki",
-                "Molemmat sovellukset ovat nyt julkisessa TestFlight-testissä ennen App Store -julkaisua. Kattavat UKK-ohjeet ja suora sähköpostituki auttavat tarvittaessa.",
+                "Natiivi käyttökokemus",
+                "Suunniteltu Applen alustoille natiiveja järjestelmäominaisuuksia hyödyntäen, vaalealla ja tummalla teemalla sekä kuudella kielellä.",
             ),
         ],
         "contact_label": "Yhteystiedot:",
@@ -301,25 +325,26 @@ ROOT_DATA = {
         "nav_aria": "Kielivalinta",
     },
     "sv": {
-        "title": "Lightfeet Apps – Appar för iPhone och iPad",
-        "desc": "Fokuserade, omsorgsfullt skapade appar för iPhone och iPad från Lightfeet Apps: WakeUp och PlusMinus.",
+        "title": "Lightfeet Apps – Genomtänkta appar för iPhone och iPad",
+        "desc": "Lightfeet Apps skapar genomtänkta, integritetsvänliga appar för iPhone och iPad. Utforska det flexibla alarmet WakeUp och månadsbudgeten PlusMinus.",
+        "org_desc": "Oberoende appstudio som utvecklar genomtänkta, integritetsvänliga appar för Apples plattformar.",
         "canonical": f"{BASE_URL}/sv/",
         "heading": "Lightfeet Apps",
-        "tagline": "Fokuserade, omsorgsfullt skapade appar för iPhone och iPad.",
-        "hero_sub": "Oberoende nyttoappar byggda direkt för iOS och iPadOS &mdash; skapade för att ge klarhet i vardagens planer och ekonomi med respekt för din integritet.",
+        "tagline": "Genomtänkta appar. Enklare vardag.",
+        "hero_sub": "Appar byggda för iPhone och iPad, med fokus på enkelhet och integritet. Lightfeet Apps är en oberoende appstudio som skapar pålitliga verktyg för vardagen.",
         "apps_aria": "Appar",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
-                "summary": "Flexibelt alarm för ändrade planer. Hoppa över, justera en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.",
+                "summary": "Ett flexibelt alarm för ändrade planer. Avfärda, flytta en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.",
                 "highlights": [
-                    "Tillförlitliga systemalarm med Apples AlarmKit och Live-aktiviteter",
-                    "Snabbjustering, Hoppa över nästa och schemalagd paus utan att ändra rutinen",
-                    "Kategorier, redigering av flera alarm, nedräkning och egna larmljud",
+                    "Hoppa över morgondagen, flytta en väckning eller pausa under resan med automatisk återgång",
+                    "Systemalarm som ringer pålitligt även i ljudlöst läge och Fokus, med Live-aktiviteter",
+                    "Kategorier, redigering av flera alarm, egen slumringstid, nedräkning och egna larmljud",
                 ],
                 "primary_href": "../wakeup/sv/marketing.html",
-                "primary_label": "Om WakeUp",
+                "primary_label": "Utforska WakeUp",
                 "previews": [
                     "../wakeup/images/sv/iphone/01-dismiss.webp",
                     "../wakeup/images/sv/iphone/03-time-dial.webp",
@@ -327,7 +352,7 @@ ROOT_DATA = {
                 "preview_aria": "Visa skärmbilder och mer om WakeUp",
                 "testflight_href": WAKEUP_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-beta",
-                "beta_note": "Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
                 "links": [
                     ("../wakeup/sv/faq.html", "FAQ"),
                     ("../wakeup/sv/", "Support"),
@@ -337,17 +362,17 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Lokal månadsbudget på din enhet. Se med en blick vad du har kvar att spendera just nu &mdash; utan att logga varje köp. Kom igång manuellt eller från bankens CSV-fil.",
+                "summary": "En framåtblickande månadsbudgetplanerare. Lägg in återkommande inkomster, kommande räkningar och matbudget en gång och se vad som finns kvar till nästa lön, utan att logga varje köp.",
                 "highlights": [
-                    "Beräkning av Kvar att spendera i realtid fram till nästa lön inklusive kassaflödets flaskhalsar",
-                    "Valfri skulduppföljning med kopplade betalningar, betalningsjämförelse och plananalys över 17 kategorier",
-                    "Lokal CSV-import från bank med förhandsvisning, daglig matbudgetfördelning, skydd mot dubbelavdrag och Filer-kopior",
+                    "Se vad som finns kvar att spendera till lön efter obetalda räkningar, kommande inkomster och matbudget",
+                    "Tydlig månadsplan i 17 kategorier, med valfri skulduppföljning och betalningsjämförelse",
+                    "Kom igång manuellt eller lokalt från bankens CSV-fil på din enhet, helt utan bankkoppling",
                 ],
                 "primary_href": "../plusminus/sv/marketing.html",
-                "primary_label": "Om PlusMinus",
+                "primary_label": "Utforska PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-beta",
-                "beta_note": "Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
                 "links": [
                     ("../plusminus/sv/faq.html", "FAQ"),
                     ("../plusminus/sv/", "Support"),
@@ -355,20 +380,20 @@ ROOT_DATA = {
                 ],
             },
         ],
-        "about_title": "Skapade för tydlighet och integritet",
-        "about_intro": "Lightfeet Apps utvecklar fokuserade, pålitliga verktyg som löser ett konkret behov utan onödigt krångel eller datainsamling.",
+        "about_title": "Om Lightfeet Apps",
+        "about_intro": "Lightfeet Apps är en oberoende appstudio som utvecklar tydliga och pålitliga appar för vardagen. Varje app byggs med omsorg, rättvis prissättning och direkt support.",
         "pillars": [
             (
-                "Byggda för iPhone och iPad",
-                "Anpassade för iOS och iPadOS 26&ndash;27 med systemstöd som AlarmKit och Live-aktiviteter, ljust och mörkt läge samt fullt stöd för 6 språk.",
+                "Genomtänkt enkelhet",
+                "Fokuserade verktyg skapade för verkliga vardagsbehov, utan onödigt krångel och brus.",
             ),
             (
-                "Lokalt och privat i grunden",
-                "Din data stannar på enheten. PlusMinus fungerar helt lokalt utan konton eller spårning, och WakeUp lagrar alarm på enheten med valfri analys avstängd som standard.",
+                "Byggt för integritet",
+                "Din data stannar på din enhet utan konton eller reklam. PlusMinus samlar inte in någon analysdata alls, och WakeUp har valfri anonym analys avstängd tills du själv slår på den.",
             ),
             (
-                "Publik beta och direkt support",
-                "Båda apparna finns nu i publik TestFlight-beta inför lanseringen på App Store, med utförliga FAQ-guider och direkt e-postsupport.",
+                "Nativ upplevelse",
+                "Utvecklade för Apples plattformar med systemintegration, ljust och mörkt läge samt fullt stöd för sex språk.",
             ),
         ],
         "contact_label": "Kontakt:",
@@ -376,25 +401,26 @@ ROOT_DATA = {
         "nav_aria": "Språkval",
     },
     "de": {
-        "title": "Lightfeet Apps – Apps für iPhone und iPad",
-        "desc": "Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad von Lightfeet Apps: WakeUp und PlusMinus.",
+        "title": "Lightfeet Apps – Durchdachte Apps für iPhone und iPad",
+        "desc": "Lightfeet Apps entwickelt durchdachte, datenschutzfreundliche Apps für iPhone und iPad. Entdecke den flexiblen Wecker WakeUp und den Budgetplaner PlusMinus.",
+        "org_desc": "Unabhängiges App-Studio für durchdachte, datenschutzfreundliche native Apps auf Apple-Plattformen.",
         "canonical": f"{BASE_URL}/de/",
         "heading": "Lightfeet Apps",
-        "tagline": "Fokussierte, sorgfältig gestaltete Apps für iPhone und iPad.",
-        "hero_sub": "Unabhängige Utility-Apps, nativ entwickelt für iOS und iPadOS &mdash; für klare Alltagsplanung und persönliche Budgets mit Respekt vor deiner Privatsphäre.",
+        "tagline": "Durchdachte Apps. Ein einfacherer Alltag.",
+        "hero_sub": "Native Apps für iPhone und iPad, entwickelt für Einfachheit und Datenschutz. Lightfeet Apps ist ein unabhängiges Studio für verlässliche Alltagshelfer.",
         "apps_aria": "Apps",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
-                "summary": "Flexibler Wecker für wechselnde Pläne. Nächsten Wecker auslassen, einmalig anpassen oder pausieren, ohne deine normale Routine zu verändern.",
+                "summary": "Ein flexibler Wecker für wechselnde Pläne. Lass den nächsten Wecker aus, verschiebe ihn einmalig oder pausiere wiederkehrende Wecker, ohne deine Routine zu ändern.",
                 "highlights": [
-                    "Zuverlässige Systemwecker mit Apples AlarmKit und Live-Aktivitäten",
-                    "Schnellanpassung, Nächsten auslassen und geplante Pause ohne Routineänderung",
-                    "Kategorien, Mehrfachbearbeitung, Countdowns und eigene Wecktöne",
+                    "Morgen ausschlafen, einmal früher aufstehen oder für den Urlaub pausieren mit automatischer Rückkehr",
+                    "Systemwecker, die auch im Stumm- und Fokusmodus zuverlässig klingeln, inklusive Live-Aktivitäten",
+                    "Kategorien, Mehrfachbearbeitung, flexible Schlummerdauer, Countdowns und eigene Wecktöne",
                 ],
                 "primary_href": "../wakeup/de/marketing.html",
-                "primary_label": "Über WakeUp",
+                "primary_label": "WakeUp entdecken",
                 "previews": [
                     "../wakeup/images/de/iphone/01-dismiss.webp",
                     "../wakeup/images/de/iphone/03-time-dial.webp",
@@ -402,7 +428,7 @@ ROOT_DATA = {
                 "preview_aria": "WakeUp-Screenshots und Details ansehen",
                 "testflight_href": WAKEUP_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-Beta",
-                "beta_note": "Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
                 "links": [
                     ("../wakeup/de/faq.html", "FAQ"),
                     ("../wakeup/de/", "Support"),
@@ -412,17 +438,17 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Lokales Monatsbudget auf deinem Gerät. Sieh auf einen Blick, was jetzt frei verfügbar ist &ndash; ohne jeden Einkauf einzutragen. Starte manuell oder per Bank-CSV.",
+                "summary": "Ein vorausschauender Monatsbudget-Planer. Lege wiederkehrende Einnahmen, offene Rechnungen und dein Essensbudget einmal fest und sieh, was bis zum Zahltag frei bleibt, ohne jeden Einkauf einzutragen.",
                 "highlights": [
-                    "Live-Berechnung des frei verfügbaren Betrags bis zum nächsten Gehalt inklusive Engpass-Prüfung",
-                    "Optionale Schuldenübersicht mit verknüpften Raten, Ratenvergleich und Plan-Analyse über 17 Kategorien",
-                    "Lokaler Bank-CSV-Import mit Vorschau, tägliche Essensbudget-Anteilung, Schutz vor Doppelabzug und Dateien-Backups",
+                    "Sieh bis zum nächsten Zahltag, was nach offenen Rechnungen, kommenden Einnahmen und Essensbudget bleibt",
+                    "Klarer Monatsplan in 17 Kategorien, mit optionaler Schuldenübersicht und Ratenvergleich",
+                    "Manuell oder lokal aus einer exportierten Bank-CSV einrichten, ganz ohne Bankverbindung",
                 ],
                 "primary_href": "../plusminus/de/marketing.html",
-                "primary_label": "Über PlusMinus",
+                "primary_label": "PlusMinus entdecken",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-Beta",
-                "beta_note": "Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
                 "links": [
                     ("../plusminus/de/faq.html", "FAQ"),
                     ("../plusminus/de/", "Support"),
@@ -430,20 +456,20 @@ ROOT_DATA = {
                 ],
             },
         ],
-        "about_title": "Entwickelt für Klarheit und Datenschutz",
-        "about_intro": "Lightfeet Apps entwickelt fokussierte, verlässliche Werkzeuge für den Alltag &ndash; ohne unnötigen Ballast oder überflüssige Datensammlung.",
+        "about_title": "Über Lightfeet Apps",
+        "about_intro": "Lightfeet Apps ist ein unabhängiges App-Studio für klare, verlässliche Software im Alltag. Jede App entsteht mit Sorgfalt, fairer Preisgestaltung und direktem Support.",
         "pillars": [
             (
-                "Nativ für iPhone &amp; iPad",
-                "Entwickelt für iOS und iPadOS 26&ndash;27 mit Systemfunktionen wie AlarmKit und Live-Aktivitäten, hellem und dunklem Design sowie Unterstützung für 6 Sprachen.",
+                "Durchdachte Einfachheit",
+                "Fokussierte Werkzeuge für echte Alltagsaufgaben, frei von Ballast und unnötiger Komplexität.",
             ),
             (
-                "Lokal und privat",
-                "Deine Daten bleiben auf deinem Gerät. PlusMinus arbeitet komplett offline ohne Konten oder Tracking, und WakeUp speichert Wecker lokal mit rein optionaler Analyse.",
+                "Gemacht für Datenschutz",
+                "Deine Daten bleiben auf deinem Gerät, ohne Konten oder Werbung. PlusMinus erfasst keinerlei Analysen, und in WakeUp bleibt die optionale anonyme Analyse aus, sofern du sie nicht aktivierst.",
             ),
             (
-                "Offene Beta &amp; direkter Support",
-                "Beide Apps befinden sich vor dem App-Store-Release im öffentlichen TestFlight-Test &ndash; begleitet von ausführlichen FAQs und direktem E-Mail-Support.",
+                "Natives Erlebnis",
+                "Speziell für Apple-Plattformen entwickelt, mit Systemintegration, hellem und dunklem Modus sowie sechs Sprachen.",
             ),
         ],
         "contact_label": "Kontakt:",
@@ -451,33 +477,34 @@ ROOT_DATA = {
         "nav_aria": "Sprachauswahl",
     },
     "es": {
-        "title": "Lightfeet Apps – Apps para iPhone y iPad",
-        "desc": "Apps centradas y cuidadas al detalle para iPhone y iPad de Lightfeet Apps: WakeUp y PlusMinus.",
+        "title": "Lightfeet Apps – Apps bien pensadas para iPhone y iPad",
+        "desc": "Lightfeet Apps crea apps sencillas y privadas para iPhone y iPad. Descubre WakeUp, un despertador flexible, y PlusMinus, tu planificador de presupuesto.",
+        "org_desc": "Estudio independiente de aplicaciones que diseña apps nativas sencillas y privadas para las plataformas de Apple.",
         "canonical": f"{BASE_URL}/es/",
         "heading": "Lightfeet Apps",
-        "tagline": "Apps centradas y cuidadas al detalle para iPhone y iPad.",
-        "hero_sub": "Utilidades independientes creadas de forma nativa para iOS y iPadOS &mdash; pensadas para organizar tus horarios y tu presupuesto con claridad y privacidad.",
+        "tagline": "Apps bien pensadas. Un día a día más sencillo.",
+        "hero_sub": "Apps nativas para iPhone y iPad, diseñadas con sencillez y privacidad. Lightfeet Apps es un estudio independiente dedicado a herramientas claras y fiables para el día a día.",
         "apps_aria": "Apps",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
-                "summary": "Despertador flexible para planes que cambian. Omite, ajusta una vez o pausa alarmas recurrentes sin cambiar tu horario habitual.",
+                "summary": "Un despertador flexible para planes que cambian. Omite, ajusta una vez o pausa alarmas periódicas sin cambiar tu horario habitual.",
                 "highlights": [
-                    "Alarmas del sistema fiables con AlarmKit de Apple y Actividades en vivo",
-                    "Ajuste rápido, Omitir la siguiente y Pausa programada sin alterar tu rutina",
-                    "Categorías, edición múltiple de alarmas, cuenta atrás y sonidos propios",
+                    "Omite la alarma de mañana, ajústala una sola vez o páusala en vacaciones con retorno automático",
+                    "Alarmas del sistema que suenan incluso en silencio o en modos de concentración, con Actividades en vivo",
+                    "Categorías, edición múltiple, posposición configurable, cuenta atrás y tus propios sonidos",
                 ],
                 "primary_href": "../wakeup/es/marketing.html",
-                "primary_label": "Acerca de WakeUp",
+                "primary_label": "Descubrir WakeUp",
                 "previews": [
                     "../wakeup/images/es/iphone/01-dismiss.webp",
                     "../wakeup/images/es/iphone/03-time-dial.webp",
                 ],
                 "preview_aria": "Ver capturas y detalles de WakeUp",
                 "testflight_href": WAKEUP_TESTFLIGHT_URL,
-                "testflight_label": "Beta en TestFlight",
-                "beta_note": "Beta pública limitada (hasta 100 participantes) &middot; iPhone y iPad (iOS/iPadOS 26&ndash;27)",
+                "testflight_label": "Beta TestFlight",
+                "beta_note": "Beta pública limitada (hasta 100 participantes) &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
                 "links": [
                     ("../wakeup/es/faq.html", "Preguntas frecuentes"),
                     ("../wakeup/es/", "Soporte"),
@@ -487,17 +514,17 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Presupuesto mensual local en tu dispositivo. Ve de un vistazo lo que tienes disponible para gastar ahora &mdash; sin registrar cada compra. Configúralo a mano o desde un CSV bancario.",
+                "summary": "Un planificador de presupuesto mensual pensado para mirar hacia delante. Configura tus ingresos, facturas pendientes y presupuesto de comida una vez para ver lo que tienes disponible sin anotar cada compra.",
                 "highlights": [
-                    "Cálculo en tiempo real de Disponible para gastar hasta el próximo cobro teniendo en cuenta picos de gastos",
-                    "Seguimiento opcional de deudas con pagos vinculados, comparación de cuotas y Análisis del plan en 17 categorías",
-                    "Importación CSV bancaria local con vista previa, prorrateo diario de comida, protección anti-doble cobro y copias en Archivos",
+                    "Ve cuánto te queda disponible hasta el próximo cobro tras facturas pendientes, ingresos próximos y comida",
+                    "Plan mensual claro en 17 categorías, con seguimiento opcional de deudas y comparador de cuotas",
+                    "Configúralo a mano o desde un archivo CSV bancario procesado en tu dispositivo, sin conexión bancaria",
                 ],
                 "primary_href": "../plusminus/es/marketing.html",
-                "primary_label": "Acerca de PlusMinus",
+                "primary_label": "Descubrir PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
-                "testflight_label": "Beta en TestFlight",
-                "beta_note": "Beta pública limitada (hasta 100 participantes) &middot; iPhone y iPad (iOS/iPadOS 26&ndash;27)",
+                "testflight_label": "Beta TestFlight",
+                "beta_note": "Beta pública limitada (hasta 100 participantes) &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
                 "links": [
                     ("../plusminus/es/faq.html", "Preguntas frecuentes"),
                     ("../plusminus/es/", "Soporte"),
@@ -505,20 +532,20 @@ ROOT_DATA = {
                 ],
             },
         ],
-        "about_title": "Diseñadas con claridad y privacidad",
-        "about_intro": "Lightfeet Apps crea herramientas sencillas y fiables para resolver necesidades concretas del día a día, sin complicaciones ni recopilación innecesaria de datos.",
+        "about_title": "Sobre Lightfeet Apps",
+        "about_intro": "Lightfeet Apps es un estudio independiente que crea aplicaciones claras y fiables para el día a día. Cada app se diseña con cuidado, precios justos y soporte directo.",
         "pillars": [
             (
-                "Nativas para iPhone y iPad",
-                "Diseñadas para iOS y iPadOS 26&ndash;27 con integración de AlarmKit y Actividades en vivo, modo claro y oscuro, y soporte completo en 6 idiomas.",
+                "Sencillez con propósito",
+                "Herramientas enfocadas en necesidades reales del día a día, sin complicaciones ni funciones de relleno.",
             ),
             (
-                "Locales y privadas por defecto",
-                "Tus datos permanecen en tu dispositivo. PlusMinus funciona sin conexión, cuentas ni rastreo, y WakeUp guarda tus alarmas localmente con analítica desactivada salvo permiso expreso.",
+                "Privacidad por diseño",
+                "Tus datos se quedan en tu dispositivo, sin cuentas ni anuncios. PlusMinus no recopila ninguna analítica y WakeUp mantiene desactivada la analítica anónima opcional salvo que la actives.",
             ),
             (
-                "Beta abierta y soporte directo",
-                "Ambas apps están abiertas en beta pública de TestFlight antes de llegar al App Store, con preguntas frecuentes detalladas y soporte directo por correo.",
+                "Experiencia nativa",
+                "Diseñadas para las plataformas de Apple con integración del sistema, modo claro y oscuro y soporte en seis idiomas.",
             ),
         ],
         "contact_label": "Contacto:",
@@ -526,25 +553,26 @@ ROOT_DATA = {
         "nav_aria": "Selección de idioma",
     },
     "fr": {
-        "title": "Lightfeet Apps – Apps pour iPhone et iPad",
-        "desc": "Des apps ciblées et soigneusement conçues pour iPhone et iPad par Lightfeet Apps : WakeUp et PlusMinus.",
+        "title": "Lightfeet Apps – Apps bien pensées pour iPhone et iPad",
+        "desc": "Lightfeet Apps conçoit des apps simples et privées pour iPhone et iPad. Découvrez le réveil flexible WakeUp et le planificateur de budget PlusMinus.",
+        "org_desc": "Studio indépendant concevant des apps natives simples et respectueuses de la vie privée pour les plateformes Apple.",
         "canonical": f"{BASE_URL}/fr/",
         "heading": "Lightfeet Apps",
-        "tagline": "Des apps ciblées et soigneusement conçues pour iPhone et iPad.",
-        "hero_sub": "Des utilitaires indépendants conçus nativement pour iOS et iPadOS &mdash; pensés pour simplifier vos horaires et votre budget avec clarté et respect de la vie privée.",
+        "tagline": "Des apps bien pensées. Un quotidien plus simple.",
+        "hero_sub": "Des apps natives pour iPhone et iPad, conçues pour la simplicité et la confidentialité. Lightfeet Apps est un studio indépendant qui crée des outils fiables pour le quotidien.",
         "apps_aria": "Applications",
         "apps": [
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
-                "summary": "Réveil flexible pour les imprévus. Ignorez, ajustez une fois ou mettez en pause des alarmes récurrentes sans modifier votre routine habituelle.",
+                "summary": "Un réveil flexible pour les imprévus. Ignorez, ajustez une fois ou mettez en pause des alarmes récurrentes sans modifier votre rythme habituel.",
                 "highlights": [
-                    "Alarmes système fiables avec AlarmKit d’Apple et les Activités en direct",
-                    "Ajustement rapide, Ignorer la suivante et Pause programmée sans toucher à vos habitudes",
-                    "Catégories, édition groupée d’alarmes, comptes à rebours et sons personnalisés",
+                    "Ignorez l’alarme de demain, décalez un réveil ou mettez en pause pour vos vacances avec retour automatique",
+                    "Alarmes système fiables même en mode silencieux ou Concentration, avec Activités en direct",
+                    "Catégories, édition groupée, rappel personnalisable, comptes à rebours et vos propres sons",
                 ],
                 "primary_href": "../wakeup/fr/marketing.html",
-                "primary_label": "À propos de WakeUp",
+                "primary_label": "Découvrir WakeUp",
                 "previews": [
                     "../wakeup/images/fr/iphone/01-dismiss.webp",
                     "../wakeup/images/fr/iphone/03-time-dial.webp",
@@ -552,7 +580,7 @@ ROOT_DATA = {
                 "preview_aria": "Voir les captures d’écran et les détails de WakeUp",
                 "testflight_href": WAKEUP_TESTFLIGHT_URL,
                 "testflight_label": "Bêta TestFlight",
-                "beta_note": "Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
                 "links": [
                     ("../wakeup/fr/faq.html", "FAQ"),
                     ("../wakeup/fr/", "Assistance"),
@@ -562,17 +590,17 @@ ROOT_DATA = {
             {
                 "name": "PlusMinus",
                 "icon_src": "../assets/icons/plusminus-icon.webp",
-                "summary": "Budget mensuel local sur votre appareil. Voyez en un coup d’œil ce qui est disponible à dépenser maintenant &mdash; sans noter chaque achat. Configuration manuelle ou via CSV bancaire.",
+                "summary": "Un planificateur de budget mensuel tourné vers l’avenir. Configurez une fois vos revenus, vos factures à venir et votre budget alimentation pour voir ce qu’il vous reste jusqu’à la paie, sans noter chaque achat.",
                 "highlights": [
-                    "Calcul en temps réel du Disponible à dépenser jusqu’à la prochaine paie selon le point de trésorerie le plus serré",
-                    "Suivi facultatif des dettes avec paiements associés, comparaison des mensualités et Analyse du plan sur 17 catégories",
-                    "Import CSV bancaire local avec aperçu, prorata quotidien alimentaire, protection anti-double déduction et sauvegardes Fichiers",
+                    "Voyez ce qu’il reste disponible avant la paie après factures impayées, revenus prévus et alimentation",
+                    "Plan mensuel clair sur 17 catégories, avec suivi facultatif des dettes et comparaison des mensualités",
+                    "Configuration manuelle ou locale à partir d’un fichier CSV bancaire sur votre appareil, sans connexion bancaire",
                 ],
                 "primary_href": "../plusminus/fr/marketing.html",
-                "primary_label": "À propos de PlusMinus",
+                "primary_label": "Découvrir PlusMinus",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "Bêta TestFlight",
-                "beta_note": "Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS/iPadOS 26&ndash;27)",
+                "beta_note": "Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
                 "links": [
                     ("../plusminus/fr/faq.html", "FAQ"),
                     ("../plusminus/fr/", "Assistance"),
@@ -580,20 +608,20 @@ ROOT_DATA = {
                 ],
             },
         ],
-        "about_title": "Conçues pour la clarté et la confidentialité",
-        "about_intro": "Lightfeet Apps crée des outils ciblés et fiables pour le quotidien, sans complexité superflue ni collecte de données inutile.",
+        "about_title": "À propos de Lightfeet Apps",
+        "about_intro": "Lightfeet Apps est un studio indépendant qui conçoit des apps claires et fiables pour le quotidien. Chaque application repose sur un design soigné, des tarifs justes et une assistance directe.",
         "pillars": [
             (
-                "Natives sur iPhone et iPad",
-                "Conçues pour iOS et iPadOS 26&ndash;27 avec AlarmKit et les Activités en direct, les modes clair et sombre, et une prise en charge complète en 6 langues.",
+                "Simplicité réfléchie",
+                "Des outils ciblés qui répondent à de vrais besoins quotidiens, sans surcharge ni complexité inutile.",
             ),
             (
-                "Locales et privées par défaut",
-                "Vos données restent sur votre appareil. PlusMinus fonctionne hors ligne sans compte ni suivi, et WakeUp garde les alarmes en local avec des statistiques purement facultatives.",
+                "Pensé pour la confidentialité",
+                "Vos données restent sur votre appareil, sans compte ni publicité. PlusMinus ne collecte aucune statistique et WakeUp garde l’analyse anonyme facultative désactivée par défaut.",
             ),
             (
-                "Bêta ouverte et assistance directe",
-                "Les deux apps sont actuellement proposées en bêta publique TestFlight avant leur sortie sur l’App Store, avec des FAQ détaillées et une assistance directe par e-mail.",
+                "Expérience native",
+                "Conçues pour les plateformes Apple avec intégration système, modes clair et sombre et prise en charge complète en six langues.",
             ),
         ],
         "contact_label": "Contact :",
@@ -609,11 +637,11 @@ PLUSMINUS_DATA = {
         "home_label": "Lightfeet Apps",
         "index": {
             "title": "PlusMinus Support – Help & Contact",
-            "desc": "Get help with PlusMinus, the local-first budget app for iPhone and iPad, or contact PlusMinus support.",
+            "desc": "Get help with PlusMinus, the monthly budget planner for iPhone and iPad. Browse troubleshooting tips, read the FAQ, or contact support.",
             "heading": "PlusMinus Support",
             "thank_you": "Thank you for using PlusMinus.",
             "faq_card_title": "Check the FAQ first for quick answers",
-            "faq_card_body": "Before sending an email, please check our Frequently Asked Questions (FAQ). You will find clear answers covering Safe to Spend, the difference between Live and Plan, Plan analysis, debt tracking and payment comparison, food budget proration, double-deduction protection, local CSV import, backups, and privacy.",
+            "faq_card_body": "Before sending an email, please check the Frequently Asked Questions (FAQ). You will find clear answers covering Safe to Spend, the difference between Live and Plan, Plan analysis, debt tracking and payment comparison, the remaining food budget, preventing expenses from being subtracted twice, local CSV import, backups, and privacy.",
             "faq_card_action": "Browse Frequently Asked Questions (FAQ)",
             "card_title": "Troubleshooting & Good to know",
             "tips": [
@@ -622,35 +650,35 @@ PLUSMINUS_DATA = {
                     "Make sure <strong>Balance</strong> matches your current balance, and review unpaid or overdue expenses in <strong>Live</strong>. Scheduled future income before your next primary payday is included automatically, while overdue and due-today income counts once marked received. Tap the info button beside Safe to Spend for the <strong>Spending calculation</strong>, or see <strong>Settings &rarr; Understanding PlusMinus &rarr; How Calculations Work</strong>."
                 ),
                 (
-                    "Avoiding double-deductions when marking expenses paid:",
+                    "Avoiding subtracting the same expense twice when marking it paid:",
                     "When you tap <strong>Mark paid</strong>, PlusMinus asks whether to <strong>Subtract from balance</strong> or keep your balance unchanged because <strong>Balance already reflects this</strong>. If you update your balance manually first, quick reconciliation chips let you mark settled expenses without subtracting them twice, and <strong>Undo</strong> lets you reverse a mistake immediately."
                 ),
                 (
                     "Finding recurring income and bills from a bank CSV file:",
-                    "Open <strong>Settings &rarr; Data &amp; Privacy &rarr; Find Income and Bills in CSV</strong> (or choose <strong>Start with CSV Import</strong> during initial setup) to scan 2&ndash;3 complete months of exported bank transactions (up to 2 MB) locally on your device. Check the detected format and sample rows in <strong>CSV Preview</strong>, then review and save only the items you want &mdash; raw transaction history is discarded and your <strong>Balance</strong> is entered separately."
+                    "Open <strong>Settings &rarr; Data &amp; Privacy &rarr; Find Income and Bills in CSV</strong> (or choose <strong>Start with CSV Import</strong> during initial setup) to scan 2&ndash;3 complete months of exported bank transactions (up to 2 MB) locally on your device. Check the detected format and sample rows in <strong>CSV Preview</strong>, then review and save only the items you want. Raw transaction history is discarded and your <strong>Balance</strong> is entered separately."
                 ),
                 (
-                    "Tracking debts without double-counting payments:",
+                    "Tracking debts without counting payments twice:",
                     "Add loans, credit cards, or consumer credit optionally in <strong>Plan &rarr; Debts</strong> and view your remaining balances in <strong>Live</strong>. Linked monthly repayment plans and one-time extra principal payments appear once among your ordinary expenses so debt balances never reduce Safe to Spend twice, and only the principal portion lowers the debt when marked paid. Use <strong>Compare payments</strong> to estimate payoff time, interest, fees, and annual savings without changing your saved budget."
                 ),
                 (
                     "Backups and moving to another device:",
-                    "PlusMinus stores all budget data locally on your device. To move your budget or keep a copy, open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> (or tap <strong>Create Backup</strong> on the reminder in <strong>Plan</strong>) to save a <code>.plusminusbackup</code> file via Files — including your tracked debts and history. You can restore a backup either from Settings or directly via <strong>Restore from Backup</strong> on the welcome screen during initial setup; restoring replaces all current budget data and restores the balance as it was when the backup was created, while keeping your app language and appearance unchanged."
+                    "PlusMinus stores all budget data locally on your device. To move your budget or keep a copy, open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> (or tap <strong>Create Backup</strong> on the reminder in <strong>Plan</strong>) to save a <code>.plusminusbackup</code> file via Files, including your tracked debts and history. You can restore a backup either from Settings or directly via <strong>Restore from Backup</strong> on the welcome screen during initial setup. Restoring replaces all current budget data and restores the balance as it was when the backup was created, while keeping your app language and appearance unchanged."
                 ),
             ],
             "contact_intro": "If you couldn't find an answer in the FAQ, experience an issue, or would like to share feedback, please contact:",
             "email_label": "Email:",
-            "report_tip": "When reporting a problem, it may be helpful to include your device model (iPhone or iPad), iOS version, and a short description of the issue.",
+            "report_tip": "When reporting a problem, it helps to include your device model (iPhone or iPad), iOS or iPadOS version, and a short description of the issue.",
             "about_link": "About PlusMinus",
             "faq_link": "FAQ",
             "privacy_link": "Privacy Policy",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Language selection",
         },
         "faq": {
             "title": "PlusMinus FAQ – Frequently Asked Questions",
             "site_nav_aria": "Site navigation",
-            "desc": "Frequently asked questions and guides for PlusMinus on iPhone and iPad: Safe to Spend calculation, Live vs. Plan, Plan analysis, debt tracking and payment comparison, daily food budget proration, double-deduction protection, custom-month expenses, local bank CSV import, backups, privacy, and supported languages.",
+            "desc": "Answers and guides for PlusMinus on iPhone and iPad: Safe to Spend, Live vs. Plan, food budget, debt tracking, local CSV import, backups, and privacy.",
             "back_label": "&larr; PlusMinus Support",
             "about_link": "About PlusMinus",
             "privacy_link": "Privacy Policy",
@@ -660,11 +688,11 @@ PLUSMINUS_DATA = {
             "toc_tip": 'Can\'t find what you\'re looking for? <a href="./">Contact PlusMinus Support &rarr;</a>',
             "back_to_top": "&uarr; Back to top",
             "nav_aria": "Language selection",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "items": [
                 {
                     "question": "How is Safe to Spend calculated?",
-                    "intro": "<strong>Live</strong> answers one practical question: <em>How much money can I safely spend right now until my next primary payday?</em> It starts from a clear formula and automatically handles scheduled upcoming income:",
+                    "intro": "<strong>Live</strong> answers one practical question: <em>How much money is available to spend right now until my next primary payday?</em> It starts from a clear formula and automatically handles scheduled upcoming income:",
                     "bullets": [
                         "<strong>Balance:</strong> Your manually maintained checking or cash balance right now, shown with a relative last-updated timestamp.",
                         "<strong>Minus unpaid expenses:</strong> Unpaid recurring expenses and one-time expenses due before your next primary payday, plus any overdue unpaid expenses from the immediately preceding pay period.",
@@ -800,59 +828,59 @@ PLUSMINUS_DATA = {
                         "<strong>Languages:</strong> Switchable directly inside <strong>Settings &rarr; Language</strong> between <strong>System Default</strong>, <strong>English</strong>, <strong>Suomi</strong> (Finnish), <strong>Svenska</strong> (Swedish), <strong>Deutsch</strong> (German), <strong>Espa&ntilde;ol</strong> (Spanish), and <strong>Fran&ccedil;ais</strong> (French) without restarting the app.",
                         "<strong>Currencies:</strong> Supports <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD,</strong> and <strong>JPY</strong> under <strong>Settings &rarr; Currency</strong>.",
                         "<strong>Appearance:</strong> Defaults to <strong>Dark</strong>, with <strong>System Default</strong>, <strong>Dark</strong>, and <strong>Light</strong> choices under <strong>Settings &rarr; Appearance</strong>.",
-                        "<strong>Supported devices:</strong> Built for iPhone and iPad running <strong>iOS 26 or later</strong>."
+                        "<strong>Supported devices:</strong> Built for iPhone and iPad running <strong>iOS &amp; iPadOS 26 or later</strong>."
                     ]
                 },
             ],
         },
         "marketing": {
-            "title": "PlusMinus – Monthly Budget & Safe to Spend for iPhone and iPad",
-            "desc": "Know what you can safely spend right now without logging every purchase. Local-first budgeting with optional debt tracking and payment comparison, bank CSV setup, payday cycle food proration, Plan analysis, and no bank connections.",
+            "title": "PlusMinus – Monthly Budget Planner for iPhone and iPad",
+            "desc": "Plan your monthly budget ahead on iPhone and iPad. See what is left to spend before payday after bills and food, stored privately on your device.",
             "canonical": f"{BASE_URL}/plusminus/marketing.html",
             "hero_title": "PlusMinus",
-            "tagline": "See what you can safely spend right now.",
-            "subtitle": "Set your recurring income, recurring expenses, payday, and monthly food budget once — manually or from a bank CSV file. Glance at your balance to see what is available to spend without logging every coffee.",
+            "tagline": "Plan ahead. See what’s left to spend.",
+            "subtitle": "PlusMinus is a forward-looking monthly budget planner, not a receipt tracker. Set up your recurring income, upcoming bills, and monthly food budget once, manually or from an exported bank CSV file. Update your balance to see what remains available until your next payday without logging every purchase.",
             "section1_title": "How PlusMinus works",
             "features": [
-                ("Live Safe to Spend", "Balance, unpaid expenses, remaining food estimate, and scheduled upcoming income evaluated at the tightest cash-flow point, with a step-by-step calculation breakdown."),
-                ("Steady Monthly Plan", "Separate monthly overview normalizing weekly, biweekly, custom-month, and yearly expenses &mdash; with Plan analysis, search, and sorting &mdash; without today's balance getting in the way."),
-                ("Debt Tracking", "Track loans, credit cards, and consumer credit with linked monthly repayment plans, one-time extra principal payments, interest estimates, and a Live balance overview without double-counting."),
-                ("Compare Payments", "Test Fixed monthly payment, Equal principal, and Minimum percentage payoff scenarios with Savings by year &mdash; without changing your saved budget or plan."),
-                ("Bank CSV Import", "Scan 2&ndash;3 months of transactions from any bank's CSV file on-device with live preview and custom format mapping to find recurring income and bills before saving."),
-                ("Private & Local-First", "Everything stays on your device. No accounts, no bank logins, no analytics, and no tracking."),
+                ("Available until payday", "Start from your current balance and account for unpaid bills, scheduled upcoming income, and your remaining food budget. Open a clear step-by-step breakdown whenever you want to check the numbers."),
+                ("Clear monthly target budget", "Keep your long-term monthly plan separate from today’s balance. Weekly, quarterly, custom-month, and yearly bills are spread into a steady monthly view with category analysis, search, and sorting."),
+                ("Flexible food budget", "Skip logging every grocery receipt. Your remaining food estimate adjusts automatically each day until payday, and you can override it for the current period whenever your plans change."),
+                ("Debt tracking &amp; payoff comparison", "Follow loans, credit cards, and consumer credit with linked payments that never count twice in your budget. Compare different monthly payment options and estimate yearly savings without changing your saved plan."),
+                ("Optional bank CSV setup", "Speed up setup by scanning 2&ndash;3 months of exported transactions from any bank’s CSV file locally on your device. Preview the format, review every suggestion before saving, and never share bank logins."),
+                ("Private on your device", "All budget data stays on your iPhone or iPad, with manual backups via Files. No user accounts, no automatic bank connections, no analytics, and no ads."),
             ],
             "section2_title": "Key features",
             "list_items": [
-                "Step-by-step Spending calculation showing exact dates, reserves, upcoming income, and remaining period events",
+                "Step-by-step spending breakdown showing dates, reserved bills, upcoming income, and remaining events before payday",
+                "Built-in balance confirmation and quick undo when marking bills paid, so expenses are never subtracted twice",
+                "Monthly target budget across 17 optional categories, with Plan analysis showing where your income goes",
+                "Support for weekly, biweekly, monthly, custom-month, yearly, and one-time income and expenses",
                 "Optional debt tracking for loans, credit cards, and consumer credit with linked monthly and extra principal payments",
-                "Compare payments across Fixed monthly payment, Equal principal, and Minimum percentage with Savings by year",
-                "Local CSV import (Find Income and Bills in CSV) with CSV Preview, format controls, and explicit review before saving",
-                "Automatic daily food estimate with optional custom override for the current period",
-                "Double-deduction protection when marking expenses paid or updating your balance",
-                "Weekly, biweekly, monthly, custom-month, yearly, and one-time schedules editable from Plan or Live",
-                "Plan analysis comparing monthly expenses across 17 categories and food, plus searchable, sortable Plan lists",
-                "Weekend payday shifting to Friday, short-month handling, and Coming Next Period preview",
-                "Manual backup and restore via Files (including on initial setup), 6 languages, 10 currencies, and Dark/Light Mode",
+                "Read-only payment comparison across Fixed monthly payment, Equal principal, and Minimum percentage with yearly savings",
+                "Optional local bank CSV import with interactive preview and manual review before saving any recurring item",
+                "Automatic remaining food estimate with a custom override for the current pay period",
+                "Primary payday settings with Friday shifting for weekends, short-month handling, and a preview of the next period",
+                "Manual backup and restore via Files, six languages, ten currencies, and Dark or Light Mode",
             ],
             "closing_title": "Coming to the App Store",
-            "closing_body": "PlusMinus is designed for iPhone and iPad and is being prepared for release.",
+            "closing_body": "PlusMinus is crafted by Lightfeet Apps for iPhone and iPad and is currently in public beta ahead of its App Store release.",
             "testflight_btn": "Try via TestFlight",
-            "beta_note": "Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)",
+            "beta_note": "Limited public beta (up to 100 testers) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
             "faq_btn": "FAQ",
             "privacy_btn": "Privacy Policy",
             "support_btn": "Support",
-            "copyright": "&copy; 2026 PlusMinus",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Language selection",
             "featureList": [
-                "Live Safe to Spend calculation until next primary payday with multi-income and one-time cash-flow bottleneck",
-                "Optional debt tracking with linked monthly repayment plans, extra principal payments, and interest estimates",
-                "Compare payments payoff simulator (Fixed monthly payment, Equal principal, Minimum percentage) with Savings by year",
-                "Local bank CSV import (Find Income and Bills in CSV) with interactive CSV Preview and explicit review",
-                "Normalized Target Monthly Budget plan and Plan analysis across 17 expense categories",
-                "Automatic daily food budget proration with custom override",
-                "Two-button double-deduction prevention when marking expenses paid",
-                "Custom-month, yearly, weekly, biweekly, and one-time schedules",
-                "Local-first storage with manual backup and restore via Files",
+                "Available spending calculation until next primary payday accounting for unpaid bills, scheduled income, and remaining food budget",
+                "Monthly target budget across 17 optional expense categories with Plan analysis",
+                "Automatic daily remaining food budget estimate with custom period override",
+                "Optional debt tracking for loans, credit cards, and consumer credit with linked repayment plans and extra principal payments",
+                "Read-only payoff comparison simulator with yearly savings estimates",
+                "Optional local bank CSV file import with interactive preview and manual review (no bank connection)",
+                "Built-in balance confirmation and undo when marking bills paid",
+                "Weekly, biweekly, monthly, custom-month, yearly, and one-time schedules",
+                "Private on-device storage with manual backup and restore via Files",
             ],
         },
         "privacy": {
@@ -914,11 +942,11 @@ PLUSMINUS_DATA = {
         "home_label": "Lightfeet Apps",
         "index": {
             "title": "PlusMinus-tuki – Ohjeet ja yhteystiedot",
-            "desc": "Hanki apua PlusMinus-budjettisovellukseen iPhonella ja iPadilla tai ota yhteyttä PlusMinus-tukeen.",
+            "desc": "Löydä ohjeita PlusMinus-budjettisovelluksen käyttöön iPhonella ja iPadilla, selaa vianmääritysvinkkejä ja UKK-sivua tai ota yhteyttä tukeen.",
             "heading": "PlusMinus-tuki",
             "thank_you": "Kiitos, että käytät PlusMinusta.",
             "faq_card_title": "Katso ensin usein kysytyt kysymykset (UKK)",
-            "faq_card_body": "Ennen sähköpostin lähettämistä suosittelemme tutustumaan usein kysyttyihin kysymyksiin. Löydät sieltä selkeät ohjeet aiheista Käytettävissä nyt -laskenta, Tilanne- ja Kuukausi-näkymien erot, suunnitelman analyysi, velkojen seuranta ja maksuerien vertailu, ruokabudjetin suhteutus, kaksoisvähennysten esto, paikallinen CSV-tuonti, varmuuskopiot ja tietosuoja.",
+            "faq_card_body": "Ennen sähköpostin lähettämistä suosittelemme tutustumaan usein kysyttyihin kysymyksiin. Löydät sieltä selkeät ohjeet aiheista Käytettävissä nyt -laskenta, Tilanne- ja Kuukausi-näkymien erot, suunnitelman analyysi, velkojen seuranta ja maksuerien vertailu, jäljellä oleva ruokabudjetti, saman menon vähentämisen esto kahteen kertaan, paikallinen CSV-tuonti, varmuuskopiot ja tietosuoja.",
             "faq_card_action": "Selaa usein kysyttyjä kysymyksiä (UKK)",
             "card_title": "Vianmääritys ja hyvä tietää",
             "tips": [
@@ -927,34 +955,34 @@ PLUSMINUS_DATA = {
                     "Varmista, että <strong>Saldo</strong> vastaa tämänhetkistä saldoasi, ja tarkista maksamattomat tai myöhässä olevat menot <strong>Tilanne</strong>-näkymästä. Ennen seuraavaa pääpalkkapäivää tulevat ajastetut tulot huomioidaan automaattisesti, kun taas myöhässä olevat ja tänään erääntyvät tulot lasketaan mukaan vasta saaduksi kuittaamisen jälkeen. Avaa tarkka <strong>Käyttövaran laskelma</strong> summan vieressä olevasta infopainikkeesta tai katso säännöt kohdasta <strong>Asetukset &rarr; Tietoa laskennasta &rarr; Miten laskenta toimii</strong>."
                 ),
                 (
-                    "Kaksoisvähennysten estäminen menoja kuitattaessa:",
+                    "Saman menon vähentämisen estäminen kahteen kertaan:",
                     "Kun napautat menossa <strong>Merkitse maksetuksi</strong>, PlusMinus kysyy, haluatko <strong>Vähentää saldosta</strong> vai pitää saldon ennallaan, koska <strong>Saldo sisältää tämän jo</strong>. Jos päivität saldosi ensin käsin, voit kuitata menot pikavalinnoilla muuttamatta saldoa uudelleen, ja <strong>Kumoa</strong>-painikkeella perut valinnan heti."
                 ),
                 (
                     "Toistuvien tulojen ja laskujen etsiminen pankin CSV-tiedostosta:",
-                    "Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Etsi tulot ja laskut CSV-tiedostosta</strong> (tai valitse aloituksessa <strong>Aloita CSV-tuonnilla</strong>), niin voit tarkistaa 2&ndash;3 täyden kuukauden tilitapahtumat (enintään 2 Mt) paikallisesti laitteellasi. Tarkista tunnistettu muoto ja esimerkkirivit <strong>CSV-esikatselussa</strong> ja tallenna vain haluamasi erät &mdash; raakatapahtumia ei tallenneta ja <strong>Saldo</strong> syötetään erikseen."
+                    "Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Etsi tulot ja laskut CSV-tiedostosta</strong> (tai valitse aloituksessa <strong>Aloita CSV-tuonnilla</strong>), niin voit tarkistaa 2&ndash;3 täyden kuukauden tilitapahtumat (enintään 2 Mt) paikallisesti laitteellasi. Tarkista tunnistettu muoto ja esimerkkirivit <strong>CSV-esikatselussa</strong> ja tallenna vain haluamasi erät. Raakatapahtumia ei tallenneta ja <strong>Saldo</strong> syötetään erikseen."
                 ),
                 (
-                    "Velkojen seuranta ilman maksuerien tuplavähennystä:",
+                    "Velkojen seuranta ilman maksuerien laskemista kahteen kertaan:",
                     "Lisää lainat, luottokortit tai kulutusluotot halutessasi kohdassa <strong>Kuukausi &rarr; Velat</strong> ja seuraa jäljellä olevia saldoja myös <strong>Tilanne</strong>-näkymässä. Velkaan liitetyt kuukausittaiset takaisinmaksusuunnitelmat ja ylimääräiset lyhennykset näkyvät menoissa yhden kerran, joten velkasaldot eivät vähennä Käytettävissä nyt -summaa kahteen kertaan, ja vain pääoman lyhennys pienentää velkaa maksetuksi merkittäessä. <strong>Vertaa maksueriä</strong> arvioi maksuajan, korot, kulut ja vuosittaiset säästöt muuttamatta tallennettua budjettiasi."
                 ),
                 (
                     "Varmuuskopiointi ja siirtäminen toiselle laitteelle:",
-                    "PlusMinus tallentaa budjettitiedot paikallisesti laitteellesi. Voit tallentaa kopion tai siirtää tiedot avaamalla <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> (tai napauttamalla <strong>Luo varmuuskopio</strong> <strong>Kuukausi</strong>-näkymän muistutuksesta) ja tallentamalla <code>.plusminusbackup</code>-tiedoston Tiedostot-apin kautta &mdash; mukana myös seuratut velat ja niiden historia. Voit palauttaa varmuuskopion Asetuksista tai suoraan aloitusnäytön kohdasta <strong>Palauta varmuuskopiosta</strong>. Palauttaminen korvaa nykyiset budjettitiedot ja palauttaa saldon varmuuskopion luontihetken tilaan muuttamatta sovelluksen kieltä tai ulkoasua."
+                    "PlusMinus tallentaa budjettitiedot paikallisesti laitteellesi. Voit tallentaa kopion tai siirtää tiedot avaamalla <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> (tai napauttamalla <strong>Luo varmuuskopio</strong> <strong>Kuukausi</strong>-näkymän muistutuksesta) ja tallentamalla <code>.plusminusbackup</code>-tiedoston Tiedostot-apin kautta, mukaan lukien seuratut velat ja niiden historia. Voit palauttaa varmuuskopion Asetuksista tai suoraan aloitusnäytön kohdasta <strong>Palauta varmuuskopiosta</strong>. Palauttaminen korvaa nykyiset budjettitiedot ja palauttaa saldon varmuuskopion luontihetken tilaan muuttamatta sovelluksen kieltä tai ulkoasua."
                 ),
             ],
             "contact_intro": "Jos et löytänyt vastausta UKK-osiosta, kohtaat ongelman tai haluat antaa palautetta, ota yhteyttä:",
             "email_label": "Sähköposti:",
-            "report_tip": "Ongelmatilanteesta ilmoittaessa on hyödyllistä mainita laitemalli (iPhone tai iPad), iOS-versio ja lyhyt kuvaus ongelmasta.",
+            "report_tip": "Ongelmatilanteesta ilmoittaessa on hyödyllistä mainita laitemalli (iPhone tai iPad), iOS- tai iPadOS-versio ja lyhyt kuvaus ongelmasta.",
             "about_link": "Tietoa PlusMinusista",
             "faq_link": "UKK",
             "privacy_link": "Tietosuojaseloste",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Kielivalinta",
         },
         "faq": {
             "title": "PlusMinus UKK – Usein kysytyt kysymykset",
-            "desc": "Usein kysyttyjä kysymyksiä ja ohjeita PlusMinus-sovellukseen iPhonella ja iPadilla: Käytettävissä nyt -laskenta, Tilanne ja Kuukausi, suunnitelman analyysi, velkojen seuranta ja maksuerien vertailu, ruokabudjetin suhteutus, kaksoisvähennysten esto, paikallinen CSV-tuonti, varmuuskopiot, tietosuoja ja tuetut kielet.",
+            "desc": "Ohjeita ja vastauksia PlusMinus-budjettisovellukseen iPhonella ja iPadilla: käyttövara, Tilanne ja Kuukausi, ruokabudjetti, velat, CSV-tuonti ja tietosuoja.",
             "back_label": "&larr; PlusMinus-tuki",
             "site_nav_aria": "Sivuston navigaatio",
             "about_link": "Tietoa PlusMinusista",
@@ -965,11 +993,11 @@ PLUSMINUS_DATA = {
             "toc_tip": 'Etkö löytänyt vastausta kysymykseesi? <a href="./">Ota yhteyttä PlusMinus-tukeen &rarr;</a>',
             "back_to_top": "&uarr; Takaisin alkuun",
             "nav_aria": "Kielivalinta",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "items": [
                 {
                     "question": "Miten Käytettävissä nyt -summa lasketaan?",
-                    "intro": "<strong>Tilanne</strong>-näkymä vastaa yhteen arjen tärkeimpään kysymykseen: <em>Paljonko voin turvallisesti käyttää juuri nyt ennen seuraavaa pääpalkkapäivää?</em> Laskelma lähtee selkeästä kaavasta ja mukautuu automaattisesti myös tuleviin tuloihin:",
+                    "intro": "<strong>Tilanne</strong>-näkymä vastaa yhteen arjen tärkeimpään kysymykseen: <em>Paljonko rahaa minulla on käytettävissä juuri nyt ennen seuraavaa pääpalkkapäivää?</em> Laskelma lähtee selkeästä kaavasta ja mukautuu automaattisesti myös tuleviin tuloihin:",
                     "bullets": [
                         "<strong>Saldo:</strong> Käsin päivittämäsi tilin tai käteisen saldo tällä hetkellä, näkyvissä olevan päivitysajankohdan kanssa.",
                         "<strong>Miinus maksamattomat menot:</strong> Kaikki ennen seuraavaa pääpalkkapäivää erääntyvät maksamattomat toistuvat menot ja kertaluontoiset menot sekä edelliseltä jaksolta maksamatta jääneet menot.",
@@ -1105,58 +1133,58 @@ PLUSMINUS_DATA = {
                         "<strong>Kielet:</strong> Voit vaihtaa kielen suoraan kohdasta <strong>Asetukset &rarr; Kieli</strong> (<strong>Järjestelmän oletus</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> tai <strong>Fran&ccedil;ais</strong>) ilman sovelluksen uudelleenkäynnistystä.",
                         "<strong>Valuutat:</strong> Tuettuina ovat <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> ja <strong>JPY</strong> kohdassa <strong>Asetukset &rarr; Valuutta</strong>.",
                         "<strong>Ulkoasu:</strong> Oletuksena <strong>Tumma</strong>; valittavissa <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> ja <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.",
-                        "<strong>Tuetut laitteet:</strong> Suunniteltu iPhonelle ja iPadille, joissa on <strong>iOS 26 tai uudempi</strong>."
+                        "<strong>Tuetut laitteet:</strong> Suunniteltu iPhonelle ja iPadille, joissa on <strong>iOS ja iPadOS 26 tai uudempi</strong>."
                     ]
                 },
             ],
         },
         "marketing": {
-            "title": "PlusMinus – Kuukausibudjetti ja käyttövara iPhonelle ja iPadille",
-            "desc": "Näe yhdellä silmäyksellä, paljonko voit turvallisesti käyttää juuri nyt — ilman jokaisen ostoksen kirjaamista. Paikallinen budjettisovellus valinnaisella velkojen seurannalla, maksuerien vertailulla, CSV-tuonnilla, suunnitelman analyysillä ja ilman pankkiyhteyksiä.",
+            "title": "PlusMinus – Kuukausibudjetti iPhonelle ja iPadille",
+            "desc": "Suunnittele kuukausibudjettisi eteenpäin iPhonella ja iPadilla. Näe käytettävissä oleva raha tulevien laskujen ja ruokabudjetin jälkeen ilman pankkiyhteyttä.",
             "canonical": f"{BASE_URL}/plusminus/fi/marketing.html",
             "hero_title": "PlusMinus",
-            "tagline": "Näe, paljonko voit turvallisesti käyttää juuri nyt.",
-            "subtitle": "Määritä toistuvat tulot, menot, palkkapäivä ja kuukauden ruokabudjetti kerran — käsin tai pankin CSV-tiedostosta. Katso saldosi ja näe, paljonko sinulla on käytettävissä ilman jokaisen kahvin kirjaamista.",
+            "tagline": "Suunnittele eteenpäin. Näe, paljonko on käytettävissä.",
+            "subtitle": "PlusMinus on eteenpäin katsova kuukausibudjetin suunnittelija, ei menneiden ostosten kuittipäiväkirja. Lisää toistuvat tulot, tulevat laskut ja kuukauden ruokabudjetti kerran käsin tai pankista viedystä CSV-tiedostosta. Päivitä saldosi ja näe, paljonko rahaa on käytettävissä ennen seuraavaa palkkapäivää ilman jokaisen ostoksen kirjaamista.",
             "section1_title": "Näin PlusMinus toimii",
             "features": [
-                ("Käytettävissä juuri nyt", "Saldo, maksamattomat menot, ruoka-arvio ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan askel askeleelta eriteltynä."),
-                ("Tasainen kuukausisuunnitelma", "Erillinen kuukausinäkymä, joka tasaa viikoittaiset, valittujen kuukausien ja vuosittaiset menot sekä tarjoaa suunnitelman analyysin, haun ja lajittelun ilman että päivän saldo sotkee kokonaiskuvaa."),
-                ("Velkojen seuranta", "Seuraa lainoja, luottokortteja ja kulutusluottoja liitetyillä kuukausierillä, ylimääräisillä lyhennyksillä, korkoarvioilla ja Tilanne-yhteenvedolla ilman tuplalaskentaa."),
-                ("Vertaa maksueriä", "Vertaile Kiinteä kuukausierä-, Tasalyhennys- ja Minimiprosentti-malleja sekä vuosittaisia säästöjä muuttamatta tallennettua budjettiasi."),
-                ("Pankin CSV-tuonti", "Lue 2&ndash;3 kuukauden tilitapahtumat pankkisi CSV-tiedostosta paikallisesti laitteellasi, tarkista esikatselu ja tallenna toistuvat tulot ja laskut ilman pankkitunnuksia."),
-                ("Yksityinen ja paikallinen", "Kaikki tiedot pysyvät laitteellasi. Ei käyttäjätilejä, ei pankkiyhteyksiä, ei analytiikkaa eikä seurantaa."),
+                ("Käytettävissä ennen palkkapäivää", "Laskelma lähtee tämänhetkisestä saldostasi ja huomioi maksamattomat laskut, ajastetut tulevat tulot ja jäljellä olevan ruokabudjetin. Halutessasi näet selkeän vaiheittaisen erittelyn."),
+                ("Selkeä kuukausisuunnitelma", "Pidä pitkän aikavälin tavoitebudjetti erillään päivän saldosta. Viikoittaiset, valittujen kuukausien ja vuosittaiset laskut tasautuvat selkeäksi kuukausinäkymäksi kategoriaerittelyineen, hakuineen ja lajitteluineen."),
+                ("Joustava ruokabudjetti", "Sinun ei tarvitse kirjata jokaista kauppareissua. Jäljellä oleva ruoka-arvio pienenee automaattisesti päivä päivältä palkkapäivän lähestyessä, ja voit tarvittaessa asettaa kuluvalle jaksolle oman summan."),
+                ("Velkojen seuranta ja maksuerien vertailu", "Seuraa lainoja, luottokortteja ja kulutusluottoja budjettiin liitetyillä maksuerillä ilman päällekkäistä laskentaa. Vertaile eri kuukausieriä ja arvioi vuosittaisia säästöjä muuttamatta tallennettua suunnitelmaa."),
+                ("Valinnainen pankin CSV-tuonti", "Nopeuta käyttöönottoa lukemalla 2&ndash;3 kuukauden tilitapahtumat minkä tahansa pankin CSV-tiedostosta paikallisesti laitteellasi. Tarkista esikatselu ja valitse tallennettavat erät ilman pankkitunnuksia."),
+                ("Yksityinen omalla laitteellasi", "Kaikki budjettitiedot pysyvät iPhonellasi tai iPadillasi, ja varmuuskopiot tallentuvat halutessasi Tiedostot-appiin. Ei käyttäjätilejä, ei automaattista pankkiyhteyttä, ei analytiikkaa eikä mainoksia."),
             ],
             "section2_title": "Keskeiset ominaisuudet",
             "list_items": [
-                "Vaiheittainen Käyttövaran laskelma päivämäärineen, varauksineen, tulevine tuloineen ja jakson loppupuolen tapahtumineen",
+                "Vaiheittainen käyttövaran erittely päivämäärineen, varattuine laskuineen ja tulevine tuloineen ennen palkkapäivää",
+                "Selkeä saldovahvistus ja nopea Kumoa-toiminto laskuja kuitattaessa, jotta menoja ei vähennetä kahdesti",
+                "Kuukausittainen tavoitebudjetti 17 valinnaisessa kategoriassa sekä Suunnitelman analyysi tulojen jakautumisesta",
+                "Tuki viikoittaisille, joka 2. viikko toistuville, kuukausittaisille, valittujen kuukausien, vuosittaisille ja kertaluontoisille erille",
                 "Valinnainen velkojen seuranta lainoille, luottokorteille ja kulutusluotoille liitetyillä kuukausi- ja ylimääräisillä lyhennyksillä",
-                "Vertaa maksueriä -työkalu (Kiinteä kuukausierä, Tasalyhennys, Minimiprosentti) ja Säästöt vuosittain -erittely",
-                "Paikallinen CSV-tuonti (Etsi tulot ja laskut CSV-tiedostosta) esikatselulla, muotoasetuksilla ja tarkistuksella ennen tallennusta",
-                "Automaattinen päiväkohtainen ruoka-arvio sekä oma kiinteä arvio tarvittaessa",
-                "Kaksoisvähennysten esto menoja maksetuksi kuitatessa ja saldoa päivittäessä",
-                "Viikoittaiset, joka 2. viikko, kuukausittaiset, valittujen kuukausien, vuosittaiset ja kertaluontoiset erät muokattavissa Kuukausi- tai Tilanne-näkymässä",
-                "Suunnitelman analyysi 17 menokategorian ja ruokabudjetin kuukausijakaumasta sekä haettavat, lajiteltavat listat",
-                "Palkkapäivän siirto perjantaille viikonlopusta, lyhyiden kuukausien käsittely ja Seuraavalla jaksolla -ennakko",
-                "Manuaalinen varmuuskopiointi ja palautus Tiedostot-apin kautta (myös käyttöönotossa), 6 kieltä, 10 valuuttaa sekä tumma ja vaalea tila",
+                "Vertaa maksueriä -laskuri (Kiinteä kuukausierä, Tasalyhennys, Minimiprosentti) ja vuosittaisten säästöjen arvio",
+                "Valinnainen paikallinen CSV-tuonti esikatselulla ja manuaalisella tarkistuksella ennen tallennusta",
+                "Automaattisesti päivittyvä jäljellä oleva ruoka-arvio sekä oma kiinteä arvio kuluvalle jaksolle",
+                "Pääpalkkapäivän asetukset, viikonloppusiirto perjantaille, lyhyiden kuukausien tuki ja seuraavan jakson ennakko",
+                "Manuaalinen varmuuskopiointi ja palautus Tiedostot-apilla, kuusi kieltä, kymmenen valuuttaa sekä tumma ja vaalea tila",
             ],
             "closing_title": "Tulossa App Storeen",
-            "closing_body": "PlusMinus on suunniteltu iPhonelle ja iPadille ja sitä valmistellaan julkaisuun.",
+            "closing_body": "PlusMinus on Lightfeet Appsin kehittämä sovellus iPhonelle ja iPadille, ja se on nyt julkisessa betatestissä ennen App Store -julkaisua.",
             "testflight_btn": "Kokeile TestFlightissa",
-            "beta_note": "Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS/iPadOS 26&ndash;27)",
+            "beta_note": "Rajattu julkinen testi (enintään 100 testaajaa) &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
             "faq_btn": "UKK",
             "privacy_btn": "Tietosuojaseloste",
             "support_btn": "Tuki",
-            "copyright": "&copy; 2026 PlusMinus",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Kielivalinta",
             "featureList": [
-                "Käytettävissä nyt -laskenta seuraavaan pääpalkkapäivään sekä toistuvien ja kertaluontoisten tulojen kassavirtatuki",
-                "Valinnainen velkojen seuranta liitetyillä kuukausittaisilla takaisinmaksusuunnitelmilla, ylimääräisillä lyhennyksillä ja korkoarvioilla",
-                "Vertaa maksueriä -laskuri (Kiinteä kuukausierä, Tasalyhennys, Minimiprosentti) ja Säästöt vuosittain -erittely",
-                "Paikallinen pankin CSV-tuonti (Etsi tulot ja laskut CSV-tiedostosta) esikatselulla ja tarkistuksella",
-                "Tasattu kuukausibudjetti ja suunnitelman analyysi 17 kategoriassa",
-                "Automaattinen päiväkohtainen ruoka-arvio ja oma jaksoarvio",
-                "Kaksoisvähennysten esto kahden vaihtoehdon vahvistuksella",
-                "Valitut kuukaudet, vuosittaiset, viikoittaiset ja kertaluontoiset erät",
+                "Käytettävissä olevan rahan laskenta seuraavaan pääpalkkapäivään huomioiden maksamattomat laskut, tulevat tulot ja ruokabudjetin",
+                "Kuukausittainen tavoitebudjetti 17 valinnaisessa menokategoriassa ja Suunnitelman analyysi",
+                "Automaattisesti päivittyvä jäljellä oleva ruoka-arvio sekä oman summan valinta",
+                "Valinnainen velkojen seuranta lainoille, luottokorteille ja kulutusluotoille liitetyillä takaisinmaksusuunnitelmilla ja ylimääräisillä lyhennyksillä",
+                "Maksuerien vertailulaskuri ja vuosittaisten säästöjen arvio ilman tallennetun budjetin muuttamista",
+                "Valinnainen paikallinen pankin CSV-tuonti esikatselulla ja tarkistuksella (ilman pankkiyhteyttä)",
+                "Saldovahvistus ja Kumoa-toiminto laskuja maksetuksi merkittäessä",
+                "Viikoittaiset, joka 2. viikko toistuvat, kuukausittaiset, valittujen kuukausien, vuosittaiset ja kertaluontoiset erät",
                 "Paikallinen tallennus sekä manuaalinen varmuuskopiointi ja palautus Tiedostot-apin kautta",
             ],
         },
@@ -1219,11 +1247,11 @@ PLUSMINUS_DATA = {
         "home_label": "Lightfeet Apps",
         "index": {
             "title": "PlusMinus Support – Hjälp och kontakt",
-            "desc": "Få hjälp med PlusMinus, den lokala budgetappen för iPhone och iPad, eller kontakta PlusMinus-supporten.",
+            "desc": "Få hjälp med månadsbudgetappen PlusMinus på iPhone och iPad. Läs felsökningstips och vanliga frågor eller kontakta PlusMinus-supporten.",
             "heading": "PlusMinus Support",
             "thank_you": "Tack för att du använder PlusMinus.",
             "faq_card_title": "Kolla FAQ först för snabba svar",
-            "faq_card_body": "Innan du skickar e-post, ta gärna en titt på våra vanliga frågor (FAQ). Där hittar du tydliga svar om Kvar att spendera, skillnaden mellan Läget och Plan, plananalys, skulduppföljning och betalningsjämförelse, proportionering av matbudget, skydd mot dubbelavdrag, lokal CSV-import, säkerhetskopior och integritet.",
+            "faq_card_body": "Innan du skickar e-post, ta gärna en titt på vanliga frågor (FAQ). Där hittar du tydliga svar om Kvar att spendera, skillnaden mellan Läget och Plan, plananalys, skulduppföljning och betalningsjämförelse, kvarvarande matbudget, skydd mot att utgifter dras av två gånger, lokal CSV-import, säkerhetskopior och integritet.",
             "faq_card_action": "Läs vanliga frågor (FAQ)",
             "card_title": "Felsökning och bra att veta",
             "tips": [
@@ -1232,12 +1260,12 @@ PLUSMINUS_DATA = {
                     "Kontrollera att <strong>Saldo</strong> stämmer med ditt nuvarande saldo och se över obetalda eller förfallna utgifter i <strong>Läget</strong>. Planerade framtida inkomster före din nästa huvudsakliga lönedag räknas in automatiskt, medan förfallna och dagens inkomster räknas när de markerats som mottagna. Tryck på infoknappen bredvid Kvar att spendera för <strong>Beräkning</strong>, eller se <strong>Inställningar &rarr; Förstå PlusMinus &rarr; Så fungerar beräkningarna</strong>."
                 ),
                 (
-                    "Undvika dubbelavdrag när utgifter markeras som betalda:",
+                    "Undvika att samma utgift dras av två gånger:",
                     "När du trycker på <strong>Markera som betald</strong> frågar PlusMinus om summan ska dras av (<strong>Dra av från saldot</strong>) eller lämnas oförändrad eftersom <strong>Detta ingår redan i saldot</strong>. Om du uppdaterar saldot manuellt först kan du snabbt kvittera förfallna utgifter utan att dra av dem två gånger, och med <strong>Ångra</strong> kan du direkt ta tillbaka ett misstag."
                 ),
                 (
                     "Hitta återkommande inkomster och räkningar från en CSV-fil:",
-                    "Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Hitta inkomster och räkningar i CSV</strong> (eller välj <strong>Börja med CSV-import</strong> vid start) för att skanna 2&ndash;3 hela månaders kontotransaktioner (upp till 2 MB) lokalt på din enhet. Kontrollera format och exempelrader i <strong>CSV-förhandsvisning</strong> och spara bara det du vill behålla &mdash; transaktionshistoriken raderas direkt och ditt <strong>Saldo</strong> anges separat."
+                    "Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Hitta inkomster och räkningar i CSV</strong> (eller välj <strong>Börja med CSV-import</strong> vid start) för att skanna 2&ndash;3 hela månaders kontotransaktioner (upp till 2 MB) lokalt på din enhet. Kontrollera format och exempelrader i <strong>CSV-förhandsvisning</strong> och spara bara det du vill behålla. Transaktionshistoriken raderas direkt och ditt <strong>Saldo</strong> anges separat."
                 ),
                 (
                     "Följa skulder utan att dubbelräkna betalningar:",
@@ -1245,22 +1273,22 @@ PLUSMINUS_DATA = {
                 ),
                 (
                     "Säkerhetskopior och byte av enhet:",
-                    "PlusMinus lagrar alla budgetdata lokalt på din enhet. För att flytta din budget eller spara en kopia öppnar du <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> (eller trycker på <strong>Skapa säkerhetskopia</strong> i påminnelsen under <strong>Plan</strong>) för att spara en <code>.plusminusbackup</code>-fil via Filer &mdash; inklusive dina spårade skulder och historik. Du kan återställa från Inställningar eller direkt via <strong>Återställ från säkerhetskopia</strong> i välkomstvyn; återställning ersätter alla nuvarande budgetdata och återställer saldot till hur det såg ut när säkerhetskopian skapades, utan att ändra appens språk eller utseende."
+                    "PlusMinus lagrar alla budgetdata lokalt på din enhet. För att flytta din budget eller spara en kopia öppnar du <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> (eller trycker på <strong>Skapa säkerhetskopia</strong> i påminnelsen under <strong>Plan</strong>) för att spara en <code>.plusminusbackup</code>-fil via Filer, inklusive dina spårade skulder och historik. Du kan återställa från Inställningar eller direkt via <strong>Återställ från säkerhetskopia</strong> i välkomstvyn. Återställning ersätter alla nuvarande budgetdata och återställer saldot till hur det såg ut när säkerhetskopian skapades, utan att ändra appens språk eller utseende."
                 ),
             ],
             "contact_intro": "Om du inte hittade svaret i FAQ, stöter på ett problem eller vill lämna feedback, kontakta:",
             "email_label": "E-post:",
-            "report_tip": "När du rapporterar ett fel hjälper det om du anger enhetsmodell (iPhone eller iPad), iOS-version och en kort beskrivning av problemet.",
+            "report_tip": "När du rapporterar ett fel hjälper det om du anger enhetsmodell (iPhone eller iPad), iOS- eller iPadOS-version och en kort beskrivning av problemet.",
             "about_link": "Om PlusMinus",
             "faq_link": "FAQ",
             "privacy_link": "Integritetspolicy",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Språkval",
         },
         "faq": {
             "title": "PlusMinus FAQ – Vanliga frågor",
             "site_nav_aria": "Webbplatsnavigering",
-            "desc": "Vanliga frågor och guider för PlusMinus på iPhone och iPad: Kvar att spendera, Läget och Plan, plananalys, skulduppföljning och betalningsjämförelse, matbudget, skydd mot dubbelavdrag, valda månader, lokal CSV-import, säkerhetskopior, integritet och språk.",
+            "desc": "Svar och guider för PlusMinus på iPhone och iPad: Kvar att spendera, Läget och Plan, matbudget, skulder, lokal CSV-import, säkerhetskopior och integritet.",
             "back_label": "&larr; PlusMinus Support",
             "about_link": "Om PlusMinus",
             "privacy_link": "Integritetspolicy",
@@ -1270,11 +1298,11 @@ PLUSMINUS_DATA = {
             "toc_tip": 'Hittar du inte det du söker? <a href="./">Kontakta PlusMinus Support &rarr;</a>',
             "back_to_top": "&uarr; Tillbaka till toppen",
             "nav_aria": "Språkval",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "items": [
                 {
                     "question": "Hur beräknas Kvar att spendera?",
-                    "intro": "<strong>Läget</strong> svarar på en konkret vardagsfråga: <em>Hur mycket pengar kan jag tryggt spendera just nu fram till min nästa huvudsakliga lönedag?</em> Beräkningen utgår från en tydlig formel och hanterar automatiskt planerade kommande inkomster:",
+                    "intro": "<strong>Läget</strong> svarar på en konkret vardagsfråga: <em>Hur mycket pengar har jag kvar att spendera just nu fram till min nästa huvudsakliga lönedag?</em> Beräkningen utgår från en tydlig formel och hanterar automatiskt planerade kommande inkomster:",
                     "bullets": [
                         "<strong>Saldo:</strong> Ditt manuellt uppdaterade konto- eller kontantsaldo just nu, med relativ tidsstämpel för senaste uppdatering.",
                         "<strong>Minus obetalda utgifter:</strong> Obetalda återkommande utgifter och engångsutgifter som förfaller före din nästa huvudsakliga lönedag, samt obetalda förfallna utgifter från närmast föregående löneperiod.",
@@ -1410,59 +1438,59 @@ PLUSMINUS_DATA = {
                         "<strong>Språk:</strong> Kan bytas direkt under <strong>Inställningar &rarr; Språk</strong> mellan <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> och <strong>Fran&ccedil;ais</strong> utan att starta om appen.",
                         "<strong>Valutor:</strong> Stöder <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> och <strong>JPY</strong> under <strong>Inställningar &rarr; Valuta</strong>.",
                         "<strong>Utseende:</strong> <strong>Mörkt</strong> som standard, med valen <strong>Systemstandard</strong>, <strong>Mörkt</strong> och <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.",
-                        "<strong>Enheter som stöds:</strong> Utvecklad för iPhone och iPad med <strong>iOS 26 eller senare</strong>."
+                        "<strong>Enheter som stöds:</strong> Utvecklad för iPhone och iPad med <strong>iOS och iPadOS 26 eller senare</strong>."
                     ]
                 },
             ],
         },
         "marketing": {
-            "title": "PlusMinus – Månadsbudget och Kvar att spendera för iPhone och iPad",
-            "desc": "Se vad du tryggt kan spendera just nu utan att logga varje köp. Lokal budgetapp med valfri skulduppföljning och betalningsjämförelse, CSV-import, plananalys, automatisk matbudget och utan bankkoppling.",
+            "title": "PlusMinus – Månadsbudgetplanerare för iPhone och iPad",
+            "desc": "Planera din månadsbudget framåt på iPhone och iPad. Se vad du har kvar att spendera efter kommande räkningar och matbudget, helt privat på din enhet.",
             "canonical": f"{BASE_URL}/plusminus/sv/marketing.html",
             "hero_title": "PlusMinus",
-            "tagline": "Se vad du tryggt kan spendera just nu.",
-            "subtitle": "Ställ in återkommande inkomster, utgifter, lönedag och månatlig matbudget en gång &mdash; manuellt eller från bankens CSV-fil. Titta på saldot och se vad som är tillgängligt att spendera utan att logga varje kaffe.",
+            "tagline": "Planera framåt. Se vad du har kvar att spendera.",
+            "subtitle": "PlusMinus är en framåtblickande månadsbudgetplanerare, inte en kvittoapp för historiska köp. Lägg in återkommande inkomster, kommande räkningar och din matbudget en gång, manuellt eller från en exporterad CSV-fil från banken. Uppdatera saldot och se vad som finns kvar fram till nästa lön utan att logga varje köp.",
             "section1_title": "Så fungerar PlusMinus",
             "features": [
-                ("Kvar att spendera i realtid", "Saldo, obetalda utgifter, kvarvarande matuppskattning och kommande planerade inkomster utvärderade vid den snävaste kassaflödespunkten, steg för steg."),
-                ("Stabil månadsplan", "Separat månadsöversikt som normaliserar utgifter för varje vecka, varannan vecka, valda månader och årligen &mdash; med plananalys, sökning och sortering &mdash; utan att dagens saldo stör bilden."),
-                ("Skulduppföljning", "Följ lån, kreditkort och konsumentkrediter med kopplade månadsbetalningar, extra amorteringar, ränteuppskattningar och saldoöversikt i Läget utan dubbelräkning."),
-                ("Jämför betalningar", "Testa Fast månadsbetalning, Rak amortering och Minsta procentandel med Besparing per år &mdash; utan att ändra din sparade budget eller plan."),
-                ("Import från bank-CSV", "Skanna 2&ndash;3 månaders kontotransaktioner från valfri banks CSV-fil lokalt på enheten med förhandsvisning och granskning innan du sparar."),
-                ("Privat och lokal först", "Allt stannar på din enhet. Inga konton, inga bankinloggningar, ingen analys och ingen spårning."),
+                ("Kvar till nästa lön", "Utgå från ditt nuvarande saldo med hänsyn till obetalda räkningar, planerade framtida inkomster och din kvarvarande matbudget. Öppna den stegvisa uppställningen när du vill se hur siffran räknas fram."),
+                ("Tydlig månadsplan", "Håll din långsiktiga målbudget skild från dagens kontosaldo. Vecko-, kvartals-, säsongs- och årsräkningar fördelas till en jämn månadsöversikt med kategoriöversikt, sökning och sortering."),
+                ("Flexibel matbudget", "Slipp registrera varje matkvitto. Din uppskattade kvarvarande matbudget anpassas automatiskt dag för dag fram till lön, och du kan när som helst ange ett eget belopp för innevarande period."),
+                ("Skulduppföljning &amp; betalningsjämförelse", "Följ lån, kreditkort och konsumentkrediter med kopplade betalningar som aldrig räknas dubbelt i budgeten. Jämför olika månadsbelopp och beräkna årlig besparing utan att ändra din sparade plan."),
+                ("Valfri import från bank-CSV", "Kom igång snabbare genom att läsa in 2&ndash;3 månaders exporterade transaktioner från valfri banks CSV-fil lokalt på din enhet. Förhandsgranska formatet, granska förslagen innan du sparar och slipp dela bankinloggningar."),
+                ("Privat på din enhet", "All budgetdata stannar på din iPhone eller iPad, med manuell säkerhetskopiering via Filer. Inga användarkonton, inga automatiska bankkopplingar, ingen analys och ingen reklam."),
             ],
             "section2_title": "Viktiga funktioner",
             "list_items": [
-                "Stegvis Beräkning med exakta datum, reserveringar, kommande inkomster och periodens återstående händelser",
-                "Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade månads- och engångsamorteringar",
-                "Jämför betalningar med Fast månadsbetalning, Rak amortering och Minsta procentandel samt Besparing per år",
-                "Lokal CSV-import (Hitta inkomster och räkningar i CSV) med CSV-förhandsvisning, formatval och granskning innan sparande",
-                "Automatisk daglig matuppskattning med möjlighet till egen perioduppskattning",
-                "Skydd mot dubbelavdrag när utgifter markeras som betalda eller saldot uppdateras",
-                "Posttyper för varje vecka, varannan vecka, månadsvis, valda månader, årligen och engångsposter redigerbara i Plan eller Läget",
-                "Plananalys över 17 kategorier och matbudget samt sökbara och sorterbara listor i Plan",
-                "Helgjustering av lönedag till fredag, anpassning för korta månader och Kommer nästa period",
-                "Manuell säkerhetskopiering och återställning via Filer (även vid start), 6 språk, 10 valutor samt mörkt och ljust läge",
+                "Stegvis uppställning som visar datum, reserverade räkningar, kommande inkomster och periodens händelser till lön",
+                "Inbyggd saldokontroll och snabb Ångra-funktion vid betalning, så att utgifter aldrig dras av två gånger",
+                "Månatlig målbudget i 17 valfria kategorier samt Plananalys som visar vad din inkomst går till",
+                "Stöd för vecko-, varannan vecka-, månads-, valda månaders-, års- och engångsposter",
+                "Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade månads- och extraamorteringar",
+                "Skrivskyddad betalningsjämförelse för Fast månadsbetalning, Rak amortering och Minsta procentandel med besparing per år",
+                "Valfri lokal CSV-import med interaktiv förhandsvisning och manuell granskning före sparande",
+                "Automatisk kvarvarande matuppskattning med möjlighet att sätta ett eget belopp för perioden",
+                "Huvudsaklig lönedag med fredagsjustering vid helger, anpassning för korta månader och förhandsvisning av nästa period",
+                "Manuell säkerhetskopiering och återställning via Filer, sex språk, tio valutor samt mörkt och ljust läge",
             ],
             "closing_title": "Kommer snart till App Store",
-            "closing_body": "PlusMinus är designat för iPhone och iPad och förbereds för lansering.",
+            "closing_body": "PlusMinus utvecklas av Lightfeet Apps för iPhone och iPad och finns nu i publik beta inför lanseringen på App Store.",
             "testflight_btn": "Testa via TestFlight",
-            "beta_note": "Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)",
+            "beta_note": "Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
             "faq_btn": "FAQ",
             "privacy_btn": "Integritetspolicy",
             "support_btn": "Support",
-            "copyright": "&copy; 2026 PlusMinus",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Språkval",
             "featureList": [
-                "Beräkning av Kvar att spendera till nästa huvudsakliga lönedag med stöd för flera och engångsinkomster",
-                "Valfri skulduppföljning med kopplade månatliga återbetalningsplaner, extra amorteringar och ränteuppskattningar",
-                "Jämför betalningar (Fast månadsbetalning, Rak amortering, Minsta procentandel) med Besparing per år",
-                "Lokal CSV-import från banken (Hitta inkomster och räkningar i CSV) med förhandsvisning och manuell granskning",
-                "Normaliserad månadsbudget och plananalys i 17 utgiftskategorier",
-                "Automatisk daglig matuppskattning med egen periodöverskrivning",
-                "Tvåvalsbekräftelse mot dubbelavdrag när utgifter betalas",
-                "Stöd för valda månader, årligen, veckovis, varannan vecka och engångsposter",
-                "Lokal lagring med manuell säkerhetskopiering och återställning via Filer",
+                "Beräkning av kvarvarande belopp till nästa huvudsakliga lönedag med hänsyn till obetalda räkningar, kommande inkomster och matbudget",
+                "Månatlig målbudget i 17 valfria utgiftskategorier med Plananalys",
+                "Automatisk kvarvarande matuppskattning med möjlighet till egen periodanpassning",
+                "Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade betalningar och extra amorteringar",
+                "Betalningsjämförelse med beräknad besparing per år utan att ändra din sparade budget",
+                "Valfri lokal import av bankens CSV-fil med förhandsvisning och manuell granskning (ingen bankkoppling)",
+                "Inbyggd saldokontroll och Ångra-funktion när utgifter markeras som betalda",
+                "Stöd för vecko-, varannan vecka-, månads-, valda månaders-, års- och engångsposter",
+                "Privat lokal lagring med manuell säkerhetskopiering och återställning via Filer",
             ],
         },
         "privacy": {
@@ -1524,11 +1552,11 @@ PLUSMINUS_DATA = {
         "home_label": "Lightfeet Apps",
         "index": {
             "title": "PlusMinus-Support – Hilfe und Kontakt",
-            "desc": "Erhalte Hilfe zu PlusMinus, der lokalen Budget-App für iPhone und iPad, oder kontaktiere den PlusMinus Support.",
+            "desc": "Erhalte Hilfe zur Budget-App PlusMinus auf iPhone und iPad. Finde Tipps zur Fehlerbehebung, lies die FAQ oder kontaktiere den Support.",
             "heading": "PlusMinus Support",
             "thank_you": "Vielen Dank, dass du PlusMinus nutzt.",
             "faq_card_title": "Schau zuerst in die FAQ für schnelle Antworten",
-            "faq_card_body": "Bevor du eine E-Mail schreibst, wirf bitte einen Blick in unsere häufig gestellten Fragen (FAQ). Dort findest du klare Antworten zu Frei verfügbar, dem Unterschied zwischen Aktuell und Plan, der Plananalyse, der Schuldenübersicht und dem Ratenvergleich, der Essensbudget-Berechnung, dem Schutz vor doppeltem Abzug, dem lokalen CSV-Import, Backups und Datenschutz.",
+            "faq_card_body": "Bevor du eine E-Mail schreibst, wirf bitte einen Blick in die häufig gestellten Fragen (FAQ). Dort findest du klare Antworten zu Frei verfügbar, dem Unterschied zwischen Aktuell und Plan, der Plananalyse, der Schuldenübersicht und dem Ratenvergleich, dem verbleibenden Essensbudget, dem Vermeiden doppelter Abzüge, dem lokalen CSV-Import, Backups und Datenschutz.",
             "faq_card_action": "Häufig gestellte Fragen (FAQ) ansehen",
             "card_title": "Fehlerbehebung &amp; Gut zu wissen",
             "tips": [
@@ -1537,12 +1565,12 @@ PLUSMINUS_DATA = {
                     "Stelle sicher, dass <strong>Saldo</strong> deinem aktuellen Kontostand entspricht, und prüfe offene oder überfällige Ausgaben unter <strong>Aktuell</strong>. Geplante zukünftige Einnahmen vor deinem nächsten Hauptzahltag werden automatisch einbezogen, während fällige und überfällige Einnahmen erst zählen, wenn du sie als erhalten markierst. Tippe auf die Info-Taste neben „Frei verfügbar“ für die <strong>Berechnung</strong> oder lies die Regeln unter <strong>Einstellungen &rarr; PlusMinus verstehen &rarr; So funktionieren die Berechnungen</strong>."
                 ),
                 (
-                    "Doppelten Abzug beim Bezahlen von Ausgaben vermeiden:",
+                    "Vermeiden, dass dieselbe Ausgabe zweimal abgezogen wird:",
                     "Wenn du auf <strong>Als bezahlt markieren</strong> tippst, fragt PlusMinus, ob der Betrag <strong>vom Saldo abgezogen</strong> werden soll oder dein Kontostand unverändert bleibt, weil er <strong>bereits im Saldo berücksichtigt</strong> ist. Wenn du zuerst deinen Saldo manuell aktualisierst, helfen dir Schnell-Chips dabei, fällige Ausgaben ohne doppelten Abzug abzuhaken, und mit <strong>Widerrufen</strong> machst du ein Versehen sofort rückgängig."
                 ),
                 (
                     "Wiederkehrende Einnahmen und Rechnungen aus einer Bank-CSV finden:",
-                    "Öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Einnahmen und Rechnungen in CSV finden</strong> (oder wähle beim Start <strong>Mit CSV-Import starten</strong>), um 2&ndash;3 volle Monate exportierter Kontoumsätze (bis zu 2 MB) lokal auf deinem Gerät zu prüfen. Kontrolliere Format und Beispielzeilen in der <strong>CSV-Vorschau</strong> und speichere nur gewünschte Posten &mdash; der Transaktionsverlauf wird nicht gespeichert und dein <strong>Saldo</strong> separat eingetragen."
+                    "Öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Einnahmen und Rechnungen in CSV finden</strong> (oder wähle beim Start <strong>Mit CSV-Import starten</strong>), um 2&ndash;3 volle Monate exportierter Kontoumsätze (bis zu 2 MB) lokal auf deinem Gerät zu prüfen. Kontrolliere Format und Beispielzeilen in der <strong>CSV-Vorschau</strong> und speichere nur gewünschte Posten. Der Transaktionsverlauf wird nicht gespeichert und dein <strong>Saldo</strong> separat eingetragen."
                 ),
                 (
                     "Schulden im Blick behalten ohne Doppelzählung:",
@@ -1550,22 +1578,22 @@ PLUSMINUS_DATA = {
                 ),
                 (
                     "Backups und Umzug auf ein anderes Gerät:",
-                    "PlusMinus speichert alle Budgetdaten lokal auf deinem Gerät. Um dein Budget zu sichern oder umzuziehen, öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> (oder tippe in <strong>Plan</strong> auf die Erinnerung <strong>Backup erstellen</strong>), um eine <code>.plusminusbackup</code>-Datei über „Dateien“ zu speichern &mdash; inklusive deiner erfassten Schulden und deren Verlauf. Du kannst ein Backup in den Einstellungen oder direkt über <strong>Aus Backup wiederherstellen</strong> auf dem Willkommensbildschirm einspielen; dabei werden alle aktuellen Budgetdaten ersetzt und der Saldo auf den Stand bei Backup-Erstellung zurückgesetzt, während App-Sprache und Erscheinungsbild unverändert bleiben."
+                    "PlusMinus speichert alle Budgetdaten lokal auf deinem Gerät. Um dein Budget zu sichern oder umzuziehen, öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> (oder tippe in <strong>Plan</strong> auf die Erinnerung <strong>Backup erstellen</strong>), um eine <code>.plusminusbackup</code>-Datei über „Dateien“ zu speichern, inklusive deiner erfassten Schulden und deren Verlauf. Du kannst ein Backup in den Einstellungen oder direkt über <strong>Aus Backup wiederherstellen</strong> auf dem Willkommensbildschirm einspielen. Dabei werden alle aktuellen Budgetdaten ersetzt und der Saldo auf den Stand bei Backup-Erstellung zurückgesetzt, während App-Sprache und Erscheinungsbild unverändert bleiben."
                 ),
             ],
             "contact_intro": "Wenn du in den FAQ keine Antwort gefunden hast, auf ein Problem stößt oder Feedback teilen möchtest, kontaktiere bitte:",
             "email_label": "E-Mail:",
-            "report_tip": "Wenn du ein Problem meldest, ist es hilfreich, dein Gerätemodell (iPhone oder iPad), die iOS-Version und eine kurze Beschreibung anzugeben.",
+            "report_tip": "Wenn du ein Problem meldest, ist es hilfreich, dein Gerätemodell (iPhone oder iPad), die iOS- oder iPadOS-Version und eine kurze Beschreibung anzugeben.",
             "about_link": "Über PlusMinus",
             "faq_link": "FAQ",
             "privacy_link": "Datenschutzerklärung",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Sprachauswahl",
         },
         "faq": {
             "title": "PlusMinus FAQ – Häufig gestellte Fragen",
             "site_nav_aria": "Seitennavigation",
-            "desc": "Häufig gestellte Fragen und Anleitungen für PlusMinus auf iPhone und iPad: Frei verfügbar, Aktuell vs. Plan, Plananalyse, Schuldenübersicht und Ratenvergleich, Essensbudget, doppelter Abzug, bestimmte Monate, lokaler CSV-Import, Backups, Datenschutz und Sprachen.",
+            "desc": "Antworten und Anleitungen zu PlusMinus für iPhone und iPad: Frei verfügbar, Aktuell und Plan, Essensbudget, Schulden, CSV-Import, Backups und Datenschutz.",
             "back_label": "&larr; PlusMinus Support",
             "about_link": "Über PlusMinus",
             "privacy_link": "Datenschutzerklärung",
@@ -1575,11 +1603,11 @@ PLUSMINUS_DATA = {
             "toc_tip": 'Nicht gefunden, wonach du suchst? <a href="./">PlusMinus Support kontaktieren &rarr;</a>',
             "back_to_top": "&uarr; Zurück nach oben",
             "nav_aria": "Sprachauswahl",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "items": [
                 {
                     "question": "Wie wird „Frei verfügbar“ berechnet?",
-                    "intro": "<strong>Aktuell</strong> beantwortet eine praktische Frage: <em>Wie viel Geld kann ich bis zu meinem nächsten Hauptzahltag bedenkenlos ausgeben?</em> Die Berechnung folgt einer klaren Formel und berücksichtigt automatisch geplante kommende Einnahmen:",
+                    "intro": "<strong>Aktuell</strong> beantwortet eine praktische Frage: <em>Wie viel Geld habe ich bis zu meinem nächsten Hauptzahltag aktuell frei verfügbar?</em> Die Berechnung folgt einer klaren Formel und berücksichtigt automatisch geplante kommende Einnahmen:",
                     "bullets": [
                         "<strong>Saldo:</strong> Dein manuell gepflegter Giro- oder Bargeldbestand im Moment, inklusive relativer Aktualisierungszeit.",
                         "<strong>Minus offene Ausgaben:</strong> Offene wiederkehrende und einmalige Ausgaben, die vor deinem nächsten Hauptzahltag fällig sind, sowie unbezahlte überfällige Ausgaben aus dem unmittelbar vorherigen Zeitraum.",
@@ -1599,7 +1627,7 @@ PLUSMINUS_DATA = {
                 },
                 {
                     "question": "Wie funktioniert das Essensbudget, und kann ich es für diesen Zeitraum anpassen?",
-                    "intro": "Statt jeden Supermarktbong einzutragen, behandelt PlusMinus Essen als ein einziges monatliches Budget, das bis zum Zahltag automatisch abnimmt:",
+                    "intro": "Statt jeden Supermarktbon einzutragen, behandelt PlusMinus Essen als ein einziges monatliches Budget, das bis zum Zahltag automatisch abnimmt:",
                     "bullets": [
                         "<strong>Automatische tägliche Anteilung:</strong> PlusMinus rechnet <code>Monatliches Essensbudget &times; (verbleibende Tage bis zum nächsten Zahltag &divide; Gesamttage im aktuellen Zahlungszeitraum)</code>, aufgerundet auf eine ganze Währungseinheit. Der heutige Tag zählt mit, der Zahltag nicht.",
                         "<strong>Eigene Schätzung für diesen Zeitraum:</strong> Tippe in <strong>Aktuell</strong> auf <strong>Essensschätzung</strong>, um für den aktuellen Zeitraum einen festen Betrag (auch null) festzulegen, wenn du zum Beispiel schon groß eingekauft hast oder verreist bist. Dein monatliches Essensbudget in <strong>Plan</strong> bleibt unverändert.",
@@ -1715,59 +1743,59 @@ PLUSMINUS_DATA = {
                         "<strong>Sprachen:</strong> Direkt unter <strong>Einstellungen &rarr; Sprache</strong> umschaltbar zwischen <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> und <strong>Fran&ccedil;ais</strong> – ohne App-Neustart.",
                         "<strong>Währungen:</strong> Unterstützt <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> und <strong>JPY</strong> unter <strong>Einstellungen &rarr; Währung</strong>.",
                         "<strong>Erscheinungsbild:</strong> Standardmäßig <strong>Dunkel</strong>, wählbar zwischen <strong>Systemstandard</strong>, <strong>Dunkel</strong> und <strong>Hell</strong> unter <strong>Einstellungen &rarr; Erscheinungsbild</strong>.",
-                        "<strong>Unterstützte Geräte:</strong> Entwickelt für iPhone und iPad mit <strong>iOS 26 oder neuer</strong>."
+                        "<strong>Unterstützte Geräte:</strong> Entwickelt für iPhone und iPad mit <strong>iOS &amp; iPadOS 26 oder neuer</strong>."
                     ]
                 },
             ],
         },
         "marketing": {
-            "title": "PlusMinus – Monatsbudget & Frei verfügbar für iPhone und iPad",
-            "desc": "Sieh auf einen Blick, was du aktuell sicher ausgeben kannst, ohne jeden Einkauf einzutragen. Lokale Budget-App mit optionaler Schuldenübersicht und Ratenvergleich, CSV-Import, Plananalyse, Essensbudget-Anteilung und ohne Bankverbindung.",
+            "title": "PlusMinus – Monatsbudget-Planer für iPhone und iPad",
+            "desc": "Plane dein Monatsbudget vorausschauend auf iPhone und iPad. Sieh, was nach offenen Rechnungen und Essensbudget frei bleibt, ganz ohne Bankverbindung.",
             "canonical": f"{BASE_URL}/plusminus/de/marketing.html",
             "hero_title": "PlusMinus",
-            "tagline": "Sieh, was du aktuell sicher ausgeben kannst.",
-            "subtitle": "Lege wiederkehrende Einnahmen, Ausgaben, deinen Zahltag und dein monatliches Essensbudget einmal fest &ndash; manuell oder per Bank-CSV. Ein Blick auf deinen Saldo zeigt dir, was frei verfügbar ist, ohne jeden Kaffee zu notieren.",
+            "tagline": "Plane voraus. Sieh, was frei verfügbar ist.",
+            "subtitle": "PlusMinus ist ein vorausschauender Monatsbudget-Planer, kein Ausgabenbuch für jeden Kassenbon. Lege wiederkehrende Einnahmen, anstehende Rechnungen und dein monatliches Essensbudget einmal fest, manuell oder aus einer exportierten Bank-CSV. Aktualisiere deinen Saldo und sieh, was bis zum nächsten Zahltag frei bleibt, ohne jeden Einkauf einzutragen.",
             "section1_title": "So funktioniert PlusMinus",
             "features": [
-                ("Frei verfügbar in Echtzeit", "Saldo, offene Ausgaben, geschätztes Restbudget für Essen und geplante kommende Einnahmen am engsten Cashflow-Punkt bewertet, Schritt für Schritt nachvollziehbar."),
-                ("Monatsplan", "Getrennte Monatsübersicht, die wöchentliche, zweiwöchentliche, jährliche und für bestimmte Monate geplante Ausgaben glättet &mdash; inklusive Plananalyse, Suche und Sortierung &mdash; ohne dass der heutige Saldo stört."),
-                ("Schuldenübersicht", "Verfolge Darlehen, Kreditkarten und Konsumkredite mit verknüpften Monatsraten, Sondertilgungen, Zinsschätzungen und Aktuell-Übersicht ohne Doppelzählung."),
-                ("Raten vergleichen", "Teste Feste Monatsrate, Feste Tilgung und Mindestprozentsatz inklusive Ersparnis nach Jahr &mdash; ohne dein gespeichertes Budget zu verändern."),
-                ("Bank-CSV-Import", "Werte 2&ndash;3 Monate Kontoumsätze aus einer beliebigen Bank-CSV lokal auf dem Gerät mit Live-Vorschau und Formatwahl aus, und prüfe Vorschläge vor dem Speichern."),
-                ("Privat &amp; lokal zuerst", "Alles bleibt auf deinem Gerät. Keine Konten, keine Bank-Logins, keine Analysen und kein Tracking."),
+                ("Frei verfügbar bis zum Zahltag", "Gehe von deinem aktuellen Saldo aus und berücksichtige offene Rechnungen, geplante kommende Einnahmen und dein verbleibendes Essensbudget. Eine schrittweise Aufschlüsselung zeigt dir jederzeit genau, wie der Betrag zustande kommt."),
+                ("Klarer Monatsplan", "Trenne dein langfristiges Zielbudget sauber vom heutigen Kontostand. Wöchentliche, quartalsweise, saisonale und jährliche Ausgaben werden zu einer übersichtlichen Monatsbasis zusammengefasst, inklusive Plananalyse, Suche und Sortierung."),
+                ("Flexibles Essensbudget", "Verzichte darauf, jeden Supermarkteinkauf einzeln zu erfassen. Deine verbleibende Essensschätzung passt sich bis zum Zahltag automatisch Tag für Tag an und lässt sich für den laufenden Zeitraum jederzeit frei anpassen."),
+                ("Schuldenübersicht &amp; Ratenvergleich", "Behalte Darlehen, Kreditkarten und Konsumkredite mit verknüpften Zahlungen im Blick, ohne dass Beträge doppelt abgezogen werden. Vergleiche verschiedene Monatsraten und schätze jährliche Ersparnisse, ohne deinen gespeicherten Plan zu ändern."),
+                ("Optionaler Bank-CSV-Import", "Beschleunige die Einrichtung, indem du 2&ndash;3 Monate exportierter Umsätze aus einer beliebigen Bank-CSV lokal auf deinem Gerät prüfst. Kontrolliere Format und Vorschläge vor dem Speichern, ganz ohne Bank-Login."),
+                ("Privat auf deinem Gerät", "Alle Budgetdaten bleiben auf deinem iPhone oder iPad, mit manuellem Backup über „Dateien“. Keine Konten, keine automatische Bankverbindung, keine Analysen und keine Werbung."),
             ],
             "section2_title": "Wichtige Funktionen",
             "list_items": [
-                "Schrittweise Berechnung mit genauen Daten, Rücklagen, kommenden Einnahmen und weiteren Ereignissen bis zum Zahltag",
+                "Schrittweise Berechnung mit genauen Terminen, offenen Rechnungen, kommenden Einnahmen und Ereignissen bis zum Zahltag",
+                "Integrierte Saldoabfrage und schnelles Widerrufen beim Bezahlen von Rechnungen, damit nichts doppelt abgezogen wird",
+                "Monatliches Zielbudget über 17 optionale Kategorien sowie Plananalyse zur Einkommensverteilung",
+                "Unterstützung für wöchentliche, zweiwöchentliche, monatliche, jährliche, einmalige und für bestimmte Monate geplante Posten",
                 "Optionale Schuldenübersicht für Darlehen, Kreditkarten und Konsumkredite mit verknüpften Monats- und Sondertilgungen",
-                "Raten vergleichen für Feste Monatsrate, Feste Tilgung und Mindestprozentsatz samt Ersparnis nach Jahr",
-                "Lokaler CSV-Import (Einnahmen und Rechnungen in CSV finden) mit CSV-Vorschau, Formateinstellungen und manueller Prüfung",
-                "Automatische tägliche Essensbudget-Anteilung mit optionaler eigener Schätzung für den Zeitraum",
-                "Schutz vor doppeltem Abzug beim Bezahlen von Ausgaben und Aktualisieren des Saldos",
-                "Rhythmen für wöchentlich, alle 2 Wochen, monatlich, bestimmte Monate, jährlich und einmalig &ndash; direkt in Plan oder Aktuell bearbeitbar",
-                "Plananalyse über 17 Ausgabenkategorien und das Essensbudget sowie durchsuchbare, sortierbare Plan-Listen",
-                "Zahltagsverschiebung auf Freitag am Wochenende, Monatslängen-Anpassung und Vorschau „Im nächsten Zeitraum“",
-                "Manuelles Backup und Wiederherstellung über „Dateien“ (auch beim Start), 6 Sprachen, 10 Währungen sowie Dunkel- und Hellmodus",
+                "Unverbindlicher Ratenvergleich für Feste Monatsrate, Feste Tilgung und Mindestprozentsatz mit jährlicher Ersparnis",
+                "Optionaler lokaler Bank-CSV-Import mit interaktiver Vorschau und manueller Prüfung vor dem Speichern",
+                "Automatisch angepasste Essensschätzung mit eigener Betragswahl für den aktuellen Zeitraum",
+                "Hauptzahltag mit Verschiebung auf Freitag am Wochenende, Monatslängen-Anpassung und Vorschau auf den nächsten Zeitraum",
+                "Manuelles Backup und Wiederherstellung über „Dateien“, sechs Sprachen, zehn Währungen sowie Dunkel- und Hellmodus",
             ],
             "closing_title": "Demnächst im App Store",
-            "closing_body": "PlusMinus wurde für iPhone und iPad entwickelt und wird für die Veröffentlichung vorbereitet.",
+            "closing_body": "PlusMinus wird von Lightfeet Apps für iPhone und iPad entwickelt und befindet sich vor dem App-Store-Start in der öffentlichen Beta.",
             "testflight_btn": "Über TestFlight testen",
-            "beta_note": "Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS/iPadOS 26&ndash;27)",
+            "beta_note": "Begrenzter öffentlicher Test (bis zu 100 Tester) &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
             "faq_btn": "FAQ",
             "privacy_btn": "Datenschutzerklärung",
             "support_btn": "Support",
-            "copyright": "&copy; 2026 PlusMinus",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Sprachauswahl",
             "featureList": [
-                "Echtzeit-Berechnung von „Frei verfügbar“ bis zum nächsten Hauptzahltag mit Cashflow-Prüfung für mehrere und einmalige Einnahmen",
-                "Optionale Schuldenübersicht mit verknüpften Rückzahlungsplänen, Sondertilgungen und Zinsschätzungen",
-                "Ratenvergleich (Feste Monatsrate, Feste Tilgung, Mindestprozentsatz) inklusive Ersparnis nach Jahr",
-                "Lokaler Bank-CSV-Import (Einnahmen und Rechnungen in CSV finden) mit interaktiver CSV-Vorschau und Prüfung vor dem Speichern",
-                "Normalisierter Monatsbudget-Plan und Plananalyse über 17 Ausgabenkategorien",
-                "Automatische tägliche Essensbudget-Anteilung mit eigener Zeitraum-Anpassung",
-                "Zwei-Optionen-Schutz vor doppeltem Abzug beim Bezahlen von Ausgaben",
-                "Zeitpläne für bestimmte Monate, jährlich, wöchentlich, alle 2 Wochen und einmalig",
-                "Lokale Speicherung mit manuellem Backup und Wiederherstellung über Dateien",
+                "Berechnung des frei verfügbaren Betrags bis zum nächsten Hauptzahltag unter Berücksichtigung offener Rechnungen, kommender Einnahmen und des Essensbudgets",
+                "Monatliches Zielbudget über 17 optionale Ausgabenkategorien mit Plananalyse",
+                "Automatische verbleibende Essensschätzung mit individueller Zeitraum-Anpassung",
+                "Optionale Schuldenübersicht für Darlehen, Kreditkarten und Konsumkredite mit verknüpften Raten und Sondertilgungen",
+                "Unverbindlicher Ratenvergleich mit jährlicher Ersparnisschätzung",
+                "Optionaler lokaler Bank-CSV-Import mit Vorschau und manueller Prüfung (ohne Bankverbindung)",
+                "Integrierte Saldoabfrage und Widerrufen-Funktion beim Bezahlen von Ausgaben",
+                "Zeitpläne für wöchentlich, alle 2 Wochen, monatlich, bestimmte Monate, jährlich und einmalig",
+                "Private Speicherung auf dem Gerät mit manuellem Backup und Wiederherstellung über Dateien",
             ],
         },
         "privacy": {
@@ -1829,11 +1857,11 @@ PLUSMINUS_DATA = {
         "home_label": "Lightfeet Apps",
         "index": {
             "title": "Soporte de PlusMinus – Ayuda y contacto",
-            "desc": "Obtén ayuda con PlusMinus, la app de presupuestos local para iPhone y iPad, o ponte en contacto con el soporte de PlusMinus.",
+            "desc": "Obtén ayuda con el planificador de presupuesto PlusMinus para iPhone y iPad. Consulta guías y preguntas frecuentes o escribe a soporte.",
             "heading": "Soporte de PlusMinus",
             "thank_you": "Gracias por usar PlusMinus.",
             "faq_card_title": "Consulta primero las preguntas frecuentes (FAQ)",
-            "faq_card_body": "Antes de enviar un correo electrónico, revisa nuestras preguntas frecuentes. Encontrarás respuestas claras sobre Disponible para gastar, la diferencia entre Actual y Plan, el análisis del plan, el seguimiento de deudas y la comparación de cuotas, el prorrateo del presupuesto de comida, la protección frente a deducciones dobles, la importación local de CSV, las copias de seguridad y la privacidad.",
+            "faq_card_body": "Antes de enviar un correo electrónico, revisa las preguntas frecuentes. Encontrarás respuestas claras sobre Disponible para gastar, la diferencia entre Actual y Plan, el análisis del plan, el seguimiento de deudas y la comparación de cuotas, el presupuesto de comida restante, cómo evitar restar el mismo gasto dos veces, la importación local de CSV, las copias de seguridad y la privacidad.",
             "faq_card_action": "Ver preguntas frecuentes (FAQ)",
             "card_title": "Solución de problemas e información útil",
             "tips": [
@@ -1842,12 +1870,12 @@ PLUSMINUS_DATA = {
                     "Asegúrate de que <strong>Saldo</strong> coincide con tu saldo actual y revisa los gastos pendientes o vencidos en <strong>Actual</strong>. Los ingresos futuros programados antes de tu próximo día de cobro principal se incluyen automáticamente, mientras que los ingresos vencidos y previstos para hoy cuentan cuando los marcas como recibidos. Toca el botón de información junto a Disponible para ver el <strong>Cálculo del disponible</strong>, o consulta <strong>Ajustes &rarr; Funcionamiento de PlusMinus &rarr; Cómo funcionan los cálculos</strong>."
                 ),
                 (
-                    "Evitar deducciones dobles al marcar gastos como pagados:",
+                    "Evitar restar el mismo gasto dos veces al marcarlo como pagado:",
                     "Cuando tocas <strong>Marcar como pagado</strong>, PlusMinus te pregunta si debe <strong>Restar del saldo</strong> o mantener el saldo sin cambios porque <strong>El saldo ya lo refleja</strong>. Si primero actualizas tu saldo manualmente, los chips de conciliación rápida te permiten marcar gastos vencidos sin volver a restarlos, y <strong>Deshacer</strong> revierte cualquier error al instante."
                 ),
                 (
                     "Encontrar ingresos y facturas recurrentes desde un CSV bancario:",
-                    "Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Buscar ingresos y facturas en CSV</strong> (o elige <strong>Empezar importando un CSV</strong> en la configuración inicial) para analizar 2&ndash;3 meses completos de movimientos exportados (hasta 2 MB) localmente en tu dispositivo. Revisa el formato y las filas de muestra en la <strong>Vista previa del CSV</strong> y guarda solo lo que quieras &mdash; el historial de transacciones se descarta y tu <strong>Saldo</strong> se introduce por separado."
+                    "Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Buscar ingresos y facturas en CSV</strong> (o elige <strong>Empezar importando un CSV</strong> en la configuración inicial) para analizar 2&ndash;3 meses completos de movimientos exportados (hasta 2 MB) localmente en tu dispositivo. Revisa el formato y las filas de muestra en la <strong>Vista previa del CSV</strong> y guarda solo lo que quieras. El historial de transacciones se descarta y tu <strong>Saldo</strong> se introduce por separado."
                 ),
                 (
                     "Seguir deudas sin descontar los pagos dos veces:",
@@ -1855,22 +1883,22 @@ PLUSMINUS_DATA = {
                 ),
                 (
                     "Copias de seguridad y cambio a otro dispositivo:",
-                    "PlusMinus almacena todos los datos del presupuesto de forma local en tu dispositivo. Para mover tu presupuesto o guardar una copia, abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> (o toca <strong>Crear copia de seguridad</strong> en el recordatorio de <strong>Plan</strong>) para guardar un archivo <code>.plusminusbackup</code> mediante Archivos &mdash; incluidas tus deudas registradas y su historial. Puedes restaurar una copia desde Ajustes o directamente mediante <strong>Restaurar desde copia de seguridad</strong> en la pantalla de bienvenida; al restaurar se reemplazan todos los datos actuales del presupuesto y se restablece el saldo tal como estaba cuando se creó la copia de seguridad, manteniendo sin cambios el idioma y el aspecto de la app."
+                    "PlusMinus almacena todos los datos del presupuesto de forma local en tu dispositivo. Para mover tu presupuesto o guardar una copia, abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> (o toca <strong>Crear copia de seguridad</strong> en el recordatorio de <strong>Plan</strong>) para guardar un archivo <code>.plusminusbackup</code> mediante Archivos, incluidas tus deudas registradas y su historial. Puedes restaurar una copia desde Ajustes o directamente mediante <strong>Restaurar desde copia de seguridad</strong> en la pantalla de bienvenida. Al restaurar se reemplazan todos los datos actuales del presupuesto y se restablece el saldo tal como estaba cuando se creó la copia de seguridad, manteniendo sin cambios el idioma y el aspecto de la app."
                 ),
             ],
             "contact_intro": "Si no encontraste respuesta en las preguntas frecuentes, tienes un problema o quieres enviarnos comentarios, escribe a:",
             "email_label": "Correo electrónico:",
-            "report_tip": "Al informar de un problema, resulta útil indicar el modelo de dispositivo (iPhone o iPad), la versión de iOS y una breve descripción del fallo.",
+            "report_tip": "Al informar de un problema, resulta útil indicar el modelo de dispositivo (iPhone o iPad), la versión de iOS o iPadOS y una breve descripción del fallo.",
             "about_link": "Acerca de PlusMinus",
             "faq_link": "Preguntas frecuentes",
             "privacy_link": "Política de privacidad",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Selección de idioma",
         },
         "faq": {
             "title": "PlusMinus FAQ – Preguntas frecuentes",
             "site_nav_aria": "Navegación del sitio",
-            "desc": "Preguntas frecuentes y guías de PlusMinus para iPhone y iPad: Disponible para gastar, Actual vs. Plan, análisis del plan, seguimiento de deudas y comparación de cuotas, presupuesto de comida, prevención de cobro doble, meses seleccionados, importación local de CSV, copias de seguridad, privacidad e idiomas.",
+            "desc": "Respuestas y guías de PlusMinus para iPhone y iPad: Disponible para gastar, Actual y Plan, comida, deudas, CSV local, copias de seguridad y privacidad.",
             "back_label": "&larr; Soporte de PlusMinus",
             "about_link": "Acerca de PlusMinus",
             "privacy_link": "Política de privacidad",
@@ -1880,11 +1908,11 @@ PLUSMINUS_DATA = {
             "toc_tip": '¿No encuentras lo que buscas? <a href="./">Contactar con el soporte de PlusMinus &rarr;</a>',
             "back_to_top": "&uarr; Volver arriba",
             "nav_aria": "Selección de idioma",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "items": [
                 {
                     "question": "¿Cómo se calcula Disponible para gastar?",
-                    "intro": "<strong>Actual</strong> responde a una pregunta práctica: <em>¿Cuánto dinero puedo gastar con tranquilidad ahora mismo hasta mi próximo día de cobro principal?</em> Parte de una fórmula clara y contempla automáticamente los ingresos futuros programados:",
+                    "intro": "<strong>Actual</strong> responde a una pregunta práctica: <em>¿Cuánto dinero tengo disponible para gastar ahora mismo hasta mi próximo día de cobro principal?</em> Parte de una fórmula clara y contempla automáticamente los ingresos futuros programados:",
                     "bullets": [
                         "<strong>Saldo:</strong> Tu saldo bancario o en efectivo actualizado manualmente ahora mismo, junto con la fecha relativa de su última actualización.",
                         "<strong>Menos gastos pendientes:</strong> Los gastos recurrentes pendientes y los gastos puntuales que vencen antes de tu próximo día de cobro principal, además de los gastos pendientes vencidos del ciclo de cobro inmediatamente anterior.",
@@ -2020,59 +2048,59 @@ PLUSMINUS_DATA = {
                         "<strong>Idiomas:</strong> Cambia directamente en <strong>Ajustes &rarr; Idioma</strong> entre <strong>Predeterminado del sistema</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> y <strong>Fran&ccedil;ais</strong> sin reiniciar la app.",
                         "<strong>Monedas:</strong> Compatible con <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> y <strong>JPY</strong> en <strong>Ajustes &rarr; Moneda</strong>.",
                         "<strong>Aspecto:</strong> <strong>Oscuro</strong> por defecto, con opciones <strong>Predeterminado del sistema</strong>, <strong>Oscuro</strong> y <strong>Claro</strong> en <strong>Ajustes &rarr; Aspecto</strong>.",
-                        "<strong>Dispositivos compatibles:</strong> Diseñada para iPhone y iPad con <strong>iOS 26 o posterior</strong>."
+                        "<strong>Dispositivos compatibles:</strong> Diseñada para iPhone y iPad con <strong>iOS y iPadOS 26 o posterior</strong>."
                     ]
                 },
             ],
         },
         "marketing": {
-            "title": "PlusMinus – Presupuesto mensual y Disponible para gastar para iPhone y iPad",
-            "desc": "Ve de un vistazo lo que puedes gastar ahora sin registrar cada compra. Presupuesto local con seguimiento opcional de deudas y comparación de cuotas, importación de CSV bancario, análisis del plan, prorrateo diario de comida y sin conexiones bancarias.",
+            "title": "PlusMinus – Planificador de presupuesto para iPhone y iPad",
+            "desc": "Planifica tu presupuesto mensual en iPhone y iPad. Ve cuánto dinero te queda disponible tras facturas y comida, de forma privada en tu dispositivo.",
             "canonical": f"{BASE_URL}/plusminus/es/marketing.html",
             "hero_title": "PlusMinus",
-            "tagline": "Ve cuánto puedes gastar con tranquilidad ahora mismo.",
-            "subtitle": "Configura una sola vez tus ingresos recurrentes, gastos, día de cobro y presupuesto mensual de comida &mdash; a mano o desde un CSV bancario. Mira tu saldo para ver lo que tienes disponible sin anotar cada café.",
+            "tagline": "Planifica tu mes. Ve cuánto tienes disponible.",
+            "subtitle": "PlusMinus es un planificador de presupuesto mensual orientado hacia delante, no un registro de tickets pasados. Configura una sola vez tus ingresos, facturas pendientes y presupuesto mensual de comida, a mano o desde un archivo CSV bancario. Actualiza tu saldo para ver cuánto te queda disponible hasta el próximo cobro sin anotar cada compra.",
             "section1_title": "Cómo funciona PlusMinus",
             "features": [
-                ("Disponible en tiempo real", "Saldo, gastos pendientes, estimación de comida restante e ingresos próximos programados evaluados en el punto más ajustado del flujo de caja, explicados paso a paso."),
-                ("Plan mensual estable", "Resumen mensual independiente que normaliza gastos semanales, quincenales, anuales y de meses seleccionados &mdash; con análisis del plan, búsqueda y ordenación &mdash; sin que el saldo de hoy enturbie la foto."),
-                ("Seguimiento de deudas", "Controla préstamos, tarjetas de crédito y créditos al consumo con cuotas mensuales vinculadas, amortizaciones extra, intereses estimados y vista en Actual sin doble cómputo."),
-                ("Comparar cuotas", "Prueba escenarios de Cuota mensual fija, Amortización constante y Porcentaje mínimo con Ahorro por año &mdash; sin cambiar tu presupuesto guardado."),
-                ("Importación de CSV bancario", "Analiza 2&ndash;3 meses de movimientos desde el CSV de cualquier banco en tu propio dispositivo con vista previa en vivo y revisión antes de guardar."),
-                ("Privado y local ante todo", "Todo permanece en tu dispositivo. Sin cuentas, sin accesos bancarios, sin analíticas y sin rastreo."),
+                ("Disponible hasta el próximo cobro", "Parte de tu saldo actual teniendo en cuenta facturas pendientes, ingresos próximos programados y tu presupuesto de comida restante. Consulta el desglose paso a paso cuando quieras comprobar cada cifra."),
+                ("Plan mensual claro", "Mantén tu presupuesto objetivo separado del saldo de hoy. Los gastos semanales, trimestrales, de meses concretos y anuales se reparten en una vista mensual estable con análisis por categorías, búsqueda y ordenación."),
+                ("Presupuesto de comida flexible", "Olvídate de anotar cada ticket del supermercado. La estimación de comida restante se ajusta sola día a día hasta el próximo cobro, y puedes fijar una cantidad personalizada para el período actual si cambian tus planes."),
+                ("Seguimiento de deudas y comparador de cuotas", "Controla préstamos, tarjetas de crédito y créditos al consumo con cuotas vinculadas que nunca se descuentan dos veces. Compara distintas cuotas mensuales y estima el ahorro anual sin alterar tu plan guardado."),
+                ("Configuración opcional con CSV bancario", "Acelera el inicio analizando 2&ndash;3 meses de movimientos exportados de cualquier banco en formato CSV directamente en tu dispositivo. Revisa el formato y cada sugerencia antes de guardar, sin compartir claves bancarias."),
+                ("Privado en tu dispositivo", "Todos los datos de tu presupuesto permanecen en tu iPhone o iPad, con copias manuales mediante Archivos. Sin cuentas, sin conexiones bancarias automáticas, sin analíticas y sin anuncios."),
             ],
             "section2_title": "Funciones principales",
             "list_items": [
-                "Cálculo del disponible paso a paso con fechas exactas, reservas, ingresos próximos y eventos restantes del ciclo",
-                "Seguimiento opcional de deudas para préstamos, tarjetas y créditos al consumo con pagos mensuales y amortizaciones extra",
-                "Comparar cuotas en Cuota mensual fija, Amortización constante y Porcentaje mínimo con Ahorro por año",
-                "Importación local de CSV (Buscar ingresos y facturas en CSV) con vista previa, ajuste de formato y revisión manual",
-                "Prorrateo diario automático de comida con ajuste opcional para el período actual",
-                "Protección contra deducciones dobles al marcar gastos pagados o actualizar el saldo",
-                "Frecuencias semanales, cada 2 semanas, mensuales, de meses seleccionados, anuales y puntuales editables desde Plan o Actual",
-                "Análisis del plan en 17 categorías y comida, además de listas buscables y ordenables en Plan",
-                "Adelanto al viernes si el cobro cae en fin de semana, ajuste de meses cortos y vista de Próximo período",
-                "Copia de seguridad y restauración manual con Archivos (también al iniciar), 6 idiomas, 10 monedas y modo oscuro/claro",
+                "Desglose paso a paso con fechas exactas, facturas reservadas, ingresos próximos y eventos restantes antes del cobro",
+                "Confirmación de saldo integrada y botón Deshacer al marcar gastos como pagados, para no restarlos dos veces",
+                "Presupuesto mensual objetivo en 17 categorías opcionales con Análisis del plan para ver a dónde van tus ingresos",
+                "Compatibilidad con ingresos y gastos semanales, cada 2 semanas, mensuales, de meses seleccionados, anuales y puntuales",
+                "Seguimiento opcional de deudas para préstamos, tarjetas y créditos al consumo con cuotas y amortizaciones extra",
+                "Comparador de cuotas de solo lectura (Cuota mensual fija, Amortización constante y Porcentaje mínimo) con ahorro anual",
+                "Importación local opcional de CSV bancario con vista previa interactiva y revisión manual antes de guardar",
+                "Estimación automática de comida restante con ajuste personalizado para el período en curso",
+                "Día de cobro principal con adelanto al viernes en fines de semana, ajuste de meses cortos y vista del próximo período",
+                "Copia de seguridad y restauración manual con Archivos, seis idiomas, diez monedas y modo oscuro o claro",
             ],
             "closing_title": "Próximamente en el App Store",
-            "closing_body": "PlusMinus está diseñada para iPhone y iPad y se está preparando para su lanzamiento.",
+            "closing_body": "PlusMinus está diseñada por Lightfeet Apps para iPhone y iPad y se encuentra en beta pública antes de su lanzamiento en el App Store.",
             "testflight_btn": "Probar en TestFlight",
-            "beta_note": "Beta pública limitada (hasta 100 participantes) &middot; iPhone y iPad (iOS/iPadOS 26&ndash;27)",
+            "beta_note": "Beta pública limitada (hasta 100 participantes) &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
             "faq_btn": "Preguntas frecuentes",
             "privacy_btn": "Política de privacidad",
             "support_btn": "Soporte",
-            "copyright": "&copy; 2026 PlusMinus",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Selección de idioma",
             "featureList": [
-                "Cálculo en tiempo real de Disponible para gastar hasta el próximo día de cobro principal con soporte de múltiples ingresos e ingresos puntuales",
-                "Seguimiento opcional de deudas con planes de pagos mensuales vinculados, amortizaciones extra e intereses estimados",
-                "Comparador de cuotas (Cuota mensual fija, Amortización constante, Porcentaje mínimo) con Ahorro por año",
-                "Importación local de CSV bancario (Buscar ingresos y facturas en CSV) con vista previa interactiva y revisión antes de guardar",
-                "Plan mensual normalizado y Análisis del plan en 17 categorías de gastos",
-                "Prorrateo diario automático de comida con ajuste personalizado del período",
-                "Confirmación en dos opciones para evitar deducciones dobles al pagar gastos",
-                "Frecuencias de meses seleccionados, anual, semanal, cada 2 semanas y puntual",
-                "Almacenamiento local con copia de seguridad y restauración manual en Archivos",
+                "Cálculo del dinero disponible hasta el próximo día de cobro teniendo en cuenta facturas pendientes, ingresos próximos y presupuesto de comida",
+                "Presupuesto mensual objetivo en 17 categorías opcionales con Análisis del plan",
+                "Estimación automática de comida restante con ajuste manual para el período actual",
+                "Seguimiento opcional de deudas para préstamos, tarjetas y créditos al consumo con pagos vinculados y amortizaciones extra",
+                "Comparador de cuotas de solo lectura con estimación de ahorro anual",
+                "Importación local opcional de archivos CSV bancarios con vista previa y revisión manual (sin conexión bancaria)",
+                "Confirmación de saldo y opción Deshacer al marcar facturas como pagadas",
+                "Frecuencias semanales, cada 2 semanas, mensuales, de meses seleccionados, anuales y puntuales",
+                "Almacenamiento privado en el dispositivo con copia de seguridad y restauración manual mediante Archivos",
             ],
         },
         "privacy": {
@@ -2134,11 +2162,11 @@ PLUSMINUS_DATA = {
         "home_label": "Lightfeet Apps",
         "index": {
             "title": "Assistance PlusMinus – Aide et contact",
-            "desc": "Obtenez de l’aide pour PlusMinus, l’app de budget local sur iPhone et iPad, ou contactez l’assistance PlusMinus.",
+            "desc": "Obtenez de l’aide pour le planificateur de budget PlusMinus sur iPhone et iPad. Consultez les guides et la FAQ ou contactez l’assistance.",
             "heading": "Assistance PlusMinus",
             "thank_you": "Merci d’utiliser PlusMinus.",
             "faq_card_title": "Consultez d’abord la FAQ pour des réponses rapides",
-            "faq_card_body": "Avant d’envoyer un e-mail, parcourez notre Foire aux questions (FAQ). Vous y trouverez des réponses claires sur Disponible à dépenser, la différence entre Actuel et Plan, l’analyse du plan, le suivi des dettes et la comparaison des mensualités, le prorata du budget alimentation, la protection contre la double déduction, l’importation CSV locale, les sauvegardes et la confidentialité.",
+            "faq_card_body": "Avant d’envoyer un e-mail, parcourez la Foire aux questions (FAQ). Vous y trouverez des réponses claires sur Disponible à dépenser, la différence entre Actuel et Plan, l’analyse du plan, le suivi des dettes et la comparaison des mensualités, le budget alimentation restant, comment éviter de déduire deux fois une même dépense, l’importation CSV locale, les sauvegardes et la confidentialité.",
             "faq_card_action": "Consulter la Foire aux questions (FAQ)",
             "card_title": "Dépannage et informations utiles",
             "tips": [
@@ -2147,12 +2175,12 @@ PLUSMINUS_DATA = {
                     "Vérifiez que <strong>Solde</strong> correspond à votre solde actuel et passez en revue les dépenses impayées ou en retard dans <strong>Actuel</strong>. Les revenus futurs prévus avant votre prochain jour de paie principal sont inclus automatiquement, tandis que les revenus en retard ou attendus aujourd’hui comptent une fois marqués comme reçus. Touchez le bouton d’information à côté de Disponible à dépenser pour le <strong>Calcul du disponible</strong>, ou consultez <strong>Réglages &rarr; Comprendre PlusMinus &rarr; Fonctionnement des calculs</strong>."
                 ),
                 (
-                    "Éviter les doubles déductions lorsque vous marquez une dépense payée :",
+                    "Éviter de déduire deux fois une même dépense lors du paiement :",
                     "Lorsque vous touchez <strong>Marquer comme payée</strong>, PlusMinus vous demande s’il faut <strong>Soustraire du solde</strong> ou laisser le solde inchangé parce que <strong>Déjà pris en compte dans le solde</strong>. Si vous mettez d’abord votre solde à jour manuellement, des raccourcis de rapprochement permettent de valider les dépenses échues sans les soustraire une seconde fois, et <strong>Annuler</strong> corrige aussitôt une erreur."
                 ),
                 (
                     "Rechercher des revenus et factures récurrents dans un fichier CSV bancaire :",
-                    "Ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Rechercher des revenus et des factures dans un CSV</strong> (ou choisissez <strong>Commencer par importer un CSV</strong> au démarrage) pour analyser 2&ndash;3 mois complets d’opérations exportées (jusqu’à 2 Mo) localement sur votre appareil. Vérifiez le format et l’aperçu des lignes dans <strong>Aperçu du CSV</strong> et enregistrez uniquement ce que vous souhaitez &mdash; l’historique des transactions n’est pas conservé et votre <strong>Solde</strong> est saisi séparément."
+                    "Ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Rechercher des revenus et des factures dans un CSV</strong> (ou choisissez <strong>Commencer par importer un CSV</strong> au démarrage) pour analyser 2&ndash;3 mois complets d’opérations exportées (jusqu’à 2 Mo) localement sur votre appareil. Vérifiez le format et l’aperçu des lignes dans <strong>Aperçu du CSV</strong> et enregistrez uniquement ce que vous souhaitez. L’historique des transactions n’est pas conservé et votre <strong>Solde</strong> est saisi séparément."
                 ),
                 (
                     "Suivre vos dettes sans compter deux fois les paiements :",
@@ -2160,21 +2188,21 @@ PLUSMINUS_DATA = {
                 ),
                 (
                     "Sauvegardes et changement d’appareil :",
-                    "PlusMinus conserve toutes vos données budgétaires localement sur votre appareil. Pour transférer votre budget ou garder une copie, ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> (ou touchez <strong>Créer une sauvegarde</strong> dans le rappel de <strong>Plan</strong>) pour enregistrer un fichier <code>.plusminusbackup</code> via Fichiers &mdash; incluant vos dettes suivies et leur historique. Vous pouvez restaurer depuis Réglages ou directement via <strong>Restaurer à partir d’une sauvegarde</strong> sur l’écran d’accueil ; la restauration remplace toutes les données budgétaires actuelles et rétablit le solde tel qu’il était lors de la création de la sauvegarde, sans modifier la langue ni l’apparence de l’app."
+                    "PlusMinus conserve toutes vos données budgétaires localement sur votre appareil. Pour transférer votre budget ou garder une copie, ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> (ou touchez <strong>Créer une sauvegarde</strong> dans le rappel de <strong>Plan</strong>) pour enregistrer un fichier <code>.plusminusbackup</code> via Fichiers, incluant vos dettes suivies et leur historique. Vous pouvez restaurer depuis Réglages ou directement via <strong>Restaurer à partir d’une sauvegarde</strong> sur l’écran d’accueil. La restauration remplace toutes les données budgétaires actuelles et rétablit le solde tel qu’il était lors de la création de la sauvegarde, sans modifier la langue ni l’apparence de l’app."
                 ),
             ],
             "contact_intro": "Si vous n’avez pas trouvé de réponse dans la FAQ, rencontrez un problème ou souhaitez partager votre avis, contactez :",
             "email_label": "E-mail :",
-            "report_tip": "Lors du signalement d’un problème, il est utile d’indiquer le modèle de votre appareil (iPhone ou iPad), la version d’iOS et une brève description du souci.",
+            "report_tip": "Lors du signalement d’un problème, il est utile d’indiquer le modèle de votre appareil (iPhone ou iPad), la version d’iOS ou d’iPadOS et une brève description du souci.",
             "about_link": "À propos de PlusMinus",
             "faq_link": "FAQ",
             "privacy_link": "Politique de confidentialité",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Choix de la langue",
         },
         "faq": {
             "title": "PlusMinus FAQ – Foire aux questions",
-            "desc": "Questions fréquentes et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, analyse du plan, suivi des dettes et comparaison des mensualités, budget alimentation, double déduction, mois sélectionnés, importation CSV locale, sauvegardes, confidentialité et langues.",
+            "desc": "Réponses et guides pour PlusMinus sur iPhone et iPad : Disponible à dépenser, Actuel et Plan, alimentation, dettes, CSV local, sauvegardes et vie privée.",
             "back_label": "&larr; Assistance PlusMinus",
             "site_nav_aria": "Navigation du site",
             "about_link": "À propos de PlusMinus",
@@ -2185,11 +2213,11 @@ PLUSMINUS_DATA = {
             "toc_tip": 'Vous ne trouvez pas ce que vous cherchez ? <a href="./">Contacter l’assistance PlusMinus &rarr;</a>',
             "back_to_top": "&uarr; Haut de page",
             "nav_aria": "Choix de la langue",
-            "copyright": "PlusMinus &copy; 2026",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "items": [
                 {
                     "question": "Comment est calculé le montant Disponible à dépenser ?",
-                    "intro": "<strong>Actuel</strong> répond à une question pratique : <em>De combien puis-je disposer sereinement dès maintenant jusqu’à mon prochain jour de paie principal ?</em> Le calcul part d’une formule limpide et gère automatiquement les revenus futurs prévus :",
+                    "intro": "<strong>Actuel</strong> répond à une question pratique : <em>Quel montant me reste-t-il disponible à dépenser dès maintenant jusqu’à mon prochain jour de paie principal ?</em> Le calcul part d’une formule limpide et gère automatiquement les revenus futurs prévus :",
                     "bullets": [
                         "<strong>Solde :</strong> Le solde de votre compte ou de vos espèces mis à jour manuellement à cet instant, avec un horodatage relatif de la dernière mise à jour.",
                         "<strong>Moins les dépenses impayées :</strong> Les dépenses récurrentes impayées et les dépenses ponctuelles arrivant à échéance avant votre prochain jour de paie principal, ainsi que les dépenses impayées en retard du cycle de paie immédiatement précédent.",
@@ -2325,59 +2353,59 @@ PLUSMINUS_DATA = {
                         "<strong>Langues :</strong> Modifiable directement dans <strong>Réglages &rarr; Langue</strong> entre <strong>Par défaut du système</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> et <strong>Fran&ccedil;ais</strong> sans redémarrer l’app.",
                         "<strong>Devises :</strong> Prend en charge <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> et <strong>JPY</strong> dans <strong>Réglages &rarr; Devise</strong>.",
                         "<strong>Apparence :</strong> <strong>Sombre</strong> par défaut, avec les options <strong>Par défaut du système</strong>, <strong>Sombre</strong> et <strong>Clair</strong> dans <strong>Réglages &rarr; Apparence</strong>.",
-                        "<strong>Appareils compatibles :</strong> Conçue pour iPhone et iPad sous <strong>iOS 26 ou ultérieur</strong>."
+                        "<strong>Appareils compatibles :</strong> Conçue pour iPhone et iPad sous <strong>iOS et iPadOS 26 ou ultérieur</strong>."
                     ]
                 },
             ],
         },
         "marketing": {
-            "title": "PlusMinus – Budget mensuel et Disponible à dépenser sur iPhone et iPad",
-            "desc": "Voyez en un coup d’œil ce que vous pouvez dépenser maintenant sans noter chaque achat. Budget local avec suivi facultatif des dettes et comparaison des mensualités, import CSV bancaire, analyse du plan, prorata alimentaire et sans connexion bancaire.",
+            "title": "PlusMinus – Planificateur de budget pour iPhone et iPad",
+            "desc": "Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.",
             "canonical": f"{BASE_URL}/plusminus/fr/marketing.html",
             "hero_title": "PlusMinus",
-            "tagline": "Voyez ce que vous pouvez dépenser sereinement maintenant.",
-            "subtitle": "Configurez une fois vos revenus récurrents, dépenses, jour de paie et budget alimentation mensuel &mdash; manuellement ou depuis un fichier CSV bancaire. Consultez votre solde pour voir ce qui est disponible sans noter chaque café.",
+            "tagline": "Anticipez votre mois. Voyez ce qui reste disponible.",
+            "subtitle": "PlusMinus est un planificateur de budget mensuel tourné vers l’avenir, pas un carnet de tickets passés. Configurez une seule fois vos revenus récurrents, vos factures à venir et votre budget alimentation, manuellement ou depuis un fichier CSV bancaire. Mettez à jour votre solde pour voir ce qu’il vous reste jusqu’à la prochaine paie sans noter chaque achat.",
             "section1_title": "Comment fonctionne PlusMinus",
             "features": [
-                ("Disponible en temps réel", "Solde, dépenses impayées, estimation alimentation restante et revenus à venir prévus évalués au point de trésorerie le plus serré, détaillés étape par étape."),
-                ("Plan mensuel régulier", "Vue mensuelle distincte qui lisse dépenses hebdomadaires, bimensuelles, annuelles et de mois sélectionnés &mdash; avec analyse du plan, recherche et tri &mdash; sans que le solde du jour brouille la vision."),
-                ("Suivi des dettes", "Suivez prêts, cartes de crédit et crédits à la consommation avec mensualités associées, remboursements supplémentaires, intérêts estimés et aperçu dans Actuel sans double comptage."),
-                ("Comparer les mensualités", "Testez Mensualité fixe, Amortissement constant et Pourcentage minimal avec Économies par année &mdash; sans modifier votre budget enregistré."),
-                ("Import CSV bancaire", "Analysez 2&ndash;3 mois d’opérations depuis le CSV de n’importe quelle banque localement sur votre appareil avec aperçu en direct et validation avant enregistrement."),
-                ("Privée et locale avant tout", "Tout reste sur votre appareil. Aucun compte, aucun identifiant bancaire, aucune analyse et aucun suivi."),
+                ("Disponible jusqu’à la paie", "Partez de votre solde actuel en tenant compte des factures impayées, des revenus futurs prévus et de votre budget alimentation restant. Ouvrez le détail étape par étape dès que vous souhaitez vérifier les chiffres."),
+                ("Plan mensuel clair", "Gardez votre budget mensuel de référence distinct du solde du jour. Les dépenses hebdomadaires, trimestrielles, de mois choisis et annuelles sont réparties en une vue mensuelle stable avec analyse par catégorie, recherche et tri."),
+                ("Budget alimentation flexible", "Inutile de saisir chaque ticket de caisse. Votre estimation alimentation restante s’ajuste automatiquement chaque jour jusqu’à la paie, et vous pouvez la remplacer par un montant libre pour le cycle en cours."),
+                ("Suivi des dettes et comparaison des mensualités", "Suivez prêts, cartes de crédit et crédits à la consommation avec des paiements associés qui ne comptent jamais deux fois. Comparez différentes mensualités et estimez vos économies annuelles sans modifier votre plan enregistré."),
+                ("Configuration facultative par CSV bancaire", "Accélérez la mise en place en analysant 2&ndash;3 mois d’opérations exportées depuis le CSV de n’importe quelle banque localement sur votre appareil. Vérifiez le format et chaque suggestion avant d’enregistrer, sans partager vos identifiants bancaires."),
+                ("Privé sur votre appareil", "Toutes vos données budgétaires restent sur votre iPhone ou iPad, avec sauvegardes manuelles via Fichiers. Aucun compte, aucune connexion bancaire automatique, aucune statistique et aucune publicité."),
             ],
             "section2_title": "Fonctionnalités principales",
             "list_items": [
-                "Calcul du disponible étape par étape avec dates exactes, réserves, revenus à venir et événements restants",
+                "Calcul détaillé étape par étape avec dates exactes, factures réservées, revenus prévus et échéances jusqu’à la paie",
+                "Confirmation du solde intégrée et annulation rapide au paiement des dépenses, pour éviter toute double soustraction",
+                "Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan montrant la répartition de vos revenus",
+                "Prise en charge des revenus et dépenses hebdomadaires, bimensuels, mensuels, de mois sélectionnés, annuels et ponctuels",
                 "Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités et remboursements supplémentaires",
-                "Comparer les mensualités selon Mensualité fixe, Amortissement constant et Pourcentage minimal avec Économies par année",
-                "Import CSV local (Rechercher des revenus et des factures dans un CSV) avec aperçu, réglages de format et validation manuelle",
-                "Prorata quotidien automatique du budget alimentation avec personnalisation facultative pour le cycle",
-                "Protection contre les doubles déductions au paiement des dépenses et à la mise à jour du solde",
-                "Fréquences hebdomadaire, toutes les 2 semaines, mensuelle, mois sélectionnés, annuelle et ponctuelle modifiables dans Plan ou Actuel",
-                "Analyse du plan sur 17 catégories et l’alimentation, plus des listes avec recherche et tri dans Plan",
-                "Avance au vendredi en cas de week-end, adaptation aux mois courts et aperçu À venir pour la prochaine période",
-                "Sauvegarde et restauration manuelles via Fichiers (y compris au démarrage), 6 langues, 10 devises et mode sombre/clair",
+                "Comparaison en lecture seule des mensualités (Mensualité fixe, Amortissement constant, Pourcentage minimal) avec économies annuelles",
+                "Importation CSV bancaire locale facultative avec aperçu interactif et validation manuelle avant enregistrement",
+                "Estimation alimentation restante ajustée automatiquement avec personnalisation possible pour la période en cours",
+                "Jour de paie principal avec avance au vendredi les week-ends, gestion des mois courts et aperçu de la période suivante",
+                "Sauvegarde et restauration manuelles via Fichiers, six langues, dix devises et mode sombre ou clair",
             ],
-            "closing_title": "Bientôt sur l'App Store",
-            "closing_body": "PlusMinus est conçue pour iPhone et iPad et est en cours de préparation pour sa sortie.",
+            "closing_title": "Bientôt sur l’App Store",
+            "closing_body": "PlusMinus est conçue par Lightfeet Apps pour iPhone et iPad et est actuellement en bêta publique avant sa sortie sur l’App Store.",
             "testflight_btn": "Essayer sur TestFlight",
-            "beta_note": "Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS/iPadOS 26&ndash;27)",
+            "beta_note": "Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
             "faq_btn": "FAQ",
             "privacy_btn": "Politique de confidentialité",
             "support_btn": "Assistance",
-            "copyright": "&copy; 2026 PlusMinus",
+            "copyright": "&copy; 2026 Lightfeet Apps",
             "nav_aria": "Choix de la langue",
             "featureList": [
-                "Calcul en temps réel du Disponible à dépenser jusqu’au prochain jour de paie principal avec gestion des revenus récurrents et ponctuels",
-                "Suivi facultatif des dettes avec plans de remboursement mensuels associés, remboursements supplémentaires du capital et intérêts estimés",
-                "Simulateur Comparer les mensualités (Mensualité fixe, Amortissement constant, Pourcentage minimal) avec Économies par année",
-                "Import CSV bancaire local (Rechercher des revenus et des factures dans un CSV) avec aperçu interactif et validation manuelle",
-                "Budget mensuel prévisionnel normalisé et Analyse du plan sur 17 catégories de dépenses",
-                "Prorata quotidien automatique du budget alimentation avec surcharge manuelle par cycle",
-                "Confirmation à deux choix anti-double déduction lors du paiement des dépenses",
-                "Fréquences mois sélectionnés, annuelle, hebdomadaire, toutes les 2 semaines et ponctuelle",
-                "Stockage local avec sauvegarde et restauration manuelles via Fichiers",
+                "Calcul du montant disponible jusqu’au prochain jour de paie en tenant compte des factures impayées, des revenus prévus et du budget alimentation",
+                "Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan",
+                "Estimation automatique du budget alimentation restant avec personnalisation pour la période en cours",
+                "Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités associées et remboursements supplémentaires",
+                "Comparateur de mensualités en lecture seule avec estimation des économies annuelles",
+                "Importation locale facultative de fichiers CSV bancaires avec aperçu interactif et validation manuelle (sans connexion bancaire)",
+                "Confirmation du solde et annulation rapide lors du paiement des factures",
+                "Fréquences hebdomadaire, toutes les 2 semaines, mensuelle, mois sélectionnés, annuelle et ponctuelle",
+                "Stockage privé sur l’appareil avec sauvegarde et restauration manuelles via Fichiers",
             ],
         },
         "privacy": {
@@ -2445,17 +2473,27 @@ def build_root_index(lang_code: str) -> str:
     ld_json = json.dumps(
         {
             "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "Lightfeet Apps",
-            "url": d["canonical"],
-            "inLanguage": lang_code,
-            "description": d["desc"],
-            "publisher": {
-                "@type": "Organization",
-                "name": "Lightfeet Apps",
-                "url": f"{BASE_URL}/",
-                "email": CONTACT_EMAIL,
-            },
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "@id": f"{BASE_URL}/#organization",
+                    "name": "Lightfeet Apps",
+                    "url": f"{BASE_URL}/",
+                    "email": CONTACT_EMAIL,
+                    "description": d["org_desc"],
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": f"{BASE_URL}/#website",
+                    "name": "Lightfeet Apps",
+                    "url": d["canonical"],
+                    "inLanguage": lang_code,
+                    "description": d["desc"],
+                    "publisher": {
+                        "@id": f"{BASE_URL}/#organization",
+                    },
+                },
+            ],
         },
         ensure_ascii=False,
         indent=8,
@@ -2527,7 +2565,7 @@ def build_root_index(lang_code: str) -> str:
     <meta property="og:title" content="{html.escape(d["title"])}">
     <meta property="og:description" content="{html.escape(d["desc"])}">
     <meta property="og:url" content="{d["canonical"]}">
-    <meta property="og:locale" content="{lang_code}">
+{og_locale_tags(lang_code)}
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{html.escape(d["title"])}">
     <meta name="twitter:description" content="{html.escape(d["desc"])}">
@@ -2679,20 +2717,21 @@ def build_root_index(lang_code: str) -> str:
 
         .app-actions {{
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 12px;
         }}
 
         .button {{
             display: inline-block;
-            padding: 12px 18px;
+            padding: 11px 14px;
             border-radius: 12px;
             text-decoration: none;
             background: var(--accent);
             color: #ffffff;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14.5px;
+            white-space: nowrap;
         }}
 
         .button:hover {{
@@ -2930,6 +2969,15 @@ def build_pm_index(lang_code: str) -> str:
     <link rel="apple-touch-icon" href="{asset_prefix}assets/icons/plusminus-icon-180.png">
     <link rel="canonical" href="{canonical}">
 {hreflang_links("plusminus/")}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="{html.escape(d["title"])}">
+    <meta property="og:description" content="{html.escape(d["desc"])}">
+    <meta property="og:url" content="{canonical}">
+{og_locale_tags(lang_code)}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{html.escape(d["title"])}">
+    <meta name="twitter:description" content="{html.escape(d["desc"])}">
     <style>
 {THEME_VARS_CSS}
 
@@ -3159,6 +3207,33 @@ def build_pm_faq(lang_code: str) -> str:
     toc_list = "\n".join(toc_items)
     items_block = "\n\n".join(faq_blocks)
 
+    faq_entities = []
+    for item in d["items"]:
+        answer_parts = [strip_html_tags(item["intro"])]
+        answer_parts.extend(strip_html_tags(b) for b in item["bullets"])
+        if item.get("note"):
+            answer_parts.append(strip_html_tags(item["note"]))
+        faq_entities.append(
+            {
+                "@type": "Question",
+                "name": strip_html_tags(item["question"]),
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": " ".join(answer_parts),
+                },
+            }
+        )
+    faq_ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "inLanguage": lang_code,
+            "mainEntity": faq_entities,
+        },
+        indent=8,
+        ensure_ascii=False,
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="{lang_code}">
 <head>
@@ -3172,6 +3247,18 @@ def build_pm_faq(lang_code: str) -> str:
     <link rel="apple-touch-icon" href="{asset_prefix}assets/icons/plusminus-icon-180.png">
     <link rel="canonical" href="{canonical}">
 {hreflang_links("plusminus/", "faq.html")}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="{html.escape(d["title"])}">
+    <meta property="og:description" content="{html.escape(d["desc"])}">
+    <meta property="og:url" content="{canonical}">
+{og_locale_tags(lang_code)}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{html.escape(d["title"])}">
+    <meta name="twitter:description" content="{html.escape(d["desc"])}">
+    <script type="application/ld+json">
+    {faq_ld_json}
+    </script>
     <style>
 {THEME_VARS_CSS}
 
@@ -3483,8 +3570,18 @@ def build_pm_marketing(lang_code: str) -> str:
             "url": d["canonical"],
             "description": d["desc"],
             "applicationCategory": "FinanceApplication",
-            "operatingSystem": "iOS",
+            "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
             "inLanguage": [lang["code"] for lang in SITE_LANGS],
+            "author": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": f"{BASE_URL}/",
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": f"{BASE_URL}/",
+            },
             "featureList": d["featureList"],
         },
         indent=8,
@@ -3519,11 +3616,11 @@ def build_pm_marketing(lang_code: str) -> str:
 {hreflang_links("plusminus/", "marketing.html")}
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PlusMinus">
+    <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="{html.escape(d["title"])}">
     <meta property="og:description" content="{html.escape(d["desc"])}">
     <meta property="og:url" content="{d["canonical"]}">
-    <meta property="og:locale" content="{lang_code}">
+{og_locale_tags(lang_code)}
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{html.escape(d["title"])}">
@@ -3867,7 +3964,7 @@ def build_pm_privacy(lang_code: str) -> str:
     prefix = "" if lang_code == "en" else f"{lang_code}/"
     asset_prefix = "../" if lang_code == "en" else "../../"
     canonical = f"{BASE_URL}/plusminus/{prefix}privacy.html"
-    lang_links = lang_nav_links("privacy.html", lang_code)
+    lang_links = lang_nav_links("privacy.html", lang_code, include_aria_current=False)
 
     sections_html = []
     for title, paras in d["sections"]:
@@ -4034,37 +4131,48 @@ def build_pm_privacy(lang_code: str) -> str:
 
 
 def build_sitemap() -> str:
-    urls = []
+    url_groups = [
+        # Root landing pages (6)
+        ("", "", "2026-12-05"),
+        # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
+        ("wakeup/", "", "2026-12-05"),
+        ("wakeup/", "faq.html", "2026-12-05"),
+        ("wakeup/", "marketing.html", "2026-12-05"),
+        # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
+        ("plusminus/", "", "2026-12-05"),
+        ("plusminus/", "faq.html", "2026-12-05"),
+        ("plusminus/", "marketing.html", "2026-12-05"),
+    ]
 
-    # Root landing pages (6)
-    for lang in SITE_LANGS:
-        prefix = f"{lang['dir']}/" if lang["dir"] else ""
-        urls.append((f"{BASE_URL}/{prefix}", "2026-12-05"))
+    entries = []
+    for section_prefix, page_name, lastmod in url_groups:
+        base = f"{BASE_URL}/{section_prefix}"
+        alt_lines = [
+            f'        <xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(base + page_name)}"/>'
+        ]
+        for alt_lang in SITE_LANGS:
+            alt_prefix = f"{alt_lang['dir']}/" if alt_lang["dir"] else ""
+            alt_lines.append(
+                f'        <xhtml:link rel="alternate" hreflang="{alt_lang["code"]}" href="{xml_escape(base + alt_prefix + page_name)}"/>'
+            )
+        alternates = "\n".join(alt_lines)
 
-    # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
-    for page in ["", "faq.html", "marketing.html"]:
-        lastmod = "2026-11-30" if page == "" else "2026-11-27"
-        for lang in WAKEUP_LANGS:
-            prefix = f"{lang}/" if lang else ""
-            urls.append((f"{BASE_URL}/wakeup/{prefix}{page}", lastmod))
-
-    # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
-    for page in ["", "faq.html", "marketing.html"]:
-        lastmod = "2026-12-05"
         for lang in SITE_LANGS:
-            prefix = f"{lang['dir']}/" if lang["dir"] else ""
-            urls.append((f"{BASE_URL}/plusminus/{prefix}{page}", lastmod))
-
-    entries = "\n".join(
-        f"""    <url>
+            lang_prefix = f"{lang['dir']}/" if lang["dir"] else ""
+            loc = f"{base}{lang_prefix}{page_name}"
+            entries.append(
+                f"""    <url>
         <loc>{xml_escape(loc)}</loc>
         <lastmod>{lastmod}</lastmod>
+{alternates}
     </url>"""
-        for loc, lastmod in urls
-    )
+            )
+
+    entries_xml = "\n".join(entries)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{entries}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{entries_xml}
 </urlset>
 """
 

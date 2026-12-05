@@ -7,7 +7,7 @@
 
     <title>WakeUp – Flexibelt alarm för iPhone och iPad</title>
 
-    <meta name="description" content="WakeUp är ett alarm anpassat för ändrade planer. Avfärda, justera eller pausa återkommande alarm utan att ändra ditt vanliga schema.">
+    <meta name="description" content="WakeUp är ett flexibelt alarm för iPhone och iPad. Avfärda morgondagens alarm, flytta en väckning eller pausa under ledigheten utan att ändra ditt schema.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
@@ -22,11 +22,16 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/wakeup/fr/marketing.html">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="WakeUp">
+    <meta property="og:site_name" content="Lightfeet Apps">
     <meta property="og:title" content="WakeUp – Flexibelt alarm för iPhone och iPad">
-    <meta property="og:description" content="WakeUp är ett alarm anpassat för ändrade planer. Avfärda, justera eller pausa återkommande alarm utan att ändra ditt vanliga schema.">
+    <meta property="og:description" content="WakeUp är ett flexibelt alarm för iPhone och iPad. Avfärda morgondagens alarm, flytta en väckning eller pausa under ledigheten utan att ändra ditt schema.">
     <meta property="og:url" content="https://lightfeetapps.com/wakeup/sv/marketing.html">
-    <meta property="og:locale" content="sv">
+    <meta property="og:locale" content="sv_SE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
 
     <meta property="og:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
     <meta property="og:image:width" content="1200">
@@ -35,7 +40,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lightfeetapps.com/wakeup/images/og-wakeup.jpg">
     <meta name="twitter:title" content="WakeUp – Flexibelt alarm för iPhone och iPad">
-    <meta name="twitter:description" content="WakeUp är ett alarm anpassat för ändrade planer. Avfärda, justera eller pausa återkommande alarm utan att ändra ditt vanliga schema.">
+    <meta name="twitter:description" content="WakeUp är ett flexibelt alarm för iPhone och iPad. Avfärda morgondagens alarm, flytta en väckning eller pausa under ledigheten utan att ändra ditt schema.">
 
     <script type="application/ld+json">
     {
@@ -43,17 +48,28 @@
         "@type": "MobileApplication",
         "name": "WakeUp",
         "url": "https://lightfeetapps.com/wakeup/sv/marketing.html",
-        "description": "WakeUp är ett alarm anpassat för ändrade planer. Avfärda, justera eller pausa återkommande alarm utan att ändra ditt vanliga schema.",
+        "description": "WakeUp är ett flexibelt alarm för iPhone och iPad. Avfärda morgondagens alarm, flytta en väckning eller pausa under ledigheten utan att ändra ditt schema.",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": ["en", "fi", "sv", "de", "es", "fr"],
+        "author": {
+            "@type": "Organization",
+            "name": "Lightfeet Apps",
+            "url": "https://lightfeetapps.com/"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Lightfeet Apps",
+            "url": "https://lightfeetapps.com/"
+        },
         "featureList": [
-            "Pålitliga systemalarm med Apples AlarmKit",
-            "Avfärda nästa förekomst av ett återkommande alarm",
-            "Justera endast nästa alarm utan att ändra schemat",
-            "Pausa ett återkommande alarm för ett valt datumintervall",
-            "Organisera alarm med kategorier och redigera flera alarm samtidigt",
-            "Följ alarm med Live-aktiviteter och Dynamic Island"
+            "Avfärda endast nästa förekomst av ett återkommande alarm utan att ändra ditt schema",
+            "Flytta nästa alarm tidigare eller senare i snabba steg med automatisk återgång",
+            "Pausa återkommande alarm under semester eller ledighet med automatisk återupptagning",
+            "Pålitliga systemalarm som ringer även i ljudlöst läge och Fokus med Apples AlarmKit",
+            "Live-aktiviteter och Dynamic Island för aktiva och slumrande alarm",
+            "Anpassad slumringstid mellan 1 och 30 minuter eller helt avstängd per alarm",
+            "Alarmkategorier, snabbfilter, redigering av flera alarm och egna importerade larmljud"
         ]
     }
     </script>
@@ -657,12 +673,12 @@
             </p>
 
             <p class="subtitle">
-                Hoppa över det, justera det en gång eller pausa ett tag. WakeUp återgår automatiskt till din vanliga rutin efteråt.
+                Avfärda morgondagens alarm, flytta en enstaka väckning tidigare eller senare eller pausa ett återkommande alarm under ledigheten. Ditt vanliga schema återupptas automatiskt.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Testa via TestFlight</a>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
             </div>
         </section>
 
@@ -686,43 +702,43 @@
             <div class="shot-panel shot-panel--iphone" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone">
                 <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPhone">
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="1 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="0" aria-label="Visa större bild: iPhone — Hoppa över nästa alarm utan att ändra din rutin">
-                            <img src="../images/sv/iphone/01-dismiss.webp" alt="iPhone — Hoppa över nästa alarm utan att ändra din rutin" width="590" height="1280" fetchpriority="high">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="0" aria-label="Visa större bild: iPhone: Avfärda nästa alarm utan att ändra din rutin">
+                            <img src="../images/sv/iphone/01-dismiss.webp" alt="iPhone: Avfärda nästa alarm utan att ändra din rutin" width="590" height="1280" fetchpriority="high">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="2 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="1" aria-label="Visa större bild: iPhone — Justera nästa alarmtid i snabba steg">
-                            <img src="../images/sv/iphone/02-quick-adjust.webp" alt="iPhone — Justera nästa alarmtid i snabba steg" width="590" height="1280" fetchpriority="high">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="1" aria-label="Visa större bild: iPhone: Justera nästa alarmtid i snabba steg">
+                            <img src="../images/sv/iphone/02-quick-adjust.webp" alt="iPhone: Justera nästa alarmtid i snabba steg" width="590" height="1280" fetchpriority="high">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="3 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="2" aria-label="Visa större bild: iPhone — Ställ in alarmtid med den interaktiva urtavlan">
-                            <img src="../images/sv/iphone/03-time-dial.webp" alt="iPhone — Ställ in alarmtid med den interaktiva urtavlan" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="2" aria-label="Visa större bild: iPhone: Ställ in alarmtid med den interaktiva urtavlan">
+                            <img src="../images/sv/iphone/03-time-dial.webp" alt="iPhone: Ställ in alarmtid med den interaktiva urtavlan" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="4 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="3" aria-label="Visa större bild: iPhone — Återställ ett överhoppat alarm med ett tryck">
-                            <img src="../images/sv/iphone/04-dismissed.webp" alt="iPhone — Återställ ett överhoppat alarm med ett tryck" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="3" aria-label="Visa större bild: iPhone: Återställ ett avfärdat alarm med ett tryck">
+                            <img src="../images/sv/iphone/04-dismissed.webp" alt="iPhone: Återställ ett avfärdat alarm med ett tryck" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="5 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="4" aria-label="Visa större bild: iPhone — Filtrera alarm efter kategori med ett tryck">
-                            <img src="../images/sv/iphone/05-exercise-filter.webp" alt="iPhone — Filtrera alarm efter kategori med ett tryck" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="4" aria-label="Visa större bild: iPhone: Filtrera alarm efter kategori med ett tryck">
+                            <img src="../images/sv/iphone/05-exercise-filter.webp" alt="iPhone: Filtrera alarm efter kategori med ett tryck" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="6 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="5" aria-label="Visa större bild: iPhone — Organisera rutiner med alarmkategorier">
-                            <img src="../images/sv/iphone/06-categories.webp" alt="iPhone — Organisera rutiner med alarmkategorier" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="5" aria-label="Visa större bild: iPhone: Organisera rutiner med alarmkategorier">
+                            <img src="../images/sv/iphone/06-categories.webp" alt="iPhone: Organisera rutiner med alarmkategorier" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="7 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="6" aria-label="Visa större bild: iPhone — Importera egna ljudfiler som alarmljud">
-                            <img src="../images/sv/iphone/07-custom-sounds.webp" alt="iPhone — Importera egna ljudfiler som alarmljud" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="6" aria-label="Visa större bild: iPhone: Importera egna ljudfiler som alarmljud">
+                            <img src="../images/sv/iphone/07-custom-sounds.webp" alt="iPhone: Importera egna ljudfiler som alarmljud" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
-                        <button type="button" class="shot-button" data-device="iphone" data-index="7" aria-label="Visa större bild: iPhone — Anpassa utseende, standardval och integritetsinställningar">
-                            <img src="../images/sv/iphone/08-settings-privacy.webp" alt="iPhone — Anpassa utseende, standardval och integritetsinställningar" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="7" aria-label="Visa större bild: iPhone: Anpassa utseende, standardval och integritetsinställningar">
+                            <img src="../images/sv/iphone/08-settings-privacy.webp" alt="iPhone: Anpassa utseende, standardval och integritetsinställningar" width="590" height="1280" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                 </div>
@@ -731,43 +747,43 @@
             <div class="shot-panel shot-panel--ipad" id="panel-ipad" role="tabpanel" aria-labelledby="tab-ipad" hidden>
                 <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPad">
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="1 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="0" aria-label="Visa större bild: iPad — Hoppa över nästa alarm utan att ändra din rutin">
-                            <img src="../images/sv/ipad/01-dismiss.webp" alt="iPad — Hoppa över nästa alarm utan att ändra din rutin" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="0" aria-label="Visa större bild: iPad: Avfärda nästa alarm utan att ändra din rutin">
+                            <img src="../images/sv/ipad/01-dismiss.webp" alt="iPad: Avfärda nästa alarm utan att ändra din rutin" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="2 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="1" aria-label="Visa större bild: iPad — Justera nästa alarmtid i snabba steg">
-                            <img src="../images/sv/ipad/02-quick-adjust.webp" alt="iPad — Justera nästa alarmtid i snabba steg" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="1" aria-label="Visa större bild: iPad: Justera nästa alarmtid i snabba steg">
+                            <img src="../images/sv/ipad/02-quick-adjust.webp" alt="iPad: Justera nästa alarmtid i snabba steg" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="3 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="2" aria-label="Visa större bild: iPad — Ställ in alarmtid med den interaktiva urtavlan">
-                            <img src="../images/sv/ipad/03-time-dial.webp" alt="iPad — Ställ in alarmtid med den interaktiva urtavlan" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="2" aria-label="Visa större bild: iPad: Ställ in alarmtid med den interaktiva urtavlan">
+                            <img src="../images/sv/ipad/03-time-dial.webp" alt="iPad: Ställ in alarmtid med den interaktiva urtavlan" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="4 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="3" aria-label="Visa större bild: iPad — Återställ ett överhoppat alarm med ett tryck">
-                            <img src="../images/sv/ipad/04-dismissed.webp" alt="iPad — Återställ ett överhoppat alarm med ett tryck" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="3" aria-label="Visa större bild: iPad: Återställ ett avfärdat alarm med ett tryck">
+                            <img src="../images/sv/ipad/04-dismissed.webp" alt="iPad: Återställ ett avfärdat alarm med ett tryck" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="5 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="4" aria-label="Visa större bild: iPad — Filtrera alarm efter kategori med ett tryck">
-                            <img src="../images/sv/ipad/05-exercise-filter.webp" alt="iPad — Filtrera alarm efter kategori med ett tryck" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="4" aria-label="Visa större bild: iPad: Filtrera alarm efter kategori med ett tryck">
+                            <img src="../images/sv/ipad/05-exercise-filter.webp" alt="iPad: Filtrera alarm efter kategori med ett tryck" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="6 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="5" aria-label="Visa större bild: iPad — Organisera rutiner med alarmkategorier">
-                            <img src="../images/sv/ipad/06-categories.webp" alt="iPad — Organisera rutiner med alarmkategorier" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="5" aria-label="Visa större bild: iPad: Organisera rutiner med alarmkategorier">
+                            <img src="../images/sv/ipad/06-categories.webp" alt="iPad: Organisera rutiner med alarmkategorier" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="7 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="6" aria-label="Visa större bild: iPad — Importera egna ljudfiler som alarmljud">
-                            <img src="../images/sv/ipad/07-custom-sounds.webp" alt="iPad — Importera egna ljudfiler som alarmljud" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="6" aria-label="Visa större bild: iPad: Importera egna ljudfiler som alarmljud">
+                            <img src="../images/sv/ipad/07-custom-sounds.webp" alt="iPad: Importera egna ljudfiler som alarmljud" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                     <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
-                        <button type="button" class="shot-button" data-device="ipad" data-index="7" aria-label="Visa större bild: iPad — Anpassa utseende, standardval och integritetsinställningar">
-                            <img src="../images/sv/ipad/08-settings-privacy.webp" alt="iPad — Anpassa utseende, standardval och integritetsinställningar" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="7" aria-label="Visa större bild: iPad: Anpassa utseende, standardval och integritetsinställningar">
+                            <img src="../images/sv/ipad/08-settings-privacy.webp" alt="iPad: Anpassa utseende, standardval och integritetsinställningar" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
                         </button>
                     </div>
                 </div>
@@ -779,18 +795,18 @@
 
             <div class="feature-grid">
                 <article class="feature">
-                    <h3>Hoppa över nästa alarm</h3>
-                    <p>Ta sovmorgon eller stäng av det när du redan är vaken.</p>
+                    <h3>Avfärda nästa alarm</h3>
+                    <p>Sovmorgon i morgon eller redan vaken i förtid? Tryck på Avfärda för att hoppa över bara nästa gång medan ditt återkommande schema rullar vidare som vanligt.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Justera det en gång</h3>
-                    <p>Flytta nästa alarm tidigare eller senare i anpassningsbara steg.</p>
+                    <p>Tidig avresa i morgon eller 20 minuter extra sömn? Flytta enbart nästa alarm tidigare eller senare i snabba steg och återgå automatiskt till din vanliga tid.</p>
                 </article>
 
                 <article class="feature">
                     <h3>Pausa ett tag</h3>
-                    <p>Pausa ett återkommande alarm mellan valda datum.</p>
+                    <p>Ledig eller på semester utan behov av vardagsalarm? Pausa ett återkommande alarm mellan valda datum så återupptas det automatiskt när du är tillbaka.</p>
                 </article>
             </div>
         </section>
@@ -799,14 +815,16 @@
             <h2>Allt du behöver för att vakna på ditt sätt</h2>
 
             <ul class="compact-list">
-                <li>Pålitliga systemalarm med Apples AlarmKit</li>
-                <li>Organisera alarm med kategorier och snabbfilter</li>
-                <li>Redigera flera alarm samtidigt</li>
-                <li>Se nästa alarmtid och nedräkning</li>
-                <li>Följ alarm med Live-aktiviteter och Dynamic Island</li>
-                <li>Använd inbyggda ljud eller importera eget ljud</li>
-                <li>Välj mellan tre tidsredigerare: rullhjul, sifferknappar eller urtavla</li>
-                <li>Tillgänglig på sex språk med ljust och mörkt läge</li>
+                <li>Systemalarm som ringer pålitligt även i ljudlöst läge, Fokus eller med stängd app, byggda med Apples AlarmKit</li>
+                <li>Följ aktiva och slumrande alarm på låsskärmen och i Dynamic Island med Live-aktiviteter</li>
+                <li>Välj egen slumringstid från 1 till 30 minuter eller stäng av slumra för enskilda alarm</li>
+                <li>Organisera rutiner med alarmkategorier och snabbfilter med ett tryck</li>
+                <li>Redigera flera alarm samtidigt för att uppdatera ljud, slumringstid, kategori eller snabbjustering</li>
+                <li>Se nästa schemalagda alarm markerat med en tydlig nedräkning</li>
+                <li>Använd inbyggda larmljud eller importera upp till 20 egna DRM-fria ljudfiler</li>
+                <li>Välj mellan tre tidsredigerare: rullhjul, sifferknappar eller interaktiv urtavla</li>
+                <li>Tillgänglig på sex språk med mörkt läge, ljust läge eller systemstandard</li>
+                <li>Alarm och ljud lagras lokalt på din enhet, med valfri anonym analys avstängd som standard</li>
             </ul>
         </section>
 
@@ -814,12 +832,12 @@
             <h2>Kommer snart till App Store</h2>
 
             <p>
-                WakeUp är designat för iPhone och iPad och förbereds för lansering.
+                WakeUp utvecklas av Lightfeet Apps för iPhone och iPad och finns nu i publik beta inför lanseringen på App Store.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/KdkHfMKe" target="_blank" rel="noopener noreferrer">Testa via TestFlight</a>
-                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Begränsat publikt test (upp till 100 testare) &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)</p>
             </div>
 
             <div class="links">
@@ -846,7 +864,7 @@
             &middot;
             <a href="../fi/marketing.html">Suomi</a>
             &middot;
-            <a href="marketing.html" class="active">Svenska</a>
+            <a href="marketing.html" class="active" aria-current="page">Svenska</a>
             &middot;
             <a href="../de/marketing.html">Deutsch</a>
             &middot;
@@ -854,7 +872,7 @@
             &middot;
             <a href="../fr/marketing.html">Français</a>
             </nav>
-            <p class="copyright">&copy; 2026 WakeUp</p>
+            <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>
 
     </main>

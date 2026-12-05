@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
 
-    <title>PlusMinus – Budget mensuel et Disponible à dépenser sur iPhone et iPad</title>
+    <title>PlusMinus – Planificateur de budget pour iPhone et iPad</title>
 
-    <meta name="description" content="Voyez en un coup d’œil ce que vous pouvez dépenser maintenant sans noter chaque achat. Budget local avec suivi facultatif des dettes et comparaison des mensualités, import CSV bancaire, analyse du plan, prorata alimentaire et sans connexion bancaire.">
+    <meta name="description" content="Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
@@ -22,15 +22,20 @@
     <link rel="alternate" hreflang="fr" href="https://lightfeetapps.com/plusminus/fr/marketing.html">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PlusMinus">
-    <meta property="og:title" content="PlusMinus – Budget mensuel et Disponible à dépenser sur iPhone et iPad">
-    <meta property="og:description" content="Voyez en un coup d’œil ce que vous pouvez dépenser maintenant sans noter chaque achat. Budget local avec suivi facultatif des dettes et comparaison des mensualités, import CSV bancaire, analyse du plan, prorata alimentaire et sans connexion bancaire.">
+    <meta property="og:site_name" content="Lightfeet Apps">
+    <meta property="og:title" content="PlusMinus – Planificateur de budget pour iPhone et iPad">
+    <meta property="og:description" content="Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.">
     <meta property="og:url" content="https://lightfeetapps.com/plusminus/fr/marketing.html">
-    <meta property="og:locale" content="fr">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="es_ES">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PlusMinus – Budget mensuel et Disponible à dépenser sur iPhone et iPad">
-    <meta name="twitter:description" content="Voyez en un coup d’œil ce que vous pouvez dépenser maintenant sans noter chaque achat. Budget local avec suivi facultatif des dettes et comparaison des mensualités, import CSV bancaire, analyse du plan, prorata alimentaire et sans connexion bancaire.">
+    <meta name="twitter:title" content="PlusMinus – Planificateur de budget pour iPhone et iPad">
+    <meta name="twitter:description" content="Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.">
 
     <script type="application/ld+json">
     {
@@ -38,9 +43,9 @@
         "@type": "MobileApplication",
         "name": "PlusMinus",
         "url": "https://lightfeetapps.com/plusminus/fr/marketing.html",
-        "description": "Voyez en un coup d’œil ce que vous pouvez dépenser maintenant sans noter chaque achat. Budget local avec suivi facultatif des dettes et comparaison des mensualités, import CSV bancaire, analyse du plan, prorata alimentaire et sans connexion bancaire.",
+        "description": "Planifiez votre budget mensuel sur iPhone et iPad. Voyez ce qu’il vous reste à dépenser après les factures et l’alimentation, en privé sur votre appareil.",
         "applicationCategory": "FinanceApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS 26 or later, iPadOS 26 or later",
         "inLanguage": [
                 "en",
                 "fi",
@@ -49,16 +54,26 @@
                 "es",
                 "fr"
         ],
+        "author": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": "https://lightfeetapps.com/"
+        },
+        "publisher": {
+                "@type": "Organization",
+                "name": "Lightfeet Apps",
+                "url": "https://lightfeetapps.com/"
+        },
         "featureList": [
-                "Calcul en temps réel du Disponible à dépenser jusqu’au prochain jour de paie principal avec gestion des revenus récurrents et ponctuels",
-                "Suivi facultatif des dettes avec plans de remboursement mensuels associés, remboursements supplémentaires du capital et intérêts estimés",
-                "Simulateur Comparer les mensualités (Mensualité fixe, Amortissement constant, Pourcentage minimal) avec Économies par année",
-                "Import CSV bancaire local (Rechercher des revenus et des factures dans un CSV) avec aperçu interactif et validation manuelle",
-                "Budget mensuel prévisionnel normalisé et Analyse du plan sur 17 catégories de dépenses",
-                "Prorata quotidien automatique du budget alimentation avec surcharge manuelle par cycle",
-                "Confirmation à deux choix anti-double déduction lors du paiement des dépenses",
-                "Fréquences mois sélectionnés, annuelle, hebdomadaire, toutes les 2 semaines et ponctuelle",
-                "Stockage local avec sauvegarde et restauration manuelles via Fichiers"
+                "Calcul du montant disponible jusqu’au prochain jour de paie en tenant compte des factures impayées, des revenus prévus et du budget alimentation",
+                "Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan",
+                "Estimation automatique du budget alimentation restant avec personnalisation pour la période en cours",
+                "Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités associées et remboursements supplémentaires",
+                "Comparateur de mensualités en lecture seule avec estimation des économies annuelles",
+                "Importation locale facultative de fichiers CSV bancaires avec aperçu interactif et validation manuelle (sans connexion bancaire)",
+                "Confirmation du solde et annulation rapide lors du paiement des factures",
+                "Fréquences hebdomadaire, toutes les 2 semaines, mensuelle, mois sélectionnés, annuelle et ponctuelle",
+                "Stockage privé sur l’appareil avec sauvegarde et restauration manuelles via Fichiers"
         ]
 }
     </script>
@@ -387,16 +402,16 @@
             <h1>PlusMinus</h1>
 
             <p class="tagline">
-                Voyez ce que vous pouvez dépenser sereinement maintenant.
+                Anticipez votre mois. Voyez ce qui reste disponible.
             </p>
 
             <p class="subtitle">
-                Configurez une fois vos revenus récurrents, dépenses, jour de paie et budget alimentation mensuel &mdash; manuellement ou depuis un fichier CSV bancaire. Consultez votre solde pour voir ce qui est disponible sans noter chaque café.
+                PlusMinus est un planificateur de budget mensuel tourné vers l’avenir, pas un carnet de tickets passés. Configurez une seule fois vos revenus récurrents, vos factures à venir et votre budget alimentation, manuellement ou depuis un fichier CSV bancaire. Mettez à jour votre solde pour voir ce qu’il vous reste jusqu’à la prochaine paie sans noter chaque achat.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Essayer sur TestFlight</a>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
             </div>
         </section>
 
@@ -405,33 +420,33 @@
 
             <div class="feature-grid">
                 <article class="feature">
-                    <h3>Disponible en temps réel</h3>
-                    <p>Solde, dépenses impayées, estimation alimentation restante et revenus à venir prévus évalués au point de trésorerie le plus serré, détaillés étape par étape.</p>
+                    <h3>Disponible jusqu’à la paie</h3>
+                    <p>Partez de votre solde actuel en tenant compte des factures impayées, des revenus futurs prévus et de votre budget alimentation restant. Ouvrez le détail étape par étape dès que vous souhaitez vérifier les chiffres.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Plan mensuel régulier</h3>
-                    <p>Vue mensuelle distincte qui lisse dépenses hebdomadaires, bimensuelles, annuelles et de mois sélectionnés &mdash; avec analyse du plan, recherche et tri &mdash; sans que le solde du jour brouille la vision.</p>
+                    <h3>Plan mensuel clair</h3>
+                    <p>Gardez votre budget mensuel de référence distinct du solde du jour. Les dépenses hebdomadaires, trimestrielles, de mois choisis et annuelles sont réparties en une vue mensuelle stable avec analyse par catégorie, recherche et tri.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Suivi des dettes</h3>
-                    <p>Suivez prêts, cartes de crédit et crédits à la consommation avec mensualités associées, remboursements supplémentaires, intérêts estimés et aperçu dans Actuel sans double comptage.</p>
+                    <h3>Budget alimentation flexible</h3>
+                    <p>Inutile de saisir chaque ticket de caisse. Votre estimation alimentation restante s’ajuste automatiquement chaque jour jusqu’à la paie, et vous pouvez la remplacer par un montant libre pour le cycle en cours.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Comparer les mensualités</h3>
-                    <p>Testez Mensualité fixe, Amortissement constant et Pourcentage minimal avec Économies par année &mdash; sans modifier votre budget enregistré.</p>
+                    <h3>Suivi des dettes et comparaison des mensualités</h3>
+                    <p>Suivez prêts, cartes de crédit et crédits à la consommation avec des paiements associés qui ne comptent jamais deux fois. Comparez différentes mensualités et estimez vos économies annuelles sans modifier votre plan enregistré.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Import CSV bancaire</h3>
-                    <p>Analysez 2&ndash;3 mois d’opérations depuis le CSV de n’importe quelle banque localement sur votre appareil avec aperçu en direct et validation avant enregistrement.</p>
+                    <h3>Configuration facultative par CSV bancaire</h3>
+                    <p>Accélérez la mise en place en analysant 2&ndash;3 mois d’opérations exportées depuis le CSV de n’importe quelle banque localement sur votre appareil. Vérifiez le format et chaque suggestion avant d’enregistrer, sans partager vos identifiants bancaires.</p>
                 </article>
 
                 <article class="feature">
-                    <h3>Privée et locale avant tout</h3>
-                    <p>Tout reste sur votre appareil. Aucun compte, aucun identifiant bancaire, aucune analyse et aucun suivi.</p>
+                    <h3>Privé sur votre appareil</h3>
+                    <p>Toutes vos données budgétaires restent sur votre iPhone ou iPad, avec sauvegardes manuelles via Fichiers. Aucun compte, aucune connexion bancaire automatique, aucune statistique et aucune publicité.</p>
                 </article>
             </div>
         </section>
@@ -440,29 +455,29 @@
             <h2>Fonctionnalités principales</h2>
 
             <ul class="compact-list">
-                <li>Calcul du disponible étape par étape avec dates exactes, réserves, revenus à venir et événements restants</li>
+                <li>Calcul détaillé étape par étape avec dates exactes, factures réservées, revenus prévus et échéances jusqu’à la paie</li>
+                <li>Confirmation du solde intégrée et annulation rapide au paiement des dépenses, pour éviter toute double soustraction</li>
+                <li>Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan montrant la répartition de vos revenus</li>
+                <li>Prise en charge des revenus et dépenses hebdomadaires, bimensuels, mensuels, de mois sélectionnés, annuels et ponctuels</li>
                 <li>Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités et remboursements supplémentaires</li>
-                <li>Comparer les mensualités selon Mensualité fixe, Amortissement constant et Pourcentage minimal avec Économies par année</li>
-                <li>Import CSV local (Rechercher des revenus et des factures dans un CSV) avec aperçu, réglages de format et validation manuelle</li>
-                <li>Prorata quotidien automatique du budget alimentation avec personnalisation facultative pour le cycle</li>
-                <li>Protection contre les doubles déductions au paiement des dépenses et à la mise à jour du solde</li>
-                <li>Fréquences hebdomadaire, toutes les 2 semaines, mensuelle, mois sélectionnés, annuelle et ponctuelle modifiables dans Plan ou Actuel</li>
-                <li>Analyse du plan sur 17 catégories et l’alimentation, plus des listes avec recherche et tri dans Plan</li>
-                <li>Avance au vendredi en cas de week-end, adaptation aux mois courts et aperçu À venir pour la prochaine période</li>
-                <li>Sauvegarde et restauration manuelles via Fichiers (y compris au démarrage), 6 langues, 10 devises et mode sombre/clair</li>
+                <li>Comparaison en lecture seule des mensualités (Mensualité fixe, Amortissement constant, Pourcentage minimal) avec économies annuelles</li>
+                <li>Importation CSV bancaire locale facultative avec aperçu interactif et validation manuelle avant enregistrement</li>
+                <li>Estimation alimentation restante ajustée automatiquement avec personnalisation possible pour la période en cours</li>
+                <li>Jour de paie principal avec avance au vendredi les week-ends, gestion des mois courts et aperçu de la période suivante</li>
+                <li>Sauvegarde et restauration manuelles via Fichiers, six langues, dix devises et mode sombre ou clair</li>
             </ul>
         </section>
 
         <section class="section closing">
-            <h2>Bientôt sur l'App Store</h2>
+            <h2>Bientôt sur l’App Store</h2>
 
             <p>
-                PlusMinus est conçue pour iPhone et iPad et est en cours de préparation pour sa sortie.
+                PlusMinus est conçue par Lightfeet Apps pour iPhone et iPad et est actuellement en bêta publique avant sa sortie sur l’App Store.
             </p>
 
             <div class="beta-cta">
                 <a class="button" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Essayer sur TestFlight</a>
-                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS/iPadOS 26&ndash;27)</p>
+                <p class="beta-note">Bêta publique limitée (jusqu’à 100 testeurs) &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)</p>
             </div>
 
             <div class="links">
@@ -495,9 +510,9 @@
             &middot;
             <a href="../es/marketing.html">Español</a>
             &middot;
-            <a href="marketing.html" class="active">Français</a>
+            <a href="marketing.html" class="active" aria-current="page">Français</a>
             </nav>
-            <p class="copyright">&copy; 2026 PlusMinus</p>
+            <p class="copyright">&copy; 2026 Lightfeet Apps</p>
         </footer>
 
     </main>
