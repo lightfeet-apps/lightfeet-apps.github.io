@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>PlusMinus FAQ – Preguntas frecuentes</title>
-    <meta name="description" content="Preguntas frecuentes y guías de PlusMinus para iPhone y iPad: Disponible para gastar, Actual vs. Plan, análisis del plan, presupuesto de comida, prevención de cobro doble, meses seleccionados, importación local de CSV, copias de seguridad, privacidad e idiomas.">
+    <meta name="description" content="Preguntas frecuentes y guías de PlusMinus para iPhone y iPad: Disponible para gastar, Actual vs. Plan, análisis del plan, seguimiento de deudas y comparación de cuotas, presupuesto de comida, prevención de cobro doble, meses seleccionados, importación local de CSV, copias de seguridad, privacidad e idiomas.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/plusminus-icon-180.png">
@@ -357,12 +357,14 @@
             <li><a href="#faq-5">¿Cómo afectan los ingresos próximos a Disponible para gastar?</a></li>
             <li><a href="#faq-6">¿Cómo funcionan Meses seleccionados, Anual, Semanal, Cada 2 semanas y Puntual?</a></li>
             <li><a href="#faq-7">¿Cómo funcionan las categorías y el Análisis del plan?</a></li>
-            <li><a href="#faq-8">¿Cómo funcionan el Día de cobro principal y el ajuste por fin de semana?</a></li>
-            <li><a href="#faq-9">¿Qué son Próximo período, el pago anticipado y Marcar facturas antiguas como omitidas?</a></li>
-            <li><a href="#faq-10">¿Cómo funciona la búsqueda de ingresos y facturas desde un CSV bancario?</a></li>
-            <li><a href="#faq-11">¿PlusMinus se conecta a mi banco, recopila analíticas o sincroniza en la nube?</a></li>
-            <li><a href="#faq-12">¿Cómo funcionan Copia de seguridad y restauración y Restablecer todos los datos?</a></li>
-            <li><a href="#faq-13">¿Qué idiomas, monedas, aspectos y dispositivos son compatibles?</a></li>
+            <li><a href="#faq-8">¿Cómo funciona el seguimiento de deudas?</a></li>
+            <li><a href="#faq-9">¿Cómo funciona Comparar cuotas para estimar la liquidación de una deuda?</a></li>
+            <li><a href="#faq-10">¿Cómo funcionan el Día de cobro principal y el ajuste por fin de semana?</a></li>
+            <li><a href="#faq-11">¿Qué son Próximo período, el pago anticipado y Marcar facturas antiguas como omitidas?</a></li>
+            <li><a href="#faq-12">¿Cómo funciona la búsqueda de ingresos y facturas desde un CSV bancario?</a></li>
+            <li><a href="#faq-13">¿PlusMinus se conecta a mi banco, recopila analíticas o sincroniza en la nube?</a></li>
+            <li><a href="#faq-14">¿Cómo funcionan Copia de seguridad y restauración y Restablecer todos los datos?</a></li>
+            <li><a href="#faq-15">¿Qué idiomas, monedas, aspectos y dispositivos son compatibles?</a></li>
         </ol>
         <p class="toc-contact-tip">
             ¿No encuentras lo que buscas? <a href="./">Contactar con el soporte de PlusMinus &rarr;</a>
@@ -388,8 +390,8 @@
         <h2>¿Cuál es la diferencia entre Actual y Plan?</h2>
         <p>PlusMinus separa el margen del día a día de tu referencia mensual estable en dos pestañas distintas:</p>
         <ul>
-            <li><strong>Actual:</strong> Abarca desde ahora mismo hasta tu próximo día de cobro principal. Parte de tu <strong>Saldo</strong> real, evalúa los gastos pendientes, la comida restante y cualquier ingreso futuro programado según el punto más ajustado del flujo de caja, y muestra tu importe <strong>Disponible para gastar</strong> junto con listas desplegables de <strong>Ingresos próximos</strong> y <strong>Gastos pendientes</strong>.</li>
-            <li><strong>Plan:</strong> Muestra tu margen mensual normalizado (<strong>Restante al mes</strong>: ingresos mensuales normalizados menos gastos mensuales normalizados menos tu presupuesto mensual de comida), totalmente independiente del saldo bancario de hoy o de la duración del ciclo. Además incluye <strong>A dónde van tus ingresos</strong> y <strong>Análisis del plan</strong>, comparando tus categorías de gastos y tu presupuesto de comida en importes mensuales y porcentaje sobre los ingresos.</li>
+            <li><strong>Actual:</strong> Abarca desde ahora mismo hasta tu próximo día de cobro principal. Parte de tu <strong>Saldo</strong> real, evalúa los gastos pendientes, la comida restante y cualquier ingreso futuro programado según el punto más ajustado del flujo de caja, y muestra tu importe <strong>Disponible para gastar</strong> junto con listas desplegables de <strong>Ingresos próximos</strong>, <strong>Gastos pendientes</strong> y el resumen opcional de <strong>Deudas</strong>. También puedes tocar cualquier ingreso o gasto en Actual para editarlo directamente.</li>
+            <li><strong>Plan:</strong> Muestra tu margen mensual normalizado (<strong>Restante al mes</strong>: ingresos mensuales normalizados menos gastos mensuales normalizados menos tu presupuesto mensual de comida), totalmente independiente del saldo bancario de hoy o de la duración del ciclo. Incluye <strong>Análisis del plan</strong> (con su desglose <strong>A dónde van tus ingresos</strong> por categorías y comida), secciones desplegables de <strong>Ingresos recurrentes</strong> y <strong>Deudas</strong>, <strong>Gastos recurrentes</strong> con búsqueda y <strong>Movimientos puntuales</strong> con búsqueda y ordenación.</li>
         </ul>
         <div class="note">
             <strong>¿Por qué dos vistas?</strong> Un seguro anual o un febrero más corto afecta al efectivo disponible hoy en <strong>Actual</strong>, mientras que <strong>Plan</strong> te confirma si tus ingresos habituales cubren tus gastos periódicos a largo plazo.
@@ -440,7 +442,7 @@
         <ul>
             <li><strong>Normalización en Plan:</strong> Los conceptos semanales se normalizan mediante <code>&times; 52 &divide; 12</code>, los quincenales mediante <code>&times; 26 &divide; 12</code>, <strong>Meses seleccionados</strong> (como enero y octubre o trimestrales) mediante <code>&times; meses seleccionados &divide; 12</code> y los anuales mediante <code>&divide; 12</code>.</li>
             <li><strong>Deducción íntegra en Actual:</strong> Los gastos anuales y de meses seleccionados se descuentan íntegramente durante el ciclo en el que vencen. En gastos recurrentes también es posible elegir <strong>Sin día específico</strong>.</li>
-            <li><strong>Elementos puntuales:</strong> Los ingresos y gastos de tipo <strong>Puntual</strong> (por ejemplo una devolución fiscal o una reparación del coche) tienen una fecha exacta y quedan fuera de la base mensual de <strong>Plan</strong>: los gastos puntuales se descuentan íntegramente al vencer en <strong>Actual</strong>, y los ingresos puntuales futuros antes del próximo día de cobro participan en la comprobación de flujo de caja de <strong>Disponible para gastar</strong> sin gastarse por adelantado.</li>
+            <li><strong>Elementos puntuales y edición rápida:</strong> Los ingresos y gastos de tipo <strong>Puntual</strong> (por ejemplo una devolución fiscal o una reparación del coche) tienen una fecha exacta y quedan fuera de la base mensual de <strong>Plan</strong>; en <strong>Plan</strong> se gestionan en <strong>Movimientos puntuales</strong> con búsqueda y los filtros <strong>Pendientes</strong>, <strong>Completados</strong> y <strong>Todos</strong>. En <strong>Actual</strong>, los gastos puntuales se descuentan íntegramente al vencer, los ingresos puntuales futuros antes del próximo día de cobro participan en la comprobación de flujo de caja de <strong>Disponible para gastar</strong> sin gastarse por adelantado, y tocar cualquier fila recurrente o puntual permite editarla al instante.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
     </div>
@@ -449,13 +451,37 @@
         <h2>¿Cómo funcionan las categorías y el Análisis del plan?</h2>
         <p>Las categorías te muestran en <strong>Plan</strong> cómo se distribuyen tus ingresos mensuales:</p>
         <ul>
-            <li><strong>17 categorías opcionales:</strong> Los gastos pueden asignarse a 17 categorías opcionales como Vivienda, Suministros, Suscripciones, Seguros y Transporte.</li>
-            <li><strong>Análisis del plan:</strong> En <strong>Plan</strong>, <strong>A dónde van tus ingresos</strong> y <strong>Análisis del plan</strong> comparan los gastos recurrentes activos por categoría (más Sin categoría y Presupuesto de comida) por importe mensual y porcentaje sobre ingresos.</li>
+            <li><strong>17 categorías opcionales:</strong> Los gastos pueden asignarse a 17 categorías opcionales como Vivienda, Suministros, Suscripciones, Seguros, Préstamos, Tarjetas de crédito y crédito al consumo y Transporte. Los totales por categoría reflejan cuotas mensuales planificadas, no saldos pendientes de deuda.</li>
+            <li><strong>Análisis del plan:</strong> Toca <strong>Análisis del plan</strong> bajo el resumen mensual en <strong>Plan</strong> para abrir <strong>A dónde van tus ingresos</strong>, que compara los gastos recurrentes activos por categoría (más Sin categoría y Presupuesto de comida) por importe mensual y porcentaje sobre ingresos.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
     </div>
 
     <div class="faq-item" id="faq-8">
+        <h2>¿Cómo funciona el seguimiento de deudas?</h2>
+        <p>El seguimiento opcional de deudas te permite llevar el control de préstamos, tarjetas de crédito y créditos al consumo dentro de tu presupuesto sin duplicar pagos:</p>
+        <ul>
+            <li><strong>Seguimiento opcional en Plan y Actual:</strong> Añade una deuda en <strong>Plan &rarr; Deudas</strong> dentro de <strong>Préstamos</strong> o <strong>Tarjetas de crédito y crédito al consumo</strong> con su capital pendiente, tipo de interés nominal anual, comisión fija mensual opcional y porcentaje mínimo de amortización opcional. Cuando sigues deudas, <strong>Actual</strong> muestra también una sección desplegable <strong>Deudas</strong> (agrupada por categoría) debajo de <strong>Estimación de comida</strong> sin añadir deducciones extra a Disponible para gastar.</li>
+            <li><strong>Pagos vinculados sin doble cómputo:</strong> Desde el detalle de una deuda puedes vincular como máximo un plan de pagos mensual (<strong>Añadir plan de pagos</strong>) y todas las amortizaciones extra puntuales que quieras (<strong>Añadir amortización extra</strong>). El pago completo cuenta una sola vez como un gasto normal del presupuesto, mientras que solo la amortización del capital reduce la deuda; las amortizaciones extra son 100 % capital sin intereses ni comisiones. También puedes tocar los pagos vinculados en <strong>Actual</strong> para editarlos o pausarlos (y eliminar amortizaciones extra).</li>
+            <li><strong>Marcar como pagado, editar y Deshacer:</strong> Al marcar un pago mensual vinculado como pagado, PlusMinus aplica por defecto la amortización planificada y permite ajustar el total o el capital en <strong>¿Has pagado un importe diferente?</strong>. <strong>Deshacer</strong> restaura el capital de la deuda con independencia de tu elección sobre el saldo. Al editar el capital, interés, comisión o porcentaje mínimo de una deuda, la app pregunta si prefieres <strong>Actualizar cuota</strong> o <strong>Mantener cuota actual</strong> para su plan mensual; al eliminar una deuda puedes elegir si conservar o eliminar sus gastos vinculados.</li>
+            <li><strong>Intereses estimados transparentes:</strong> Cada deuda muestra <strong>Intereses estimados</strong> mensuales y anuales según el saldo y tipo actuales. Los intereses nunca se acumulan automáticamente y los ajustes manuales de capital nunca alteran tu <strong>Saldo</strong>.</li>
+        </ul>
+        <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
+    </div>
+
+    <div class="faq-item" id="faq-9">
+        <h2>¿Cómo funciona Comparar cuotas para estimar la liquidación de una deuda?</h2>
+        <p>Dentro de cualquier deuda registrada, <strong>Comparar cuotas</strong> te permite comprobar cómo distintas cuotas mensuales influyen en el plazo y el coste total:</p>
+        <ul>
+            <li><strong>Tres tipos de amortización:</strong> Alterna entre <strong>Cuota mensual fija</strong>, <strong>Amortización constante</strong> y <strong>Porcentaje mínimo</strong>. Cambiar de modo solo afecta a la simulación y nunca convierte ni modifica tu plan de pagos guardado.</li>
+            <li><strong>Plazo y desglose de costes:</strong> Compara tu plan actual con una cuota hipotética para ver número de pagos mensuales, fecha estimada de liquidación, total pagado, intereses totales, intereses de los primeros 12 meses, comisiones totales, intereses y comisiones combinados y ahorro o coste adicional (incluidas amortizaciones extra futuras activas y pendientes). Encontrarás todo el detalle en <strong>Desglose de costes</strong> y <strong>Supuestos del cálculo</strong>.</li>
+            <li><strong>Ahorro por año:</strong> Cuando ambas estimaciones se completan, toca la fila de ahorro del primer año para abrir <strong>Ahorro por año</strong> con barras anuales seleccionables, ahorro acumulado y lista exacta año por año.</li>
+            <li><strong>Seguro para probar:</strong> Las comparaciones son de solo lectura y nunca modifican tu plan de pagos guardado, el saldo de la deuda ni tu presupuesto.</li>
+        </ul>
+        <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
+    </div>
+
+    <div class="faq-item" id="faq-10">
         <h2>¿Cómo funcionan el Día de cobro principal y el ajuste por fin de semana?</h2>
         <p>Tu <strong>Día de cobro principal</strong> en <strong>Ajustes &rarr; Ciclo del presupuesto</strong> marca el inicio y reinicio de tus ciclos y del presupuesto de comida:</p>
         <ul>
@@ -466,7 +492,7 @@
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
     </div>
 
-    <div class="faq-item" id="faq-9">
+    <div class="faq-item" id="faq-11">
         <h2>¿Qué son Próximo período, el pago anticipado y Marcar facturas antiguas como omitidas?</h2>
         <p>PlusMinus te ayuda a anticiparte al siguiente ciclo y mantener limpios los períodos anteriores:</p>
         <ul>
@@ -476,7 +502,7 @@
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
     </div>
 
-    <div class="faq-item" id="faq-10">
+    <div class="faq-item" id="faq-12">
         <h2>¿Cómo funciona la búsqueda de ingresos y facturas desde un CSV bancario?</h2>
         <p>PlusMinus puede analizar localmente en tu dispositivo un archivo CSV de movimientos exportado de tu banco para ayudarte a configurar ingresos y facturas mensuales recurrentes sin conexión bancaria:</p>
         <ul>
@@ -488,35 +514,35 @@
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
     </div>
 
-    <div class="faq-item" id="faq-11">
+    <div class="faq-item" id="faq-13">
         <h2>¿PlusMinus se conecta a mi banco, recopila analíticas o sincroniza en la nube?</h2>
         <p>No. PlusMinus es una app local y sin rastreo:</p>
         <ul>
-            <li><strong>Guardado en tu dispositivo:</strong> Saldos, ingresos, gastos, historial de pagos y preferencias permanecen localmente en tu iPhone o iPad. Incluso al usar <strong>Buscar ingresos y facturas en CSV</strong>, el análisis se ejecuta solo en el dispositivo y no se guarda ningún historial de movimientos.</li>
+            <li><strong>Guardado en tu dispositivo:</strong> Saldos, ingresos, gastos, deudas registradas, historial de pagos y preferencias permanecen localmente en tu iPhone o iPad. Incluso al usar <strong>Buscar ingresos y facturas en CSV</strong>, el análisis se ejecuta solo en el dispositivo y no se guarda ningún historial de movimientos.</li>
             <li><strong>Sin cuentas ni enlaces bancarios:</strong> PlusMinus no requiere ninguna cuenta y nunca solicita credenciales bancarias ni acceso Open Banking.</li>
             <li><strong>Cero rastreo ni anuncios:</strong> No hay SDK de analítica, identificadores publicitarios ni sincronización automática en la nube en segundo plano.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
     </div>
 
-    <div class="faq-item" id="faq-12">
+    <div class="faq-item" id="faq-14">
         <h2>¿Cómo funcionan Copia de seguridad y restauración y Restablecer todos los datos?</h2>
-        <p>Puedes hacer copias de seguridad, restaurar o borrar los datos locales de tu presupuesto desde Ajustes (y desde el recordatorio en Plan):</p>
+        <p>Puedes hacer copias de seguridad, restaurar o borrar los datos locales de tu presupuesto desde Ajustes, desde el recordatorio en Plan o restaurar directamente desde la pantalla de bienvenida:</p>
         <ul>
-            <li><strong>Crear copia de seguridad y recordatorio:</strong> Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> y toca <strong>Crear copia de seguridad</strong> para exportar un archivo JSON legible (<code>.plusminusbackup</code>, sin contraseña) a iCloud Drive, almacenamiento local o cualquier ubicación de Archivos. Cuando tienes al menos un ingreso y un gasto recurrente activos, <strong>Plan</strong> también muestra un recordatorio discreto hasta que crees o restaures una copia o toques <strong>Descartar recordatorio</strong>.</li>
-            <li><strong>Restaurar desde copia de seguridad:</strong> Toca <strong>Restaurar desde copia de seguridad</strong> y selecciona un archivo <code>.plusminusbackup</code> válido (hasta 50 MB). Al restaurar se reemplazan todos los datos actuales del presupuesto y se restablece el saldo desde el momento de la copia, manteniendo sin cambios el idioma y el aspecto de la app.</li>
-            <li><strong>Restablecer todos los datos:</strong> En <strong>Ajustes &rarr; Datos y privacidad</strong>, <strong>Restablecer todos los datos</strong> utiliza una confirmación en dos pasos para borrar todo el presupuesto y preferencias locales en este dispositivo (incluidos los recordatorios descartados) y volver a la configuración inicial. Las copias exportadas y las copias del sistema iOS no se eliminan.</li>
+            <li><strong>Crear copia de seguridad y recordatorio:</strong> Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> y toca <strong>Crear copia de seguridad</strong> para exportar un archivo JSON legible (<code>.plusminusbackup</code>, sin contraseña) con tu presupuesto, deudas registradas e historial a iCloud Drive, almacenamiento local o cualquier ubicación de Archivos. Cuando tienes al menos un ingreso y un gasto recurrente activos, <strong>Plan</strong> también muestra un recordatorio discreto hasta que crees o restaures una copia o toques <strong>Descartar recordatorio</strong>.</li>
+            <li><strong>Restaurar desde copia de seguridad:</strong> Toca <strong>Restaurar desde copia de seguridad</strong> en Ajustes o directamente en la pantalla de bienvenida durante la configuración inicial y selecciona un archivo <code>.plusminusbackup</code> válido (hasta 50 MB). Al restaurar se reemplazan todos los datos actuales del presupuesto (incluidas las deudas) y se restablece el saldo desde el momento de la copia, manteniendo sin cambios el idioma y el aspecto de la app.</li>
+            <li><strong>Restablecer todos los datos:</strong> En <strong>Ajustes &rarr; Datos y privacidad</strong>, <strong>Restablecer todos los datos</strong> utiliza una confirmación en dos pasos para borrar todo el presupuesto (incluidas las deudas) y preferencias locales en este dispositivo (incluidos los recordatorios descartados y la ordenación de listas) y volver a la configuración inicial con aspecto Oscuro e idioma Predeterminado del sistema. Las copias exportadas y las copias del sistema iOS no se eliminan.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>
     </div>
 
-    <div class="faq-item" id="faq-13">
+    <div class="faq-item" id="faq-15">
         <h2>¿Qué idiomas, monedas, aspectos y dispositivos son compatibles?</h2>
         <p>PlusMinus se adapta a tu idioma, moneda y aspecto preferidos:</p>
         <ul>
             <li><strong>Idiomas:</strong> Cambia directamente en <strong>Ajustes &rarr; Idioma</strong> entre <strong>Predeterminado del sistema</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> y <strong>Fran&ccedil;ais</strong> sin reiniciar la app.</li>
             <li><strong>Monedas:</strong> Compatible con <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> y <strong>JPY</strong> en <strong>Ajustes &rarr; Moneda</strong>.</li>
-            <li><strong>Aspecto:</strong> Elige <strong>Predeterminado del sistema</strong>, <strong>Oscuro</strong> o <strong>Claro</strong> en <strong>Ajustes &rarr; Aspecto</strong>.</li>
+            <li><strong>Aspecto:</strong> <strong>Oscuro</strong> por defecto, con opciones <strong>Predeterminado del sistema</strong>, <strong>Oscuro</strong> y <strong>Claro</strong> en <strong>Ajustes &rarr; Aspecto</strong>.</li>
             <li><strong>Dispositivos compatibles:</strong> Diseñada para iPhone y iPad con <strong>iOS 26 o posterior</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Volver arriba</a>

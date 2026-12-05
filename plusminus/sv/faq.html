@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>PlusMinus FAQ – Vanliga frågor</title>
-    <meta name="description" content="Vanliga frågor och guider för PlusMinus på iPhone och iPad: Kvar att spendera, Läget och Plan, plananalys, matbudget, skydd mot dubbelavdrag, valda månader, lokal CSV-import, säkerhetskopior, integritet och språk.">
+    <meta name="description" content="Vanliga frågor och guider för PlusMinus på iPhone och iPad: Kvar att spendera, Läget och Plan, plananalys, skulduppföljning och betalningsjämförelse, matbudget, skydd mot dubbelavdrag, valda månader, lokal CSV-import, säkerhetskopior, integritet och språk.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/plusminus-icon-180.png">
@@ -357,12 +357,14 @@
             <li><a href="#faq-5">Hur påverkar kommande inkomster Kvar att spendera?</a></li>
             <li><a href="#faq-6">Hur fungerar Valda månader, Årligen, Veckovis, Varannan vecka och Engångsposter?</a></li>
             <li><a href="#faq-7">Hur fungerar kategorier och Plananalys?</a></li>
-            <li><a href="#faq-8">Hur fungerar Huvudsaklig lönedag och helgjustering?</a></li>
-            <li><a href="#faq-9">Vad är Kommer nästa period, tidig betalning och Markera äldre räkningar som överhoppade?</a></li>
-            <li><a href="#faq-10">Hur fungerar det att hitta inkomster och räkningar från en bank-CSV?</a></li>
-            <li><a href="#faq-11">Ansluter PlusMinus till min bank, samlar det in analysdata eller synkar det till molnet?</a></li>
-            <li><a href="#faq-12">Hur fungerar Säkerhetskopiering och återställning samt Nollställ alla data?</a></li>
-            <li><a href="#faq-13">Vilka språk, valutor, teman och enheter stöds?</a></li>
+            <li><a href="#faq-8">Hur fungerar skulduppföljning?</a></li>
+            <li><a href="#faq-9">Hur fungerar Jämför betalningar för att beräkna återbetalning?</a></li>
+            <li><a href="#faq-10">Hur fungerar Huvudsaklig lönedag och helgjustering?</a></li>
+            <li><a href="#faq-11">Vad är Kommer nästa period, tidig betalning och Markera äldre räkningar som överhoppade?</a></li>
+            <li><a href="#faq-12">Hur fungerar det att hitta inkomster och räkningar från en bank-CSV?</a></li>
+            <li><a href="#faq-13">Ansluter PlusMinus till min bank, samlar det in analysdata eller synkar det till molnet?</a></li>
+            <li><a href="#faq-14">Hur fungerar Säkerhetskopiering och återställning samt Nollställ alla data?</a></li>
+            <li><a href="#faq-15">Vilka språk, valutor, teman och enheter stöds?</a></li>
         </ol>
         <p class="toc-contact-tip">
             Hittar du inte det du söker? <a href="./">Kontakta PlusMinus Support &rarr;</a>
@@ -388,8 +390,8 @@
         <h2>Vad är skillnaden mellan Läget och Plan?</h2>
         <p>PlusMinus skiljer vardagens spelrum från din långsiktiga månadsbalans i två tydliga flikar:</p>
         <ul>
-            <li><strong>Läget:</strong> Gäller från just nu fram till din nästa huvudsakliga lönedag. Den utgår från ditt verkliga <strong>Saldo</strong>, tar hänsyn till obetalda utgifter, kvarvarande matbudget och eventuella framtida planerade inkomster utifrån den snävaste kassaflödespunkten, och visar vad som finns <strong>Kvar att spendera</strong> tillsammans med utfällbara listor för <strong>Kommande inkomst</strong> och <strong>Obetalda utgifter</strong>.</li>
-            <li><strong>Plan:</strong> Visar ditt normaliserade månadsresultat (<strong>Kvar per månad</strong>: normaliserad månadsinkomst minus normaliserade månadsutgifter minus månatlig matbudget), helt oberoende av dagens kontosaldo eller löneperiodens längd. Här finns även <strong>Vad din inkomst går till</strong> och <strong>Plananalys</strong>, som visar månadens fördelning per kategori och matbudget i belopp och andel av månadsinkomsten.</li>
+            <li><strong>Läget:</strong> Gäller från just nu fram till din nästa huvudsakliga lönedag. Den utgår från ditt verkliga <strong>Saldo</strong>, tar hänsyn till obetalda utgifter, kvarvarande matbudget och eventuella framtida planerade inkomster utifrån den snävaste kassaflödespunkten, och visar vad som finns <strong>Kvar att spendera</strong> tillsammans med utfällbara listor för <strong>Kommande inkomst</strong>, <strong>Obetalda utgifter</strong> och valfria <strong>Skulder</strong>. Du kan även trycka på valfri inkomst eller utgift i Läget för att redigera den direkt.</li>
+            <li><strong>Plan:</strong> Visar ditt normaliserade månadsresultat (<strong>Kvar per månad</strong>: normaliserad månadsinkomst minus normaliserade månadsutgifter minus månatlig matbudget), helt oberoende av dagens kontosaldo eller löneperiodens längd. Här finns <strong>Plananalys</strong> (med översikten <strong>Vad din inkomst går till</strong> över kategorier och matbudget), utfällbara <strong>Återkommande inkomster</strong> och <strong>Skulder</strong>, sökbara <strong>Återkommande utgifter</strong> samt sökbara <strong>Engångshändelser</strong> med sortering.</li>
         </ul>
         <div class="note">
             <strong>Varför två vyer?</strong> En årlig försäkringsutgift eller en kortare löneperiod påverkar hur mycket kontanter du kan använda just nu i <strong>Läget</strong>, medan <strong>Plan</strong> visar om dina normala inkomster täcker dina löpande utgifter över tid.
@@ -440,7 +442,7 @@
         <ul>
             <li><strong>Månadsnormalisering i Plan:</strong> Veckovisa poster normaliseras med <code>&times; 52 &divide; 12</code>, varannan vecka med <code>&times; 26 &divide; 12</code>, <strong>Valda månader</strong> (t.ex. januari &amp; oktober eller kvartalsvis) med <code>&times; valda månader &divide; 12</code>, och årliga med <code>&divide; 12</code>.</li>
             <li><strong>Fullt avdrag i Läget:</strong> Årliga utgifter och utgifter för valda månader dras av i sin helhet under den löneperiod då de förfaller. Återkommande utgifter kan vid behov sakna ett exakt förfallodatum (<strong>Ingen specifik dag</strong>).</li>
-            <li><strong>Engångsposter:</strong> Engångsinkomster och engångsutgifter (t.ex. skatteåterbäring eller bilreparation) har ett exakt datum och ingår inte i månadsbasen i <strong>Plan</strong>: engångsutgifter dras av i sin helhet i <strong>Läget</strong> när de förfaller, och framtida engångsinkomster före nästa lönedag ingår i kassaflödeskontrollen för <strong>Kvar att spendera</strong> utan att spenderas i förväg.</li>
+            <li><strong>Engångsposter och snabbredigering:</strong> Engångsinkomster och engångsutgifter (t.ex. skatteåterbäring eller bilreparation) har ett exakt datum och ingår inte i månadsbasen i <strong>Plan</strong>; i <strong>Plan</strong> samlas de i sökbara <strong>Engångshändelser</strong> med filtren <strong>Öppna</strong>, <strong>Hanterade</strong> och <strong>Alla</strong>. I <strong>Läget</strong> dras engångsutgifter av i sin helhet när de förfaller, framtida engångsinkomster före nästa lönedag ingår i kassaflödeskontrollen för <strong>Kvar att spendera</strong> utan att spenderas i förväg, och du kan trycka på valfri rad för att redigera den direkt.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
@@ -449,13 +451,37 @@
         <h2>Hur fungerar kategorier och Plananalys?</h2>
         <p>Kategorier hjälper dig att se hur din månadsinkomst fördelas i <strong>Plan</strong>:</p>
         <ul>
-            <li><strong>17 valfria kategorier:</strong> Utgifter kan delas in i 17 valfria kategorier som Boende, El och vatten, Prenumerationer, Försäkringar och Transport.</li>
-            <li><strong>Plananalys:</strong> I <strong>Plan</strong> jämför <strong>Vad din inkomst går till</strong> och <strong>Plananalys</strong> aktiva återkommande kategorier (samt Okategoriserat och Matbudget) efter månadsbelopp och andel av inkomsten.</li>
+            <li><strong>17 valfria kategorier:</strong> Utgifter kan delas in i 17 valfria kategorier som Boende, El och vatten, Prenumerationer, Försäkringar, Lån, Kreditkort och konsumentkrediter samt Transport. Kategorisummorna visar planerade månadsbetalningar, inte kvarvarande skuldsaldon.</li>
+            <li><strong>Plananalys:</strong> Tryck på <strong>Plananalys</strong> under månadssummeringen i <strong>Plan</strong> för att öppna <strong>Vad din inkomst går till</strong>, som jämför aktiva återkommande kategorier (samt Okategoriserat och Matbudget) efter månadsbelopp och andel av inkomsten.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
 
     <div class="faq-item" id="faq-8">
+        <h2>Hur fungerar skulduppföljning?</h2>
+        <p>Valfri skulduppföljning låter dig följa lån, kreditkort och konsumentkrediter som en del av budgeten utan att betalningar räknas dubbelt:</p>
+        <ul>
+            <li><strong>Valfri uppföljning i Plan och Läget:</strong> Lägg till en skuld under <strong>Plan &rarr; Skulder</strong> i kategorin <strong>Lån</strong> eller <strong>Kreditkort och konsumentkrediter</strong> med återstående kapital, årsränta, valfri fast månadsavgift och valfri minsta amorteringsprocent. När du följer skulder visar även <strong>Läget</strong> en utfällbar <strong>Skulder</strong>-översikt (grupperad per kategori) under <strong>Matuppskattning</strong> utan extra avdrag från Kvar att spendera.</li>
+            <li><strong>Kopplade betalningar utan dubbelräkning:</strong> Från en skulds detaljvy kan du koppla högst en månatlig återbetalningsplan (<strong>Lägg till återbetalningsplan</strong>) samt valfritt antal extra engångsamorteringar (<strong>Lägg till extra amortering</strong>). Hela betalningen räknas en gång som en vanlig budgetutgift medan endast amorteringen minskar skulden; extra amorteringar består till 100 % av amortering utan ränta eller avgift. Du kan även trycka på kopplade betalningar i <strong>Läget</strong> för att redigera eller pausa dem (och ta bort extra amorteringar).</li>
+            <li><strong>Markera betald, redigera och Ångra:</strong> När du markerar en kopplad månadsbetalning som betald används planerad amortering som standard, och under <strong>Betalade du ett annat belopp?</strong> kan du justera både totalbelopp och amortering. <strong>Ångra</strong> återställer skuldens kapital oavsett saldoval. Vid ändring av skuldsaldo, ränta, avgift eller minimiprocent frågar appen om du vill välja <strong>Uppdatera betalning</strong> eller <strong>Behåll nuvarande betalning</strong> för en kopplad månadsplan, och när du tar bort en skuld väljer du om kopplade utgifter ska behållas eller tas bort.</li>
+            <li><strong>Tydliga ränteuppskattningar:</strong> Varje skuld visar månatliga och årliga <strong>Beräknade räntekostnader</strong> utifrån nuvarande saldo och ränta. Ränta läggs aldrig till automatiskt, och manuella korrigeringar av skuldsaldot ändrar aldrig ditt <strong>Saldo</strong>.</li>
+        </ul>
+        <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
+    </div>
+
+    <div class="faq-item" id="faq-9">
+        <h2>Hur fungerar Jämför betalningar för att beräkna återbetalning?</h2>
+        <p>I varje spårad skuld låter <strong>Jämför betalningar</strong> dig testa hur olika månadsbetalningar påverkar återbetalningstid och totala lånekostnader:</p>
+        <ul>
+            <li><strong>Tre återbetalningssätt:</strong> Växla mellan <strong>Fast månadsbetalning</strong>, <strong>Rak amortering</strong> och <strong>Minsta procentandel</strong>. Valet påverkar endast simuleringen och ändrar aldrig din sparade återbetalningsplan.</li>
+            <li><strong>Återbetalningstid och kostnadsöversikt:</strong> Jämför din nuvarande plan mot en testbetalning för att se antal månadsbetalningar, beräknat slutdatum, totalt betalat, total ränta, ränta första 12 månaderna, totala avgifter, sammanlagd ränta och avgifter samt besparing eller merkostnad (inklusive aktiva obetalda framtida extra amorteringar). Fullständiga siffror finns under <strong>Kostnadsöversikt</strong> och <strong>Antaganden för beräkningen</strong>.</li>
+            <li><strong>Besparing per år:</strong> När båda beräkningarna är klara kan du trycka på raden för första årets besparing för att öppna <strong>Besparing per år</strong> med valbara årsstaplar, ackumulerad besparing och exakt årslista.</li>
+            <li><strong>Tryggt att utforska:</strong> Jämförelser är helt skrivskyddade och ändrar aldrig din sparade återbetalningsplan, ditt skuldsaldo eller din budget.</li>
+        </ul>
+        <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
+    </div>
+
+    <div class="faq-item" id="faq-10">
         <h2>Hur fungerar Huvudsaklig lönedag och helgjustering?</h2>
         <p>Din <strong>Huvudsakliga lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen:</p>
         <ul>
@@ -466,7 +492,7 @@
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
 
-    <div class="faq-item" id="faq-9">
+    <div class="faq-item" id="faq-11">
         <h2>Vad är Kommer nästa period, tidig betalning och Markera äldre räkningar som överhoppade?</h2>
         <p>PlusMinus gör det enkelt att ligga steget före kommande perioder och hålla äldre perioder prydliga:</p>
         <ul>
@@ -476,7 +502,7 @@
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
 
-    <div class="faq-item" id="faq-10">
+    <div class="faq-item" id="faq-12">
         <h2>Hur fungerar det att hitta inkomster och räkningar från en bank-CSV?</h2>
         <p>PlusMinus kan skanna en exporterad CSV-fil med kontotransaktioner lokalt på din enhet för att hjälpa dig lägga till återkommande månadsinkomster och räkningar utan bankkoppling:</p>
         <ul>
@@ -488,35 +514,35 @@
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
 
-    <div class="faq-item" id="faq-11">
+    <div class="faq-item" id="faq-13">
         <h2>Ansluter PlusMinus till min bank, samlar det in analysdata eller synkar det till molnet?</h2>
         <p>Nej. PlusMinus är en lokal app utan spårning:</p>
         <ul>
-            <li><strong>Lagras på din enhet:</strong> Saldon, inkomster, utgifter, betalningshistorik och inställningar stannar lokalt på din iPhone eller iPad. Även <strong>Hitta inkomster och räkningar i CSV</strong> körs helt lokalt på enheten och sparar aldrig någon transaktionshistorik.</li>
+            <li><strong>Lagras på din enhet:</strong> Saldon, inkomster, utgifter, spårade skulder, betalningshistorik och inställningar stannar lokalt på din iPhone eller iPad. Även <strong>Hitta inkomster och räkningar i CSV</strong> körs helt lokalt på enheten och sparar aldrig någon transaktionshistorik.</li>
             <li><strong>Inga konton eller bankkopplingar:</strong> PlusMinus kräver inget konto och ber aldrig om bankinloggningar eller Open Banking-åtkomst.</li>
             <li><strong>Ingen spårning eller reklam:</strong> Appen innehåller inga analys-SDK:er, inga reklamidentifierare och ingen automatisk molnsynkronisering i bakgrunden.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
 
-    <div class="faq-item" id="faq-12">
+    <div class="faq-item" id="faq-14">
         <h2>Hur fungerar Säkerhetskopiering och återställning samt Nollställ alla data?</h2>
-        <p>Du kan säkerhetskopiera, återställa eller radera dina lokala budgetdata i Inställningar (samt via påminnelsen i Plan):</p>
+        <p>Du kan säkerhetskopiera, återställa eller radera dina lokala budgetdata i Inställningar, via påminnelsen i Plan eller återställa direkt i välkomstvyn:</p>
         <ul>
-            <li><strong>Skapa säkerhetskopia och påminnelse:</strong> Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> och tryck på <strong>Skapa säkerhetskopia</strong> för att exportera en läsbar JSON-fil (<code>.plusminusbackup</code>, inte lösenordsskyddad) till iCloud Drive, lokal lagring eller valfri plats i Filer. När du har minst en aktiv återkommande inkomst och utgift visar <strong>Plan</strong> även en diskret påminnelse tills du skapar/återställer en säkerhetskopia eller trycker på <strong>Avfärda påminnelsen</strong>.</li>
-            <li><strong>Återställ från säkerhetskopia:</strong> Tryck på <strong>Återställ från säkerhetskopia</strong> och välj en giltig <code>.plusminusbackup</code>-fil (upp till 50 MB). Återställning ersätter alla nuvarande budgetdata och återställer saldot från när säkerhetskopian skapades, utan att ändra appens språk eller utseende.</li>
-            <li><strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata och inställningar på den här enheten (inklusive avfärdade påminnelser) och återgår till startläget. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte.</li>
+            <li><strong>Skapa säkerhetskopia och påminnelse:</strong> Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> och tryck på <strong>Skapa säkerhetskopia</strong> för att exportera en läsbar JSON-fil (<code>.plusminusbackup</code>, inte lösenordsskyddad) med din budget, spårade skulder och historik till iCloud Drive, lokal lagring eller valfri plats i Filer. När du har minst en aktiv återkommande inkomst och utgift visar <strong>Plan</strong> även en diskret påminnelse tills du skapar/återställer en säkerhetskopia eller trycker på <strong>Avfärda påminnelsen</strong>.</li>
+            <li><strong>Återställ från säkerhetskopia:</strong> Tryck på <strong>Återställ från säkerhetskopia</strong> i Inställningar eller direkt i välkomstvyn vid första start och välj en giltig <code>.plusminusbackup</code>-fil (upp till 50 MB). Återställning ersätter alla nuvarande budgetdata (inklusive skulder) och återställer saldot från när säkerhetskopian skapades, utan att ändra appens språk eller utseende.</li>
+            <li><strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata (inklusive spårade skulder) och inställningar på den här enheten (inklusive avfärdade påminnelser och listsortering) och återgår till startläget med Mörkt utseende och Systemstandard som språk. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
 
-    <div class="faq-item" id="faq-13">
+    <div class="faq-item" id="faq-15">
         <h2>Vilka språk, valutor, teman och enheter stöds?</h2>
         <p>PlusMinus anpassar sig efter ditt önskade språk, din valuta och ditt utseende:</p>
         <ul>
             <li><strong>Språk:</strong> Kan bytas direkt under <strong>Inställningar &rarr; Språk</strong> mellan <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> och <strong>Fran&ccedil;ais</strong> utan att starta om appen.</li>
             <li><strong>Valutor:</strong> Stöder <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> och <strong>JPY</strong> under <strong>Inställningar &rarr; Valuta</strong>.</li>
-            <li><strong>Utseende:</strong> Välj <strong>Systemstandard</strong>, <strong>Mörkt</strong> eller <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.</li>
+            <li><strong>Utseende:</strong> <strong>Mörkt</strong> som standard, med valen <strong>Systemstandard</strong>, <strong>Mörkt</strong> och <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.</li>
             <li><strong>Enheter som stöds:</strong> Utvecklad för iPhone och iPad med <strong>iOS 26 eller senare</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>

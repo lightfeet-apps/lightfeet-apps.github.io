@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>PlusMinus UKK – Usein kysytyt kysymykset</title>
-    <meta name="description" content="Usein kysyttyjä kysymyksiä ja ohjeita PlusMinus-sovellukseen iPhonella ja iPadilla: Käytettävissä nyt -laskenta, Tilanne ja Kuukausi, suunnitelman analyysi, ruokabudjetin suhteutus, kaksoisvähennysten esto, paikallinen CSV-tuonti, varmuuskopiot, tietosuoja ja tuetut kielet.">
+    <meta name="description" content="Usein kysyttyjä kysymyksiä ja ohjeita PlusMinus-sovellukseen iPhonella ja iPadilla: Käytettävissä nyt -laskenta, Tilanne ja Kuukausi, suunnitelman analyysi, velkojen seuranta ja maksuerien vertailu, ruokabudjetin suhteutus, kaksoisvähennysten esto, paikallinen CSV-tuonti, varmuuskopiot, tietosuoja ja tuetut kielet.">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../assets/icons/plusminus-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/plusminus-icon-180.png">
@@ -357,12 +357,14 @@
             <li><a href="#faq-5">Miten tulevat tulot vaikuttavat Käytettävissä nyt -summaan?</a></li>
             <li><a href="#faq-6">Miten valitut kuukaudet, vuosittaiset, viikoittaiset ja kertaluontoiset erät toimivat?</a></li>
             <li><a href="#faq-7">Miten kategoriat ja Suunnitelman analyysi toimivat?</a></li>
-            <li><a href="#faq-8">Miten Pääpalkkapäivä ja viikonloppujen siirto toimivat?</a></li>
-            <li><a href="#faq-9">Mitä tarkoittavat Seuraavalla jaksolla, etukäteen maksaminen ja Merkitse vanhat menot ohitetuiksi?</a></li>
-            <li><a href="#faq-10">Miten toistuvien tulojen ja laskujen etsiminen pankin CSV-tiedostosta toimii?</a></li>
-            <li><a href="#faq-11">Yhdistyykö PlusMinus pankkiin, kerääkö se analytiikkaa tai synkronoiko se pilveen?</a></li>
-            <li><a href="#faq-12">Miten Varmuuskopiointi ja palautus sekä Nollaa kaikki tiedot toimivat?</a></li>
-            <li><a href="#faq-13">Mitä kieliä, valuuttoja, teemoja ja laitteita tuetaan?</a></li>
+            <li><a href="#faq-8">Miten velkojen seuranta toimii?</a></li>
+            <li><a href="#faq-9">Miten Vertaa maksueriä toimii velan takaisinmaksun arvioinnissa?</a></li>
+            <li><a href="#faq-10">Miten Pääpalkkapäivä ja viikonloppujen siirto toimivat?</a></li>
+            <li><a href="#faq-11">Mitä tarkoittavat Seuraavalla jaksolla, etukäteen maksaminen ja Merkitse vanhat menot ohitetuiksi?</a></li>
+            <li><a href="#faq-12">Miten toistuvien tulojen ja laskujen etsiminen pankin CSV-tiedostosta toimii?</a></li>
+            <li><a href="#faq-13">Yhdistyykö PlusMinus pankkiin, kerääkö se analytiikkaa tai synkronoiko se pilveen?</a></li>
+            <li><a href="#faq-14">Miten Varmuuskopiointi ja palautus sekä Nollaa kaikki tiedot toimivat?</a></li>
+            <li><a href="#faq-15">Mitä kieliä, valuuttoja, teemoja ja laitteita tuetaan?</a></li>
         </ol>
         <p class="toc-contact-tip">
             Etkö löytänyt vastausta kysymykseesi? <a href="./">Ota yhteyttä PlusMinus-tukeen &rarr;</a>
@@ -388,8 +390,8 @@
         <h2>Mitä eroa on Tilanne- ja Kuukausi-näkymillä?</h2>
         <p>PlusMinus erottaa arjen käyttövaran ja pitkän aikavälin kuukausitasapainon kahdeksi selkeäksi välilehdeksi:</p>
         <ul>
-            <li><strong>Tilanne:</strong> Näyttää tilanteen juuri nyt seuraavaan pääpalkkapäivään saakka. Se lähtee todellisesta <strong>Saldosta</strong>, tarkastelee tällä jaksolla erääntyvät maksamattomat menot, jäljellä olevan ruoka-arvion ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan ja kertoo paljonko on <strong>Käytettävissä nyt</strong> laajennettavien <strong>Tulevat tulot</strong>- ja <strong>Maksamattomat menot</strong> -osioiden rinnalla.</li>
-            <li><strong>Kuukausi:</strong> Näyttää tasatun kuukausitasapainon (<strong>Kuukaudessa jäljellä</strong>: tasatut kuukausitulot miinus tasatut kuukausimenot miinus kuukauden ruokabudjetti) täysin riippumattomana tämän päivän pankkisaldosta. Lisäksi näet kohdasta <strong>Mihin tulosi menevät</strong> ja <strong>Suunnitelman analyysi</strong>, miten kuukausitulosi jakautuvat eri menokategorioihin ja ruokabudjettiin.</li>
+            <li><strong>Tilanne:</strong> Näyttää tilanteen juuri nyt seuraavaan pääpalkkapäivään saakka. Se lähtee todellisesta <strong>Saldosta</strong>, tarkastelee tällä jaksolla erääntyvät maksamattomat menot, jäljellä olevan ruoka-arvion ja tulevat ajastetut tulot tiukimman kassavirtakohdan mukaan ja kertoo paljonko on <strong>Käytettävissä nyt</strong> laajennettavien <strong>Tulevat tulot</strong>-, <strong>Maksamattomat menot</strong>- ja valinnaisen <strong>Velat</strong>-osion rinnalla. Voit myös muokata tuloja ja menoja suoraan napauttamalla niitä Tilanne-näkymässä.</li>
+            <li><strong>Kuukausi:</strong> Näyttää tasatun kuukausitasapainon (<strong>Kuukaudessa jäljellä</strong>: tasatut kuukausitulot miinus tasatut kuukausimenot miinus kuukauden ruokabudjetti) täysin riippumattomana tämän päivän pankkisaldosta. Näkymästä löytyvät <strong>Suunnitelman analyysi</strong> (jonka <strong>Mihin tulosi menevät</strong> -erittely vertailee kategorioita ja ruokabudjettia), laajennettavat <strong>Toistuvat tulot</strong> ja <strong>Velat</strong>, haettavat <strong>Toistuvat menot</strong> sekä haettavat <strong>Kertaluontoiset tapahtumat</strong> lajitteluvaihtoehtoineen.</li>
         </ul>
         <div class="note">
             <strong>Miksi kaksi näkymää?</strong> Esimerkiksi kerran vuodessa erääntyvä vakuutus tai lyhyempi palkkajakso vaikuttaa suoraan siihen, paljonko rahaa on käytettävissä nyt <strong>Tilanne</strong>-näkymässä, kun taas <strong>Kuukausi</strong> kertoo, riittävätkö normaalitulosi kattamaan säännölliset kulusi.
@@ -440,7 +442,7 @@
         <ul>
             <li><strong>Kuukausitasaus (Kuukausi-välilehti):</strong> Viikoittaiset erät tasataan kertoimella <code>&times; 52 &divide; 12</code>, joka 2. viikko toistuvat <code>&times; 26 &divide; 12</code>, <strong>Valitut kuukaudet</strong> (esim. tammi- ja lokakuu tai neljännesvuosi) kertoimella <code>&times; valitut kuukaudet &divide; 12</code> ja vuosittaiset <code>&divide; 12</code>.</li>
             <li><strong>Täysi vähennys Tilanne-näkymässä:</strong> Vuosittaiset ja valittujen kuukausien menot vähennetään täysimääräisinä sen palkkajakson käyttövarasta, jonka aikana ne erääntyvät. Toistuville menoille voi halutessa valita myös <strong>Ei tarkkaa päivää</strong>.</li>
-            <li><strong>Kertaluontoiset tulot ja menot:</strong> Kertaluontoisilla erillä (esim. veronpalautus tai yksittäinen hankinta) on tarkka päivämäärä, eivätkä ne kuulu tasattuun <strong>Kuukausi</strong>-suunnitelmaan. Kertaluontoiset menot vähennetään erääntyessään <strong>Tilanne</strong>-näkymässä, ja ennen seuraavaa palkkapäivää tulevat kertaluontoiset tulot huomioidaan kassavirtatarkistuksessa ilman etukäteiskulutusta.</li>
+            <li><strong>Kertaluontoiset tulot ja menot sekä pikamuokkaus:</strong> Kertaluontoisilla erillä (esim. veronpalautus tai yksittäinen hankinta) on tarkka päivämäärä, eivätkä ne kuulu tasattuun <strong>Kuukausi</strong>-suunnitelmaan; <strong>Kuukausi</strong>-näkymässä ne hallitaan haettavassa <strong>Kertaluontoiset tapahtumat</strong> -näkymässä (<strong>Avoimet</strong>-, <strong>Käsitellyt</strong>- ja <strong>Kaikki</strong>-suodattimilla). <strong>Tilanne</strong>-näkymässä kertaluontoiset menot vähennetään erääntyessään, tulevat kertaluontoiset tulot huomioidaan kassavirtatarkistuksessa ilman etukäteiskulutusta, ja mitä tahansa tuloa tai menoa voi muokata suoraan riviä napauttamalla.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
@@ -449,13 +451,37 @@
         <h2>Miten kategoriat ja Suunnitelman analyysi toimivat?</h2>
         <p>Kategorioiden avulla näet <strong>Kuukausi</strong>-välilehdellä, mihin kuukausittaiset tulosi jakautuvat:</p>
         <ul>
-            <li><strong>17 valinnaista kategoriaa:</strong> Menoille voi valita kategorian 17 vaihtoehdosta, kuten Asuminen, Sähkö &amp; vesi, Tilaukset, Vakuutukset ja Liikenne.</li>
-            <li><strong>Suunnitelman analyysi:</strong> <strong>Kuukausi</strong>-välilehden <strong>Mihin tulosi menevät</strong> ja <strong>Suunnitelman analyysi</strong> vertailevat aktiivisten toistuvien menojen kategorioita (sekä luokittelemattomia menoja ja ruokabudjettia) kuukausisummien ja tulo-osuuksien mukaan.</li>
+            <li><strong>17 valinnaista kategoriaa:</strong> Menoille voi valita kategorian 17 vaihtoehdosta, kuten Asuminen, Sähkö &amp; vesi, Tilaukset, Vakuutukset, Lainat, Luottokortit ja kulutusluotot sekä Liikenne. Kategoriaerittely kuvaa suunniteltuja kuukausieriä, ei jäljellä olevia velkasaldoja.</li>
+            <li><strong>Suunnitelman analyysi:</strong> Napauta <strong>Suunnitelman analyysi</strong> -riviä kuukausiyhteenvedon alta avataksesi <strong>Mihin tulosi menevät</strong> -erittelyn, joka vertailee aktiivisten toistuvien menojen kategorioita (sekä luokittelemattomia menoja ja ruokabudjettia) kuukausisummien ja tulo-osuuksien mukaan.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
 
     <div class="faq-item" id="faq-8">
+        <h2>Miten velkojen seuranta toimii?</h2>
+        <p>Valinnaisen velkojen seurannan avulla voit seurata lainoja, luottokortteja ja kulutusluottoja budjettisi osana ilman maksuerien tuplalaskentaa:</p>
+        <ul>
+            <li><strong>Valinnainen seuranta Kuukausi- ja Tilanne-näkymissä:</strong> Lisää velka kohdassa <strong>Kuukausi &rarr; Velat</strong> kategoriaan <strong>Lainat</strong> tai <strong>Luottokortit ja kulutusluotot</strong> ja syötä jäljellä oleva pääoma, vuotuinen nimelliskorko, valinnainen kiinteä kuukausikulu sekä valinnainen minimilyhennysprosentti. Kun seuraat velkoja, <strong>Tilanne</strong>-näkymässä näkyy lisäksi <strong>Ruoka-arvion</strong> alla laajennettava <strong>Velat</strong>-yhteenveto kategorioittain ilman ylimääräisiä vähennyksiä Käytettävissä nyt -summaan.</li>
+            <li><strong>Velkaan liitetyt maksut ilman tuplalaskentaa:</strong> Velan tiedoista voit liittää enintään yhden kuukausittaisen takaisinmaksusuunnitelman (<strong>Lisää takaisinmaksusuunnitelma</strong>) sekä rajattomasti kertaluontoisia ylimääräisiä lyhennyksiä (<strong>Lisää ylimääräinen lyhennys</strong>). Koko maksuerä lasketaan kerran tavallisena budjettimenona, kun taas vain pääoman lyhennys pienentää velkaa; ylimääräinen lyhennys on 100 % pääomaa ilman korkoa tai kuluja. Liitettyjä maksuja voi muokata tai keskeyttää myös napauttamalla niitä <strong>Tilanne</strong>-näkymässä (ja kertaluontoisen ylimääräisen lyhennyksen voi poistaa sieltäkin).</li>
+            <li><strong>Maksetuksi kuittaus, muokkaus ja Kumoa:</strong> Kun merkitset velkaan liitetyn kuukausierän maksetuksi, sovellus käyttää oletuksena suunniteltua lyhennystä, ja <strong>Maksoitko eri summan?</strong> -osiossa voit säätää sekä kokonaissummaa että lyhennystä. <strong>Kumoa</strong> palauttaa velan pääoman riippumatta saldovalinnastasi. Kun muokkaat velan saldoa, korkoa, kulua tai minimiprosenttia, sovellus kysyy, haluatko valita <strong>Päivitä maksuerä</strong> vai <strong>Säilytä nykyinen maksuerä</strong>; velkaa poistaessasi voit valita, säilytetäänkö vai poistetaanko siihen liitetyt menot.</li>
+            <li><strong>Selkeät korkoarviot:</strong> Velan tiedoissa näkyvät kuukausittaiset ja vuosittaiset <strong>Korkoarviot</strong> nykyisellä pääomalla ja korolla. Korkoa ei kerrytetä automaattisesti, eivätkä manuaaliset pääomakorjaukset muuta <strong>Saldoasi</strong>.</li>
+        </ul>
+        <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
+    </div>
+
+    <div class="faq-item" id="faq-9">
+        <h2>Miten Vertaa maksueriä toimii velan takaisinmaksun arvioinnissa?</h2>
+        <p>Minkä tahansa seuratun velan tiedoista avautuvalla <strong>Vertaa maksueriä</strong> -työkalulla voit testata, miten eri maksuerät vaikuttavat maksuaikaan sekä korkoihin ja kuluihin:</p>
+        <ul>
+            <li><strong>Kolme lyhennystapaa:</strong> Vaihda vapaasti vaihtoehtojen <strong>Kiinteä kuukausierä</strong>, <strong>Tasalyhennys</strong> ja <strong>Minimiprosentti</strong> välillä. Lyhennystavan valinta vaikuttaa vain vertailuun eikä muuta tallennettua takaisinmaksusuunnitelmaasi.</li>
+            <li><strong>Maksuaika ja kuluerittely:</strong> Vertaa nykyistä suunnitelmaasi kokeiltavaan summaan ja näe maksuerien määrä, arvioitu maksuvalmistumispäivä, maksettu yhteensä, korot yhteensä, ensimmäisen 12 kuukauden korot, kulut yhteensä, korot ja kulut yhteensä sekä säästö tai lisäkustannus (mukaan lukien tulevat maksamattomat ylimääräiset lyhennykset). Tarkemmat luvut löytyvät osioista <strong>Kuluerittely</strong> ja <strong>Laskelman oletukset</strong>.</li>
+            <li><strong>Säästöt vuosittain:</strong> Kun molemmat arviot valmistuvat, napauta ensimmäisen vuoden säästöriviä avataksesi <strong>Säästöt vuosittain</strong> -näkymän valittavine vuosipylväineen, kumulatiivisine säästöineen ja tarkan vuosierittelyn.</li>
+            <li><strong>Turvallinen kokeilla:</strong> Vertailut ovat täysin suuntaa-antavia eivätkä koskaan muuta tallennettua takaisinmaksusuunnitelmaasi, velkasaldoasi tai budjettiasi.</li>
+        </ul>
+        <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
+    </div>
+
+    <div class="faq-item" id="faq-10">
         <h2>Miten Pääpalkkapäivä ja viikonloppujen siirto toimivat?</h2>
         <p>Kohdasta <strong>Asetukset &rarr; Budjettijakso</strong> asetettava <strong>Pääpalkkapäivä</strong> määrittää palkkajakson ja ruoka-arvion alun:</p>
         <ul>
@@ -466,7 +492,7 @@
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
 
-    <div class="faq-item" id="faq-9">
+    <div class="faq-item" id="faq-11">
         <h2>Mitä tarkoittavat Seuraavalla jaksolla, etukäteen maksaminen ja Merkitse vanhat menot ohitetuiksi?</h2>
         <p>PlusMinus auttaa hallitsemaan myös tulevia ja vanhempia kuitattuja menoja selkeästi:</p>
         <ul>
@@ -476,7 +502,7 @@
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
 
-    <div class="faq-item" id="faq-10">
+    <div class="faq-item" id="faq-12">
         <h2>Miten toistuvien tulojen ja laskujen etsiminen pankin CSV-tiedostosta toimii?</h2>
         <p>PlusMinus voi lukea pankistasi viedyn tapahtuma-CSV:n paikallisesti laitteellasi ja auttaa löytämään säännölliset kuukausittaiset tulot ja laskut ilman pankkiyhteyttä:</p>
         <ul>
@@ -488,35 +514,35 @@
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
 
-    <div class="faq-item" id="faq-11">
+    <div class="faq-item" id="faq-13">
         <h2>Yhdistyykö PlusMinus pankkiin, kerääkö se analytiikkaa tai synkronoiko se pilveen?</h2>
         <p>Ei. PlusMinus on paikallisesti laitteella toimiva sovellus ilman seurantaa:</p>
         <ul>
-            <li><strong>Tallennetaan laitteellesi:</strong> Saldot, tulot, menot, maksuhistoria ja asetukset pysyvät paikallisesti iPhonellasi tai iPadillasi. Myös <strong>Etsi tulot ja laskut CSV-tiedostosta</strong> käsittelee tiedoston pelkästään laitteellasi eikä tallenna tilitapahtumahistoriaa.</li>
+            <li><strong>Tallennetaan laitteellesi:</strong> Saldot, tulot, menot, seuratut velat, maksuhistoria ja asetukset pysyvät paikallisesti iPhonellasi tai iPadillasi. Myös <strong>Etsi tulot ja laskut CSV-tiedostosta</strong> käsittelee tiedoston pelkästään laitteellasi eikä tallenna tilitapahtumahistoriaa.</li>
             <li><strong>Ei tilejä eikä pankkitunnuksia:</strong> Sovellus ei vaadi käyttäjätiliä eikä kysy pankkitunnuksia tai pankkiyhteyksiä.</li>
             <li><strong>Ei seurantaa tai mainoksia:</strong> Sovelluksessa ei ole mainoksia, analytiikka-SDK:ita eikä automaattista pilvisynkronointia taustalla.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
 
-    <div class="faq-item" id="faq-12">
+    <div class="faq-item" id="faq-14">
         <h2>Miten Varmuuskopiointi ja palautus sekä Nollaa kaikki tiedot toimivat?</h2>
-        <p>Voit varmuuskopioida, palauttaa tai poistaa paikalliset budjettitietosi Asetuksista (sekä Kuukausi-näkymän varmuuskopiomuistutuksesta):</p>
+        <p>Voit varmuuskopioida, palauttaa tai poistaa paikalliset budjettitietosi Asetuksista, Kuukausi-näkymän muistutuksesta tai palauttaa suoraan aloitusnäytöltä:</p>
         <ul>
-            <li><strong>Luo varmuuskopio ja muistutus:</strong> Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> ja napauta <strong>Luo varmuuskopio</strong> tallentaaksesi luettavissa olevan JSON-tiedoston (<code>.plusminusbackup</code>, ei salasanasuojattu) iCloud Driveen, laitteelle tai muuhun Tiedostot-apin sijaintiin. Kun sinulla on vähintään yksi aktiivinen toistuva tulo ja meno, <strong>Kuukausi</strong>-näkymä näyttää lisäksi huomaamattoman varmuuskopiomuistutuksen, kunnes luot tai palautat varmuuskopion tai napautat <strong>Ohita muistutus</strong>.</li>
-            <li><strong>Palauta varmuuskopiosta:</strong> Valitse <strong>Palauta varmuuskopiosta</strong> ja avaa kelvollinen <code>.plusminusbackup</code>-tiedosto (enintään 50 Mt). Palautus korvaa kaikki nykyiset budjettitiedot ja palauttaa saldon varmuuskopion luontihetken tilaan. Sovelluksen kieli ja ulkoasu pysyvät ennallaan.</li>
-            <li><strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut tiedot ja asetukset (mukaan lukien ohitetut muistutukset) kaksivaiheisen vahvistuksen jälkeen. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta.</li>
+            <li><strong>Luo varmuuskopio ja muistutus:</strong> Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> ja napauta <strong>Luo varmuuskopio</strong> tallentaaksesi luettavissa olevan JSON-tiedoston (<code>.plusminusbackup</code>, ei salasanasuojattu), joka sisältää budjettisi, seuratut velat ja historian iCloud Driveen, laitteelle tai muuhun Tiedostot-apin sijaintiin. Kun sinulla on vähintään yksi aktiivinen toistuva tulo ja meno, <strong>Kuukausi</strong>-näkymä näyttää lisäksi huomaamattoman varmuuskopiomuistutuksen, kunnes luot tai palautat varmuuskopion tai napautat <strong>Ohita muistutus</strong>.</li>
+            <li><strong>Palauta varmuuskopiosta:</strong> Valitse <strong>Palauta varmuuskopiosta</strong> Asetuksista tai suoraan käyttöönoton aloitusnäytöltä ja avaa kelvollinen <code>.plusminusbackup</code>-tiedosto (enintään 50 Mt). Palautus korvaa kaikki nykyiset budjettitiedot (mukaan lukien velat) ja palauttaa saldon varmuuskopion luontihetken tilaan. Sovelluksen kieli ja ulkoasu pysyvät ennallaan.</li>
+            <li><strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut budjettitiedot (mukaan lukien velat) ja asetukset (mukaan lukien ohitetut muistutukset ja listojen lajittelut) kaksivaiheisen vahvistuksen jälkeen, jolloin sovellus palaa alkutilaan tummalla ulkoasulla ja järjestelmän oletuskielellä. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
 
-    <div class="faq-item" id="faq-13">
+    <div class="faq-item" id="faq-15">
         <h2>Mitä kieliä, valuuttoja, teemoja ja laitteita tuetaan?</h2>
         <p>PlusMinus mukautuu kieleesi, valuuttaasi ja laitteesi ulkoasuun:</p>
         <ul>
             <li><strong>Kielet:</strong> Voit vaihtaa kielen suoraan kohdasta <strong>Asetukset &rarr; Kieli</strong> (<strong>Järjestelmän oletus</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> tai <strong>Fran&ccedil;ais</strong>) ilman sovelluksen uudelleenkäynnistystä.</li>
             <li><strong>Valuutat:</strong> Tuettuina ovat <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> ja <strong>JPY</strong> kohdassa <strong>Asetukset &rarr; Valuutta</strong>.</li>
-            <li><strong>Ulkoasu:</strong> Valitse <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> tai <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.</li>
+            <li><strong>Ulkoasu:</strong> Oletuksena <strong>Tumma</strong>; valittavissa <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> ja <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.</li>
             <li><strong>Tuetut laitteet:</strong> Suunniteltu iPhonelle ja iPadille, joissa on <strong>iOS 26 tai uudempi</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
