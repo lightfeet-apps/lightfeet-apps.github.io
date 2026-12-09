@@ -379,7 +379,7 @@
             <li><a href="#faq-7">Comment fonctionnent les catégories et l’Analyse du plan ?</a></li>
             <li><a href="#faq-8">Comment fonctionne le suivi des dettes ?</a></li>
             <li><a href="#faq-9">Comment fonctionne Comparer les mensualités pour estimer le remboursement ?</a></li>
-            <li><a href="#faq-10">Comment fonctionnent le Jour de paie principal et le décalage du week-end ?</a></li>
+            <li><a href="#faq-10">Comment fonctionnent le Jour de paie principal et les règles de week-end ?</a></li>
             <li><a href="#faq-11">Que sont À venir pour la prochaine période, le paiement anticipé et Marquer les factures anciennes comme ignorées ?</a></li>
             <li><a href="#faq-12">Comment fonctionne la recherche de revenus et de factures depuis un CSV bancaire ?</a></li>
             <li><a href="#faq-13">PlusMinus se connecte-t-elle à ma banque, collecte-t-elle des statistiques ou synchronise-t-elle dans le cloud ?</a></li>
@@ -448,7 +448,7 @@
         <h2>Quel est l’impact des revenus à venir sur Disponible à dépenser ?</h2>
         <p>PlusMinus gère un salaire principal unique, plusieurs revenus récurrents à des dates différentes ainsi que des revenus ponctuels prévus :</p>
         <ul>
-            <li><strong>Revenus futurs pris en compte :</strong> PlusMinus prend en compte les revenus récurrents et ponctuels admissibles avant votre prochaine paie principale. Les revenus dus aujourd’hui ou en retard sont exclus de la prévision. Si la paie est avancée au vendredi, la prévision exclut aussi les revenus prévus à la date initiale ou avant. L’estimation suppose que les revenus inclus arrivent comme prévu.</li>
+            <li><strong>Revenus futurs pris en compte :</strong> PlusMinus prend en compte les revenus récurrents et ponctuels admissibles avant votre prochaine paie principale. Les revenus dus aujourd’hui ou en retard sont exclus de la prévision. Si la paie est avancée au vendredi, la prévision exclut les revenus prévus à la date initiale ou avant ; si elle est reportée au lundi, un salaire mensuel sans ajustement tombant le jour de paie principal est exclu afin de ne pas compter la paie suivante en avance. Si un revenu mensuel, sur mois personnalisés ou annuel réglé sur <strong>Aucun changement</strong> tombe un week-end, <strong>Actuel</strong> affiche un avis <strong>Week-end</strong> sans supposer de report au lundi. L’estimation suppose que les revenus inclus arrivent comme prévu.</li>
             <li><strong>Libellés clairs et détail exact :</strong> Lorsque des revenus à venir relèvent le disponible par rapport à la seule trésorerie en main, le titre passe à <code>DISPONIBLE &middot; REVENUS À VENIR PRIS EN COMPTE</code> (avec la mention <code>Estimation de la période complète jusqu’au &hellip;</code> dessous si le point contraignant arrive plus tôt). Touchez le bouton d’information pour ouvrir le <strong>Calcul du disponible</strong> et consulter <strong>Revenus ajoutés à ce calcul</strong>, <strong>Réservé aux dépenses avant le [date]</strong> et la liste chronologique <strong>Ensuite, avant le jour de paie</strong>.</li>
             <li><strong>Revenus en retard et prévus aujourd’hui :</strong> Les revenus en retard ou attendus aujourd’hui (récurrents comme ponctuels) ne sont jamais anticipés &mdash; ils figurent en rappel et comptent uniquement une fois marqués comme <strong>Reçu</strong> (ou intégrés dans votre <strong>Solde</strong>). Un revenu annulé peut être marqué comme <strong>Revenu annulé</strong> sans modifier votre solde.</li>
             <li><strong>Aucun double comptage à la réception :</strong> Lorsque vous marquez un revenu à venir inclus comme <strong>Reçu</strong> et l’ajoutez au <strong>solde</strong>, il rejoint votre solde sans être compté deux fois.</li>
@@ -502,12 +502,13 @@
     </div>
 
     <div class="faq-item" id="faq-10">
-        <h2>Comment fonctionnent le Jour de paie principal et le décalage du week-end ?</h2>
-        <p>Votre <strong>Jour de paie principal</strong> dans <strong>Réglages &rarr; Cycle budgétaire</strong> rythme vos cycles de paie et la réinitialisation de l’estimation alimentation :</p>
+        <h2>Comment fonctionnent le Jour de paie principal et les règles de week-end ?</h2>
+        <p>Votre <strong>Jour de paie principal</strong> dans <strong>Réglages &rarr; Cycle budgétaire</strong> rythme vos cycles de paie et la réinitialisation de l’estimation alimentation, et chaque revenu calendaire peut avoir sa propre règle de week-end :</p>
         <ul>
             <li><strong>Jours 1&ndash;31 avec adaptation aux mois courts :</strong> Choisissez votre jour de paie principal entre 1 et 31. Lors des mois plus courts (comme février ou les mois de 30 jours), PlusMinus cale automatiquement la date sur le dernier jour du mois.</li>
-            <li><strong>Décalage au vendredi en cas de week-end :</strong> Activez <strong>Avancer au vendredi si la paie tombe un week-end</strong> si votre employeur vous verse le salaire le vendredi précédent lorsque le jour de paie tombe un samedi ou un dimanche.</li>
-            <li><strong>Aperçu du cycle :</strong> Dans le sélecteur de <strong>Jour de paie principal</strong>, vous pouvez prévisualiser les prochaines dates de paie effectives avant d’enregistrer.</li>
+            <li><strong>Quatre options pour Paie le week-end :</strong> Sous <strong>Paie le week-end</strong>, choisissez <strong>Avancer au vendredi</strong> (par défaut ; samedi et dimanche passent au vendredi), <strong>Reporter au lundi</strong> (samedi et dimanche passent au lundi), <strong>Jour de semaine le plus proche</strong> (le samedi passe au vendredi et le dimanche au lundi) ou <strong>Aucun changement</strong>.</li>
+            <li><strong>Règle indépendante par revenu :</strong> Chaque revenu mensuel, sur mois personnalisés ou annuel dispose de son propre réglage <strong>Paie le week-end</strong> (<strong>Aucun changement</strong> par défaut ; il n’hérite jamais du réglage du jour de paie principal). Les revenus hebdomadaires, bimensuels et ponctuels conservent leurs dates exactes.</li>
+            <li><strong>Aperçu du cycle :</strong> Dans le sélecteur de <strong>Jour de paie principal</strong>, vous pouvez prévisualiser les quatre prochaines dates de paie effectives avant d’enregistrer.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Haut de page</a>
     </div>
@@ -551,7 +552,7 @@
         <ul>
             <li><strong>Créer une sauvegarde et rappel :</strong> Ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> et touchez <strong>Créer une sauvegarde</strong> pour exporter une archive JSON lisible (<code>.plusminusbackup</code>, non protégée par mot de passe) contenant votre budget, vos dettes suivies et leur historique vers iCloud Drive, le stockage local ou n’importe quel dossier de Fichiers. Dès que vous avez au moins un revenu et une dépense récurrents actifs, <strong>Plan</strong> affiche également un rappel discret jusqu’à ce que vous créiez ou restauriez une sauvegarde ou touchiez <strong>Ignorer le rappel</strong>.</li>
             <li><strong>Restaurer à partir d’une sauvegarde :</strong> Touchez <strong>Restaurer à partir d’une sauvegarde</strong> dans Réglages ou directement sur l’écran d’accueil de la configuration initiale et sélectionnez un fichier <code>.plusminusbackup</code> valide (jusqu’à 50 Mo). La restauration remplace toutes les données budgétaires actuelles (dettes comprises) et rétablit le solde tel qu’il était lors de la sauvegarde, tout en conservant la langue et l’apparence actuelles de l’app.</li>
-            <li><strong>Réinitialiser toutes les données :</strong> Sous <strong>Réglages &rarr; Données et confidentialité</strong>, <strong>Réinitialiser toutes les données</strong> efface après double confirmation toutes les données budgétaires (dettes comprises) et préférences locales sur cet appareil (y compris les rappels ignorés et le tri des listes) et revient à la configuration initiale avec l’apparence Sombre et la langue Par défaut du système. Les sauvegardes exportées et les sauvegardes système iOS ne sont pas supprimées.</li>
+            <li><strong>Réinitialiser toutes les données :</strong> Sous <strong>Réglages &rarr; Données et confidentialité</strong>, <strong>Réinitialiser toutes les données</strong> efface après double confirmation toutes les données budgétaires (dettes comprises) et préférences locales sur cet appareil (y compris les rappels ignorés et le tri des listes) et revient à la configuration initiale avec l’apparence et la langue sur <strong>Par défaut du système</strong>. Les sauvegardes exportées et les sauvegardes système iOS ne sont pas supprimées.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Haut de page</a>
     </div>
@@ -562,7 +563,7 @@
         <ul>
             <li><strong>Langues :</strong> Modifiable directement dans <strong>Réglages &rarr; Langue</strong> entre <strong>Par défaut du système</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> et <strong>Fran&ccedil;ais</strong> sans redémarrer l’app.</li>
             <li><strong>Devises :</strong> Prend en charge <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> et <strong>JPY</strong> dans <strong>Réglages &rarr; Devise</strong>.</li>
-            <li><strong>Apparence :</strong> <strong>Sombre</strong> par défaut, avec les options <strong>Par défaut du système</strong>, <strong>Sombre</strong> et <strong>Clair</strong> dans <strong>Réglages &rarr; Apparence</strong>.</li>
+            <li><strong>Apparence :</strong> <strong>Par défaut du système</strong> par défaut (suit le mode clair ou sombre de votre appareil), avec les options <strong>Par défaut du système</strong>, <strong>Sombre</strong> et <strong>Clair</strong> dans <strong>Réglages &rarr; Apparence</strong>.</li>
             <li><strong>Appareils compatibles :</strong> Conçue pour iPhone et iPad sous <strong>iOS et iPadOS 26 ou ultérieur</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Haut de page</a>

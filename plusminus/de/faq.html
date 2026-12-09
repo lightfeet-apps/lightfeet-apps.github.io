@@ -379,7 +379,7 @@
             <li><a href="#faq-7">Wie funktionieren Kategorien und die Plananalyse?</a></li>
             <li><a href="#faq-8">Wie funktioniert die Schuldenübersicht?</a></li>
             <li><a href="#faq-9">Wie funktioniert „Raten vergleichen“ zur Rückzahlungs-Schätzung?</a></li>
-            <li><a href="#faq-10">Wie funktionieren Hauptzahltag und die Verschiebung aufs Wochenende?</a></li>
+            <li><a href="#faq-10">Wie funktionieren Hauptzahltag und Wochenendregeln?</a></li>
             <li><a href="#faq-11">Was sind Im nächsten Zeitraum, vorzeitiges Bezahlen und Ältere Rechnungen als übersprungen markieren?</a></li>
             <li><a href="#faq-12">Wie funktioniert das Finden von Einnahmen und Rechnungen aus einer Bank-CSV?</a></li>
             <li><a href="#faq-13">Verbindet sich PlusMinus mit meiner Bank, erfasst es Analysen oder synchronisiert es in die Cloud?</a></li>
@@ -448,7 +448,7 @@
         <h2>Wie wirken sich kommende Einnahmen auf „Frei verfügbar“ aus?</h2>
         <p>PlusMinus unterstützt ein Hauptgehalt, mehrere wiederkehrende Einnahmen an verschiedenen Tagen sowie geplante Einmaleinnahmen:</p>
         <ul>
-            <li><strong>Berücksichtigte künftige Einnahmen:</strong> PlusMinus berücksichtigt geeignete regelmäßige und einmalige Einnahmen vor deinem nächsten Hauptzahltag. Heute fällige und überfällige Einnahmen sind von der Prognose ausgeschlossen. Wird der Zahltag auf Freitag vorgezogen, zählen auch Einnahmen am ursprünglichen Termin oder davor nicht zur Prognose. Die Schätzung setzt voraus, dass die berücksichtigten Einnahmen wie geplant eintreffen.</li>
+            <li><strong>Berücksichtigte künftige Einnahmen:</strong> PlusMinus berücksichtigt geeignete regelmäßige und einmalige Einnahmen vor deinem nächsten Hauptzahltag. Heute fällige und überfällige Einnahmen sind von der Prognose ausgeschlossen. Wird der Zahltag auf Freitag vorgezogen, zählen Einnahmen am ursprünglichen Termin oder davor nicht zur Prognose; wird er auf Montag verschoben, bleibt ein nicht angepasstes Monatsgehalt am Hauptzahltag außen vor, damit das nächste Gehalt nicht vorab eingerechnet wird. Fällt eine monatliche, für bestimmte Monate gewählte oder jährliche Einnahme mit <strong>Keine Änderung</strong> auf ein Wochenende, zeigt <strong>Aktuell</strong> einen <strong>Wochenende</strong>-Hinweis, ohne automatisch auf Montag zu verschieben. Die Schätzung setzt voraus, dass die berücksichtigten Einnahmen wie geplant eintreffen.</li>
             <li><strong>Klare Beschriftung und exakte Aufschlüsselung:</strong> Sobald kommendes Einkommen den Betrag über den reinen Kassenbestand hebt, wechselt die Überschrift zu <code>FREI VERFÜGBAR &middot; KOMMENDES EINKOMMEN BERÜCKSICHTIGT</code> (mit dem Hinweis <code>Prognose für den gesamten Zeitraum bis &hellip;</code> darunter, falls der Engpass früher endet). Tippe auf die Info-Taste für die <strong>Berechnung</strong>, um <strong>Hier addierte Einnahmen</strong>, <strong>Für Ausgaben vor dem [Datum] zurückgelegt</strong> und die chronologische Liste <strong>Danach, bis zum Zahltag</strong> einzusehen.</li>
             <li><strong>Überfällige und heute fällige Einnahmen:</strong> Überfällige oder heute erwartete Einnahmen (wiederkehrend wie einmalig) werden nie im Voraus eingerechnet &mdash; sie erscheinen als Erinnerung und zählen erst, wenn du sie als <strong>Erhalten</strong> markierst (oder in deinen <strong>Saldo</strong> übernimmst). Ausgefallene Einnahmen lassen sich ohne Saldoänderung als <strong>Einnahme ausgefallen</strong> markieren.</li>
             <li><strong>Keine Doppelzählung bei Erhalt:</strong> Wenn du eine einbezogene kommende Einnahme als <strong>Erhalten</strong> markierst und zum <strong>Saldo</strong> addierst, geht sie sauber ohne Doppelzählung in deinen Kontostand über.</li>
@@ -502,12 +502,13 @@
     </div>
 
     <div class="faq-item" id="faq-10">
-        <h2>Wie funktionieren Hauptzahltag und die Verschiebung aufs Wochenende?</h2>
-        <p>Dein <strong>Hauptzahltag</strong> unter <strong>Einstellungen &rarr; Budgetzeitraum</strong> verankert deine Zahlungszeiträume und die Zurücksetzung des Essensbudgets:</p>
+        <h2>Wie funktionieren Hauptzahltag und Wochenendregeln?</h2>
+        <p>Dein <strong>Hauptzahltag</strong> unter <strong>Einstellungen &rarr; Budgetzeitraum</strong> verankert deine Zahlungszeiträume und die Zurücksetzung des Essensbudgets; zusätzlich können einzelne Kalendereinnahmen eigene Wochenendregeln erhalten:</p>
         <ul>
             <li><strong>Tage 1&ndash;31 mit Monatslängen-Anpassung:</strong> Wähle deinen Hauptzahltag von Tag 1 bis 31. In kürzeren Monaten (z. B. Februar oder Monate mit 30 Tagen) wird das Datum automatisch auf den letzten Tag des Monats gekürzt.</li>
-            <li><strong>Wochenendverschiebung auf Freitag:</strong> Aktiviere <strong>Am Freitag auszahlen, wenn der Zahltag auf ein Wochenende fällt</strong>, wenn dein Gehalt bei einem Samstag oder Sonntag bereits am vorherigen Freitag eingeht.</li>
-            <li><strong>Vorschau der nächsten Zahltage:</strong> Direkt in der Auswahl für den <strong>Hauptzahltag</strong> siehst du die nächsten effektiven Zahltage vor dem Speichern.</li>
+            <li><strong>Vier Optionen für Zahltag am Wochenende:</strong> Wähle unter <strong>Zahltag am Wochenende</strong> zwischen <strong>Am Freitag auszahlen</strong> (Standard; Samstag und Sonntag rücken auf Freitag), <strong>Am Montag auszahlen</strong> (Samstag und Sonntag rücken auf Montag), <strong>Nächstgelegener Werktag</strong> (Samstag auf Freitag, Sonntag auf Montag) oder <strong>Keine Änderung</strong>.</li>
+            <li><strong>Eigene Wochenendregel pro Einnahme:</strong> Jede monatliche, für bestimmte Monate festgelegte oder jährliche Einnahme hat eine unabhängige Einstellung für <strong>Zahltag am Wochenende</strong> (Standard: <strong>Keine Änderung</strong>; sie übernimmt nicht die Einstellung des Hauptzahltags). Wöchentliche, zweiwöchentliche und einmalige Einnahmen behalten ihre genauen Daten.</li>
+            <li><strong>Vorschau der nächsten Zahltage:</strong> Direkt in der Auswahl für den <strong>Hauptzahltag</strong> siehst du die nächsten vier effektiven Zahltage vor dem Speichern.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Zurück nach oben</a>
     </div>
@@ -551,7 +552,7 @@
         <ul>
             <li><strong>Backup erstellen &amp; Erinnerung:</strong> Öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> und tippe auf <strong>Backup erstellen</strong>, um eine lesbare JSON-Datei (<code>.plusminusbackup</code>, nicht passwortgeschützt) mit deinem Budget, erfassten Schulden und Verlauf in iCloud Drive, lokal oder an einem beliebigen Ort in „Dateien“ zu speichern. Sobald mindestens eine aktive wiederkehrende Einnahme und Ausgabe vorhanden sind, zeigt <strong>Plan</strong> zudem eine dezente Backup-Erinnerung, bis du ein Backup erstellst/wiederherstellst oder auf <strong>Erinnerung ausblenden</strong> tippst.</li>
             <li><strong>Aus Backup wiederherstellen:</strong> Tippe in den Einstellungen oder direkt auf dem Willkommensbildschirm der Ersteinrichtung auf <strong>Aus Backup wiederherstellen</strong> und wähle eine gültige <code>.plusminusbackup</code>-Datei (bis zu 50 MB). Dabei werden alle aktuellen Budgetdaten (inklusive Schulden) ersetzt und der Saldo vom Erstellungszeitpunkt des Backups wiederhergestellt; App-Sprache und Erscheinungsbild bleiben unverändert.</li>
-            <li><strong>Alle Daten zurücksetzen:</strong> Unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong> löscht <strong>Alle Daten zurücksetzen</strong> nach doppelter Bestätigung alle lokalen Budgetdaten (inklusive Schulden) und Einstellungen auf diesem Gerät (inklusive ausgeblendeter Erinnerungen und Listensortierungen) und kehrt mit dunklem Erscheinungsbild und Systemstandard-Sprache zur Ersteinrichtung zurück. Exportierte Backupdateien und System-Backups von iOS werden nicht gelöscht.</li>
+            <li><strong>Alle Daten zurücksetzen:</strong> Unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong> löscht <strong>Alle Daten zurücksetzen</strong> nach doppelter Bestätigung alle lokalen Budgetdaten (inklusive Schulden) und Einstellungen auf diesem Gerät (inklusive ausgeblendeter Erinnerungen und Listensortierungen) und kehrt mit <strong>Systemstandard</strong> für Erscheinungsbild und Sprache zur Ersteinrichtung zurück. Exportierte Backupdateien und System-Backups von iOS werden nicht gelöscht.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Zurück nach oben</a>
     </div>
@@ -562,7 +563,7 @@
         <ul>
             <li><strong>Sprachen:</strong> Direkt unter <strong>Einstellungen &rarr; Sprache</strong> umschaltbar zwischen <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> und <strong>Fran&ccedil;ais</strong> – ohne App-Neustart.</li>
             <li><strong>Währungen:</strong> Unterstützt <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> und <strong>JPY</strong> unter <strong>Einstellungen &rarr; Währung</strong>.</li>
-            <li><strong>Erscheinungsbild:</strong> Standardmäßig <strong>Dunkel</strong>, wählbar zwischen <strong>Systemstandard</strong>, <strong>Dunkel</strong> und <strong>Hell</strong> unter <strong>Einstellungen &rarr; Erscheinungsbild</strong>.</li>
+            <li><strong>Erscheinungsbild:</strong> Standardmäßig <strong>Systemstandard</strong> (folgt dem hellen oder dunklen Modus deines Geräts), wählbar zwischen <strong>Systemstandard</strong>, <strong>Dunkel</strong> und <strong>Hell</strong> unter <strong>Einstellungen &rarr; Erscheinungsbild</strong>.</li>
             <li><strong>Unterstützte Geräte:</strong> Entwickelt für iPhone und iPad mit <strong>iOS &amp; iPadOS 26 oder neuer</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Zurück nach oben</a>

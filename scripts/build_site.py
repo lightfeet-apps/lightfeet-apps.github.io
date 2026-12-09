@@ -224,6 +224,12 @@ ROOT_DATA = {
                 ],
                 "primary_href": "plusminus/marketing.html",
                 "primary_label": "Explore PlusMinus",
+                "previews": [
+                    "plusminus/images/en/iphone/01-safe-to-spend.webp",
+                    "plusminus/images/en/iphone/03-monthly-plan.webp",
+                ],
+                "preview_aria": "View PlusMinus screenshots and details",
+                "preview_theme": "light",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight Beta",
                 "beta_note": "Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
@@ -301,6 +307,12 @@ ROOT_DATA = {
                 ],
                 "primary_href": "../plusminus/fi/marketing.html",
                 "primary_label": "Tutustu PlusMinusiin",
+                "previews": [
+                    "../plusminus/images/fi/iphone/01-safe-to-spend.webp",
+                    "../plusminus/images/fi/iphone/03-monthly-plan.webp",
+                ],
+                "preview_aria": "Katso PlusMinusin kuvakaappaukset ja tiedot",
+                "preview_theme": "light",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-beta",
                 "beta_note": "Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
@@ -378,6 +390,12 @@ ROOT_DATA = {
                 ],
                 "primary_href": "../plusminus/sv/marketing.html",
                 "primary_label": "Utforska PlusMinus",
+                "previews": [
+                    "../plusminus/images/sv/iphone/01-safe-to-spend.webp",
+                    "../plusminus/images/sv/iphone/03-monthly-plan.webp",
+                ],
+                "preview_aria": "Visa skärmbilder och mer om PlusMinus",
+                "preview_theme": "light",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-beta",
                 "beta_note": "Publik beta &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
@@ -455,6 +473,12 @@ ROOT_DATA = {
                 ],
                 "primary_href": "../plusminus/de/marketing.html",
                 "primary_label": "PlusMinus entdecken",
+                "previews": [
+                    "../plusminus/images/de/iphone/01-safe-to-spend.webp",
+                    "../plusminus/images/de/iphone/03-monthly-plan.webp",
+                ],
+                "preview_aria": "PlusMinus-Screenshots und Details ansehen",
+                "preview_theme": "light",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "TestFlight-Beta",
                 "beta_note": "Öffentliche Beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
@@ -532,6 +556,12 @@ ROOT_DATA = {
                 ],
                 "primary_href": "../plusminus/es/marketing.html",
                 "primary_label": "Descubrir PlusMinus",
+                "previews": [
+                    "../plusminus/images/es/iphone/01-safe-to-spend.webp",
+                    "../plusminus/images/es/iphone/03-monthly-plan.webp",
+                ],
+                "preview_aria": "Ver capturas y detalles de PlusMinus",
+                "preview_theme": "light",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "Beta TestFlight",
                 "beta_note": "Beta pública &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
@@ -609,6 +639,12 @@ ROOT_DATA = {
                 ],
                 "primary_href": "../plusminus/fr/marketing.html",
                 "primary_label": "Découvrir PlusMinus",
+                "previews": [
+                    "../plusminus/images/fr/iphone/01-safe-to-spend.webp",
+                    "../plusminus/images/fr/iphone/03-monthly-plan.webp",
+                ],
+                "preview_aria": "Voir les captures d’écran et les détails de PlusMinus",
+                "preview_theme": "light",
                 "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
                 "testflight_label": "Bêta TestFlight",
                 "beta_note": "Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
@@ -638,6 +674,112 @@ ROOT_DATA = {
         "contact_label": "Contact :",
         "copyright": "&copy; 2026 Lightfeet Apps",
         "nav_aria": "Choix de la langue",
+    },
+}
+
+
+PLUSMINUS_GALLERY = {
+    "en": {
+        "heading": "See PlusMinus in action",
+        "device_aria": "Device screenshots",
+        "prev_aria": "Previous screenshots",
+        "next_aria": "Next screenshots",
+        "view_larger": "View larger screenshot: {device}: {alt}",
+        "alt_fmt": "{device}: {alt}",
+        "lightbox_aria": "Screenshot preview",
+        "lb_prev_aria": "Previous screenshot",
+        "lb_next_aria": "Next screenshot",
+        "lb_close_aria": "Close",
+        "shots": [
+            ("01-safe-to-spend.webp", "Safe to Spend overview showing balance, upcoming income, unpaid bills, and food estimate"),
+            ("02-bills.webp", "Unpaid bills list showing upcoming due dates and paid bills in the current pay period"),
+            ("03-monthly-plan.webp", "Monthly Plan overview showing recurring income, expenses, food budget, and Plan analysis"),
+        ],
+    },
+    "fi": {
+        "heading": "Katso miltä PlusMinus näyttää",
+        "device_aria": "Laitteen kuvakaappaukset",
+        "prev_aria": "Edelliset kuvat",
+        "next_aria": "Seuraavat kuvat",
+        "view_larger": "Avaa suurempi kuva: {device}: {alt}",
+        "alt_fmt": "{device}: {alt}",
+        "lightbox_aria": "Kuvakaappauksen esikatselu",
+        "lb_prev_aria": "Edellinen kuva",
+        "lb_next_aria": "Seuraava kuva",
+        "lb_close_aria": "Sulje",
+        "shots": [
+            ("01-safe-to-spend.webp", "Käytettävissä nyt -näkymä, jossa näkyvät saldo, tulevat tulot, maksamattomat menot ja ruoka-arvio"),
+            ("02-bills.webp", "Maksamattomien menojen lista tulevine eräpäivineen ja maksettuine laskuineen"),
+            ("03-monthly-plan.webp", "Kuukausi-näkymä, jossa näkyvät toistuvat tulot, menot, ruokabudjetti ja budjettianalyysi"),
+        ],
+    },
+    "sv": {
+        "heading": "Se PlusMinus i praktiken",
+        "device_aria": "Skärmbilder per enhet",
+        "prev_aria": "Föregående skärmbilder",
+        "next_aria": "Nästa skärmbilder",
+        "view_larger": "Visa större bild: {device}: {alt}",
+        "alt_fmt": "{device}: {alt}",
+        "lightbox_aria": "Förhandsvisning av skärmbild",
+        "lb_prev_aria": "Föregående bild",
+        "lb_next_aria": "Nästa bild",
+        "lb_close_aria": "Stäng",
+        "shots": [
+            ("01-safe-to-spend.webp", "Översikten Kvar att spendera med saldo, kommande inkomster, obetalda utgifter och matuppskattning"),
+            ("02-bills.webp", "Lista över obetalda utgifter med förfallodatum och redan betalda räkningar"),
+            ("03-monthly-plan.webp", "Månadsplan med återkommande inkomster, utgifter, matbudget och plananalys"),
+        ],
+    },
+    "de": {
+        "heading": "PlusMinus im Überblick",
+        "device_aria": "Screenshots nach Gerät",
+        "prev_aria": "Vorherige Screenshots",
+        "next_aria": "Nächste Screenshots",
+        "view_larger": "Größere Ansicht öffnen: {device}: {alt}",
+        "alt_fmt": "{device}: {alt}",
+        "lightbox_aria": "Screenshot-Vorschau",
+        "lb_prev_aria": "Vorheriger Screenshot",
+        "lb_next_aria": "Nächster Screenshot",
+        "lb_close_aria": "Schließen",
+        "shots": [
+            ("01-safe-to-spend.webp", "Übersicht „Frei verfügbar“ mit Saldo, kommendem Einkommen, offenen Ausgaben und Essensschätzung"),
+            ("02-bills.webp", "Liste offener Ausgaben mit Fälligkeitsdaten und bereits bezahlten Rechnungen"),
+            ("03-monthly-plan.webp", "Monatsplan mit regelmäßigen Einnahmen, Ausgaben, Lebensmittelbudget und Plananalyse"),
+        ],
+    },
+    "es": {
+        "heading": "Mira PlusMinus en acción",
+        "device_aria": "Capturas por dispositivo",
+        "prev_aria": "Capturas anteriores",
+        "next_aria": "Siguientes capturas",
+        "view_larger": "Ver captura ampliada: {device}: {alt}",
+        "alt_fmt": "{device}: {alt}",
+        "lightbox_aria": "Vista previa de captura",
+        "lb_prev_aria": "Captura anterior",
+        "lb_next_aria": "Captura siguiente",
+        "lb_close_aria": "Cerrar",
+        "shots": [
+            ("01-safe-to-spend.webp", "Vista Disponible con saldo, ingresos próximos, gastos pendientes y estimación de comida"),
+            ("02-bills.webp", "Lista de gastos pendientes con fechas de vencimiento y facturas ya pagadas"),
+            ("03-monthly-plan.webp", "Plan mensual con ingresos recurrentes, gastos, presupuesto de comida y análisis del plan"),
+        ],
+    },
+    "fr": {
+        "heading": "Découvrez PlusMinus en images",
+        "device_aria": "Captures d’écran par appareil",
+        "prev_aria": "Captures précédentes",
+        "next_aria": "Captures suivantes",
+        "view_larger": "Afficher en grand : {device} : {alt}",
+        "alt_fmt": "{device} : {alt}",
+        "lightbox_aria": "Aperçu de la capture d’écran",
+        "lb_prev_aria": "Capture précédente",
+        "lb_next_aria": "Capture suivante",
+        "lb_close_aria": "Fermer",
+        "shots": [
+            ("01-safe-to-spend.webp", "Vue Disponible affichant le solde, les revenus à venir, les dépenses impayées et l’estimation alimentation"),
+            ("02-bills.webp", "Liste des dépenses impayées avec les dates d’échéance et les factures déjà réglées"),
+            ("03-monthly-plan.webp", "Vue Plan affichant les revenus récurrents, les dépenses, le budget alimentation et l’analyse du plan"),
+        ],
     },
 }
 
@@ -745,7 +887,7 @@ PLUSMINUS_DATA = {
                     "question": "How does upcoming income affect Safe to Spend?",
                     "intro": "PlusMinus supports a single main paycheck, multiple recurring incomes on different dates, and scheduled one-time income:",
                     "bullets": [
-                        "<strong>Eligible future income:</strong> PlusMinus takes eligible recurring and one-time income into account before your next primary payday. Income due today or earlier is excluded from the forecast. When payday shifts to Friday, income scheduled on or before its original date is also excluded. The estimate assumes included income arrives as planned.",
+                        "<strong>Eligible future income:</strong> PlusMinus takes eligible recurring and one-time income into account before your next primary payday. Income due today or earlier is excluded from the forecast. When payday shifts earlier to Friday, income scheduled on or before its original nominal date is excluded; when payday shifts forward to Monday, an unadjusted monthly salary on your primary payday day is excluded so next month’s salary is not counted early. If an eligible monthly, custom-month, or yearly income has <strong>No change</strong> and falls on a weekend, <strong>Live</strong> displays a <strong>Weekend</strong> notice without assuming a Monday shift. The estimate assumes included income arrives as planned.",
                         "<strong>Clear labels and exact breakdown:</strong> When upcoming income raises Safe to Spend above cash on hand alone, the hero overline updates to <code>SAFE TO SPEND &middot; CONSIDERING UPCOMING INCOME</code> (with a <code>Full-period estimate through &hellip;</code> footnote below when the limiting point ends earlier). Tap the info button for <strong>Spending calculation</strong> to inspect <strong>Income added to this calculation</strong>, <strong>Reserved for expenses before [date]</strong>, and the chronological <strong>After this, before payday</strong> event list.",
                         "<strong>Overdue and due-today income:</strong> Overdue and due-today incomes (both recurring and one-time) are never projected ahead of receipt &mdash; they appear as reminder rows and count only once marked <strong>Received</strong> (or reflected in <strong>Balance</strong>). You can also mark a missed income as <strong>Income cancelled</strong> without altering your balance.",
                         "<strong>No double-counting when received:</strong> Marking an included upcoming income <strong>Received</strong> and adding it to your <strong>Balance</strong> moves it cleanly into your balance without double-counting."
@@ -789,12 +931,13 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "How do Primary Payday and weekend payday shifting work?",
-                    "intro": "Your <strong>Primary Payday</strong> in <strong>Settings &rarr; Budget Cycle</strong> anchors your pay cycles and food estimate resets:",
+                    "question": "How do Primary Payday and weekend payday rules work?",
+                    "intro": "Your <strong>Primary Payday</strong> in <strong>Settings &rarr; Budget Cycle</strong> anchors your pay cycles and food estimate resets, and individual calendar incomes can have their own weekend rules:",
                     "bullets": [
                         "<strong>Days 1–31 with short-month handling:</strong> Choose your main payday from day 1 to 31. In shorter months (such as February or 30-day months), PlusMinus automatically clamps the date to the last day of that month.",
-                        "<strong>Weekend shifting:</strong> Turn on <strong>Pay on Friday if payday falls on a weekend</strong> if your employer pays on the preceding Friday whenever the payday falls on Saturday or Sunday.",
-                        "<strong>Cycle preview:</strong> In the <strong>Primary Payday</strong> picker, you can preview upcoming effective payday dates before saving."
+                        "<strong>Four Weekend Payday options:</strong> Under <strong>Weekend Payday</strong>, choose <strong>Pay on Friday</strong> (default; Saturday and Sunday move to Friday), <strong>Pay on Monday</strong> (Saturday and Sunday move to Monday), <strong>Nearest weekday</strong> (Saturday moves to Friday, Sunday moves to Monday), or <strong>No change</strong>.",
+                        "<strong>Per-income weekend rules:</strong> Each monthly, custom-month, or yearly income has its own independent <strong>Weekend Payday</strong> setting (defaulting to <strong>No change</strong>; it never inherits your primary payday setting). Weekly, biweekly, and one-time incomes keep their exact dates.",
+                        "<strong>Cycle preview:</strong> In the <strong>Primary Payday</strong> picker, you can preview the next four upcoming effective payday dates before saving."
                     ]
                 },
                 {
@@ -830,7 +973,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Create Backup &amp; backup reminder:</strong> Open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> and tap <strong>Create Backup</strong> to export a readable JSON archive (<code>.plusminusbackup</code>, not password-protected) containing your budget, tracked debts, and history to iCloud Drive, local storage, or any location in Files. Once you have at least one active recurring income and expense, <strong>Plan</strong> also shows a non-blocking backup reminder until you create/restore a backup or tap <strong>Dismiss Reminder</strong>.",
                         "<strong>Restore from Backup:</strong> Tap <strong>Restore from Backup</strong> in Settings or directly on the welcome screen during initial setup and select a valid <code>.plusminusbackup</code> file (up to 50 MB). Restoring replaces all current budget data (including debts) and restores the balance from when the backup was created, while keeping your app language and appearance unchanged.",
-                        "<strong>Reset All Data:</strong> Under <strong>Settings &rarr; Data &amp; Privacy</strong>, <strong>Reset All Data</strong> uses a two-step confirmation to erase all local budget data (including tracked debts) and preferences on this device (including dismissed reminders and list sort preferences) and return to initial setup with Dark appearance and System Default language. Exported backup files and iOS system backups are not deleted."
+                        "<strong>Reset All Data:</strong> Under <strong>Settings &rarr; Data &amp; Privacy</strong>, <strong>Reset All Data</strong> uses a two-step confirmation to erase all local budget data (including tracked debts) and preferences on this device (including dismissed reminders and list sort preferences) and return to initial setup with <strong>System Default</strong> appearance and language. Exported backup files and iOS system backups are not deleted."
                     ]
                 },
                 {
@@ -839,7 +982,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Languages:</strong> Switchable directly inside <strong>Settings &rarr; Language</strong> between <strong>System Default</strong>, <strong>English</strong>, <strong>Suomi</strong> (Finnish), <strong>Svenska</strong> (Swedish), <strong>Deutsch</strong> (German), <strong>Espa&ntilde;ol</strong> (Spanish), and <strong>Fran&ccedil;ais</strong> (French) without restarting the app.",
                         "<strong>Currencies:</strong> Supports <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD,</strong> and <strong>JPY</strong> under <strong>Settings &rarr; Currency</strong>.",
-                        "<strong>Appearance:</strong> Defaults to <strong>Dark</strong>, with <strong>System Default</strong>, <strong>Dark</strong>, and <strong>Light</strong> choices under <strong>Settings &rarr; Appearance</strong>.",
+                        "<strong>Appearance:</strong> Defaults to <strong>System Default</strong> (following your device's Light or Dark appearance), with <strong>System Default</strong>, <strong>Dark</strong>, and <strong>Light</strong> choices under <strong>Settings &rarr; Appearance</strong>.",
                         "<strong>Supported devices:</strong> Built for iPhone and iPad running <strong>iOS &amp; iPadOS 26 or later</strong>."
                     ]
                 },
@@ -871,7 +1014,7 @@ PLUSMINUS_DATA = {
                 "Read-only payment comparison across Fixed monthly payment, Equal principal, and Minimum percentage with yearly savings",
                 "Optional local bank CSV import with interactive preview and manual review before saving any recurring item",
                 "Automatic remaining food estimate with a custom override for the current pay period",
-                "Primary payday settings with Friday shifting for weekends, short-month handling, and a preview of the next period",
+                "Primary payday and recurring income weekend rules (Friday, Monday, nearest weekday, or no change), short-month handling, and upcoming payday preview",
                 "Manual backup and restore via Files, six languages, ten currencies, and Dark or Light Mode",
             ],
             "closing_title": "Try the public beta",
@@ -1051,7 +1194,7 @@ PLUSMINUS_DATA = {
                     "question": "Miten tulevat tulot vaikuttavat Käytettävissä nyt -summaan?",
                     "intro": "PlusMinus tukee sekä yhtä pääpalkkaa, useita eri päivinä saapuvia säännöllisiä tuloja että ajastettuja kertaluontoisia tuloja:",
                     "bullets": [
-                        "<strong>Laskelmassa huomioitavat tulevat tulot:</strong> PlusMinus huomioi laskelmaan kelpaavat toistuvat ja kertaluonteiset tulot ennen seuraavaa pääpalkkapäivää. Tänään tai aiemmin odotettuja tuloja ei lasketa mukaan ennusteeseen. Jos palkkapäivä siirtyy perjantaille, ennuste ei myöskään sisällä nimelliselle palkkapäivälle tai sitä aiemmaksi merkittyjä tuloja. Arvio olettaa huomioitujen tulojen saapuvan ajallaan.",
+                        "<strong>Laskelmassa huomioitavat tulevat tulot:</strong> PlusMinus huomioi laskelmaan kelpaavat toistuvat ja kertaluonteiset tulot ennen seuraavaa pääpalkkapäivää. Tänään tai aiemmin odotettuja tuloja ei lasketa mukaan ennusteeseen. Jos palkkapäivä siirtyy perjantaille, ennuste ei sisällä nimelliselle palkkapäivälle tai sitä aiemmaksi merkittyjä tuloja; jos palkkapäivä siirtyy maanantaille, siirtämätön kuukausipalkka pääpalkkapäivältä jätetään pois, jotta seuraavan kuukauden palkkaa ei lasketa etukäteen. Jos laskelmaan kuuluva kuukausittainen, valittujen kuukausien tai vuosittainen tulo asetuksella <strong>Ei muutosta</strong> osuu viikonloppuun, <strong>Tilanne</strong> näyttää <strong>Viikonloppu</strong>-huomautuksen siirtämättä sitä automaattisesti maanantaille. Arvio olettaa huomioitujen tulojen saapuvan ajallaan.",
                         "<strong>Selkeä otsake ja täsmäävä erittely:</strong> Kun tulevat tulot nostavat summaa pelkkään käteispohjaan verrattuna, päänäytön otsake tarkentuu muotoon <code>KÄYTETTÄVISSÄ &middot; TULEVAT TULOT HUOMIOITU</code> (ja alla näkyy tarvittaessa <code>Koko jakson arvio [päivämäärä] asti</code>). Infopainikkeesta avautuva <strong>Käyttövaran laskelma</strong> näyttää <strong>Laskelmaan lisättävät tulot</strong>, kohdan <strong>Menoihin varattu ennen [päivämäärä]</strong> sekä kronologisen <strong>Tämän jälkeen, ennen palkkapäivää</strong> -tapahtumalistauksen.",
                         "<strong>Myöhässä olevat ja tänään erääntyvät tulot:</strong> Myöhässä olevia tai tänään odotettuja tuloja (sekä säännöllisiä että kertaluontoisia) ei koskaan lasketa ennakkoon — ne näkyvät muistutuslistalla ja vaikuttavat vasta, kun kuittaat ne <strong>Saatu</strong>-napilla (tai päivität saldon). Saamatta jääneen tulon voi myös merkitä <strong>Tulo peruuntui</strong> -valinnalla ilman saldomuutosta.",
                         "<strong>Ei tuplalaskentaa kuittaamisen yhteydessä:</strong> Kun kuittaat mukana olleen tulevan tulon saaduksi ja lisäät sen <strong>Saldoon</strong>, summa siirtyy siististi saldoon ilman kaksinkertaista laskentaa."
@@ -1095,12 +1238,13 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "Miten Pääpalkkapäivä ja viikonloppujen siirto toimivat?",
-                    "intro": "Kohdasta <strong>Asetukset &rarr; Budjettijakso</strong> asetettava <strong>Pääpalkkapäivä</strong> määrittää palkkajakson ja ruoka-arvion alun:",
+                    "question": "Miten Pääpalkkapäivä ja viikonloppusäännöt toimivat?",
+                    "intro": "Kohdasta <strong>Asetukset &rarr; Budjettijakso</strong> asetettava <strong>Pääpalkkapäivä</strong> määrittää palkkajakson ja ruoka-arvion alun, ja myös yksittäisille kalenterituloille voi asettaa oman viikonloppusäännön:",
                     "bullets": [
                         "<strong>Päivät 1–31 ja lyhyet kuukaudet:</strong> Valitse pääpalkkapäivä väliltä 1–31. Lyhyemmissä kuukausissa (kuten helmikuussa tai 30-päiväisissä kuukausissa) päivä siirtyy automaattisesti kuukauden viimeiseen päivään.",
-                        "<strong>Siirto perjantaille viikonlopusta:</strong> Ota käyttöön <strong>Palkkapäivä on perjantai, jos se osuu viikonloppuun</strong>, jos palkkasi maksetaan edeltävänä perjantaina palkkapäivän osuessa lauantaille tai sunnuntaille.",
-                        "<strong>Seuraavien palkkapäivien esikatselu:</strong> Näet valitsimesta suoraan tulevat todelliset palkkapäivät ennen tallennusta."
+                        "<strong>Neljä viikonloppuvaihtoehtoa:</strong> Valitse kohdasta <strong>Palkkapäivä viikonloppuna</strong> joko <strong>Maksu perjantaina</strong> (oletus; lauantai ja sunnuntai siirtyvät perjantaille), <strong>Maksu maanantaina</strong> (lauantai ja sunnuntai siirtyvät maanantaille), <strong>Lähin arkipäivä</strong> (lauantai siirtyy perjantaille ja sunnuntai maanantaille) tai <strong>Ei muutosta</strong>.",
+                        "<strong>Tulokohtainen viikonloppusääntö:</strong> Jokaisella kuukausittaisella, valittujen kuukausien ja vuosittaisella tulolla on oma erillinen <strong>Palkkapäivä viikonloppuna</strong> -asetuksensa (oletuksena <strong>Ei muutosta</strong>; se ei periydy pääpalkkapäivästä). Viikoittaiset, joka toinen viikko toistuvat ja kertaluonteiset tulot pysyvät tarkoilla päivämäärillään.",
+                        "<strong>Seuraavien palkkapäivien esikatselu:</strong> Näet <strong>Pääpalkkapäivä</strong>-valitsimesta suoraan neljä seuraavaa todellista palkkapäivää ennen tallennusta."
                     ]
                 },
                 {
@@ -1136,7 +1280,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Luo varmuuskopio ja muistutus:</strong> Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> ja napauta <strong>Luo varmuuskopio</strong> tallentaaksesi luettavissa olevan JSON-tiedoston (<code>.plusminusbackup</code>, ei salasanasuojattu), joka sisältää budjettisi, seuratut velat ja historian iCloud Driveen, laitteelle tai muuhun Tiedostot-apin sijaintiin. Kun sinulla on vähintään yksi aktiivinen toistuva tulo ja meno, <strong>Kuukausi</strong>-näkymä näyttää lisäksi huomaamattoman varmuuskopiomuistutuksen, kunnes luot tai palautat varmuuskopion tai napautat <strong>Ohita muistutus</strong>.",
                         "<strong>Palauta varmuuskopiosta:</strong> Valitse <strong>Palauta varmuuskopiosta</strong> Asetuksista tai suoraan käyttöönoton aloitusnäytöltä ja avaa kelvollinen <code>.plusminusbackup</code>-tiedosto (enintään 50 Mt). Palautus korvaa kaikki nykyiset budjettitiedot (mukaan lukien velat) ja palauttaa saldon varmuuskopion luontihetken tilaan. Sovelluksen kieli ja ulkoasu pysyvät ennallaan.",
-                        "<strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut budjettitiedot (mukaan lukien velat) ja asetukset (mukaan lukien ohitetut muistutukset ja listojen lajittelut) kaksivaiheisen vahvistuksen jälkeen, jolloin sovellus palaa alkutilaan tummalla ulkoasulla ja järjestelmän oletuskielellä. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta."
+                        "<strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut budjettitiedot (mukaan lukien velat) ja asetukset (mukaan lukien ohitetut muistutukset ja listojen lajittelut) kaksivaiheisen vahvistuksen jälkeen, jolloin sovellus palaa alkutilaan <strong>Järjestelmän oletus</strong> -ulkoasulla ja -kielellä. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta."
                     ]
                 },
                 {
@@ -1145,7 +1289,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Kielet:</strong> Voit vaihtaa kielen suoraan kohdasta <strong>Asetukset &rarr; Kieli</strong> (<strong>Järjestelmän oletus</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> tai <strong>Fran&ccedil;ais</strong>) ilman sovelluksen uudelleenkäynnistystä.",
                         "<strong>Valuutat:</strong> Tuettuina ovat <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> ja <strong>JPY</strong> kohdassa <strong>Asetukset &rarr; Valuutta</strong>.",
-                        "<strong>Ulkoasu:</strong> Oletuksena <strong>Tumma</strong>; valittavissa <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> ja <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.",
+                        "<strong>Ulkoasu:</strong> Oletuksena <strong>Järjestelmän oletus</strong> (seuraa laitteen vaaleaa tai tummaa tilaa); valittavissa <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> ja <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.",
                         "<strong>Tuetut laitteet:</strong> Suunniteltu iPhonelle ja iPadille, joissa on <strong>iOS ja iPadOS 26 tai uudempi</strong>."
                     ]
                 },
@@ -1177,7 +1321,7 @@ PLUSMINUS_DATA = {
                 "Vertaa maksueriä -laskuri (Kiinteä kuukausierä, Tasalyhennys, Minimiprosentti) ja vuosittaisten säästöjen arvio",
                 "Valinnainen paikallinen CSV-tuonti esikatselulla ja manuaalisella tarkistuksella ennen tallennusta",
                 "Automaattisesti päivittyvä jäljellä oleva ruoka-arvio sekä oma kiinteä arvio kuluvalle jaksolle",
-                "Pääpalkkapäivän asetukset, viikonloppusiirto perjantaille, lyhyiden kuukausien tuki ja seuraavan jakson ennakko",
+                "Pääpalkkapäivän ja toistuvien tulojen viikonloppusäännöt (perjantai, maanantai, lähin arkipäivä tai ei muutosta), lyhyiden kuukausien tuki ja tulevien palkkapäivien esikatselu",
                 "Manuaalinen varmuuskopiointi ja palautus Tiedostot-apilla, kuusi kieltä, kymmenen valuuttaa sekä tumma ja vaalea tila",
             ],
             "closing_title": "Kokeile julkista betaa",
@@ -1357,7 +1501,7 @@ PLUSMINUS_DATA = {
                     "question": "Hur påverkar kommande inkomster Kvar att spendera?",
                     "intro": "PlusMinus stödjer en enskild huvudlön, flera återkommande inkomster på olika dagar samt planerade engångsinkomster:",
                     "bullets": [
-                        "<strong>Framtida inkomster som ingår i beräkningen:</strong> PlusMinus räknar in kvalificerade återkommande inkomster och engångsinkomster före nästa huvudsakliga lönedag. Inkomster som väntas i dag eller tidigare ingår inte i prognosen. Om lönedagen flyttas till fredag utesluts även inkomster på eller före det ursprungliga datumet. Uppskattningen förutsätter att de inkomster som räknas in kommer i tid.",
+                        "<strong>Framtida inkomster som ingår i beräkningen:</strong> PlusMinus räknar in kvalificerade återkommande inkomster och engångsinkomster före nästa huvudsakliga lönedag. Inkomster som väntas i dag eller tidigare ingår inte i prognosen. Om lönedagen flyttas tidigare till fredag utesluts inkomster på eller före det ursprungliga datumet; om den flyttas fram till måndag utesluts en ojusterad månadslön på huvudlönedagen så att nästa månads lön inte räknas in i förtid. Om en månatlig, utvalda månaders eller årlig inkomst med <strong>Ingen ändring</strong> infaller på en helg visar <strong>Läget</strong> en <strong>Helg</strong>-notis utan att anta en automatisk flytt till måndag. Uppskattningen förutsätter att de inkomster som räknas in kommer i tid.",
                         "<strong>Tydliga rubriker och exakt uppställning:</strong> När kommande inkomster höjer beloppet jämfört med enbart kontosaldot visas <code>KVAR ATT SPENDERA &middot; MED HÄNSYN TILL KOMMANDE INKOMSTER</code> (med raden <code>Prognos för hela perioden till &hellip;</code> under om den begränsande punkten infaller tidigare). Öppna <strong>Beräkning</strong> via infoknappen för att se <strong>Inkomster som läggs till i beräkningen</strong>, <strong>Reserverat för utgifter före [datum]</strong> och den kronologiska listan <strong>Efter detta, före lönedagen</strong>.",
                         "<strong>Förfallna och dagens inkomster:</strong> Förfallna eller dagens inkomster (både återkommande och engångs) räknas aldrig in i förväg &mdash; de visas som påminnelser och räknas först när du markerar dem som <strong>Mottagen</strong> (eller uppdaterar <strong>Saldo</strong>). En utebliven inkomst kan markeras som <strong>Inkomst inställd</strong> utan att ändra saldot.",
                         "<strong>Ingen dubbelräkning vid mottagande:</strong> När du markerar en medräknad kommande inkomst som <strong>Mottagen</strong> och lägger till den i <strong>saldot</strong> flyttas den sömlöst in i saldot utan dubbelräkning."
@@ -1402,11 +1546,12 @@ PLUSMINUS_DATA = {
                 },
                 {
                     "question": "Hur fungerar Huvudsaklig lönedag och helgjustering?",
-                    "intro": "Din <strong>Huvudsakliga lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen:",
+                    "intro": "Din <strong>Huvudsakliga lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen, och enskilda kalenderinkomster kan ha egna helgregler:",
                     "bullets": [
                         "<strong>Dag 1&ndash;31 med anpassning för korta månader:</strong> Välj din huvudsakliga lönedag mellan dag 1 och 31. Under kortare månader (som februari eller 30-dagarsmånader) anpassas datumet automatiskt till månadens sista dag.",
-                        "<strong>Helgjustering till fredag:</strong> Aktivera <strong>Lön på fredag om lönedagen infaller på en helg</strong> om din lön betalas ut föregående fredag när lönedagen faller på lördag eller söndag.",
-                        "<strong>Förhandsgranskning av perioder:</strong> I väljaren för <strong>Huvudsaklig lönedag</strong> ser du kommande faktiska lönedagar innan du sparar."
+                        "<strong>Fyra val för Lönedag på helg:</strong> Under <strong>Lönedag på helg</strong> kan du välja <strong>Lön på fredag</strong> (standard; lördag och söndag flyttas till fredag), <strong>Lön på måndag</strong> (lördag och söndag flyttas till måndag), <strong>Närmaste vardag</strong> (lördag flyttas till fredag, söndag till måndag) eller <strong>Ingen ändring</strong>.",
+                        "<strong>Egna helgregler per inkomst:</strong> Varje månadsinkomst, inkomst under utvalda månader och årsinkomst har sin egen oberoende inställning för <strong>Lönedag på helg</strong> (standard <strong>Ingen ändring</strong>; ärver inte den huvudsakliga lönedagens inställning). Vecko-, varannan vecka- och engångsinkomster behåller sina exakta datum.",
+                        "<strong>Förhandsgranskning av perioder:</strong> I väljaren för <strong>Huvudsaklig lönedag</strong> ser du de fyra nästa faktiska lönedagarna innan du sparar."
                     ]
                 },
                 {
@@ -1442,7 +1587,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Skapa säkerhetskopia och påminnelse:</strong> Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> och tryck på <strong>Skapa säkerhetskopia</strong> för att exportera en läsbar JSON-fil (<code>.plusminusbackup</code>, inte lösenordsskyddad) med din budget, spårade skulder och historik till iCloud Drive, lokal lagring eller valfri plats i Filer. När du har minst en aktiv återkommande inkomst och utgift visar <strong>Plan</strong> även en diskret påminnelse tills du skapar/återställer en säkerhetskopia eller trycker på <strong>Avfärda påminnelsen</strong>.",
                         "<strong>Återställ från säkerhetskopia:</strong> Tryck på <strong>Återställ från säkerhetskopia</strong> i Inställningar eller direkt i välkomstvyn vid första start och välj en giltig <code>.plusminusbackup</code>-fil (upp till 50 MB). Återställning ersätter alla nuvarande budgetdata (inklusive skulder) och återställer saldot från när säkerhetskopian skapades, utan att ändra appens språk eller utseende.",
-                        "<strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata (inklusive spårade skulder) och inställningar på den här enheten (inklusive avfärdade påminnelser och listsortering) och återgår till startläget med Mörkt utseende och Systemstandard som språk. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte."
+                        "<strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata (inklusive spårade skulder) och inställningar på den här enheten (inklusive avfärdade påminnelser och listsortering) och återgår till startläget med <strong>Systemstandard</strong> för både utseende och språk. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte."
                     ]
                 },
                 {
@@ -1451,7 +1596,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Språk:</strong> Kan bytas direkt under <strong>Inställningar &rarr; Språk</strong> mellan <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> och <strong>Fran&ccedil;ais</strong> utan att starta om appen.",
                         "<strong>Valutor:</strong> Stöder <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> och <strong>JPY</strong> under <strong>Inställningar &rarr; Valuta</strong>.",
-                        "<strong>Utseende:</strong> <strong>Mörkt</strong> som standard, med valen <strong>Systemstandard</strong>, <strong>Mörkt</strong> och <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.",
+                        "<strong>Utseende:</strong> <strong>Systemstandard</strong> som standard (följer enhetens ljusa eller mörka läge), med valen <strong>Systemstandard</strong>, <strong>Mörkt</strong> och <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.",
                         "<strong>Enheter som stöds:</strong> Utvecklad för iPhone och iPad med <strong>iOS och iPadOS 26 eller senare</strong>."
                     ]
                 },
@@ -1483,7 +1628,7 @@ PLUSMINUS_DATA = {
                 "Skrivskyddad betalningsjämförelse för Fast månadsbetalning, Rak amortering och Minsta procentandel med besparing per år",
                 "Valfri lokal CSV-import med interaktiv förhandsvisning och manuell granskning före sparande",
                 "Automatisk kvarvarande matuppskattning med möjlighet att sätta ett eget belopp för perioden",
-                "Huvudsaklig lönedag med fredagsjustering vid helger, anpassning för korta månader och förhandsvisning av nästa period",
+                "Helgregler för huvudsaklig lönedag och återkommande inkomster (fredag, måndag, närmaste vardag eller ingen ändring), anpassning för korta månader och förhandsvisning av kommande lönedagar",
                 "Manuell säkerhetskopiering och återställning via Filer, sex språk, tio valutor samt mörkt och ljust läge",
             ],
             "closing_title": "Prova den publika betan",
@@ -1663,7 +1808,7 @@ PLUSMINUS_DATA = {
                     "question": "Wie wirken sich kommende Einnahmen auf „Frei verfügbar“ aus?",
                     "intro": "PlusMinus unterstützt ein Hauptgehalt, mehrere wiederkehrende Einnahmen an verschiedenen Tagen sowie geplante Einmaleinnahmen:",
                     "bullets": [
-                        "<strong>Berücksichtigte künftige Einnahmen:</strong> PlusMinus berücksichtigt geeignete regelmäßige und einmalige Einnahmen vor deinem nächsten Hauptzahltag. Heute fällige und überfällige Einnahmen sind von der Prognose ausgeschlossen. Wird der Zahltag auf Freitag vorgezogen, zählen auch Einnahmen am ursprünglichen Termin oder davor nicht zur Prognose. Die Schätzung setzt voraus, dass die berücksichtigten Einnahmen wie geplant eintreffen.",
+                        "<strong>Berücksichtigte künftige Einnahmen:</strong> PlusMinus berücksichtigt geeignete regelmäßige und einmalige Einnahmen vor deinem nächsten Hauptzahltag. Heute fällige und überfällige Einnahmen sind von der Prognose ausgeschlossen. Wird der Zahltag auf Freitag vorgezogen, zählen Einnahmen am ursprünglichen Termin oder davor nicht zur Prognose; wird er auf Montag verschoben, bleibt ein nicht angepasstes Monatsgehalt am Hauptzahltag außen vor, damit das nächste Gehalt nicht vorab eingerechnet wird. Fällt eine monatliche, für bestimmte Monate gewählte oder jährliche Einnahme mit <strong>Keine Änderung</strong> auf ein Wochenende, zeigt <strong>Aktuell</strong> einen <strong>Wochenende</strong>-Hinweis, ohne automatisch auf Montag zu verschieben. Die Schätzung setzt voraus, dass die berücksichtigten Einnahmen wie geplant eintreffen.",
                         "<strong>Klare Beschriftung und exakte Aufschlüsselung:</strong> Sobald kommendes Einkommen den Betrag über den reinen Kassenbestand hebt, wechselt die Überschrift zu <code>FREI VERFÜGBAR &middot; KOMMENDES EINKOMMEN BERÜCKSICHTIGT</code> (mit dem Hinweis <code>Prognose für den gesamten Zeitraum bis &hellip;</code> darunter, falls der Engpass früher endet). Tippe auf die Info-Taste für die <strong>Berechnung</strong>, um <strong>Hier addierte Einnahmen</strong>, <strong>Für Ausgaben vor dem [Datum] zurückgelegt</strong> und die chronologische Liste <strong>Danach, bis zum Zahltag</strong> einzusehen.",
                         "<strong>Überfällige und heute fällige Einnahmen:</strong> Überfällige oder heute erwartete Einnahmen (wiederkehrend wie einmalig) werden nie im Voraus eingerechnet &mdash; sie erscheinen als Erinnerung und zählen erst, wenn du sie als <strong>Erhalten</strong> markierst (oder in deinen <strong>Saldo</strong> übernimmst). Ausgefallene Einnahmen lassen sich ohne Saldoänderung als <strong>Einnahme ausgefallen</strong> markieren.",
                         "<strong>Keine Doppelzählung bei Erhalt:</strong> Wenn du eine einbezogene kommende Einnahme als <strong>Erhalten</strong> markierst und zum <strong>Saldo</strong> addierst, geht sie sauber ohne Doppelzählung in deinen Kontostand über."
@@ -1707,12 +1852,13 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "Wie funktionieren Hauptzahltag und die Verschiebung aufs Wochenende?",
-                    "intro": "Dein <strong>Hauptzahltag</strong> unter <strong>Einstellungen &rarr; Budgetzeitraum</strong> verankert deine Zahlungszeiträume und die Zurücksetzung des Essensbudgets:",
+                    "question": "Wie funktionieren Hauptzahltag und Wochenendregeln?",
+                    "intro": "Dein <strong>Hauptzahltag</strong> unter <strong>Einstellungen &rarr; Budgetzeitraum</strong> verankert deine Zahlungszeiträume und die Zurücksetzung des Essensbudgets; zusätzlich können einzelne Kalendereinnahmen eigene Wochenendregeln erhalten:",
                     "bullets": [
                         "<strong>Tage 1&ndash;31 mit Monatslängen-Anpassung:</strong> Wähle deinen Hauptzahltag von Tag 1 bis 31. In kürzeren Monaten (z. B. Februar oder Monate mit 30 Tagen) wird das Datum automatisch auf den letzten Tag des Monats gekürzt.",
-                        "<strong>Wochenendverschiebung auf Freitag:</strong> Aktiviere <strong>Am Freitag auszahlen, wenn der Zahltag auf ein Wochenende fällt</strong>, wenn dein Gehalt bei einem Samstag oder Sonntag bereits am vorherigen Freitag eingeht.",
-                        "<strong>Vorschau der nächsten Zahltage:</strong> Direkt in der Auswahl für den <strong>Hauptzahltag</strong> siehst du die nächsten effektiven Zahltage vor dem Speichern."
+                        "<strong>Vier Optionen für Zahltag am Wochenende:</strong> Wähle unter <strong>Zahltag am Wochenende</strong> zwischen <strong>Am Freitag auszahlen</strong> (Standard; Samstag und Sonntag rücken auf Freitag), <strong>Am Montag auszahlen</strong> (Samstag und Sonntag rücken auf Montag), <strong>Nächstgelegener Werktag</strong> (Samstag auf Freitag, Sonntag auf Montag) oder <strong>Keine Änderung</strong>.",
+                        "<strong>Eigene Wochenendregel pro Einnahme:</strong> Jede monatliche, für bestimmte Monate festgelegte oder jährliche Einnahme hat eine unabhängige Einstellung für <strong>Zahltag am Wochenende</strong> (Standard: <strong>Keine Änderung</strong>; sie übernimmt nicht die Einstellung des Hauptzahltags). Wöchentliche, zweiwöchentliche und einmalige Einnahmen behalten ihre genauen Daten.",
+                        "<strong>Vorschau der nächsten Zahltage:</strong> Direkt in der Auswahl für den <strong>Hauptzahltag</strong> siehst du die nächsten vier effektiven Zahltage vor dem Speichern."
                     ]
                 },
                 {
@@ -1748,7 +1894,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Backup erstellen &amp; Erinnerung:</strong> Öffne <strong>Einstellungen &rarr; Daten &amp; Datenschutz &rarr; Backup &amp; Wiederherstellung</strong> und tippe auf <strong>Backup erstellen</strong>, um eine lesbare JSON-Datei (<code>.plusminusbackup</code>, nicht passwortgeschützt) mit deinem Budget, erfassten Schulden und Verlauf in iCloud Drive, lokal oder an einem beliebigen Ort in „Dateien“ zu speichern. Sobald mindestens eine aktive wiederkehrende Einnahme und Ausgabe vorhanden sind, zeigt <strong>Plan</strong> zudem eine dezente Backup-Erinnerung, bis du ein Backup erstellst/wiederherstellst oder auf <strong>Erinnerung ausblenden</strong> tippst.",
                         "<strong>Aus Backup wiederherstellen:</strong> Tippe in den Einstellungen oder direkt auf dem Willkommensbildschirm der Ersteinrichtung auf <strong>Aus Backup wiederherstellen</strong> und wähle eine gültige <code>.plusminusbackup</code>-Datei (bis zu 50 MB). Dabei werden alle aktuellen Budgetdaten (inklusive Schulden) ersetzt und der Saldo vom Erstellungszeitpunkt des Backups wiederhergestellt; App-Sprache und Erscheinungsbild bleiben unverändert.",
-                        "<strong>Alle Daten zurücksetzen:</strong> Unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong> löscht <strong>Alle Daten zurücksetzen</strong> nach doppelter Bestätigung alle lokalen Budgetdaten (inklusive Schulden) und Einstellungen auf diesem Gerät (inklusive ausgeblendeter Erinnerungen und Listensortierungen) und kehrt mit dunklem Erscheinungsbild und Systemstandard-Sprache zur Ersteinrichtung zurück. Exportierte Backupdateien und System-Backups von iOS werden nicht gelöscht."
+                        "<strong>Alle Daten zurücksetzen:</strong> Unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong> löscht <strong>Alle Daten zurücksetzen</strong> nach doppelter Bestätigung alle lokalen Budgetdaten (inklusive Schulden) und Einstellungen auf diesem Gerät (inklusive ausgeblendeter Erinnerungen und Listensortierungen) und kehrt mit <strong>Systemstandard</strong> für Erscheinungsbild und Sprache zur Ersteinrichtung zurück. Exportierte Backupdateien und System-Backups von iOS werden nicht gelöscht."
                     ]
                 },
                 {
@@ -1757,7 +1903,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Sprachen:</strong> Direkt unter <strong>Einstellungen &rarr; Sprache</strong> umschaltbar zwischen <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> und <strong>Fran&ccedil;ais</strong> – ohne App-Neustart.",
                         "<strong>Währungen:</strong> Unterstützt <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> und <strong>JPY</strong> unter <strong>Einstellungen &rarr; Währung</strong>.",
-                        "<strong>Erscheinungsbild:</strong> Standardmäßig <strong>Dunkel</strong>, wählbar zwischen <strong>Systemstandard</strong>, <strong>Dunkel</strong> und <strong>Hell</strong> unter <strong>Einstellungen &rarr; Erscheinungsbild</strong>.",
+                        "<strong>Erscheinungsbild:</strong> Standardmäßig <strong>Systemstandard</strong> (folgt dem hellen oder dunklen Modus deines Geräts), wählbar zwischen <strong>Systemstandard</strong>, <strong>Dunkel</strong> und <strong>Hell</strong> unter <strong>Einstellungen &rarr; Erscheinungsbild</strong>.",
                         "<strong>Unterstützte Geräte:</strong> Entwickelt für iPhone und iPad mit <strong>iOS &amp; iPadOS 26 oder neuer</strong>."
                     ]
                 },
@@ -1789,7 +1935,7 @@ PLUSMINUS_DATA = {
                 "Unverbindlicher Ratenvergleich für Feste Monatsrate, Feste Tilgung und Mindestprozentsatz mit jährlicher Ersparnis",
                 "Optionaler lokaler Bank-CSV-Import mit interaktiver Vorschau und manueller Prüfung vor dem Speichern",
                 "Automatisch angepasste Essensschätzung mit eigener Betragswahl für den aktuellen Zeitraum",
-                "Hauptzahltag mit Verschiebung auf Freitag am Wochenende, Monatslängen-Anpassung und Vorschau auf den nächsten Zeitraum",
+                "Wochenendregeln für Hauptzahltag und regelmäßige Einnahmen (Freitag, Montag, nächstgelegener Werktag oder keine Änderung), Monatslängen-Anpassung und Zahltag-Vorschau",
                 "Manuelles Backup und Wiederherstellung über „Dateien“, sechs Sprachen, zehn Währungen sowie Dunkel- und Hellmodus",
             ],
             "closing_title": "Öffentliche Beta ausprobieren",
@@ -1969,7 +2115,7 @@ PLUSMINUS_DATA = {
                     "question": "¿Cómo afectan los ingresos próximos a Disponible para gastar?",
                     "intro": "PlusMinus admite una nómina principal, varios ingresos recurrentes en distintas fechas e ingresos puntuales programados:",
                     "bullets": [
-                        "<strong>Ingresos futuros que cuentan para el cálculo:</strong> PlusMinus tiene en cuenta los ingresos recurrentes y puntuales que cumplen los requisitos antes de tu próximo cobro principal. Los ingresos vencidos o previstos para hoy quedan fuera de la previsión. Si el día de cobro se adelanta al viernes, también se excluyen los ingresos previstos para la fecha original o antes. La estimación supone que los ingresos incluidos llegan según lo previsto.",
+                        "<strong>Ingresos futuros que cuentan para el cálculo:</strong> PlusMinus tiene en cuenta los ingresos recurrentes y puntuales que cumplen los requisitos antes de tu próximo cobro principal. Los ingresos vencidos o previstos para hoy quedan fuera de la previsión. Si el día de cobro se adelanta al viernes, se excluyen los ingresos previstos para la fecha original o antes; si se traslada al lunes, un salario mensual sin ajuste en tu día de cobro principal queda fuera para no contar por adelantado la nómina siguiente. Si un ingreso mensual, de meses personalizados o anual con <strong>Sin cambios</strong> cae en fin de semana, <strong>Actual</strong> muestra un aviso de <strong>Fin de semana</strong> sin suponer un cambio automático al lunes. La estimación supone que los ingresos incluidos llegan según lo previsto.",
                         "<strong>Etiquetas claras y desglose exacto:</strong> Cuando los ingresos próximos elevan la cifra respecto al efectivo disponible, el título se actualiza a <code>DISPONIBLE &middot; CONSIDERANDO LOS PRÓXIMOS INGRESOS</code> (con la línea <code>Estimación del período completo hasta el &hellip;</code> debajo si el punto limitante llega antes). Toca el botón de información para abrir <strong>Cálculo del disponible</strong> y revisar <strong>Ingresos añadidos a este cálculo</strong>, <strong>Reservado para gastos anteriores al [fecha]</strong> y la lista cronológica <strong>Después, antes del día de cobro</strong>.",
                         "<strong>Ingresos vencidos y de hoy:</strong> Los ingresos vencidos o previstos para hoy (tanto recurrentes como puntuales) nunca se proyectan por adelantado &mdash; aparecen como recordatorios y cuentan solo cuando los marcas como <strong>Recibido</strong> (o los reflejas en tu <strong>Saldo</strong>). Un ingreso no recibido puede marcarse como <strong>Ingreso cancelado</strong> sin cambiar el saldo.",
                         "<strong>Sin doble cómputo al recibirlos:</strong> Al marcar un ingreso próximo incluido como <strong>Recibido</strong> y sumarlo al <strong>saldo</strong>, pasa limpiamente a tu saldo sin contarse dos veces."
@@ -2014,11 +2160,12 @@ PLUSMINUS_DATA = {
                 },
                 {
                     "question": "¿Cómo funcionan el Día de cobro principal y el ajuste por fin de semana?",
-                    "intro": "Tu <strong>Día de cobro principal</strong> en <strong>Ajustes &rarr; Ciclo del presupuesto</strong> marca el inicio y reinicio de tus ciclos y del presupuesto de comida:",
+                    "intro": "Tu <strong>Día de cobro principal</strong> en <strong>Ajustes &rarr; Ciclo del presupuesto</strong> marca el inicio y reinicio de tus ciclos y del presupuesto de comida, y cada ingreso por calendario puede tener su propia regla de fin de semana:",
                     "bullets": [
                         "<strong>Días 1&ndash;31 con ajuste en meses cortos:</strong> Elige tu día principal de cobro del 1 al 31. En meses más cortos (como febrero o meses de 30 días), PlusMinus ajusta la fecha automáticamente al último día del mes.",
-                        "<strong>Adelanto al viernes en fin de semana:</strong> Activa <strong>Pasar el día de cobro al viernes si cae en fin de semana</strong> si cobras el viernes anterior cuando tu día de cobro cae en sábado o domingo.",
-                        "<strong>Vista previa del ciclo:</strong> En el selector de <strong>Día de cobro principal</strong> puedes consultar los próximos días efectivos de cobro antes de guardar."
+                        "<strong>Cuatro opciones de Cobro en fin de semana:</strong> En <strong>Cobro en fin de semana</strong> elige entre <strong>Cobrar el viernes</strong> (por defecto; sábado y domingo pasan al viernes), <strong>Cobrar el lunes</strong> (sábado y domingo pasan al lunes), <strong>Día laborable más cercano</strong> (el sábado pasa al viernes y el domingo al lunes) o <strong>Sin cambios</strong>.",
+                        "<strong>Regla propia para cada ingreso:</strong> Cada ingreso mensual, de meses personalizados o anual tiene su propia opción independiente de <strong>Cobro en fin de semana</strong> (por defecto <strong>Sin cambios</strong>; nunca hereda el ajuste del día de cobro principal). Los ingresos semanales, quincenales y puntuales conservan sus fechas exactas.",
+                        "<strong>Vista previa del ciclo:</strong> En el selector de <strong>Día de cobro principal</strong> puedes consultar los próximos cuatro días efectivos de cobro antes de guardar."
                     ]
                 },
                 {
@@ -2054,7 +2201,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Crear copia de seguridad y recordatorio:</strong> Abre <strong>Ajustes &rarr; Datos y privacidad &rarr; Copia de seguridad y restauración</strong> y toca <strong>Crear copia de seguridad</strong> para exportar un archivo JSON legible (<code>.plusminusbackup</code>, sin contraseña) con tu presupuesto, deudas registradas e historial a iCloud Drive, almacenamiento local o cualquier ubicación de Archivos. Cuando tienes al menos un ingreso y un gasto recurrente activos, <strong>Plan</strong> también muestra un recordatorio discreto hasta que crees o restaures una copia o toques <strong>Descartar recordatorio</strong>.",
                         "<strong>Restaurar desde copia de seguridad:</strong> Toca <strong>Restaurar desde copia de seguridad</strong> en Ajustes o directamente en la pantalla de bienvenida durante la configuración inicial y selecciona un archivo <code>.plusminusbackup</code> válido (hasta 50 MB). Al restaurar se reemplazan todos los datos actuales del presupuesto (incluidas las deudas) y se restablece el saldo desde el momento de la copia, manteniendo sin cambios el idioma y el aspecto de la app.",
-                        "<strong>Restablecer todos los datos:</strong> En <strong>Ajustes &rarr; Datos y privacidad</strong>, <strong>Restablecer todos los datos</strong> utiliza una confirmación en dos pasos para borrar todo el presupuesto (incluidas las deudas) y preferencias locales en este dispositivo (incluidos los recordatorios descartados y la ordenación de listas) y volver a la configuración inicial con aspecto Oscuro e idioma Predeterminado del sistema. Las copias exportadas y las copias del sistema iOS no se eliminan."
+                        "<strong>Restablecer todos los datos:</strong> En <strong>Ajustes &rarr; Datos y privacidad</strong>, <strong>Restablecer todos los datos</strong> utiliza una confirmación en dos pasos para borrar todo el presupuesto (incluidas las deudas) y preferencias locales en este dispositivo (incluidos los recordatorios descartados y la ordenación de listas) y volver a la configuración inicial con aspecto e idioma <strong>Predeterminado del sistema</strong>. Las copias exportadas y las copias del sistema iOS no se eliminan."
                     ]
                 },
                 {
@@ -2063,7 +2210,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Idiomas:</strong> Cambia directamente en <strong>Ajustes &rarr; Idioma</strong> entre <strong>Predeterminado del sistema</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> y <strong>Fran&ccedil;ais</strong> sin reiniciar la app.",
                         "<strong>Monedas:</strong> Compatible con <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> y <strong>JPY</strong> en <strong>Ajustes &rarr; Moneda</strong>.",
-                        "<strong>Aspecto:</strong> <strong>Oscuro</strong> por defecto, con opciones <strong>Predeterminado del sistema</strong>, <strong>Oscuro</strong> y <strong>Claro</strong> en <strong>Ajustes &rarr; Aspecto</strong>.",
+                        "<strong>Aspecto:</strong> <strong>Predeterminado del sistema</strong> por defecto (sigue el modo claro u oscuro del dispositivo), con opciones <strong>Predeterminado del sistema</strong>, <strong>Oscuro</strong> y <strong>Claro</strong> en <strong>Ajustes &rarr; Aspecto</strong>.",
                         "<strong>Dispositivos compatibles:</strong> Diseñada para iPhone y iPad con <strong>iOS y iPadOS 26 o posterior</strong>."
                     ]
                 },
@@ -2095,7 +2242,7 @@ PLUSMINUS_DATA = {
                 "Comparador de cuotas de solo lectura (Cuota mensual fija, Amortización constante y Porcentaje mínimo) con ahorro anual",
                 "Importación local opcional de CSV bancario con vista previa interactiva y revisión manual antes de guardar",
                 "Estimación automática de comida restante con ajuste personalizado para el período en curso",
-                "Día de cobro principal con adelanto al viernes en fines de semana, ajuste de meses cortos y vista del próximo período",
+                "Reglas de fin de semana para el día de cobro principal y los ingresos recurrentes (viernes, lunes, día laborable más cercano o sin cambios), ajuste de meses cortos y vista previa de próximos cobros",
                 "Copia de seguridad y restauración manual con Archivos, seis idiomas, diez monedas y modo oscuro o claro",
             ],
             "closing_title": "Prueba la beta pública",
@@ -2275,7 +2422,7 @@ PLUSMINUS_DATA = {
                     "question": "Quel est l’impact des revenus à venir sur Disponible à dépenser ?",
                     "intro": "PlusMinus gère un salaire principal unique, plusieurs revenus récurrents à des dates différentes ainsi que des revenus ponctuels prévus :",
                     "bullets": [
-                        "<strong>Revenus futurs pris en compte :</strong> PlusMinus prend en compte les revenus récurrents et ponctuels admissibles avant votre prochaine paie principale. Les revenus dus aujourd’hui ou en retard sont exclus de la prévision. Si la paie est avancée au vendredi, la prévision exclut aussi les revenus prévus à la date initiale ou avant. L’estimation suppose que les revenus inclus arrivent comme prévu.",
+                        "<strong>Revenus futurs pris en compte :</strong> PlusMinus prend en compte les revenus récurrents et ponctuels admissibles avant votre prochaine paie principale. Les revenus dus aujourd’hui ou en retard sont exclus de la prévision. Si la paie est avancée au vendredi, la prévision exclut les revenus prévus à la date initiale ou avant ; si elle est reportée au lundi, un salaire mensuel sans ajustement tombant le jour de paie principal est exclu afin de ne pas compter la paie suivante en avance. Si un revenu mensuel, sur mois personnalisés ou annuel réglé sur <strong>Aucun changement</strong> tombe un week-end, <strong>Actuel</strong> affiche un avis <strong>Week-end</strong> sans supposer de report au lundi. L’estimation suppose que les revenus inclus arrivent comme prévu.",
                         "<strong>Libellés clairs et détail exact :</strong> Lorsque des revenus à venir relèvent le disponible par rapport à la seule trésorerie en main, le titre passe à <code>DISPONIBLE &middot; REVENUS À VENIR PRIS EN COMPTE</code> (avec la mention <code>Estimation de la période complète jusqu’au &hellip;</code> dessous si le point contraignant arrive plus tôt). Touchez le bouton d’information pour ouvrir le <strong>Calcul du disponible</strong> et consulter <strong>Revenus ajoutés à ce calcul</strong>, <strong>Réservé aux dépenses avant le [date]</strong> et la liste chronologique <strong>Ensuite, avant le jour de paie</strong>.",
                         "<strong>Revenus en retard et prévus aujourd’hui :</strong> Les revenus en retard ou attendus aujourd’hui (récurrents comme ponctuels) ne sont jamais anticipés &mdash; ils figurent en rappel et comptent uniquement une fois marqués comme <strong>Reçu</strong> (ou intégrés dans votre <strong>Solde</strong>). Un revenu annulé peut être marqué comme <strong>Revenu annulé</strong> sans modifier votre solde.",
                         "<strong>Aucun double comptage à la réception :</strong> Lorsque vous marquez un revenu à venir inclus comme <strong>Reçu</strong> et l’ajoutez au <strong>solde</strong>, il rejoint votre solde sans être compté deux fois."
@@ -2319,12 +2466,13 @@ PLUSMINUS_DATA = {
                     ]
                 },
                 {
-                    "question": "Comment fonctionnent le Jour de paie principal et le décalage du week-end ?",
-                    "intro": "Votre <strong>Jour de paie principal</strong> dans <strong>Réglages &rarr; Cycle budgétaire</strong> rythme vos cycles de paie et la réinitialisation de l’estimation alimentation :",
+                    "question": "Comment fonctionnent le Jour de paie principal et les règles de week-end ?",
+                    "intro": "Votre <strong>Jour de paie principal</strong> dans <strong>Réglages &rarr; Cycle budgétaire</strong> rythme vos cycles de paie et la réinitialisation de l’estimation alimentation, et chaque revenu calendaire peut avoir sa propre règle de week-end :",
                     "bullets": [
                         "<strong>Jours 1&ndash;31 avec adaptation aux mois courts :</strong> Choisissez votre jour de paie principal entre 1 et 31. Lors des mois plus courts (comme février ou les mois de 30 jours), PlusMinus cale automatiquement la date sur le dernier jour du mois.",
-                        "<strong>Décalage au vendredi en cas de week-end :</strong> Activez <strong>Avancer au vendredi si la paie tombe un week-end</strong> si votre employeur vous verse le salaire le vendredi précédent lorsque le jour de paie tombe un samedi ou un dimanche.",
-                        "<strong>Aperçu du cycle :</strong> Dans le sélecteur de <strong>Jour de paie principal</strong>, vous pouvez prévisualiser les prochaines dates de paie effectives avant d’enregistrer."
+                        "<strong>Quatre options pour Paie le week-end :</strong> Sous <strong>Paie le week-end</strong>, choisissez <strong>Avancer au vendredi</strong> (par défaut ; samedi et dimanche passent au vendredi), <strong>Reporter au lundi</strong> (samedi et dimanche passent au lundi), <strong>Jour de semaine le plus proche</strong> (le samedi passe au vendredi et le dimanche au lundi) ou <strong>Aucun changement</strong>.",
+                        "<strong>Règle indépendante par revenu :</strong> Chaque revenu mensuel, sur mois personnalisés ou annuel dispose de son propre réglage <strong>Paie le week-end</strong> (<strong>Aucun changement</strong> par défaut ; il n’hérite jamais du réglage du jour de paie principal). Les revenus hebdomadaires, bimensuels et ponctuels conservent leurs dates exactes.",
+                        "<strong>Aperçu du cycle :</strong> Dans le sélecteur de <strong>Jour de paie principal</strong>, vous pouvez prévisualiser les quatre prochaines dates de paie effectives avant d’enregistrer."
                     ]
                 },
                 {
@@ -2360,7 +2508,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Créer une sauvegarde et rappel :</strong> Ouvrez <strong>Réglages &rarr; Données et confidentialité &rarr; Sauvegarde et restauration</strong> et touchez <strong>Créer une sauvegarde</strong> pour exporter une archive JSON lisible (<code>.plusminusbackup</code>, non protégée par mot de passe) contenant votre budget, vos dettes suivies et leur historique vers iCloud Drive, le stockage local ou n’importe quel dossier de Fichiers. Dès que vous avez au moins un revenu et une dépense récurrents actifs, <strong>Plan</strong> affiche également un rappel discret jusqu’à ce que vous créiez ou restauriez une sauvegarde ou touchiez <strong>Ignorer le rappel</strong>.",
                         "<strong>Restaurer à partir d’une sauvegarde :</strong> Touchez <strong>Restaurer à partir d’une sauvegarde</strong> dans Réglages ou directement sur l’écran d’accueil de la configuration initiale et sélectionnez un fichier <code>.plusminusbackup</code> valide (jusqu’à 50 Mo). La restauration remplace toutes les données budgétaires actuelles (dettes comprises) et rétablit le solde tel qu’il était lors de la sauvegarde, tout en conservant la langue et l’apparence actuelles de l’app.",
-                        "<strong>Réinitialiser toutes les données :</strong> Sous <strong>Réglages &rarr; Données et confidentialité</strong>, <strong>Réinitialiser toutes les données</strong> efface après double confirmation toutes les données budgétaires (dettes comprises) et préférences locales sur cet appareil (y compris les rappels ignorés et le tri des listes) et revient à la configuration initiale avec l’apparence Sombre et la langue Par défaut du système. Les sauvegardes exportées et les sauvegardes système iOS ne sont pas supprimées."
+                        "<strong>Réinitialiser toutes les données :</strong> Sous <strong>Réglages &rarr; Données et confidentialité</strong>, <strong>Réinitialiser toutes les données</strong> efface après double confirmation toutes les données budgétaires (dettes comprises) et préférences locales sur cet appareil (y compris les rappels ignorés et le tri des listes) et revient à la configuration initiale avec l’apparence et la langue sur <strong>Par défaut du système</strong>. Les sauvegardes exportées et les sauvegardes système iOS ne sont pas supprimées."
                     ]
                 },
                 {
@@ -2369,7 +2517,7 @@ PLUSMINUS_DATA = {
                     "bullets": [
                         "<strong>Langues :</strong> Modifiable directement dans <strong>Réglages &rarr; Langue</strong> entre <strong>Par défaut du système</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> et <strong>Fran&ccedil;ais</strong> sans redémarrer l’app.",
                         "<strong>Devises :</strong> Prend en charge <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> et <strong>JPY</strong> dans <strong>Réglages &rarr; Devise</strong>.",
-                        "<strong>Apparence :</strong> <strong>Sombre</strong> par défaut, avec les options <strong>Par défaut du système</strong>, <strong>Sombre</strong> et <strong>Clair</strong> dans <strong>Réglages &rarr; Apparence</strong>.",
+                        "<strong>Apparence :</strong> <strong>Par défaut du système</strong> par défaut (suit le mode clair ou sombre de votre appareil), avec les options <strong>Par défaut du système</strong>, <strong>Sombre</strong> et <strong>Clair</strong> dans <strong>Réglages &rarr; Apparence</strong>.",
                         "<strong>Appareils compatibles :</strong> Conçue pour iPhone et iPad sous <strong>iOS et iPadOS 26 ou ultérieur</strong>."
                     ]
                 },
@@ -2401,7 +2549,7 @@ PLUSMINUS_DATA = {
                 "Comparaison en lecture seule des mensualités (Mensualité fixe, Amortissement constant, Pourcentage minimal) avec économies annuelles",
                 "Importation CSV bancaire locale facultative avec aperçu interactif et validation manuelle avant enregistrement",
                 "Estimation alimentation restante ajustée automatiquement avec personnalisation possible pour la période en cours",
-                "Jour de paie principal avec avance au vendredi les week-ends, gestion des mois courts et aperçu de la période suivante",
+                "Règles de week-end pour le jour de paie principal et les revenus récurrents (vendredi, lundi, jour de semaine le plus proche ou aucun changement), gestion des mois courts et aperçu des prochaines paies",
                 "Sauvegarde et restauration manuelles via Fichiers, six langues, dix devises et mode sombre ou clair",
             ],
             "closing_title": "Essayez la bêta publique",
@@ -2530,12 +2678,13 @@ def build_root_index(lang_code: str) -> str:
                 </ul>"""
         preview_block = ""
         if app.get("previews"):
+            preview_class = "app-preview app-preview--light" if app.get("preview_theme") == "light" else "app-preview"
             preview_imgs = "\n                    ".join(
                 f'<img src="{src}" alt="" width="590" height="1280" fetchpriority="high">'
                 for src in app["previews"]
             )
             preview_block = f"""
-                <a class="app-preview" href="{app["primary_href"]}" aria-label="{html.escape(app["preview_aria"])}">
+                <a class="{preview_class}" href="{app["primary_href"]}" aria-label="{html.escape(app["preview_aria"])}">
                     {preview_imgs}
                 </a>"""
         cards_html.append(
@@ -2713,6 +2862,11 @@ def build_root_index(lang_code: str) -> str:
             background: #0c0d14;
             text-decoration: none;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }}
+
+        .app-preview--light {{
+            background: var(--surface-subtle);
+            border: 1px solid var(--divider);
         }}
 
         .app-preview:hover {{
@@ -3550,8 +3704,11 @@ def build_pm_faq(lang_code: str) -> str:
 def build_pm_marketing(lang_code: str) -> str:
     pm = PLUSMINUS_DATA[lang_code]
     d = pm["marketing"]
+    g = PLUSMINUS_GALLERY[lang_code]
     asset_prefix = "../" if lang_code == "en" else "../../"
+    img_prefix = "images/" if lang_code == "en" else "../images/"
     lang_links = lang_nav_links("marketing.html", lang_code)
+    total_shots = len(g["shots"])
 
     ld_json = json.dumps(
         {
@@ -3589,6 +3746,31 @@ def build_pm_marketing(lang_code: str) -> str:
 
     list_items = "\n".join(f"                <li>{item}</li>" for item in d["list_items"])
 
+    iphone_slides = []
+    ipad_slides = []
+    for idx, (filename, alt_text) in enumerate(g["shots"]):
+        iphone_alt = html.escape(g["alt_fmt"].format(device="iPhone", alt=alt_text))
+        iphone_aria = html.escape(g["view_larger"].format(device="iPhone", alt=alt_text))
+        iphone_loading = 'fetchpriority="high"' if idx < 2 else 'fetchpriority="low" loading="lazy" decoding="async"'
+        iphone_slides.append(
+            f"""                    <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="{idx + 1} / {total_shots}">
+                        <button type="button" class="shot-button" data-device="iphone" data-index="{idx}" aria-label="{iphone_aria}">
+                            <img src="{img_prefix}{lang_code}/iphone/{filename}" alt="{iphone_alt}" width="590" height="1280" {iphone_loading}>
+                        </button>
+                    </div>"""
+        )
+        ipad_alt = html.escape(g["alt_fmt"].format(device="iPad", alt=alt_text))
+        ipad_aria = html.escape(g["view_larger"].format(device="iPad", alt=alt_text))
+        ipad_slides.append(
+            f"""                    <div class="shot-slide" role="group" aria-roledescription="slide" aria-label="{idx + 1} / {total_shots}">
+                        <button type="button" class="shot-button" data-device="ipad" data-index="{idx}" aria-label="{ipad_aria}">
+                            <img src="{img_prefix}{lang_code}/ipad/{filename}" alt="{ipad_alt}" width="1080" height="1440" fetchpriority="low" loading="lazy" decoding="async">
+                        </button>
+                    </div>"""
+        )
+    iphone_slides_html = "\n".join(iphone_slides)
+    ipad_slides_html = "\n".join(ipad_slides)
+
     return f"""<!DOCTYPE html>
 <html lang="{lang_code}">
 <head>
@@ -3621,6 +3803,24 @@ def build_pm_marketing(lang_code: str) -> str:
     </script>
     <style>
 {THEME_VARS_CSS}
+
+        :root {{
+            --control-bg: #f0f1f4;
+            --control-hover: #e2e4ea;
+            --tab-active-bg: #ffffff;
+            --tab-text: #555;
+            --shot-border: rgba(0, 0, 0, 0.08);
+        }}
+
+        @media (prefers-color-scheme: dark) {{
+            :root {{
+                --control-bg: rgba(255, 255, 255, 0.08);
+                --control-hover: rgba(255, 255, 255, 0.15);
+                --tab-active-bg: rgba(255, 255, 255, 0.16);
+                --tab-text: #b7c2d4;
+                --shot-border: rgba(255, 255, 255, 0.12);
+            }}
+        }}
 
         * {{
             box-sizing: border-box;
@@ -3847,6 +4047,249 @@ def build_pm_marketing(lang_code: str) -> str:
             }}
         }}
 
+        .screenshots-header {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }}
+
+        .screenshots-header h2 {{
+            margin: 0;
+        }}
+
+        .screenshots-controls {{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }}
+
+        .device-switch {{
+            display: inline-flex;
+            background: var(--control-bg);
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }}
+
+        .device-tab {{
+            position: relative;
+            border: 0;
+            background: transparent;
+            color: var(--tab-text);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+        }}
+
+        .device-tab[aria-selected="true"] {{
+            background: var(--tab-active-bg);
+            color: var(--text);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        }}
+
+        .device-tab[aria-selected="true"]::after {{
+            content: "";
+            position: absolute;
+            inset: auto 10px 3px;
+            border-block-end: 2px solid var(--link);
+            border-radius: 1px;
+        }}
+
+        .gallery-nav {{
+            display: flex;
+            gap: 6px;
+        }}
+
+        .nav-btn {{
+            width: 34px;
+            height: 34px;
+            background: var(--control-bg);
+            color: var(--text);
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+            touch-action: manipulation;
+        }}
+
+        .nav-btn:hover {{
+            background: var(--control-hover);
+        }}
+
+        .shot-panel[hidden] {{
+            display: none;
+        }}
+
+        .shot-track {{
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            touch-action: manipulation;
+            padding: 4px 2px 14px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }}
+
+        .shot-slide {{
+            flex: 0 0 auto;
+            scroll-snap-align: start;
+        }}
+
+        .shot-panel--iphone .shot-slide {{
+            width: 224px;
+        }}
+
+        .shot-panel--ipad .shot-slide {{
+            width: 340px;
+        }}
+
+        .shot-button {{
+            width: 100%;
+            padding: 0;
+            border: 1px solid var(--shot-border);
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--surface-subtle);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            cursor: zoom-in;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: block;
+        }}
+
+        .shot-button:hover {{
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+        }}
+
+        .shot-button:focus-visible,
+        .shot-track:focus-visible,
+        .device-tab:focus-visible,
+        .nav-btn:focus-visible,
+        .lightbox-btn:focus-visible {{
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
+        }}
+
+        .shot-track:focus-visible {{
+            border-radius: 12px;
+        }}
+
+        .shot-button img {{
+            display: block;
+            width: 100%;
+            height: auto;
+        }}
+
+        dialog.lightbox {{
+            margin: auto;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            max-width: min(94vw, 960px);
+            max-height: 94vh;
+            overflow: auto;
+        }}
+
+        dialog.lightbox:modal {{
+            overscroll-behavior: contain;
+        }}
+
+        dialog.lightbox::backdrop {{
+            background: rgba(10, 12, 20, 0.86);
+            backdrop-filter: blur(6px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }}
+
+        .lightbox-inner {{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+        }}
+
+        .lightbox-stage {{
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+        }}
+
+        .lightbox-img {{
+            max-width: min(90vw, 920px);
+            max-height: calc(94vh - 84px);
+            width: auto;
+            height: auto;
+            border-radius: 18px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+            display: block;
+        }}
+
+        .lightbox-bar {{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+        }}
+
+        .lightbox-counter {{
+            min-width: 48px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+        }}
+
+        .lightbox-btn {{
+            border: 0;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }}
+
+        .lightbox-btn:hover {{
+            background: rgba(255, 255, 255, 0.28);
+        }}
+
+        @media (prefers-reduced-motion: no-preference) {{
+            .shot-track {{
+                scroll-behavior: smooth;
+            }}
+        }}
+
+        @media (prefers-reduced-motion: reduce) {{
+            .shot-button {{
+                transition: none;
+            }}
+
+            .shot-button:hover {{
+                transform: none;
+            }}
+        }}
+
         @media (max-width: 600px) {{
             .container {{
                 padding: 40px 16px;
@@ -3867,6 +4310,28 @@ def build_pm_marketing(lang_code: str) -> str:
             .feature-grid,
             .compact-list {{
                 grid-template-columns: 1fr;
+            }}
+
+            .gallery-nav {{
+                display: none;
+            }}
+
+            .shot-panel--iphone .shot-slide {{
+                width: 210px;
+            }}
+
+            .shot-panel--ipad .shot-slide {{
+                width: 280px;
+            }}
+
+            .lightbox-inner {{
+                padding: 8px;
+            }}
+
+            .lightbox-img {{
+                max-width: 92vw;
+                max-height: calc(94vh - 80px);
+                border-radius: 14px;
             }}
         }}
     </style>
@@ -3890,6 +4355,36 @@ def build_pm_marketing(lang_code: str) -> str:
             <div class="beta-cta">
                 <a class="button" href="{PLUSMINUS_TESTFLIGHT_URL}" target="_blank" rel="noopener noreferrer">{d["testflight_btn"]}</a>
                 <p class="beta-note">{d["beta_note"]}</p>
+            </div>
+        </section>
+
+        <section class="section screenshots-section">
+            <div class="screenshots-header">
+                <h2>{g["heading"]}</h2>
+
+                <div class="screenshots-controls">
+                    <div class="device-switch" role="tablist" aria-label="{html.escape(g["device_aria"])}">
+                        <button type="button" class="device-tab" id="tab-iphone" role="tab" aria-controls="panel-iphone" aria-selected="true" data-device="iphone" tabindex="0">iPhone</button>
+                        <button type="button" class="device-tab" id="tab-ipad" role="tab" aria-controls="panel-ipad" aria-selected="false" data-device="ipad" tabindex="-1">iPad</button>
+                    </div>
+
+                    <div class="gallery-nav">
+                        <button type="button" class="nav-btn nav-prev" aria-label="{html.escape(g["prev_aria"])}">&#8249;</button>
+                        <button type="button" class="nav-btn nav-next" aria-label="{html.escape(g["next_aria"])}">&#8250;</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shot-panel shot-panel--iphone" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone">
+                <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPhone">
+{iphone_slides_html}
+                </div>
+            </div>
+
+            <div class="shot-panel shot-panel--ipad" id="panel-ipad" role="tabpanel" aria-labelledby="tab-ipad" hidden>
+                <div class="shot-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="iPad">
+{ipad_slides_html}
+                </div>
             </div>
         </section>
 
@@ -3947,6 +4442,132 @@ def build_pm_marketing(lang_code: str) -> str:
         </footer>
 
     </main>
+
+    <dialog class="lightbox" id="screenshot-lightbox" closedby="any" aria-label="{html.escape(g["lightbox_aria"])}">
+        <div class="lightbox-inner">
+            <div class="lightbox-stage">
+                <img class="lightbox-img" src="" alt="">
+            </div>
+            <div class="lightbox-bar">
+                <button type="button" class="lightbox-btn lightbox-prev" aria-label="{html.escape(g["lb_prev_aria"])}">&#8249;</button>
+                <span class="lightbox-counter" aria-live="polite">1 / {total_shots}</span>
+                <button type="button" class="lightbox-btn lightbox-next" aria-label="{html.escape(g["lb_next_aria"])}">&#8250;</button>
+                <button type="button" class="lightbox-btn lightbox-close" autofocus aria-label="{html.escape(g["lb_close_aria"])}">&times;</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+    (() => {{
+        const tabs = Array.from(document.querySelectorAll('.device-tab'));
+        const panels = {{
+            iphone: document.getElementById('panel-iphone'),
+            ipad: document.getElementById('panel-ipad')
+        }};
+        const prevBtn = document.querySelector('.gallery-nav .nav-prev');
+        const nextBtn = document.querySelector('.gallery-nav .nav-next');
+        const dialog = document.getElementById('screenshot-lightbox');
+        const lbImg = dialog.querySelector('.lightbox-img');
+        const lbCounter = dialog.querySelector('.lightbox-counter');
+        const lbPrev = dialog.querySelector('.lightbox-prev');
+        const lbNext = dialog.querySelector('.lightbox-next');
+        const lbClose = dialog.querySelector('.lightbox-close');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let activeDevice = 'iphone';
+        let currentIndex = 0;
+
+        function getButtons(device) {{
+            return Array.from(panels[device].querySelectorAll('.shot-button'));
+        }}
+
+        function switchDevice(device) {{
+            activeDevice = device;
+            tabs.forEach((tab) => {{
+                const selected = tab.dataset.device === device;
+                tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+                tab.tabIndex = selected ? 0 : -1;
+            }});
+            Object.entries(panels).forEach(([key, panel]) => {{
+                panel.hidden = key !== device;
+            }});
+        }}
+
+        tabs.forEach((tab, idx) => {{
+            tab.addEventListener('click', () => switchDevice(tab.dataset.device));
+            tab.addEventListener('keydown', (e) => {{
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabs.length;
+                else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabs.length) % tabs.length;
+                else if (e.key === 'Home') targetIdx = 0;
+                else if (e.key === 'End') targetIdx = tabs.length - 1;
+                if (targetIdx !== null) {{
+                    e.preventDefault();
+                    const nextTab = tabs[targetIdx];
+                    nextTab.focus();
+                    switchDevice(nextTab.dataset.device);
+                }}
+            }});
+        }});
+
+        function scrollTrack(direction) {{
+            const track = panels[activeDevice].querySelector('.shot-track');
+            track.scrollBy({{
+                left: direction * Math.round(track.clientWidth * 0.8),
+                behavior: reducedMotion.matches ? 'auto' : 'smooth'
+            }});
+        }}
+
+        if (prevBtn) prevBtn.addEventListener('click', () => scrollTrack(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => scrollTrack(1));
+
+        function showSlide(device, index) {{
+            const buttons = getButtons(device);
+            currentIndex = (index + buttons.length) % buttons.length;
+            const img = buttons[currentIndex].querySelector('img');
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt;
+            lbCounter.textContent = `${{currentIndex + 1}} / ${{buttons.length}}`;
+        }}
+
+        document.querySelectorAll('.shot-button').forEach((btn) => {{
+            btn.addEventListener('click', () => {{
+                activeDevice = btn.dataset.device;
+                showSlide(activeDevice, Number(btn.dataset.index));
+                dialog.showModal();
+            }});
+        }});
+
+        lbPrev.addEventListener('click', () => showSlide(activeDevice, currentIndex - 1));
+        lbNext.addEventListener('click', () => showSlide(activeDevice, currentIndex + 1));
+        lbClose.addEventListener('click', () => dialog.close());
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {{
+            const outside = (e) => {{
+                const r = dialog.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            }};
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (e) => {{
+                pressedOutside = outside(e);
+            }});
+            dialog.addEventListener('pointerup', (e) => {{
+                if (pressedOutside && outside(e)) {{
+                    dialog.close();
+                }}
+            }});
+        }}
+
+        dialog.addEventListener('keydown', (e) => {{
+            if (e.key === 'ArrowLeft') {{
+                e.preventDefault();
+                showSlide(activeDevice, currentIndex - 1);
+            }} else if (e.key === 'ArrowRight') {{
+                e.preventDefault();
+                showSlide(activeDevice, currentIndex + 1);
+            }}
+        }});
+    }})();
+    </script>
 
 </body>
 </html>
@@ -4128,15 +4749,15 @@ def build_pm_privacy(lang_code: str) -> str:
 def build_sitemap() -> str:
     url_groups = [
         # Root landing pages (6)
-        ("", "", "2026-12-05"),
+        ("", "", "2026-12-09"),
         # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
         ("wakeup/", "", "2026-12-05"),
         ("wakeup/", "faq.html", "2026-12-05"),
         ("wakeup/", "marketing.html", "2026-12-05"),
         # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
         ("plusminus/", "", "2026-12-05"),
-        ("plusminus/", "faq.html", "2026-12-05"),
-        ("plusminus/", "marketing.html", "2026-12-05"),
+        ("plusminus/", "faq.html", "2026-12-09"),
+        ("plusminus/", "marketing.html", "2026-12-09"),
     ]
 
     entries = []

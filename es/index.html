@@ -257,6 +257,11 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
+        .app-preview--light {
+            background: var(--surface-subtle);
+            border: 1px solid var(--divider);
+        }
+
         .app-preview:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
@@ -512,6 +517,10 @@
                     <li>Plan mensual claro en 17 categorías, con seguimiento opcional de deudas y comparador de cuotas</li>
                     <li>Configúralo a mano o desde un archivo CSV bancario procesado en tu dispositivo, sin conexión bancaria</li>
                 </ul>
+                <a class="app-preview app-preview--light" href="../plusminus/es/marketing.html" aria-label="Ver capturas y detalles de PlusMinus">
+                    <img src="../plusminus/images/es/iphone/01-safe-to-spend.webp" alt="" width="590" height="1280" fetchpriority="high">
+                    <img src="../plusminus/images/es/iphone/03-monthly-plan.webp" alt="" width="590" height="1280" fetchpriority="high">
+                </a>
                 <div class="app-actions">
                     <a class="button" href="../plusminus/es/marketing.html">Descubrir PlusMinus</a>
                     <a class="button secondary" href="https://testflight.apple.com/join/YYQWnY7Z" target="_blank" rel="noopener noreferrer">Beta TestFlight</a>

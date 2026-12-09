@@ -379,7 +379,7 @@
             <li><a href="#faq-7">Miten kategoriat ja Suunnitelman analyysi toimivat?</a></li>
             <li><a href="#faq-8">Miten velkojen seuranta toimii?</a></li>
             <li><a href="#faq-9">Miten Vertaa maksueriä toimii velan takaisinmaksun arvioinnissa?</a></li>
-            <li><a href="#faq-10">Miten Pääpalkkapäivä ja viikonloppujen siirto toimivat?</a></li>
+            <li><a href="#faq-10">Miten Pääpalkkapäivä ja viikonloppusäännöt toimivat?</a></li>
             <li><a href="#faq-11">Mitä tarkoittavat Seuraavalla jaksolla, etukäteen maksaminen ja Merkitse vanhat menot ohitetuiksi?</a></li>
             <li><a href="#faq-12">Miten toistuvien tulojen ja laskujen etsiminen pankin CSV-tiedostosta toimii?</a></li>
             <li><a href="#faq-13">Yhdistyykö PlusMinus pankkiin, kerääkö se analytiikkaa tai synkronoiko se pilveen?</a></li>
@@ -448,7 +448,7 @@
         <h2>Miten tulevat tulot vaikuttavat Käytettävissä nyt -summaan?</h2>
         <p>PlusMinus tukee sekä yhtä pääpalkkaa, useita eri päivinä saapuvia säännöllisiä tuloja että ajastettuja kertaluontoisia tuloja:</p>
         <ul>
-            <li><strong>Laskelmassa huomioitavat tulevat tulot:</strong> PlusMinus huomioi laskelmaan kelpaavat toistuvat ja kertaluonteiset tulot ennen seuraavaa pääpalkkapäivää. Tänään tai aiemmin odotettuja tuloja ei lasketa mukaan ennusteeseen. Jos palkkapäivä siirtyy perjantaille, ennuste ei myöskään sisällä nimelliselle palkkapäivälle tai sitä aiemmaksi merkittyjä tuloja. Arvio olettaa huomioitujen tulojen saapuvan ajallaan.</li>
+            <li><strong>Laskelmassa huomioitavat tulevat tulot:</strong> PlusMinus huomioi laskelmaan kelpaavat toistuvat ja kertaluonteiset tulot ennen seuraavaa pääpalkkapäivää. Tänään tai aiemmin odotettuja tuloja ei lasketa mukaan ennusteeseen. Jos palkkapäivä siirtyy perjantaille, ennuste ei sisällä nimelliselle palkkapäivälle tai sitä aiemmaksi merkittyjä tuloja; jos palkkapäivä siirtyy maanantaille, siirtämätön kuukausipalkka pääpalkkapäivältä jätetään pois, jotta seuraavan kuukauden palkkaa ei lasketa etukäteen. Jos laskelmaan kuuluva kuukausittainen, valittujen kuukausien tai vuosittainen tulo asetuksella <strong>Ei muutosta</strong> osuu viikonloppuun, <strong>Tilanne</strong> näyttää <strong>Viikonloppu</strong>-huomautuksen siirtämättä sitä automaattisesti maanantaille. Arvio olettaa huomioitujen tulojen saapuvan ajallaan.</li>
             <li><strong>Selkeä otsake ja täsmäävä erittely:</strong> Kun tulevat tulot nostavat summaa pelkkään käteispohjaan verrattuna, päänäytön otsake tarkentuu muotoon <code>KÄYTETTÄVISSÄ &middot; TULEVAT TULOT HUOMIOITU</code> (ja alla näkyy tarvittaessa <code>Koko jakson arvio [päivämäärä] asti</code>). Infopainikkeesta avautuva <strong>Käyttövaran laskelma</strong> näyttää <strong>Laskelmaan lisättävät tulot</strong>, kohdan <strong>Menoihin varattu ennen [päivämäärä]</strong> sekä kronologisen <strong>Tämän jälkeen, ennen palkkapäivää</strong> -tapahtumalistauksen.</li>
             <li><strong>Myöhässä olevat ja tänään erääntyvät tulot:</strong> Myöhässä olevia tai tänään odotettuja tuloja (sekä säännöllisiä että kertaluontoisia) ei koskaan lasketa ennakkoon — ne näkyvät muistutuslistalla ja vaikuttavat vasta, kun kuittaat ne <strong>Saatu</strong>-napilla (tai päivität saldon). Saamatta jääneen tulon voi myös merkitä <strong>Tulo peruuntui</strong> -valinnalla ilman saldomuutosta.</li>
             <li><strong>Ei tuplalaskentaa kuittaamisen yhteydessä:</strong> Kun kuittaat mukana olleen tulevan tulon saaduksi ja lisäät sen <strong>Saldoon</strong>, summa siirtyy siististi saldoon ilman kaksinkertaista laskentaa.</li>
@@ -502,12 +502,13 @@
     </div>
 
     <div class="faq-item" id="faq-10">
-        <h2>Miten Pääpalkkapäivä ja viikonloppujen siirto toimivat?</h2>
-        <p>Kohdasta <strong>Asetukset &rarr; Budjettijakso</strong> asetettava <strong>Pääpalkkapäivä</strong> määrittää palkkajakson ja ruoka-arvion alun:</p>
+        <h2>Miten Pääpalkkapäivä ja viikonloppusäännöt toimivat?</h2>
+        <p>Kohdasta <strong>Asetukset &rarr; Budjettijakso</strong> asetettava <strong>Pääpalkkapäivä</strong> määrittää palkkajakson ja ruoka-arvion alun, ja myös yksittäisille kalenterituloille voi asettaa oman viikonloppusäännön:</p>
         <ul>
             <li><strong>Päivät 1–31 ja lyhyet kuukaudet:</strong> Valitse pääpalkkapäivä väliltä 1–31. Lyhyemmissä kuukausissa (kuten helmikuussa tai 30-päiväisissä kuukausissa) päivä siirtyy automaattisesti kuukauden viimeiseen päivään.</li>
-            <li><strong>Siirto perjantaille viikonlopusta:</strong> Ota käyttöön <strong>Palkkapäivä on perjantai, jos se osuu viikonloppuun</strong>, jos palkkasi maksetaan edeltävänä perjantaina palkkapäivän osuessa lauantaille tai sunnuntaille.</li>
-            <li><strong>Seuraavien palkkapäivien esikatselu:</strong> Näet valitsimesta suoraan tulevat todelliset palkkapäivät ennen tallennusta.</li>
+            <li><strong>Neljä viikonloppuvaihtoehtoa:</strong> Valitse kohdasta <strong>Palkkapäivä viikonloppuna</strong> joko <strong>Maksu perjantaina</strong> (oletus; lauantai ja sunnuntai siirtyvät perjantaille), <strong>Maksu maanantaina</strong> (lauantai ja sunnuntai siirtyvät maanantaille), <strong>Lähin arkipäivä</strong> (lauantai siirtyy perjantaille ja sunnuntai maanantaille) tai <strong>Ei muutosta</strong>.</li>
+            <li><strong>Tulokohtainen viikonloppusääntö:</strong> Jokaisella kuukausittaisella, valittujen kuukausien ja vuosittaisella tulolla on oma erillinen <strong>Palkkapäivä viikonloppuna</strong> -asetuksensa (oletuksena <strong>Ei muutosta</strong>; se ei periydy pääpalkkapäivästä). Viikoittaiset, joka toinen viikko toistuvat ja kertaluonteiset tulot pysyvät tarkoilla päivämäärillään.</li>
+            <li><strong>Seuraavien palkkapäivien esikatselu:</strong> Näet <strong>Pääpalkkapäivä</strong>-valitsimesta suoraan neljä seuraavaa todellista palkkapäivää ennen tallennusta.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
@@ -551,7 +552,7 @@
         <ul>
             <li><strong>Luo varmuuskopio ja muistutus:</strong> Avaa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Varmuuskopiointi ja palautus</strong> ja napauta <strong>Luo varmuuskopio</strong> tallentaaksesi luettavissa olevan JSON-tiedoston (<code>.plusminusbackup</code>, ei salasanasuojattu), joka sisältää budjettisi, seuratut velat ja historian iCloud Driveen, laitteelle tai muuhun Tiedostot-apin sijaintiin. Kun sinulla on vähintään yksi aktiivinen toistuva tulo ja meno, <strong>Kuukausi</strong>-näkymä näyttää lisäksi huomaamattoman varmuuskopiomuistutuksen, kunnes luot tai palautat varmuuskopion tai napautat <strong>Ohita muistutus</strong>.</li>
             <li><strong>Palauta varmuuskopiosta:</strong> Valitse <strong>Palauta varmuuskopiosta</strong> Asetuksista tai suoraan käyttöönoton aloitusnäytöltä ja avaa kelvollinen <code>.plusminusbackup</code>-tiedosto (enintään 50 Mt). Palautus korvaa kaikki nykyiset budjettitiedot (mukaan lukien velat) ja palauttaa saldon varmuuskopion luontihetken tilaan. Sovelluksen kieli ja ulkoasu pysyvät ennallaan.</li>
-            <li><strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut budjettitiedot (mukaan lukien velat) ja asetukset (mukaan lukien ohitetut muistutukset ja listojen lajittelut) kaksivaiheisen vahvistuksen jälkeen, jolloin sovellus palaa alkutilaan tummalla ulkoasulla ja järjestelmän oletuskielellä. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta.</li>
+            <li><strong>Nollaa kaikki tiedot:</strong> Kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys &rarr; Nollaa kaikki tiedot</strong> voit poistaa kaikki laitteelle tallennetut budjettitiedot (mukaan lukien velat) ja asetukset (mukaan lukien ohitetut muistutukset ja listojen lajittelut) kaksivaiheisen vahvistuksen jälkeen, jolloin sovellus palaa alkutilaan <strong>Järjestelmän oletus</strong> -ulkoasulla ja -kielellä. Vietyjä varmuuskopioita tai laitteen järjestelmävarmuuskopioita ei poisteta.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>
     </div>
@@ -562,7 +563,7 @@
         <ul>
             <li><strong>Kielet:</strong> Voit vaihtaa kielen suoraan kohdasta <strong>Asetukset &rarr; Kieli</strong> (<strong>Järjestelmän oletus</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> tai <strong>Fran&ccedil;ais</strong>) ilman sovelluksen uudelleenkäynnistystä.</li>
             <li><strong>Valuutat:</strong> Tuettuina ovat <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> ja <strong>JPY</strong> kohdassa <strong>Asetukset &rarr; Valuutta</strong>.</li>
-            <li><strong>Ulkoasu:</strong> Oletuksena <strong>Tumma</strong>; valittavissa <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> ja <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.</li>
+            <li><strong>Ulkoasu:</strong> Oletuksena <strong>Järjestelmän oletus</strong> (seuraa laitteen vaaleaa tai tummaa tilaa); valittavissa <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> ja <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.</li>
             <li><strong>Tuetut laitteet:</strong> Suunniteltu iPhonelle ja iPadille, joissa on <strong>iOS ja iPadOS 26 tai uudempi</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Takaisin alkuun</a>

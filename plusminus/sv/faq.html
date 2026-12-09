@@ -448,7 +448,7 @@
         <h2>Hur påverkar kommande inkomster Kvar att spendera?</h2>
         <p>PlusMinus stödjer en enskild huvudlön, flera återkommande inkomster på olika dagar samt planerade engångsinkomster:</p>
         <ul>
-            <li><strong>Framtida inkomster som ingår i beräkningen:</strong> PlusMinus räknar in kvalificerade återkommande inkomster och engångsinkomster före nästa huvudsakliga lönedag. Inkomster som väntas i dag eller tidigare ingår inte i prognosen. Om lönedagen flyttas till fredag utesluts även inkomster på eller före det ursprungliga datumet. Uppskattningen förutsätter att de inkomster som räknas in kommer i tid.</li>
+            <li><strong>Framtida inkomster som ingår i beräkningen:</strong> PlusMinus räknar in kvalificerade återkommande inkomster och engångsinkomster före nästa huvudsakliga lönedag. Inkomster som väntas i dag eller tidigare ingår inte i prognosen. Om lönedagen flyttas tidigare till fredag utesluts inkomster på eller före det ursprungliga datumet; om den flyttas fram till måndag utesluts en ojusterad månadslön på huvudlönedagen så att nästa månads lön inte räknas in i förtid. Om en månatlig, utvalda månaders eller årlig inkomst med <strong>Ingen ändring</strong> infaller på en helg visar <strong>Läget</strong> en <strong>Helg</strong>-notis utan att anta en automatisk flytt till måndag. Uppskattningen förutsätter att de inkomster som räknas in kommer i tid.</li>
             <li><strong>Tydliga rubriker och exakt uppställning:</strong> När kommande inkomster höjer beloppet jämfört med enbart kontosaldot visas <code>KVAR ATT SPENDERA &middot; MED HÄNSYN TILL KOMMANDE INKOMSTER</code> (med raden <code>Prognos för hela perioden till &hellip;</code> under om den begränsande punkten infaller tidigare). Öppna <strong>Beräkning</strong> via infoknappen för att se <strong>Inkomster som läggs till i beräkningen</strong>, <strong>Reserverat för utgifter före [datum]</strong> och den kronologiska listan <strong>Efter detta, före lönedagen</strong>.</li>
             <li><strong>Förfallna och dagens inkomster:</strong> Förfallna eller dagens inkomster (både återkommande och engångs) räknas aldrig in i förväg &mdash; de visas som påminnelser och räknas först när du markerar dem som <strong>Mottagen</strong> (eller uppdaterar <strong>Saldo</strong>). En utebliven inkomst kan markeras som <strong>Inkomst inställd</strong> utan att ändra saldot.</li>
             <li><strong>Ingen dubbelräkning vid mottagande:</strong> När du markerar en medräknad kommande inkomst som <strong>Mottagen</strong> och lägger till den i <strong>saldot</strong> flyttas den sömlöst in i saldot utan dubbelräkning.</li>
@@ -503,11 +503,12 @@
 
     <div class="faq-item" id="faq-10">
         <h2>Hur fungerar Huvudsaklig lönedag och helgjustering?</h2>
-        <p>Din <strong>Huvudsakliga lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen:</p>
+        <p>Din <strong>Huvudsakliga lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen, och enskilda kalenderinkomster kan ha egna helgregler:</p>
         <ul>
             <li><strong>Dag 1&ndash;31 med anpassning för korta månader:</strong> Välj din huvudsakliga lönedag mellan dag 1 och 31. Under kortare månader (som februari eller 30-dagarsmånader) anpassas datumet automatiskt till månadens sista dag.</li>
-            <li><strong>Helgjustering till fredag:</strong> Aktivera <strong>Lön på fredag om lönedagen infaller på en helg</strong> om din lön betalas ut föregående fredag när lönedagen faller på lördag eller söndag.</li>
-            <li><strong>Förhandsgranskning av perioder:</strong> I väljaren för <strong>Huvudsaklig lönedag</strong> ser du kommande faktiska lönedagar innan du sparar.</li>
+            <li><strong>Fyra val för Lönedag på helg:</strong> Under <strong>Lönedag på helg</strong> kan du välja <strong>Lön på fredag</strong> (standard; lördag och söndag flyttas till fredag), <strong>Lön på måndag</strong> (lördag och söndag flyttas till måndag), <strong>Närmaste vardag</strong> (lördag flyttas till fredag, söndag till måndag) eller <strong>Ingen ändring</strong>.</li>
+            <li><strong>Egna helgregler per inkomst:</strong> Varje månadsinkomst, inkomst under utvalda månader och årsinkomst har sin egen oberoende inställning för <strong>Lönedag på helg</strong> (standard <strong>Ingen ändring</strong>; ärver inte den huvudsakliga lönedagens inställning). Vecko-, varannan vecka- och engångsinkomster behåller sina exakta datum.</li>
+            <li><strong>Förhandsgranskning av perioder:</strong> I väljaren för <strong>Huvudsaklig lönedag</strong> ser du de fyra nästa faktiska lönedagarna innan du sparar.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
@@ -551,7 +552,7 @@
         <ul>
             <li><strong>Skapa säkerhetskopia och påminnelse:</strong> Öppna <strong>Inställningar &rarr; Data och integritet &rarr; Säkerhetskopiering och återställning</strong> och tryck på <strong>Skapa säkerhetskopia</strong> för att exportera en läsbar JSON-fil (<code>.plusminusbackup</code>, inte lösenordsskyddad) med din budget, spårade skulder och historik till iCloud Drive, lokal lagring eller valfri plats i Filer. När du har minst en aktiv återkommande inkomst och utgift visar <strong>Plan</strong> även en diskret påminnelse tills du skapar/återställer en säkerhetskopia eller trycker på <strong>Avfärda påminnelsen</strong>.</li>
             <li><strong>Återställ från säkerhetskopia:</strong> Tryck på <strong>Återställ från säkerhetskopia</strong> i Inställningar eller direkt i välkomstvyn vid första start och välj en giltig <code>.plusminusbackup</code>-fil (upp till 50 MB). Återställning ersätter alla nuvarande budgetdata (inklusive skulder) och återställer saldot från när säkerhetskopian skapades, utan att ändra appens språk eller utseende.</li>
-            <li><strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata (inklusive spårade skulder) och inställningar på den här enheten (inklusive avfärdade påminnelser och listsortering) och återgår till startläget med Mörkt utseende och Systemstandard som språk. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte.</li>
+            <li><strong>Nollställ alla data:</strong> Under <strong>Inställningar &rarr; Data och integritet</strong> raderar <strong>Nollställ alla data</strong> med tvåstegsbekräftelse alla lokala budgetdata (inklusive spårade skulder) och inställningar på den här enheten (inklusive avfärdade påminnelser och listsortering) och återgår till startläget med <strong>Systemstandard</strong> för både utseende och språk. Exporterade säkerhetskopior och enhetens systemsäkerhetskopior raderas inte.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>
@@ -562,7 +563,7 @@
         <ul>
             <li><strong>Språk:</strong> Kan bytas direkt under <strong>Inställningar &rarr; Språk</strong> mellan <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> och <strong>Fran&ccedil;ais</strong> utan att starta om appen.</li>
             <li><strong>Valutor:</strong> Stöder <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> och <strong>JPY</strong> under <strong>Inställningar &rarr; Valuta</strong>.</li>
-            <li><strong>Utseende:</strong> <strong>Mörkt</strong> som standard, med valen <strong>Systemstandard</strong>, <strong>Mörkt</strong> och <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.</li>
+            <li><strong>Utseende:</strong> <strong>Systemstandard</strong> som standard (följer enhetens ljusa eller mörka läge), med valen <strong>Systemstandard</strong>, <strong>Mörkt</strong> och <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.</li>
             <li><strong>Enheter som stöds:</strong> Utvecklad för iPhone och iPad med <strong>iOS och iPadOS 26 eller senare</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>

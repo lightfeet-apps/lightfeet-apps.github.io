@@ -13,6 +13,7 @@ Unified support, FAQ, marketing, and privacy policy website published at `https:
 │   ├── faq.html                    # Frequently Asked Questions
 │   ├── marketing.html              # App overview / marketing page
 │   ├── privacy.html                # Privacy Policy
+│   ├── images/                     # Localized iPhone & iPad screenshots (WebP)
 │   └── fi/, sv/, de/, es/, fr/     # Language translations
 ├── wakeup/                         # WakeUp pages (EN + fi, sv, de, es, fr)
 ├── scripts/build_site.py           # Generates root, PlusMinus, and sitemap.xml

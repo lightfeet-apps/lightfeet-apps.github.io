@@ -379,7 +379,7 @@
             <li><a href="#faq-7">How do categories and Plan analysis work?</a></li>
             <li><a href="#faq-8">How does debt tracking work?</a></li>
             <li><a href="#faq-9">How does Compare payments work for estimating debt payoff?</a></li>
-            <li><a href="#faq-10">How do Primary Payday and weekend payday shifting work?</a></li>
+            <li><a href="#faq-10">How do Primary Payday and weekend payday rules work?</a></li>
             <li><a href="#faq-11">What are Coming Next Period, paying expenses early, and older unsettled expenses?</a></li>
             <li><a href="#faq-12">How does finding income and bills from a bank CSV file work?</a></li>
             <li><a href="#faq-13">Does PlusMinus connect to my bank, collect analytics, or sync automatically to the cloud?</a></li>
@@ -448,7 +448,7 @@
         <h2>How does upcoming income affect Safe to Spend?</h2>
         <p>PlusMinus supports a single main paycheck, multiple recurring incomes on different dates, and scheduled one-time income:</p>
         <ul>
-            <li><strong>Eligible future income:</strong> PlusMinus takes eligible recurring and one-time income into account before your next primary payday. Income due today or earlier is excluded from the forecast. When payday shifts to Friday, income scheduled on or before its original date is also excluded. The estimate assumes included income arrives as planned.</li>
+            <li><strong>Eligible future income:</strong> PlusMinus takes eligible recurring and one-time income into account before your next primary payday. Income due today or earlier is excluded from the forecast. When payday shifts earlier to Friday, income scheduled on or before its original nominal date is excluded; when payday shifts forward to Monday, an unadjusted monthly salary on your primary payday day is excluded so next month’s salary is not counted early. If an eligible monthly, custom-month, or yearly income has <strong>No change</strong> and falls on a weekend, <strong>Live</strong> displays a <strong>Weekend</strong> notice without assuming a Monday shift. The estimate assumes included income arrives as planned.</li>
             <li><strong>Clear labels and exact breakdown:</strong> When upcoming income raises Safe to Spend above cash on hand alone, the hero overline updates to <code>SAFE TO SPEND &middot; CONSIDERING UPCOMING INCOME</code> (with a <code>Full-period estimate through &hellip;</code> footnote below when the limiting point ends earlier). Tap the info button for <strong>Spending calculation</strong> to inspect <strong>Income added to this calculation</strong>, <strong>Reserved for expenses before [date]</strong>, and the chronological <strong>After this, before payday</strong> event list.</li>
             <li><strong>Overdue and due-today income:</strong> Overdue and due-today incomes (both recurring and one-time) are never projected ahead of receipt &mdash; they appear as reminder rows and count only once marked <strong>Received</strong> (or reflected in <strong>Balance</strong>). You can also mark a missed income as <strong>Income cancelled</strong> without altering your balance.</li>
             <li><strong>No double-counting when received:</strong> Marking an included upcoming income <strong>Received</strong> and adding it to your <strong>Balance</strong> moves it cleanly into your balance without double-counting.</li>
@@ -502,12 +502,13 @@
     </div>
 
     <div class="faq-item" id="faq-10">
-        <h2>How do Primary Payday and weekend payday shifting work?</h2>
-        <p>Your <strong>Primary Payday</strong> in <strong>Settings &rarr; Budget Cycle</strong> anchors your pay cycles and food estimate resets:</p>
+        <h2>How do Primary Payday and weekend payday rules work?</h2>
+        <p>Your <strong>Primary Payday</strong> in <strong>Settings &rarr; Budget Cycle</strong> anchors your pay cycles and food estimate resets, and individual calendar incomes can have their own weekend rules:</p>
         <ul>
             <li><strong>Days 1–31 with short-month handling:</strong> Choose your main payday from day 1 to 31. In shorter months (such as February or 30-day months), PlusMinus automatically clamps the date to the last day of that month.</li>
-            <li><strong>Weekend shifting:</strong> Turn on <strong>Pay on Friday if payday falls on a weekend</strong> if your employer pays on the preceding Friday whenever the payday falls on Saturday or Sunday.</li>
-            <li><strong>Cycle preview:</strong> In the <strong>Primary Payday</strong> picker, you can preview upcoming effective payday dates before saving.</li>
+            <li><strong>Four Weekend Payday options:</strong> Under <strong>Weekend Payday</strong>, choose <strong>Pay on Friday</strong> (default; Saturday and Sunday move to Friday), <strong>Pay on Monday</strong> (Saturday and Sunday move to Monday), <strong>Nearest weekday</strong> (Saturday moves to Friday, Sunday moves to Monday), or <strong>No change</strong>.</li>
+            <li><strong>Per-income weekend rules:</strong> Each monthly, custom-month, or yearly income has its own independent <strong>Weekend Payday</strong> setting (defaulting to <strong>No change</strong>; it never inherits your primary payday setting). Weekly, biweekly, and one-time incomes keep their exact dates.</li>
+            <li><strong>Cycle preview:</strong> In the <strong>Primary Payday</strong> picker, you can preview the next four upcoming effective payday dates before saving.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Back to top</a>
     </div>
@@ -551,7 +552,7 @@
         <ul>
             <li><strong>Create Backup &amp; backup reminder:</strong> Open <strong>Settings &rarr; Data &amp; Privacy &rarr; Backup &amp; Restore</strong> and tap <strong>Create Backup</strong> to export a readable JSON archive (<code>.plusminusbackup</code>, not password-protected) containing your budget, tracked debts, and history to iCloud Drive, local storage, or any location in Files. Once you have at least one active recurring income and expense, <strong>Plan</strong> also shows a non-blocking backup reminder until you create/restore a backup or tap <strong>Dismiss Reminder</strong>.</li>
             <li><strong>Restore from Backup:</strong> Tap <strong>Restore from Backup</strong> in Settings or directly on the welcome screen during initial setup and select a valid <code>.plusminusbackup</code> file (up to 50 MB). Restoring replaces all current budget data (including debts) and restores the balance from when the backup was created, while keeping your app language and appearance unchanged.</li>
-            <li><strong>Reset All Data:</strong> Under <strong>Settings &rarr; Data &amp; Privacy</strong>, <strong>Reset All Data</strong> uses a two-step confirmation to erase all local budget data (including tracked debts) and preferences on this device (including dismissed reminders and list sort preferences) and return to initial setup with Dark appearance and System Default language. Exported backup files and iOS system backups are not deleted.</li>
+            <li><strong>Reset All Data:</strong> Under <strong>Settings &rarr; Data &amp; Privacy</strong>, <strong>Reset All Data</strong> uses a two-step confirmation to erase all local budget data (including tracked debts) and preferences on this device (including dismissed reminders and list sort preferences) and return to initial setup with <strong>System Default</strong> appearance and language. Exported backup files and iOS system backups are not deleted.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Back to top</a>
     </div>
@@ -562,7 +563,7 @@
         <ul>
             <li><strong>Languages:</strong> Switchable directly inside <strong>Settings &rarr; Language</strong> between <strong>System Default</strong>, <strong>English</strong>, <strong>Suomi</strong> (Finnish), <strong>Svenska</strong> (Swedish), <strong>Deutsch</strong> (German), <strong>Espa&ntilde;ol</strong> (Spanish), and <strong>Fran&ccedil;ais</strong> (French) without restarting the app.</li>
             <li><strong>Currencies:</strong> Supports <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD,</strong> and <strong>JPY</strong> under <strong>Settings &rarr; Currency</strong>.</li>
-            <li><strong>Appearance:</strong> Defaults to <strong>Dark</strong>, with <strong>System Default</strong>, <strong>Dark</strong>, and <strong>Light</strong> choices under <strong>Settings &rarr; Appearance</strong>.</li>
+            <li><strong>Appearance:</strong> Defaults to <strong>System Default</strong> (following your device's Light or Dark appearance), with <strong>System Default</strong>, <strong>Dark</strong>, and <strong>Light</strong> choices under <strong>Settings &rarr; Appearance</strong>.</li>
             <li><strong>Supported devices:</strong> Built for iPhone and iPad running <strong>iOS &amp; iPadOS 26 or later</strong>.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Back to top</a>
