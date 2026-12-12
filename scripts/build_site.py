@@ -694,6 +694,11 @@ PLUSMINUS_GALLERY = {
             ("01-safe-to-spend.webp", "Safe to Spend overview showing balance, upcoming income, unpaid bills, and food estimate"),
             ("02-bills.webp", "Unpaid bills list showing upcoming due dates and paid bills in the current pay period"),
             ("03-monthly-plan.webp", "Monthly Plan overview showing recurring income, expenses, food budget, and Plan analysis"),
+            ("04-plan-analysis.webp", "Plan analysis showing monthly income, bills and food total, and category shares of income"),
+            ("05-csv-import.webp", "Budget Suggestions from local CSV import showing recurring expense suggestions to review before saving"),
+            ("06-debt-comparison.webp", "Compare payments view estimating interest saved, fewer monthly payments, and payoff dates for an extra payment"),
+            ("07-calculation.webp", "Spending calculation breakdown showing balance, upcoming income, reserved expenses, food estimate, and Safe to Spend"),
+            ("08-privacy.webp", "In-app Privacy Policy detailing local on-device storage with no accounts, tracking, or bank connections"),
         ],
     },
     "fi": {
@@ -711,6 +716,11 @@ PLUSMINUS_GALLERY = {
             ("01-safe-to-spend.webp", "Käytettävissä nyt -näkymä, jossa näkyvät saldo, tulevat tulot, maksamattomat menot ja ruoka-arvio"),
             ("02-bills.webp", "Maksamattomien menojen lista tulevine eräpäivineen ja maksettuine laskuineen"),
             ("03-monthly-plan.webp", "Kuukausi-näkymä, jossa näkyvät toistuvat tulot, menot, ruokabudjetti ja budjettianalyysi"),
+            ("04-plan-analysis.webp", "Suunnitelman analyysi, jossa näkyvät kuukauden tulot, menot ja ruokabudjetti sekä kategorioiden osuudet tuloista"),
+            ("05-csv-import.webp", "Paikallisen CSV-tuonnin Budjettiehdotukset, joissa toistuvat menot tarkistetaan ennen tallennusta"),
+            ("06-debt-comparison.webp", "Vertaa maksueriä -näkymä, joka arvioi korkosäästön, kuukausierien vähenemisen ja arvioidun maksuajan lisälyhennyksellä"),
+            ("07-calculation.webp", "Käyttövaran laskelma, joka erittelee saldon, lisätyt tulot, menoihin varatun summan, ruoka-arvion ja käytettävissä olevan summan"),
+            ("08-privacy.webp", "Sovelluksen Tietosuojaseloste, joka kuvaa paikallisen tallennuksen ilman käyttäjätiliä, seurantaa tai pankkiyhteyksiä"),
         ],
     },
     "sv": {
@@ -728,6 +738,11 @@ PLUSMINUS_GALLERY = {
             ("01-safe-to-spend.webp", "Översikten Kvar att spendera med saldo, kommande inkomster, obetalda utgifter och matuppskattning"),
             ("02-bills.webp", "Lista över obetalda utgifter med förfallodatum och redan betalda räkningar"),
             ("03-monthly-plan.webp", "Månadsplan med återkommande inkomster, utgifter, matbudget och plananalys"),
+            ("04-plan-analysis.webp", "Plananalys som visar månadsinkomst, utgifter och matbudget samt kategoriernas andel av inkomsten"),
+            ("05-csv-import.webp", "Budgetförslag från lokal CSV-import som visar återkommande utgifter att granska innan de sparas"),
+            ("06-debt-comparison.webp", "Jämför betalningar som uppskattar sparad ränta, färre månadsbetalningar och beräknat slutdatum vid extra amortering"),
+            ("07-calculation.webp", "Beräkning som visar saldo, tillagda inkomster, reserverade utgifter, matuppskattning och Kvar att spendera"),
+            ("08-privacy.webp", "Integritetspolicy i appen som beskriver lokal lagring på enheten utan konto, spårning eller bankanslutning"),
         ],
     },
     "de": {
@@ -745,6 +760,11 @@ PLUSMINUS_GALLERY = {
             ("01-safe-to-spend.webp", "Übersicht „Frei verfügbar“ mit Saldo, kommendem Einkommen, offenen Ausgaben und Essensschätzung"),
             ("02-bills.webp", "Liste offener Ausgaben mit Fälligkeitsdaten und bereits bezahlten Rechnungen"),
             ("03-monthly-plan.webp", "Monatsplan mit regelmäßigen Einnahmen, Ausgaben, Lebensmittelbudget und Plananalyse"),
+            ("04-plan-analysis.webp", "Plananalyse mit monatlichem Einkommen, Ausgaben und Lebensmittelbudget sowie Kategorieanteilen am Einkommen"),
+            ("05-csv-import.webp", "Budgetvorschläge aus dem lokalen CSV-Import mit wiederkehrenden Ausgaben zum Prüfen vor dem Speichern"),
+            ("06-debt-comparison.webp", "Ansicht „Raten vergleichen“ mit geschätzten Zinsersparnissen, weniger Monatsraten und geschätztem Enddatum bei Sondertilgung"),
+            ("07-calculation.webp", "Berechnung mit Aufschlüsselung von Saldo, berücksichtigtem Einkommen, reservierten Ausgaben, Essensschätzung und „Frei verfügbar“"),
+            ("08-privacy.webp", "Datenschutzerklärung in der App zur lokalen Speicherung auf dem Gerät ohne Konto, Tracking oder Bankverbindung"),
         ],
     },
     "es": {
@@ -762,6 +782,11 @@ PLUSMINUS_GALLERY = {
             ("01-safe-to-spend.webp", "Vista Disponible con saldo, ingresos próximos, gastos pendientes y estimación de comida"),
             ("02-bills.webp", "Lista de gastos pendientes con fechas de vencimiento y facturas ya pagadas"),
             ("03-monthly-plan.webp", "Plan mensual con ingresos recurrentes, gastos, presupuesto de comida y análisis del plan"),
+            ("04-plan-analysis.webp", "Análisis del plan con ingresos mensuales, gastos y comida, y la proporción de cada categoría sobre los ingresos"),
+            ("05-csv-import.webp", "Sugerencias de presupuesto de la importación CSV local con gastos recurrentes para revisar antes de guardar"),
+            ("06-debt-comparison.webp", "Vista Comparar cuotas con estimaciones de intereses ahorrados, menos mensualidades y fecha estimada de cancelación"),
+            ("07-calculation.webp", "Cálculo del disponible con el desglose de saldo, ingresos incluidos, gastos reservados, estimación de comida y Disponible"),
+            ("08-privacy.webp", "Política de privacidad en la app que detalla el almacenamiento local en el dispositivo sin cuentas, seguimiento ni conexión bancaria"),
         ],
     },
     "fr": {
@@ -779,6 +804,11 @@ PLUSMINUS_GALLERY = {
             ("01-safe-to-spend.webp", "Vue Disponible affichant le solde, les revenus à venir, les dépenses impayées et l’estimation alimentation"),
             ("02-bills.webp", "Liste des dépenses impayées avec les dates d’échéance et les factures déjà réglées"),
             ("03-monthly-plan.webp", "Vue Plan affichant les revenus récurrents, les dépenses, le budget alimentation et l’analyse du plan"),
+            ("04-plan-analysis.webp", "Analyse du plan affichant les revenus mensuels, les dépenses et l’alimentation, ainsi que la part de chaque catégorie"),
+            ("05-csv-import.webp", "Suggestions de budget issues de l’import CSV local présentant les dépenses récurrentes à vérifier avant enregistrement"),
+            ("06-debt-comparison.webp", "Vue Comparer les mensualités estimant les intérêts économisés, le nombre de mensualités en moins et la date de fin de remboursement"),
+            ("07-calculation.webp", "Calcul du disponible détaillant le solde, les revenus ajoutés, les dépenses réservées, l’estimation alimentation et le montant disponible"),
+            ("08-privacy.webp", "Politique de confidentialité intégrée détaillant le stockage local sur l’appareil sans compte, suivi ni connexion bancaire"),
         ],
     },
 }
@@ -981,7 +1011,7 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus adapts to your preferred language, currency, and appearance:",
                     "bullets": [
                         "<strong>Languages:</strong> Switchable directly inside <strong>Settings &rarr; Language</strong> between <strong>System Default</strong>, <strong>English</strong>, <strong>Suomi</strong> (Finnish), <strong>Svenska</strong> (Swedish), <strong>Deutsch</strong> (German), <strong>Espa&ntilde;ol</strong> (Spanish), and <strong>Fran&ccedil;ais</strong> (French) without restarting the app.",
-                        "<strong>Currencies:</strong> Supports <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD,</strong> and <strong>JPY</strong> under <strong>Settings &rarr; Currency</strong>.",
+                        "<strong>Currencies:</strong> Supports all <strong>ISO 4217 currencies</strong> under <strong>Settings &rarr; Currency</strong> (searchable, with popular currencies shown first; switching currency never converts amounts).",
                         "<strong>Appearance:</strong> Defaults to <strong>System Default</strong> (following your device's Light or Dark appearance), with <strong>System Default</strong>, <strong>Dark</strong>, and <strong>Light</strong> choices under <strong>Settings &rarr; Appearance</strong>.",
                         "<strong>Supported devices:</strong> Built for iPhone and iPad running <strong>iOS &amp; iPadOS 26 or later</strong>."
                     ]
@@ -1015,7 +1045,7 @@ PLUSMINUS_DATA = {
                 "Optional local bank CSV import with interactive preview and manual review before saving any recurring item",
                 "Automatic remaining food estimate with a custom override for the current pay period",
                 "Primary payday and recurring income weekend rules (Friday, Monday, nearest weekday, or no change), short-month handling, and upcoming payday preview",
-                "Manual backup and restore via Files, six languages, ten currencies, and Dark or Light Mode",
+                "Manual backup and restore via Files, six languages, all ISO 4217 currencies, and Dark or Light Mode",
             ],
             "closing_title": "Try the public beta",
             "closing_body": "Install TestFlight on your iPhone or iPad, then open the PlusMinus beta invitation.",
@@ -1288,7 +1318,7 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus mukautuu kieleesi, valuuttaasi ja laitteesi ulkoasuun:",
                     "bullets": [
                         "<strong>Kielet:</strong> Voit vaihtaa kielen suoraan kohdasta <strong>Asetukset &rarr; Kieli</strong> (<strong>Järjestelmän oletus</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> tai <strong>Fran&ccedil;ais</strong>) ilman sovelluksen uudelleenkäynnistystä.",
-                        "<strong>Valuutat:</strong> Tuettuina ovat <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> ja <strong>JPY</strong> kohdassa <strong>Asetukset &rarr; Valuutta</strong>.",
+                        "<strong>Valuutat:</strong> Tukee kaikkia <strong>ISO 4217 -valuuttoja</strong> kohdassa <strong>Asetukset &rarr; Valuutta</strong> (haettavissa, suosituimmat valuutat ensin; valuutan vaihtaminen ei muunna summia).",
                         "<strong>Ulkoasu:</strong> Oletuksena <strong>Järjestelmän oletus</strong> (seuraa laitteen vaaleaa tai tummaa tilaa); valittavissa <strong>Järjestelmän oletus</strong>, <strong>Tumma</strong> ja <strong>Vaalea</strong> kohdasta <strong>Asetukset &rarr; Ulkoasu</strong>.",
                         "<strong>Tuetut laitteet:</strong> Suunniteltu iPhonelle ja iPadille, joissa on <strong>iOS ja iPadOS 26 tai uudempi</strong>."
                     ]
@@ -1322,7 +1352,7 @@ PLUSMINUS_DATA = {
                 "Valinnainen paikallinen CSV-tuonti esikatselulla ja manuaalisella tarkistuksella ennen tallennusta",
                 "Automaattisesti päivittyvä jäljellä oleva ruoka-arvio sekä oma kiinteä arvio kuluvalle jaksolle",
                 "Pääpalkkapäivän ja toistuvien tulojen viikonloppusäännöt (perjantai, maanantai, lähin arkipäivä tai ei muutosta), lyhyiden kuukausien tuki ja tulevien palkkapäivien esikatselu",
-                "Manuaalinen varmuuskopiointi ja palautus Tiedostot-apilla, kuusi kieltä, kymmenen valuuttaa sekä tumma ja vaalea tila",
+                "Manuaalinen varmuuskopiointi ja palautus Tiedostot-apilla, kuusi kieltä, kaikki ISO 4217 -valuutat sekä tumma ja vaalea tila",
             ],
             "closing_title": "Kokeile julkista betaa",
             "closing_body": "Asenna TestFlight iPhonelle tai iPadille ja avaa sitten PlusMinusin betakutsu.",
@@ -1595,7 +1625,7 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus anpassar sig efter ditt önskade språk, din valuta och ditt utseende:",
                     "bullets": [
                         "<strong>Språk:</strong> Kan bytas direkt under <strong>Inställningar &rarr; Språk</strong> mellan <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> och <strong>Fran&ccedil;ais</strong> utan att starta om appen.",
-                        "<strong>Valutor:</strong> Stöder <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> och <strong>JPY</strong> under <strong>Inställningar &rarr; Valuta</strong>.",
+                        "<strong>Valutor:</strong> Stöder alla <strong>ISO 4217-valutor</strong> under <strong>Inställningar &rarr; Valuta</strong> (sökbar lista med vanliga valutor först; byte av valuta räknar aldrig om belopp).",
                         "<strong>Utseende:</strong> <strong>Systemstandard</strong> som standard (följer enhetens ljusa eller mörka läge), med valen <strong>Systemstandard</strong>, <strong>Mörkt</strong> och <strong>Ljust</strong> under <strong>Inställningar &rarr; Utseende</strong>.",
                         "<strong>Enheter som stöds:</strong> Utvecklad för iPhone och iPad med <strong>iOS och iPadOS 26 eller senare</strong>."
                     ]
@@ -1629,7 +1659,7 @@ PLUSMINUS_DATA = {
                 "Valfri lokal CSV-import med interaktiv förhandsvisning och manuell granskning före sparande",
                 "Automatisk kvarvarande matuppskattning med möjlighet att sätta ett eget belopp för perioden",
                 "Helgregler för huvudsaklig lönedag och återkommande inkomster (fredag, måndag, närmaste vardag eller ingen ändring), anpassning för korta månader och förhandsvisning av kommande lönedagar",
-                "Manuell säkerhetskopiering och återställning via Filer, sex språk, tio valutor samt mörkt och ljust läge",
+                "Manuell säkerhetskopiering och återställning via Filer, sex språk, alla ISO 4217-valutor samt mörkt och ljust läge",
             ],
             "closing_title": "Prova den publika betan",
             "closing_body": "Installera TestFlight på din iPhone eller iPad och öppna sedan betainbjudan till PlusMinus.",
@@ -1902,7 +1932,7 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus passt sich an deine bevorzugte Sprache, Währung und Optik an:",
                     "bullets": [
                         "<strong>Sprachen:</strong> Direkt unter <strong>Einstellungen &rarr; Sprache</strong> umschaltbar zwischen <strong>Systemstandard</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> und <strong>Fran&ccedil;ais</strong> – ohne App-Neustart.",
-                        "<strong>Währungen:</strong> Unterstützt <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> und <strong>JPY</strong> unter <strong>Einstellungen &rarr; Währung</strong>.",
+                        "<strong>Währungen:</strong> Unterstützt alle <strong>ISO-4217-Währungen</strong> unter <strong>Einstellungen &rarr; Währung</strong> (durchsuchbar, gängige Währungen zuerst; beim Wechsel werden Beträge nicht umgerechnet).",
                         "<strong>Erscheinungsbild:</strong> Standardmäßig <strong>Systemstandard</strong> (folgt dem hellen oder dunklen Modus deines Geräts), wählbar zwischen <strong>Systemstandard</strong>, <strong>Dunkel</strong> und <strong>Hell</strong> unter <strong>Einstellungen &rarr; Erscheinungsbild</strong>.",
                         "<strong>Unterstützte Geräte:</strong> Entwickelt für iPhone und iPad mit <strong>iOS &amp; iPadOS 26 oder neuer</strong>."
                     ]
@@ -1936,7 +1966,7 @@ PLUSMINUS_DATA = {
                 "Optionaler lokaler Bank-CSV-Import mit interaktiver Vorschau und manueller Prüfung vor dem Speichern",
                 "Automatisch angepasste Essensschätzung mit eigener Betragswahl für den aktuellen Zeitraum",
                 "Wochenendregeln für Hauptzahltag und regelmäßige Einnahmen (Freitag, Montag, nächstgelegener Werktag oder keine Änderung), Monatslängen-Anpassung und Zahltag-Vorschau",
-                "Manuelles Backup und Wiederherstellung über „Dateien“, sechs Sprachen, zehn Währungen sowie Dunkel- und Hellmodus",
+                "Manuelles Backup und Wiederherstellung über „Dateien“, sechs Sprachen, alle ISO-4217-Währungen sowie Dunkel- und Hellmodus",
             ],
             "closing_title": "Öffentliche Beta ausprobieren",
             "closing_body": "Installiere TestFlight auf deinem iPhone oder iPad und öffne dann die Beta-Einladung für PlusMinus.",
@@ -2209,7 +2239,7 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus se adapta a tu idioma, moneda y aspecto preferidos:",
                     "bullets": [
                         "<strong>Idiomas:</strong> Cambia directamente en <strong>Ajustes &rarr; Idioma</strong> entre <strong>Predeterminado del sistema</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> y <strong>Fran&ccedil;ais</strong> sin reiniciar la app.",
-                        "<strong>Monedas:</strong> Compatible con <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> y <strong>JPY</strong> en <strong>Ajustes &rarr; Moneda</strong>.",
+                        "<strong>Monedas:</strong> Compatible con todas las <strong>monedas ISO 4217</strong> en <strong>Ajustes &rarr; Moneda</strong> (con búsqueda y monedas habituales al principio; cambiar de moneda nunca convierte los importes).",
                         "<strong>Aspecto:</strong> <strong>Predeterminado del sistema</strong> por defecto (sigue el modo claro u oscuro del dispositivo), con opciones <strong>Predeterminado del sistema</strong>, <strong>Oscuro</strong> y <strong>Claro</strong> en <strong>Ajustes &rarr; Aspecto</strong>.",
                         "<strong>Dispositivos compatibles:</strong> Diseñada para iPhone y iPad con <strong>iOS y iPadOS 26 o posterior</strong>."
                     ]
@@ -2243,7 +2273,7 @@ PLUSMINUS_DATA = {
                 "Importación local opcional de CSV bancario con vista previa interactiva y revisión manual antes de guardar",
                 "Estimación automática de comida restante con ajuste personalizado para el período en curso",
                 "Reglas de fin de semana para el día de cobro principal y los ingresos recurrentes (viernes, lunes, día laborable más cercano o sin cambios), ajuste de meses cortos y vista previa de próximos cobros",
-                "Copia de seguridad y restauración manual con Archivos, seis idiomas, diez monedas y modo oscuro o claro",
+                "Copia de seguridad y restauración manual con Archivos, seis idiomas, todas las monedas ISO 4217 y modo oscuro o claro",
             ],
             "closing_title": "Prueba la beta pública",
             "closing_body": "Instala TestFlight en tu iPhone o iPad y abre la invitación a la beta de PlusMinus.",
@@ -2516,7 +2546,7 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus s’adapte à votre langue, à votre devise et à votre thème préférés :",
                     "bullets": [
                         "<strong>Langues :</strong> Modifiable directement dans <strong>Réglages &rarr; Langue</strong> entre <strong>Par défaut du système</strong>, <strong>English</strong>, <strong>Suomi</strong>, <strong>Svenska</strong>, <strong>Deutsch</strong>, <strong>Espa&ntilde;ol</strong> et <strong>Fran&ccedil;ais</strong> sans redémarrer l’app.",
-                        "<strong>Devises :</strong> Prend en charge <strong>EUR, USD, GBP, SEK, NOK, DKK, CHF, CAD, AUD</strong> et <strong>JPY</strong> dans <strong>Réglages &rarr; Devise</strong>.",
+                        "<strong>Devises :</strong> Prend en charge toutes les <strong>devises ISO 4217</strong> dans <strong>Réglages &rarr; Devise</strong> (liste recherchable avec les devises courantes en premier ; changer de devise ne convertit jamais les montants).",
                         "<strong>Apparence :</strong> <strong>Par défaut du système</strong> par défaut (suit le mode clair ou sombre de votre appareil), avec les options <strong>Par défaut du système</strong>, <strong>Sombre</strong> et <strong>Clair</strong> dans <strong>Réglages &rarr; Apparence</strong>.",
                         "<strong>Appareils compatibles :</strong> Conçue pour iPhone et iPad sous <strong>iOS et iPadOS 26 ou ultérieur</strong>."
                     ]
@@ -2550,7 +2580,7 @@ PLUSMINUS_DATA = {
                 "Importation CSV bancaire locale facultative avec aperçu interactif et validation manuelle avant enregistrement",
                 "Estimation alimentation restante ajustée automatiquement avec personnalisation possible pour la période en cours",
                 "Règles de week-end pour le jour de paie principal et les revenus récurrents (vendredi, lundi, jour de semaine le plus proche ou aucun changement), gestion des mois courts et aperçu des prochaines paies",
-                "Sauvegarde et restauration manuelles via Fichiers, six langues, dix devises et mode sombre ou clair",
+                "Sauvegarde et restauration manuelles via Fichiers, six langues, toutes les devises ISO 4217 et mode sombre ou clair",
             ],
             "closing_title": "Essayez la bêta publique",
             "closing_body": "Installez TestFlight sur votre iPhone ou iPad, puis ouvrez l’invitation à la bêta de PlusMinus.",
@@ -4749,15 +4779,15 @@ def build_pm_privacy(lang_code: str) -> str:
 def build_sitemap() -> str:
     url_groups = [
         # Root landing pages (6)
-        ("", "", "2026-12-09"),
+        ("", "", "2026-12-12"),
         # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
         ("wakeup/", "", "2026-12-05"),
         ("wakeup/", "faq.html", "2026-12-05"),
         ("wakeup/", "marketing.html", "2026-12-05"),
         # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
         ("plusminus/", "", "2026-12-05"),
-        ("plusminus/", "faq.html", "2026-12-09"),
-        ("plusminus/", "marketing.html", "2026-12-09"),
+        ("plusminus/", "faq.html", "2026-12-12"),
+        ("plusminus/", "marketing.html", "2026-12-12"),
     ]
 
     entries = []
