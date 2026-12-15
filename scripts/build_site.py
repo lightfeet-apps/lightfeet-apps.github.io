@@ -16,7 +16,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = "https://lightfeetapps.com"
 CONTACT_EMAIL = "contact@lightfeetapps.com"
 PLUSMINUS_EMAIL = "plusminus@lightfeetapps.com"
-WAKEUP_TESTFLIGHT_URL = "https://testflight.apple.com/join/KdkHfMKe"
+WAKEUP_APP_STORE_URL = "https://apps.apple.com/app/wakeup-flexible-alarms/id6817321560"
 PLUSMINUS_TESTFLIGHT_URL = "https://testflight.apple.com/join/YYQWnY7Z"
 
 THEME_VARS_CSS = """        :root {
@@ -204,9 +204,9 @@ ROOT_DATA = {
                     "wakeup/images/en/iphone/03-time-dial.webp",
                 ],
                 "preview_aria": "View WakeUp screenshots and details",
-                "testflight_href": WAKEUP_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight Beta",
-                "beta_note": "Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
+                "cta_href": WAKEUP_APP_STORE_URL,
+                "cta_label": "App Store",
+                "availability_note": "Available on the App Store &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
                 "links": [
                     ("wakeup/faq.html", "FAQ"),
                     ("wakeup/", "Support"),
@@ -230,9 +230,9 @@ ROOT_DATA = {
                 ],
                 "preview_aria": "View PlusMinus screenshots and details",
                 "preview_theme": "light",
-                "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight Beta",
-                "beta_note": "Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
+                "cta_href": PLUSMINUS_TESTFLIGHT_URL,
+                "cta_label": "TestFlight Beta",
+                "availability_note": "Public beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 or later)",
                 "links": [
                     ("plusminus/faq.html", "FAQ"),
                     ("plusminus/", "Support"),
@@ -287,9 +287,9 @@ ROOT_DATA = {
                     "../wakeup/images/fi/iphone/03-time-dial.webp",
                 ],
                 "preview_aria": "Katso WakeUpin kuvakaappaukset ja tiedot",
-                "testflight_href": WAKEUP_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight-beta",
-                "beta_note": "Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
+                "cta_href": WAKEUP_APP_STORE_URL,
+                "cta_label": "App Store",
+                "availability_note": "Saatavilla App Storessa &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
                 "links": [
                     ("../wakeup/fi/faq.html", "UKK"),
                     ("../wakeup/fi/", "Tuki"),
@@ -313,9 +313,9 @@ ROOT_DATA = {
                 ],
                 "preview_aria": "Katso PlusMinusin kuvakaappaukset ja tiedot",
                 "preview_theme": "light",
-                "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight-beta",
-                "beta_note": "Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
+                "cta_href": PLUSMINUS_TESTFLIGHT_URL,
+                "cta_label": "TestFlight-beta",
+                "availability_note": "Julkinen beta &middot; iPhone ja iPad (iOS ja iPadOS 26 tai uudempi)",
                 "links": [
                     ("../plusminus/fi/faq.html", "UKK"),
                     ("../plusminus/fi/", "Tuki"),
@@ -370,9 +370,9 @@ ROOT_DATA = {
                     "../wakeup/images/sv/iphone/03-time-dial.webp",
                 ],
                 "preview_aria": "Visa skärmbilder och mer om WakeUp",
-                "testflight_href": WAKEUP_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight-beta",
-                "beta_note": "Publik beta &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
+                "cta_href": WAKEUP_APP_STORE_URL,
+                "cta_label": "App Store",
+                "availability_note": "Tillgänglig i App Store &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
                 "links": [
                     ("../wakeup/sv/faq.html", "FAQ"),
                     ("../wakeup/sv/", "Support"),
@@ -396,9 +396,9 @@ ROOT_DATA = {
                 ],
                 "preview_aria": "Visa skärmbilder och mer om PlusMinus",
                 "preview_theme": "light",
-                "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight-beta",
-                "beta_note": "Publik beta &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
+                "cta_href": PLUSMINUS_TESTFLIGHT_URL,
+                "cta_label": "TestFlight-beta",
+                "availability_note": "Publik beta &middot; iPhone och iPad (iOS och iPadOS 26 eller senare)",
                 "links": [
                     ("../plusminus/sv/faq.html", "FAQ"),
                     ("../plusminus/sv/", "Support"),
@@ -453,9 +453,9 @@ ROOT_DATA = {
                     "../wakeup/images/de/iphone/03-time-dial.webp",
                 ],
                 "preview_aria": "WakeUp-Screenshots und Details ansehen",
-                "testflight_href": WAKEUP_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight-Beta",
-                "beta_note": "Öffentliche Beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
+                "cta_href": WAKEUP_APP_STORE_URL,
+                "cta_label": "App Store",
+                "availability_note": "Im App Store verfügbar &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
                 "links": [
                     ("../wakeup/de/faq.html", "FAQ"),
                     ("../wakeup/de/", "Support"),
@@ -479,9 +479,9 @@ ROOT_DATA = {
                 ],
                 "preview_aria": "PlusMinus-Screenshots und Details ansehen",
                 "preview_theme": "light",
-                "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
-                "testflight_label": "TestFlight-Beta",
-                "beta_note": "Öffentliche Beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
+                "cta_href": PLUSMINUS_TESTFLIGHT_URL,
+                "cta_label": "TestFlight-Beta",
+                "availability_note": "Öffentliche Beta &middot; iPhone &amp; iPad (iOS &amp; iPadOS 26 oder neuer)",
                 "links": [
                     ("../plusminus/de/faq.html", "FAQ"),
                     ("../plusminus/de/", "Support"),
@@ -536,9 +536,9 @@ ROOT_DATA = {
                     "../wakeup/images/es/iphone/03-time-dial.webp",
                 ],
                 "preview_aria": "Ver capturas y detalles de WakeUp",
-                "testflight_href": WAKEUP_TESTFLIGHT_URL,
-                "testflight_label": "Beta TestFlight",
-                "beta_note": "Beta pública &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
+                "cta_href": WAKEUP_APP_STORE_URL,
+                "cta_label": "App Store",
+                "availability_note": "Disponible en el App Store &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
                 "links": [
                     ("../wakeup/es/faq.html", "Preguntas frecuentes"),
                     ("../wakeup/es/", "Soporte"),
@@ -562,9 +562,9 @@ ROOT_DATA = {
                 ],
                 "preview_aria": "Ver capturas y detalles de PlusMinus",
                 "preview_theme": "light",
-                "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
-                "testflight_label": "Beta TestFlight",
-                "beta_note": "Beta pública &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
+                "cta_href": PLUSMINUS_TESTFLIGHT_URL,
+                "cta_label": "Beta TestFlight",
+                "availability_note": "Beta pública &middot; iPhone y iPad (iOS y iPadOS 26 o posterior)",
                 "links": [
                     ("../plusminus/es/faq.html", "Preguntas frecuentes"),
                     ("../plusminus/es/", "Soporte"),
@@ -619,9 +619,9 @@ ROOT_DATA = {
                     "../wakeup/images/fr/iphone/03-time-dial.webp",
                 ],
                 "preview_aria": "Voir les captures d’écran et les détails de WakeUp",
-                "testflight_href": WAKEUP_TESTFLIGHT_URL,
-                "testflight_label": "Bêta TestFlight",
-                "beta_note": "Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
+                "cta_href": WAKEUP_APP_STORE_URL,
+                "cta_label": "App Store",
+                "availability_note": "Disponible sur l’App Store &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
                 "links": [
                     ("../wakeup/fr/faq.html", "FAQ"),
                     ("../wakeup/fr/", "Assistance"),
@@ -645,9 +645,9 @@ ROOT_DATA = {
                 ],
                 "preview_aria": "Voir les captures d’écran et les détails de PlusMinus",
                 "preview_theme": "light",
-                "testflight_href": PLUSMINUS_TESTFLIGHT_URL,
-                "testflight_label": "Bêta TestFlight",
-                "beta_note": "Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
+                "cta_href": PLUSMINUS_TESTFLIGHT_URL,
+                "cta_label": "Bêta TestFlight",
+                "availability_note": "Bêta publique &middot; iPhone et iPad (iOS et iPadOS 26 ou ultérieur)",
                 "links": [
                     ("../plusminus/fr/faq.html", "FAQ"),
                     ("../plusminus/fr/", "Assistance"),
@@ -2726,9 +2726,9 @@ def build_root_index(lang_code: str) -> str:
                 <p>{app["summary"]}</p>{highlights_block}{preview_block}
                 <div class="app-actions">
                     <a class="button" href="{app["primary_href"]}">{app["primary_label"]}</a>
-                    <a class="button secondary" href="{app["testflight_href"]}" target="_blank" rel="noopener noreferrer">{app["testflight_label"]}</a>
+                    <a class="button secondary" href="{app["cta_href"]}" target="_blank" rel="noopener noreferrer">{app["cta_label"]}</a>
                 </div>
-                <p class="beta-note">{app["beta_note"]}</p>
+                <p class="app-note">{app["availability_note"]}</p>
                 <p class="app-links">
                     {secondary}
                 </p>
@@ -2952,7 +2952,7 @@ def build_root_index(lang_code: str) -> str:
             background: var(--btn-sec-hover);
         }}
 
-        .app-card .beta-note {{
+        .app-card .app-note {{
             margin: 0 0 14px;
             font-size: 13px;
             line-height: 1.45;
@@ -4779,11 +4779,11 @@ def build_pm_privacy(lang_code: str) -> str:
 def build_sitemap() -> str:
     url_groups = [
         # Root landing pages (6)
-        ("", "", "2026-12-12"),
+        ("", "", "2026-12-15"),
         # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
         ("wakeup/", "", "2026-12-05"),
         ("wakeup/", "faq.html", "2026-12-05"),
-        ("wakeup/", "marketing.html", "2026-12-05"),
+        ("wakeup/", "marketing.html", "2026-12-15"),
         # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
         ("plusminus/", "", "2026-12-05"),
         ("plusminus/", "faq.html", "2026-12-12"),
