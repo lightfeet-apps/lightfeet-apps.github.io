@@ -1380,7 +1380,7 @@ PLUSMINUS_DATA = {
                     "Tiedot laitteellasi",
                     [
                         "PlusMinus on paikallisesti toimiva budjetointisovellus. Budjettitietojasi ei lähetetä sovelluksen kehittäjälle.",
-                        "Saldosi, tulot, menot, velat, maksu- ja lyhennyshistoria sekä budjettiasetukset tallennetaan laitteellesi. Laitteellesi tallennetaan myös paikallisia sovellusasetuksia, kuten kieli, ulkoasu, listojen lajittelu ja suljetut muistutukset.",
+                        "Saldosi, tulot, menot, velat, maksu- ja lyhennyshistoria sekä budjettiasetukset tallennetaan laitteellesi. Laitteellesi tallennetaan myös paikallisia apin asetuksia, kuten kieli, ulkoasu, listojen järjestys ja ohitetut muistutukset.",
                     ],
                 ),
                 (
@@ -1393,7 +1393,7 @@ PLUSMINUS_DATA = {
                     "Varmuuskopiot ja tiedostot",
                     [
                         "Varmuuskopiointi tallentaa budjettisi, velkasi sekä maksu- ja lyhennyshistoriasi Tiedostot-apissa valitsemaasi sijaintiin. Varmuuskopiotiedostot ovat luettavissa, eikä niitä ole suojattu salasanalla. Jos valitset iCloud Driven tai muun palveluntarjoajan, tiedosto tallennetaan kyseisen palveluntarjoajan ehtojen ja tietosuojaselosteen mukaisesti.",
-                        "Tuontiin valitsemasi CSV-tiedostot luetaan ja analysoidaan paikallisesti laitteellasi. PlusMinus ei tallenna CSV-tiedostoa eikä sen tapahtumahistoriaa: väliaikainen esikatselu poistuu tuontinäkymästä poistuttaessa, ja vain tarkistamasi ja tallentamasi erät tallennetaan.",
+                        "Tuontiin valitsemasi CSV-tiedostot luetaan ja analysoidaan paikallisesti laitteellasi. PlusMinus ei tallenna CSV-tiedostoa eikä sen tapahtumahistoriaa &ndash; väliaikaiset esikatselutiedot poistetaan, kun poistut tuontinäkymästä, ja vain tarkistamasi ja tallentamasi erät tallennetaan.",
                         "Myös laitteesi järjestelmän varmuuskopiot voivat sisältää sovelluksen tietoja Applen varmuuskopiointiasetustesi mukaan. PlusMinus ei hallitse näitä varmuuskopioita.",
                     ],
                 ),
@@ -1701,7 +1701,7 @@ PLUSMINUS_DATA = {
                     "Säkerhetskopior och filer",
                     [
                         "När du skapar en säkerhetskopia exporteras din budget, dina skulder samt din betalnings- och återbetalningshistorik till den plats du väljer i Filer. Säkerhetskopiefiler är läsbara och inte lösenordsskyddade. Om du väljer iCloud Drive eller en annan leverantör lagrar den leverantören filen enligt sina egna villkor och sin integritetspolicy.",
-                        "CSV-filer som du väljer för import läses och analyseras lokalt på din enhet. PlusMinus lagrar inte CSV-filen eller dess transaktionshistorik &mdash; tillfälliga förhandsvisningsdata tas bort när du lämnar importvyn, och endast de poster du granskar och sparar lagras.",
+                        "CSV-filer som du väljer för import läses och analyseras lokalt på din enhet. PlusMinus lagrar inte CSV-filen eller dess transaktionshistorik. Tillfälliga förhandsvisningsdata tas bort när du lämnar importvyn, och endast de poster du granskar och sparar lagras.",
                         "Enhetens systemsäkerhetskopior kan även innehålla appdata beroende på dina inställningar för säkerhetskopiering hos Apple. PlusMinus styr inte över dessa säkerhetskopior.",
                     ],
                 ),
@@ -1996,7 +1996,7 @@ PLUSMINUS_DATA = {
                     "Daten auf deinem Gerät",
                     [
                         "PlusMinus ist eine lokal funktionierende Budget-App. Dein Budget wird nicht an Entwickler:innen gesendet.",
-                        "Dein Saldo, Einnahmen, Ausgaben, Schulden, Zahlungs- und Tilgungsverlauf sowie Budgeteinstellungen werden auf deinem Gerät gesichert. Lokale App-Einstellungen wie Sprache, Erscheinungsbild, Listensortierung und ausgeblendete Erinnerungen werden ebenfalls auf deinem Gerät gesichert.",
+                        "Dein Saldo, Einnahmen, Ausgaben, Schulden, Zahlungs- und Tilgungsverlauf sowie Budgeteinstellungen werden auf deinem Gerät gespeichert. Lokale App-Einstellungen wie Sprache, Erscheinungsbild, Listensortierung und ausgeblendete Erinnerungen werden ebenfalls auf deinem Gerät gespeichert.",
                     ],
                 ),
                 (
@@ -2008,7 +2008,7 @@ PLUSMINUS_DATA = {
                 (
                     "Backups und Dateien",
                     [
-                        "Beim Erstellen eines Backups werden dein Budget, deine Schulden sowie dein Zahlungs- und Tilgungsverlauf an den von dir in „Dateien“ ausgewählten Speicherort exportiert. Backupdateien sind lesbar und nicht passwortgeschützt. Wenn du iCloud Drive oder einen anderen Anbieter wählst, sichert dieser Anbieter die Datei gemäß seinen eigenen Nutzungsbedingungen und seiner Datenschutzerklärung.",
+                        "Beim Erstellen eines Backups werden dein Budget, deine Schulden sowie dein Zahlungs- und Tilgungsverlauf an den von dir in „Dateien“ ausgewählten Speicherort exportiert. Backup-Dateien sind lesbar und nicht passwortgeschützt. Wenn du iCloud&nbsp;Drive oder einen anderen Anbieter wählst, speichert dieser Anbieter die Datei gemäß seinen eigenen Nutzungsbedingungen und seiner Datenschutzerklärung.",
                         "CSV-Dateien, die du zum Import auswählst, werden lokal auf deinem Gerät gelesen und analysiert. PlusMinus speichert weder die CSV-Datei noch deren Transaktionsverlauf &ndash; vorübergehende Vorschaudaten werden beim Verlassen der Importansicht verworfen, und nur die von dir geprüften und gesicherten Einträge werden gespeichert.",
                         "System-Backups deines Geräts können je nach deinen Apple-Backup-Einstellungen auch App-Daten enthalten. PlusMinus hat keine Kontrolle über diese Backups.",
                     ],
@@ -2317,7 +2317,7 @@ PLUSMINUS_DATA = {
                     "Copias de seguridad y archivos",
                     [
                         "Al crear una copia de seguridad, se exportan tu presupuesto, tus deudas y tu historial de pagos y amortizaciones a la ubicación que elijas en Archivos. Los archivos de copia de seguridad son legibles y no están protegidos con contraseña. Si eliges iCloud Drive u otro proveedor, dicho proveedor almacena el archivo según sus propios términos y política de privacidad.",
-                        "Los archivos CSV que elijas para importar se leen y analizan localmente en tu dispositivo. PlusMinus no almacena el archivo CSV ni su historial de transacciones: los datos temporales de vista previa se descartan al salir de la pantalla de importación y solo se guardan los elementos que revises y guardes.",
+                        "Los archivos CSV que elijas para importar se leen y analizan localmente en tu dispositivo. PlusMinus no almacena el archivo CSV ni su historial de movimientos: los datos temporales de vista previa se descartan al salir de la pantalla de importación y solo se conservan los elementos que revises y guardes.",
                         "Las copias de seguridad del sistema de tu dispositivo también pueden incluir datos de la app, según tus ajustes de copia de seguridad de Apple. PlusMinus no controla esas copias de seguridad.",
                     ],
                 ),
@@ -2625,7 +2625,7 @@ PLUSMINUS_DATA = {
                     "Sauvegardes et Fichiers",
                     [
                         "La création d’une sauvegarde exporte votre budget, vos dettes ainsi que votre historique des paiements et remboursements vers l’emplacement de votre choix dans Fichiers. Les fichiers de sauvegarde sont lisibles et non protégés par mot de passe. Si vous choisissez iCloud Drive ou un autre fournisseur, celui-ci stocke le fichier selon ses propres conditions et sa politique de confidentialité.",
-                        "Les fichiers CSV que vous choisissez d’importer sont lus et analysés localement sur votre appareil. PlusMinus n’enregistre ni le fichier CSV ni son historique de transactions : les données d’aperçu temporaires sont supprimées lorsque vous quittez l’écran d’importation, et seuls les éléments que vous vérifiez et enregistrez sont conservés.",
+                        "Les fichiers CSV que vous choisissez d’importer sont lus et analysés localement sur votre appareil. PlusMinus n’enregistre ni le fichier CSV ni son historique de transactions&nbsp;: les données d’aperçu temporaires sont supprimées lorsque vous quittez l’écran d’importation, et seuls les éléments que vous vérifiez et enregistrez sont conservés.",
                         "Les sauvegardes système de votre appareil peuvent également inclure des données de l’app, selon vos réglages de sauvegarde Apple. PlusMinus ne contrôle pas ces sauvegardes.",
                     ],
                 ),
