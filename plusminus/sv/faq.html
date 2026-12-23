@@ -471,7 +471,7 @@
         <h2>Hur fungerar kategorier och Plananalys?</h2>
         <p>Kategorier hjälper dig att se hur din månadsinkomst fördelas i <strong>Plan</strong>:</p>
         <ul>
-            <li><strong>17 valfria kategorier:</strong> Utgifter kan delas in i 17 valfria kategorier som Boende, El och vatten, Prenumerationer, Försäkringar, Lån, Kreditkort och konsumentkrediter samt Transport. Kategorisummorna visar planerade månadsbetalningar, inte kvarvarande skuldsaldon.</li>
+            <li><strong>17 kategorier:</strong> Utgifter kan delas in i 17 kategorier som Boende, El och vatten, Prenumerationer, Försäkringar, Lån, Kreditkort och konsumentkrediter samt Transport. Kategorier är valfria när du lägger till utgifter för hand, men när du sparar ett utgiftsförslag från CSV-import krävs en vald kategori (inklusive <strong>Övrigt</strong>). Kategorisummorna visar planerade månadsbetalningar, inte kvarvarande skuldsaldon.</li>
             <li><strong>Plananalys:</strong> Tryck på <strong>Plananalys</strong> under månadssummeringen i <strong>Plan</strong> för att öppna <strong>Vad din inkomst går till</strong>, som jämför aktiva återkommande kategorier (samt Okategoriserat och Matbudget) efter månadsbelopp och andel av inkomsten.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
@@ -503,10 +503,10 @@
 
     <div class="faq-item" id="faq-10">
         <h2>Hur fungerar Huvudsaklig lönedag och helgjustering?</h2>
-        <p>Din <strong>Huvudsakliga lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen, och enskilda kalenderinkomster kan ha egna helgregler:</p>
+        <p><strong>Huvudsaklig lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen, och enskilda kalenderinkomster kan ha egna helgregler:</p>
         <ul>
             <li><strong>Dag 1&ndash;31 med anpassning för korta månader:</strong> Välj din huvudsakliga lönedag mellan dag 1 och 31. Under kortare månader (som februari eller 30-dagarsmånader) anpassas datumet automatiskt till månadens sista dag.</li>
-            <li><strong>Fyra val för Lönedag på helg:</strong> Under <strong>Lönedag på helg</strong> kan du välja <strong>Lön på fredag</strong> (standard; lördag och söndag flyttas till fredag), <strong>Lön på måndag</strong> (lördag och söndag flyttas till måndag), <strong>Närmaste vardag</strong> (lördag flyttas till fredag, söndag till måndag) eller <strong>Ingen ändring</strong>.</li>
+            <li><strong>Fyra val för Lönedag på helg:</strong> Under <strong>Lönedag på helg</strong> kan du välja <strong>Utbetalning på fredag</strong> (standard; lördag och söndag flyttas till fredag), <strong>Utbetalning på måndag</strong> (lördag och söndag flyttas till måndag), <strong>Närmaste vardag</strong> (lördag flyttas till fredag, söndag till måndag) eller <strong>Ingen ändring</strong>.</li>
             <li><strong>Egna helgregler per inkomst:</strong> Varje månadsinkomst, inkomst under utvalda månader och årsinkomst har sin egen oberoende inställning för <strong>Lönedag på helg</strong> (standard <strong>Ingen ändring</strong>; ärver inte den huvudsakliga lönedagens inställning). Vecko-, varannan vecka- och engångsinkomster behåller sina exakta datum.</li>
             <li><strong>Förhandsgranskning av perioder:</strong> I väljaren för <strong>Huvudsaklig lönedag</strong> ser du de fyra nästa faktiska lönedagarna innan du sparar.</li>
         </ul>
@@ -528,9 +528,9 @@
         <p>PlusMinus kan skanna en exporterad CSV-fil med kontotransaktioner lokalt på din enhet för att hjälpa dig lägga till återkommande månadsinkomster och räkningar utan bankkoppling:</p>
         <ul>
             <li><strong>Var funktionen finns:</strong> Välj <strong>Börja med CSV-import</strong> i välkomstvyn, eller öppna <strong>Hitta inkomster och räkningar i CSV</strong> under steg 2 i guiden eller i <strong>Inställningar &rarr; Data och integritet</strong>.</li>
-            <li><strong>CSV-filer som stöds, upp till 2 MB:</strong> Exportera 2&ndash;3 hela månaders transaktioner som en CSV-fil från din bank (inget bankval eller inloggning krävs) och bekräfta att filens belopp använder din budgetvaluta (ingen valutakonvertering görs).</li>
+            <li><strong>CSV-filer som stöds (upp till 2 MB) och valuta:</strong> Exportera 2&ndash;3 hela månaders transaktioner som en CSV-fil från din bank (inget bankval eller inloggning krävs). Import från Inställningar använder automatiskt din budgetvaluta (ingen valutakonvertering görs). Under första konfigureringen kan du välja valuta före filval om din budget ännu är tom &ndash; när du sparar det första förslaget ställs budgetens valuta in.</li>
             <li><strong>CSV-förhandsvisning och noggrann validering:</strong> Före analys visar <strong>CSV-förhandsvisning</strong> upp till 10 tolkade transaktioner samt totalt antal transaktioner, reservationer, nollbelopp och eventuella fel i filen. Du kan justera teckenkodning (UTF-8, Windows-1252, UTF-16 LE/BE), avgränsare (semikolon, komma, tabb, vertikalstreck), rubrik- och första transaktionsrad, kolumnkopplingar (belopp med tecken eller separata debet-/kreditkolumner, reservnamn, valfri valuta), datumordning samt decimal- och tusentalsavgränsare. Felaktiga rader hoppas aldrig över i tysthet.</li>
-            <li><strong>Granska innan du sparar:</strong> PlusMinus föreslår återkommande månadsposter med matchande transaktioner som tillfällig grund. Varje förslag öppnas i det vanliga redigeringsfönstret så att du kan justera namn, belopp, schema och kategori innan du sparar. Dubbletter blockeras, sparade poster börjar vid nästa framtida betalningsdag, <strong>Saldo</strong> anges separat och all rå CSV-data rensas när du lämnar vyn.</li>
+            <li><strong>Granska innan du sparar:</strong> PlusMinus föreslår återkommande månadsposter med matchande transaktioner som tillfällig grund. Varje förslag öppnas i det vanliga redigeringsfönstret så att du kan justera namn, belopp, schema och kategori innan du sparar &ndash; för att spara ett importerat utgiftsförslag krävs en vald kategori (inklusive <strong>Övrigt</strong>; en kopplad skuld anger kategorin automatiskt). Dubbletter blockeras, sparade poster börjar vid nästa framtida betalningsdag, <strong>Saldo</strong> anges separat och all rå CSV-data rensas när du lämnar vyn.</li>
         </ul>
         <a href="#top" class="back-to-top">&uarr; Tillbaka till toppen</a>
     </div>

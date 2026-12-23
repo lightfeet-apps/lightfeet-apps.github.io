@@ -930,7 +930,7 @@ PLUSMINUS_DATA = {
                     "question": "How do categories and Plan analysis work?",
                     "intro": "Categories let you see where your monthly income goes in <strong>Plan</strong>:",
                     "bullets": [
-                        "<strong>17 optional categories:</strong> Expenses can be assigned to 17 optional categories such as Housing, Utilities, Subscriptions, Insurance, Loans, Credit Cards &amp; Consumer Credit, and Transport. Category totals reflect planned monthly payments, not remaining debt balances.",
+                        "<strong>17 categories:</strong> Expenses can be assigned to 17 categories such as Housing, Utilities, Subscriptions, Insurance, Loans, Credit Cards &amp; Consumer Credit, and Transport. Categories are optional when adding expenses manually, while saving an expense suggestion from CSV import requires selecting a category (including <strong>Other</strong>). Category totals reflect planned monthly payments, not remaining debt balances.",
                         "<strong>Plan analysis:</strong> Tap <strong>Plan analysis</strong> below the monthly summary in <strong>Plan</strong> to open <strong>Where your income goes</strong>, comparing active recurring categories (plus Uncategorized and Food Budget) by monthly amount and share of monthly income."
                     ]
                 },
@@ -977,9 +977,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus can scan an exported CSV file of bank transactions locally on your device to help you set up recurring monthly income and bills without connecting to a bank:",
                     "bullets": [
                         "<strong>Where to open it:</strong> Choose <strong>Start with CSV Import</strong> on the welcome screen, or open <strong>Find Income and Bills in CSV</strong> during item setup or under <strong>Settings &rarr; Data &amp; Privacy</strong>.",
-                        "<strong>Supported CSV files up to 2 MB:</strong> Export 2&ndash;3 complete months of transactions from your bank as a CSV file (no bank selection or login required) and confirm that the file amounts match your budget currency (no currency conversion is performed).",
+                        "<strong>Supported CSV files up to 2 MB &amp; currency:</strong> Export 2&ndash;3 complete months of transactions from your bank as a CSV file (no bank selection or login required). Imports from Settings automatically use your current budget currency (no currency conversion is performed). During initial setup, if your budget is still empty, you can choose the currency before picking a CSV file &mdash; saving your first suggestion sets your budget currency.",
                         "<strong>Interactive CSV Preview &amp; strict validation:</strong> Before analyzing, <strong>CSV Preview</strong> shows up to 10 sample transactions plus whole-file transaction, pending-reservation, zero-amount, and error counts. You can adjust encoding (UTF-8, Windows-1252, UTF-16 LE/BE), separator (semicolon, comma, tab, pipe), header and first transaction rows, column mappings (signed or separate debit/credit columns, fallback name, optional currency), date order, and decimal/thousands separators. Invalid rows are never silently skipped.",
-                        "<strong>Review before saving:</strong> PlusMinus suggests consistent monthly patterns with matching transactions as temporary evidence. Each suggestion opens the regular income or expense editor so you can adjust details before saving, duplicates are prevented, saved items start at their next future date, your <strong>Balance</strong> is always entered separately, and all raw CSV data is discarded when you leave."
+                        "<strong>Review before saving:</strong> PlusMinus suggests consistent monthly patterns with matching transactions as temporary evidence. Each suggestion opens the regular income or expense editor so you can adjust details before saving &mdash; saving an imported expense suggestion requires choosing a category (including <strong>Other</strong>; a linked debt sets its own category). Duplicates are prevented, saved items start at their next future date, your <strong>Balance</strong> is always entered separately, and all raw CSV data is discarded when you leave."
                     ]
                 },
                 {
@@ -1032,7 +1032,7 @@ PLUSMINUS_DATA = {
             "list_items": [
                 "Step-by-step spending breakdown showing dates, reserved bills, upcoming income, and remaining events before payday",
                 "When you mark a bill as paid, tell PlusMinus whether your balance already includes it. You can undo the payment if needed",
-                "Monthly target budget across 17 optional categories, with Plan analysis showing where your income goes",
+                "Monthly target budget across 17 categories, with Plan analysis showing where your income goes",
                 "Support for weekly, biweekly, monthly, custom-month, yearly, and one-time income and expenses",
                 "Optional debt tracking for loans, credit cards, and consumer credit with linked monthly and extra principal payments",
                 "Read-only payment comparison across Fixed monthly payment, Equal principal, and Minimum percentage with yearly savings",
@@ -1052,7 +1052,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Language selection",
             "featureList": [
                 "Spending estimate based on the entered balance, eligible expected income, unpaid bills, and remaining food budget",
-                "Monthly target budget across 17 optional expense categories with Plan analysis",
+                "Monthly target budget across 17 expense categories with Plan analysis",
                 "Automatic daily remaining food budget estimate with custom period override",
                 "Optional debt tracking for loans, credit cards, and consumer credit with linked repayment plans and extra principal payments",
                 "Read-only payoff comparison simulator with yearly savings estimates",
@@ -1238,7 +1238,7 @@ PLUSMINUS_DATA = {
                     "question": "Miten kategoriat ja Suunnitelman analyysi toimivat?",
                     "intro": "Kategorioiden avulla näet <strong>Kuukausi</strong>-välilehdellä, mihin kuukausittaiset tulosi jakautuvat:",
                     "bullets": [
-                        "<strong>17 valinnaista kategoriaa:</strong> Menoille voi valita kategorian 17 vaihtoehdosta, kuten Asuminen, Sähkö &amp; vesi, Tilaukset, Vakuutukset, Lainat, Luottokortit ja kulutusluotot sekä Liikenne. Kategoriaerittely kuvaa suunniteltuja kuukausieriä, ei jäljellä olevia velkasaldoja.",
+                        "<strong>17 kategoriaa:</strong> Menoille voi valita kategorian 17 vaihtoehdosta, kuten Asuminen, Sähkö &amp; vesi, Tilaukset, Vakuutukset, Lainat, Luottokortit ja kulutusluotot sekä Liikenne. Kategoria on valinnainen käsin lisättäessä, mutta CSV-tuonnista tallennettavalle menoehdotukselle kategoria on pakollinen (myös <strong>Muu</strong> kelpaa). Kategoriaerittely kuvaa suunniteltuja kuukausieriä, ei jäljellä olevia velkasaldoja.",
                         "<strong>Suunnitelman analyysi:</strong> Napauta <strong>Suunnitelman analyysi</strong> -riviä kuukausiyhteenvedon alta avataksesi <strong>Mihin tulosi menevät</strong> -erittelyn, joka vertailee aktiivisten toistuvien menojen kategorioita (sekä luokittelemattomia menoja ja ruokabudjettia) kuukausisummien ja tulo-osuuksien mukaan."
                     ]
                 },
@@ -1285,9 +1285,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus voi lukea pankistasi viedyn tapahtuma-CSV:n paikallisesti laitteellasi ja auttaa löytämään säännölliset kuukausittaiset tulot ja laskut ilman pankkiyhteyttä:",
                     "bullets": [
                         "<strong>Mistä toiminto löytyy:</strong> Valitse käyttöönoton alussa <strong>Aloita CSV-tuonnilla</strong>, tai avaa <strong>Etsi tulot ja laskut CSV-tiedostosta</strong> joko tulojen ja laskujen lisäysvaiheessa tai kohdassa <strong>Asetukset &rarr; Tiedot ja yksityisyys</strong>.",
-                        "<strong>Tuetut CSV-tiedostot enintään 2 Mt:</strong> Vie pankistasi 2&ndash;3 täyden kuukauden tilitapahtumat CSV-tiedostona (erillistä pankkivalintaa tai kirjautumista ei tarvita) ja vahvista, että tiedoston summat ovat budjettivaluutassasi (valuuttamuunnosta ei tehdä).",
+                        "<strong>Tuetut CSV-tiedostot (enintään 2 Mt) ja valuutta:</strong> Vie pankistasi 2&ndash;3 täyden kuukauden tilitapahtumat CSV-tiedostona (erillistä pankkivalintaa tai kirjautumista ei tarvita). Asetuksista avattu tuonti käyttää automaattisesti budjettisi valuuttaa (valuuttamuunnosta ei tehdä). Käyttöönotossa voit valita valuutan ennen CSV-tiedoston valintaa, jos budjettisi on vielä tyhjä &ndash; ensimmäisen ehdotuksen tallennus ottaa valitun valuutan käyttöön budjetissa.",
                         "<strong>CSV-esikatselu ja tiukka tarkistus:</strong> Ennen ehdotusten muodostamista <strong>CSV-esikatselu</strong> näyttää enintään 10 tulkittua esimerkkiriviä sekä koko tiedoston tapahtuma-, katevaraus-, nollasumma- ja virhemäärät. Voit säätää merkistökoodausta (UTF-8, Windows-1252, UTF-16 LE/BE), erotinmerkkiä (puolipiste, pilkku, sarkain, pystyviiva), otsikko- ja ensimmäistä tapahtumariviä, sarakevalintoja (etumerkillinen summa tai erilliset veloitus-/hyvityssarakkeet, varanimi ja valinnainen valuutta), päivämääräjärjestystä sekä desimaali- ja tuhaterottimia. Virheellisiä rivejä ei ohiteta äänettömästi.",
-                        "<strong>Tarkistus ennen tallennusta:</strong> PlusMinus ehdottaa säännöllisesti kuukausittain toistuvia tuloja ja menoja ja näyttää vastaavat tilitapahtumat tilapäisenä perusteena. Jokainen ehdotus avautuu tavallisessa muokkausnäkymässä, jossa voit muokata nimeä, summaa, aikataulua ja kategoriaa ennen tallennusta. Duplikaatit estetään, tallennetut erät alkavat seuraavasta tulevasta maksupäivästä, <strong>Saldo</strong> syötetään erikseen ja kaikki CSV-raakatiedot hävitetään näkymästä poistuttaessa."
+                        "<strong>Tarkistus ennen tallennusta:</strong> PlusMinus ehdottaa säännöllisesti kuukausittain toistuvia tuloja ja menoja ja näyttää vastaavat tilitapahtumat tilapäisenä perusteena. Jokainen ehdotus avautuu tavallisessa muokkausnäkymässä, jossa voit muokata nimeä, summaa, aikataulua ja kategoriaa ennen tallennusta &ndash; tuodun menoehdotuksen tallentaminen edellyttää kategorian valintaa (myös <strong>Muu</strong> kelpaa; velkaan liitetty maksu saa kategorian velalta). Duplikaatit estetään, tallennetut erät alkavat seuraavasta tulevasta maksupäivästä, <strong>Saldo</strong> syötetään erikseen ja kaikki CSV-raakatiedot hävitetään näkymästä poistuttaessa."
                     ]
                 },
                 {
@@ -1340,7 +1340,7 @@ PLUSMINUS_DATA = {
             "list_items": [
                 "Vaiheittainen käyttövaran erittely päivämäärineen, varattuine laskuineen ja tulevine tuloineen ennen palkkapäivää",
                 "Kun merkitset laskun maksetuksi, valitse, näkyykö maksu saldossasi jo. Voit tarvittaessa kumota kuittauksen",
-                "Kuukausittainen tavoitebudjetti 17 valinnaisessa kategoriassa sekä Suunnitelman analyysi tulojen jakautumisesta",
+                "Kuukausittainen tavoitebudjetti 17 kategoriassa sekä Suunnitelman analyysi tulojen jakautumisesta",
                 "Tuki viikoittaisille, joka 2. viikko toistuville, kuukausittaisille, valittujen kuukausien, vuosittaisille ja kertaluontoisille erille",
                 "Valinnainen velkojen seuranta lainoille, luottokorteille ja kulutusluotoille liitetyillä kuukausi- ja ylimääräisillä lyhennyksillä",
                 "Vertaa maksueriä -laskuri (Kiinteä kuukausierä, Tasalyhennys, Minimiprosentti) ja vuosittaisten säästöjen arvio",
@@ -1360,7 +1360,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Kielivalinta",
             "featureList": [
                 "Arvio käyttövarasta saldon, huomioitavien tulevien tulojen, maksamattomien laskujen ja jäljellä olevan ruokabudjetin pohjalta",
-                "Kuukausittainen tavoitebudjetti 17 valinnaisessa menokategoriassa ja Suunnitelman analyysi",
+                "Kuukausittainen tavoitebudjetti 17 menokategoriassa ja Suunnitelman analyysi",
                 "Automaattisesti päivittyvä jäljellä oleva ruoka-arvio sekä oman summan valinta",
                 "Valinnainen velkojen seuranta lainoille, luottokorteille ja kulutusluotoille liitetyillä takaisinmaksusuunnitelmilla ja ylimääräisillä lyhennyksillä",
                 "Maksuerien vertailulaskuri ja vuosittaisten säästöjen arvio ilman tallennetun budjetin muuttamista",
@@ -1379,14 +1379,14 @@ PLUSMINUS_DATA = {
                 (
                     "Tiedot laitteellasi",
                     [
-                        "PlusMinus on paikallisesti toimiva budjetointisovellus. Budjettitietojasi ei lähetetä sovelluksen kehittäjälle.",
+                        "PlusMinus on paikallisesti toimiva budjetointiappi. Budjettiasi ei lähetetä kehittäjälle.",
                         "Saldosi, tulot, menot, velat, maksu- ja lyhennyshistoria sekä budjettiasetukset tallennetaan laitteellesi. Laitteellesi tallennetaan myös paikallisia apin asetuksia, kuten kieli, ulkoasu, listojen järjestys ja ohitetut muistutukset.",
                     ],
                 ),
                 (
                     "Seuranta ja tietojen kerääminen",
                     [
-                        "PlusMinus ei käytä käyttäjätilejä, mainontaa, analytiikkaa, pankkiyhteyksiä tai automaattista pilvisynkronointia. Sovellus ei kerää henkilötietoja eikä seuraa sinua sovellusten tai verkkosivustojen välillä.",
+                        "PlusMinusissa ei ole käyttäjätilejä, mainontaa, analytiikkaa, pankkiyhteyksiä eikä automaattista pilvisynkronointia. Appi ei kerää henkilötietoja eikä seuraa toimintaasi muissa apeissa tai verkkosivustoilla.",
                     ],
                 ),
                 (
@@ -1394,7 +1394,7 @@ PLUSMINUS_DATA = {
                     [
                         "Varmuuskopiointi tallentaa budjettisi, velkasi sekä maksu- ja lyhennyshistoriasi Tiedostot-apissa valitsemaasi sijaintiin. Varmuuskopiotiedostot ovat luettavissa, eikä niitä ole suojattu salasanalla. Jos valitset iCloud Driven tai muun palveluntarjoajan, tiedosto tallennetaan kyseisen palveluntarjoajan ehtojen ja tietosuojaselosteen mukaisesti.",
                         "Tuontiin valitsemasi CSV-tiedostot luetaan ja analysoidaan paikallisesti laitteellasi. PlusMinus ei tallenna CSV-tiedostoa eikä sen tapahtumahistoriaa &ndash; väliaikaiset esikatselutiedot poistetaan, kun poistut tuontinäkymästä, ja vain tarkistamasi ja tallentamasi erät tallennetaan.",
-                        "Myös laitteesi järjestelmän varmuuskopiot voivat sisältää sovelluksen tietoja Applen varmuuskopiointiasetustesi mukaan. PlusMinus ei hallitse näitä varmuuskopioita.",
+                        "Laitteen järjestelmän varmuuskopiot voivat sisältää myös apin tietoja Applen varmuuskopiointiasetuksistasi riippuen. PlusMinus ei hallitse näitä varmuuskopioita.",
                     ],
                 ),
                 (
@@ -1546,7 +1546,7 @@ PLUSMINUS_DATA = {
                     "question": "Hur fungerar kategorier och Plananalys?",
                     "intro": "Kategorier hjälper dig att se hur din månadsinkomst fördelas i <strong>Plan</strong>:",
                     "bullets": [
-                        "<strong>17 valfria kategorier:</strong> Utgifter kan delas in i 17 valfria kategorier som Boende, El och vatten, Prenumerationer, Försäkringar, Lån, Kreditkort och konsumentkrediter samt Transport. Kategorisummorna visar planerade månadsbetalningar, inte kvarvarande skuldsaldon.",
+                        "<strong>17 kategorier:</strong> Utgifter kan delas in i 17 kategorier som Boende, El och vatten, Prenumerationer, Försäkringar, Lån, Kreditkort och konsumentkrediter samt Transport. Kategorier är valfria när du lägger till utgifter för hand, men när du sparar ett utgiftsförslag från CSV-import krävs en vald kategori (inklusive <strong>Övrigt</strong>). Kategorisummorna visar planerade månadsbetalningar, inte kvarvarande skuldsaldon.",
                         "<strong>Plananalys:</strong> Tryck på <strong>Plananalys</strong> under månadssummeringen i <strong>Plan</strong> för att öppna <strong>Vad din inkomst går till</strong>, som jämför aktiva återkommande kategorier (samt Okategoriserat och Matbudget) efter månadsbelopp och andel av inkomsten."
                     ]
                 },
@@ -1572,10 +1572,10 @@ PLUSMINUS_DATA = {
                 },
                 {
                     "question": "Hur fungerar Huvudsaklig lönedag och helgjustering?",
-                    "intro": "Din <strong>Huvudsakliga lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen, och enskilda kalenderinkomster kan ha egna helgregler:",
+                    "intro": "<strong>Huvudsaklig lönedag</strong> under <strong>Inställningar &rarr; Budgetperiod</strong> styr lönecykler och återställning av matuppskattningen, och enskilda kalenderinkomster kan ha egna helgregler:",
                     "bullets": [
                         "<strong>Dag 1&ndash;31 med anpassning för korta månader:</strong> Välj din huvudsakliga lönedag mellan dag 1 och 31. Under kortare månader (som februari eller 30-dagarsmånader) anpassas datumet automatiskt till månadens sista dag.",
-                        "<strong>Fyra val för Lönedag på helg:</strong> Under <strong>Lönedag på helg</strong> kan du välja <strong>Lön på fredag</strong> (standard; lördag och söndag flyttas till fredag), <strong>Lön på måndag</strong> (lördag och söndag flyttas till måndag), <strong>Närmaste vardag</strong> (lördag flyttas till fredag, söndag till måndag) eller <strong>Ingen ändring</strong>.",
+                        "<strong>Fyra val för Lönedag på helg:</strong> Under <strong>Lönedag på helg</strong> kan du välja <strong>Utbetalning på fredag</strong> (standard; lördag och söndag flyttas till fredag), <strong>Utbetalning på måndag</strong> (lördag och söndag flyttas till måndag), <strong>Närmaste vardag</strong> (lördag flyttas till fredag, söndag till måndag) eller <strong>Ingen ändring</strong>.",
                         "<strong>Egna helgregler per inkomst:</strong> Varje månadsinkomst, inkomst under utvalda månader och årsinkomst har sin egen oberoende inställning för <strong>Lönedag på helg</strong> (standard <strong>Ingen ändring</strong>; ärver inte den huvudsakliga lönedagens inställning). Vecko-, varannan vecka- och engångsinkomster behåller sina exakta datum.",
                         "<strong>Förhandsgranskning av perioder:</strong> I väljaren för <strong>Huvudsaklig lönedag</strong> ser du de fyra nästa faktiska lönedagarna innan du sparar."
                     ]
@@ -1593,9 +1593,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus kan skanna en exporterad CSV-fil med kontotransaktioner lokalt på din enhet för att hjälpa dig lägga till återkommande månadsinkomster och räkningar utan bankkoppling:",
                     "bullets": [
                         "<strong>Var funktionen finns:</strong> Välj <strong>Börja med CSV-import</strong> i välkomstvyn, eller öppna <strong>Hitta inkomster och räkningar i CSV</strong> under steg 2 i guiden eller i <strong>Inställningar &rarr; Data och integritet</strong>.",
-                        "<strong>CSV-filer som stöds, upp till 2 MB:</strong> Exportera 2&ndash;3 hela månaders transaktioner som en CSV-fil från din bank (inget bankval eller inloggning krävs) och bekräfta att filens belopp använder din budgetvaluta (ingen valutakonvertering görs).",
+                        "<strong>CSV-filer som stöds (upp till 2 MB) och valuta:</strong> Exportera 2&ndash;3 hela månaders transaktioner som en CSV-fil från din bank (inget bankval eller inloggning krävs). Import från Inställningar använder automatiskt din budgetvaluta (ingen valutakonvertering görs). Under första konfigureringen kan du välja valuta före filval om din budget ännu är tom &ndash; när du sparar det första förslaget ställs budgetens valuta in.",
                         "<strong>CSV-förhandsvisning och noggrann validering:</strong> Före analys visar <strong>CSV-förhandsvisning</strong> upp till 10 tolkade transaktioner samt totalt antal transaktioner, reservationer, nollbelopp och eventuella fel i filen. Du kan justera teckenkodning (UTF-8, Windows-1252, UTF-16 LE/BE), avgränsare (semikolon, komma, tabb, vertikalstreck), rubrik- och första transaktionsrad, kolumnkopplingar (belopp med tecken eller separata debet-/kreditkolumner, reservnamn, valfri valuta), datumordning samt decimal- och tusentalsavgränsare. Felaktiga rader hoppas aldrig över i tysthet.",
-                        "<strong>Granska innan du sparar:</strong> PlusMinus föreslår återkommande månadsposter med matchande transaktioner som tillfällig grund. Varje förslag öppnas i det vanliga redigeringsfönstret så att du kan justera namn, belopp, schema och kategori innan du sparar. Dubbletter blockeras, sparade poster börjar vid nästa framtida betalningsdag, <strong>Saldo</strong> anges separat och all rå CSV-data rensas när du lämnar vyn."
+                        "<strong>Granska innan du sparar:</strong> PlusMinus föreslår återkommande månadsposter med matchande transaktioner som tillfällig grund. Varje förslag öppnas i det vanliga redigeringsfönstret så att du kan justera namn, belopp, schema och kategori innan du sparar &ndash; för att spara ett importerat utgiftsförslag krävs en vald kategori (inklusive <strong>Övrigt</strong>; en kopplad skuld anger kategorin automatiskt). Dubbletter blockeras, sparade poster börjar vid nästa framtida betalningsdag, <strong>Saldo</strong> anges separat och all rå CSV-data rensas när du lämnar vyn."
                     ]
                 },
                 {
@@ -1648,7 +1648,7 @@ PLUSMINUS_DATA = {
             "list_items": [
                 "Stegvis uppställning som visar datum, reserverade räkningar, kommande inkomster och periodens händelser till lön",
                 "När du markerar en räkning som betald väljer du om betalningen redan ingår i saldot. Du kan ångra vid behov",
-                "Månatlig målbudget i 17 valfria kategorier samt Plananalys som visar vad din inkomst går till",
+                "Månatlig målbudget i 17 kategorier samt Plananalys som visar vad din inkomst går till",
                 "Stöd för vecko-, varannan vecka-, månads-, valda månaders-, års- och engångsposter",
                 "Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade månads- och extraamorteringar",
                 "Skrivskyddad betalningsjämförelse för Fast månadsbetalning, Rak amortering och Minsta procentandel med besparing per år",
@@ -1668,7 +1668,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Språkval",
             "featureList": [
                 "Uppskattning baserad på saldo, väntade inkomster som ingår i beräkningen, obetalda räkningar och kvarvarande matbudget",
-                "Månatlig målbudget i 17 valfria utgiftskategorier med Plananalys",
+                "Månatlig målbudget i 17 utgiftskategorier med Plananalys",
                 "Automatisk kvarvarande matuppskattning med möjlighet till egen periodanpassning",
                 "Valfri skulduppföljning för lån, kreditkort och konsumentkrediter med kopplade betalningar och extra amorteringar",
                 "Betalningsjämförelse med beräknad besparing per år utan att ändra din sparade budget",
@@ -1854,7 +1854,7 @@ PLUSMINUS_DATA = {
                     "question": "Wie funktionieren Kategorien und die Plananalyse?",
                     "intro": "Kategorien zeigen dir in <strong>Plan</strong>, wie sich deine monatlichen Einnahmen verteilen:",
                     "bullets": [
-                        "<strong>17 optionale Kategorien:</strong> Ausgaben lassen sich 17 optionalen Kategorien zuordnen, etwa Wohnen, Nebenkosten, Abos, Versicherungen, Darlehen, Kreditkarten &amp; Konsumkredite und Mobilität. Kategoriesummen zeigen geplante Monatszahlungen, nicht offene Schuldenstände.",
+                        "<strong>17 Kategorien:</strong> Ausgaben lassen sich 17 Kategorien zuordnen, etwa Wohnen, Nebenkosten, Abos, Versicherungen, Darlehen, Kreditkarten &amp; Konsumkredite und Mobilität. Bei manueller Eingabe sind Kategorien optional; beim Speichern eines Ausgabenvorschlags aus dem CSV-Import ist eine Kategorie erforderlich (einschließlich <strong>Sonstiges</strong>). Kategoriesummen zeigen geplante Monatszahlungen, nicht offene Schuldenstände.",
                         "<strong>Plananalyse:</strong> Tippe unter der Monatsübersicht in <strong>Plan</strong> auf <strong>Plananalyse</strong>, um <strong>Wohin deine Einnahmen fließen</strong> zu öffnen und aktive wiederkehrende Kategorien (sowie Ohne Kategorie und Essensbudget) nach Monatsbetrag und Einkommensanteil zu vergleichen."
                     ]
                 },
@@ -1901,9 +1901,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus kann eine aus deinem Online-Banking exportierte CSV-Datei lokal auf deinem Gerät auswerten und wiederkehrende monatliche Einnahmen sowie Rechnungen ganz ohne Bankverbindung vorschlagen:",
                     "bullets": [
                         "<strong>Wo du die Funktion findest:</strong> Wähle beim ersten Start <strong>Mit CSV-Import starten</strong> oder öffne <strong>Einnahmen und Rechnungen in CSV finden</strong> in Schritt 2 der Einrichtung bzw. unter <strong>Einstellungen &rarr; Daten &amp; Datenschutz</strong>.",
-                        "<strong>Unterstützte CSV-Dateien bis 2 MB:</strong> Exportiere 2&ndash;3 vollständige Monate deiner Kontoumsätze als CSV-Datei (ohne Bankauswahl oder Login) und bestätige, dass die Beträge deiner Budgetwährung entsprechen (es erfolgt keine Währungsumrechnung).",
+                        "<strong>Unterstützte CSV-Dateien (bis 2 MB) &amp; Währung:</strong> Exportiere 2&ndash;3 vollständige Monate deiner Kontoumsätze als CSV-Datei (ohne Bankauswahl oder Login). Importe aus den Einstellungen verwenden automatisch deine Budgetwährung (es erfolgt keine Währungsumrechnung). Bei der Ersteinrichtung kannst du bei noch leerem Budget die Währung vor der Dateiauswahl festlegen &ndash; beim Speichern des ersten Vorschlags wird sie als Budgetwährung übernommen.",
                         "<strong>Interaktive CSV-Vorschau &amp; strenge Prüfung:</strong> Vor der Analyse zeigt die <strong>CSV-Vorschau</strong> bis zu 10 erkannte Beispielbuchungen sowie Gesamtzahlen für Buchungen, vorgemerkte Reservierungen, Nullbeträge und Fehler. Du kannst Zeichencodierung (UTF-8, Windows-1252, UTF-16 LE/BE), Trennzeichen (Semikolon, Komma, Tab, senkrechter Strich), Kopf- und erste Datenzeile, Spaltenzuordnung (vorzeichenbehafteter Betrag oder getrennte Soll-/Haben-Spalten, Ausweichname, optionale Währung), Datumsreihenfolge sowie Dezimal- und Tausendertrennzeichen anpassen. Fehlerhafte Zeilen werden niemals stillschweigend übersprungen.",
-                        "<strong>Prüfen vor dem Speichern:</strong> PlusMinus schlägt regelmäßige monatliche Muster samt passender Einzelumsätze als temporären Nachweis vor. Jeder Vorschlag öffnet den gewohnten Editor zum Anpassen vor dem Speichern; Duplikate werden verhindert, gespeicherte Posten starten beim nächsten zukünftigen Termin, dein <strong>Saldo</strong> wird stets separat eingetragen und alle CSV-Rohdaten werden beim Verlassen verworfen."
+                        "<strong>Prüfen vor dem Speichern:</strong> PlusMinus schlägt regelmäßige monatliche Muster samt passender Einzelumsätze als temporären Nachweis vor. Jeder Vorschlag öffnet den gewohnten Editor zum Anpassen vor dem Speichern &ndash; für einen importierten Ausgabenvorschlag muss dabei eine Kategorie gewählt werden (einschließlich <strong>Sonstiges</strong>; eine verknüpfte Schuld legt die Kategorie automatisch fest). Duplikate werden verhindert, gespeicherte Posten starten beim nächsten zukünftigen Termin, dein <strong>Saldo</strong> wird stets separat eingetragen und alle CSV-Rohdaten werden beim Verlassen verworfen."
                     ]
                 },
                 {
@@ -1956,7 +1956,7 @@ PLUSMINUS_DATA = {
             "list_items": [
                 "Schrittweise Berechnung mit genauen Terminen, offenen Rechnungen, kommenden Einnahmen und Ereignissen bis zum Zahltag",
                 "Beim Markieren einer Rechnung als bezahlt gibst du an, ob die Zahlung schon im Kontostand enthalten ist. Bei Bedarf kannst du den Vorgang rückgängig machen",
-                "Monatliches Zielbudget über 17 optionale Kategorien sowie Plananalyse zur Einkommensverteilung",
+                "Monatliches Zielbudget über 17 Kategorien sowie Plananalyse zur Einkommensverteilung",
                 "Unterstützung für wöchentliche, zweiwöchentliche, monatliche, jährliche, einmalige und für bestimmte Monate geplante Posten",
                 "Optionale Schuldenübersicht für Darlehen, Kreditkarten und Konsumkredite mit verknüpften Monats- und Sondertilgungen",
                 "Unverbindlicher Ratenvergleich für Feste Monatsrate, Feste Tilgung und Mindestprozentsatz mit jährlicher Ersparnis",
@@ -1976,7 +1976,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Sprachauswahl",
             "featureList": [
                 "Schätzung aus Kontostand, berücksichtigten künftigen Einnahmen, offenen Rechnungen und restlichem Lebensmittelbudget",
-                "Monatliches Zielbudget über 17 optionale Ausgabenkategorien mit Plananalyse",
+                "Monatliches Zielbudget über 17 Ausgabenkategorien mit Plananalyse",
                 "Automatische verbleibende Essensschätzung mit individueller Zeitraum-Anpassung",
                 "Optionale Schuldenübersicht für Darlehen, Kreditkarten und Konsumkredite mit verknüpften Raten und Sondertilgungen",
                 "Unverbindlicher Ratenvergleich mit jährlicher Ersparnisschätzung",
@@ -2162,7 +2162,7 @@ PLUSMINUS_DATA = {
                     "question": "¿Cómo funcionan las categorías y el Análisis del plan?",
                     "intro": "Las categorías te muestran en <strong>Plan</strong> cómo se distribuyen tus ingresos mensuales:",
                     "bullets": [
-                        "<strong>17 categorías opcionales:</strong> Los gastos pueden asignarse a 17 categorías opcionales como Vivienda, Suministros, Suscripciones, Seguros, Préstamos, Tarjetas de crédito y crédito al consumo y Transporte. Los totales por categoría reflejan cuotas mensuales planificadas, no saldos pendientes de deuda.",
+                        "<strong>17 categorías:</strong> Los gastos pueden asignarse a 17 categorías como Vivienda, Suministros, Suscripciones, Seguros, Préstamos, Tarjetas de crédito y crédito al consumo y Transporte. Las categorías son opcionales al añadir gastos a mano, pero guardar una sugerencia de gasto importada desde CSV requiere elegir una categoría (incluida <strong>Otros</strong>). Los totales por categoría reflejan cuotas mensuales planificadas, no saldos pendientes de deuda.",
                         "<strong>Análisis del plan:</strong> Toca <strong>Análisis del plan</strong> bajo el resumen mensual en <strong>Plan</strong> para abrir <strong>A dónde van tus ingresos</strong>, que compara los gastos recurrentes activos por categoría (más Sin categoría y Presupuesto de comida) por importe mensual y porcentaje sobre ingresos."
                     ]
                 },
@@ -2209,9 +2209,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus puede analizar localmente en tu dispositivo un archivo CSV de movimientos exportado de tu banco para ayudarte a configurar ingresos y facturas mensuales recurrentes sin conexión bancaria:",
                     "bullets": [
                         "<strong>Dónde abrirlo:</strong> Elige <strong>Empezar importando un CSV</strong> en la bienvenida, o abre <strong>Buscar ingresos y facturas en CSV</strong> en el paso 2 de la configuración o en <strong>Ajustes &rarr; Datos y privacidad</strong>.",
-                        "<strong>Archivos CSV compatibles de hasta 2 MB:</strong> Exporta 2&ndash;3 meses completos de movimientos bancarios en formato CSV (sin seleccionar banco ni iniciar sesión) y confirma que los importes coinciden con la moneda de tu presupuesto (no se realiza conversión de divisas).",
+                        "<strong>Archivos CSV compatibles (hasta 2 MB) y moneda:</strong> Exporta 2&ndash;3 meses completos de movimientos bancarios en formato CSV (sin seleccionar banco ni iniciar sesión). La importación desde Ajustes usa automáticamente la moneda de tu presupuesto (no se realiza conversión de divisas). Durante la configuración inicial, si tu presupuesto aún está vacío, puedes elegir la moneda antes de seleccionar el CSV: al guardar la primera sugerencia se establece como moneda del presupuesto.",
                         "<strong>Vista previa del CSV y validación estricta:</strong> Antes de analizar, la <strong>Vista previa del CSV</strong> muestra hasta 10 transacciones de ejemplo y los totales del archivo (transacciones, retenciones pendientes, importes cero y errores). Puedes ajustar la codificación (UTF-8, Windows-1252, UTF-16 LE/BE), el separador (punto y coma, coma, tabulación, barra vertical), la fila de encabezado y primera fila de datos, las columnas (importe con signo o débito/crédito separados, nombre alternativo y moneda opcional), el orden de fecha y los separadores decimal y de miles. Nunca se omiten filas inválidas en silencio.",
-                        "<strong>Revisión antes de guardar:</strong> PlusMinus propone patrones mensuales coherentes con sus movimientos correspondientes como referencia temporal. Cada sugerencia abre el editor estándar para ajustar los datos antes de guardar; se evitan duplicados, los elementos guardados empiezan en su próxima fecha futura, tu <strong>Saldo</strong> se introduce aparte y los datos brutos del CSV se descartan al salir."
+                        "<strong>Revisión antes de guardar:</strong> PlusMinus propone patrones mensuales coherentes con sus movimientos correspondientes como referencia temporal. Cada sugerencia abre el editor estándar para ajustar los datos antes de guardar; guardar una sugerencia de gasto importada requiere elegir una categoría (incluida <strong>Otros</strong>; una deuda vinculada aporta su propia categoría). Se evitan duplicados, los elementos guardados empiezan en su próxima fecha futura, tu <strong>Saldo</strong> se introduce aparte y los datos brutos del CSV se descartan al salir."
                     ]
                 },
                 {
@@ -2264,7 +2264,7 @@ PLUSMINUS_DATA = {
             "list_items": [
                 "Desglose paso a paso con fechas exactas, facturas reservadas, ingresos próximos y eventos restantes antes del cobro",
                 "Al marcar una factura como pagada, indica si el pago ya se refleja en tu saldo. Puedes deshacerlo si hace falta",
-                "Presupuesto mensual objetivo en 17 categorías opcionales con Análisis del plan para ver a dónde van tus ingresos",
+                "Presupuesto mensual objetivo en 17 categorías con Análisis del plan para ver a dónde van tus ingresos",
                 "Compatibilidad con ingresos y gastos semanales, cada 2 semanas, mensuales, de meses seleccionados, anuales y puntuales",
                 "Seguimiento opcional de deudas para préstamos, tarjetas y créditos al consumo con cuotas y amortizaciones extra",
                 "Comparador de cuotas de solo lectura (Cuota mensual fija, Amortización constante y Porcentaje mínimo) con ahorro anual",
@@ -2284,7 +2284,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Selección de idioma",
             "featureList": [
                 "Estimación de gasto según el saldo, los ingresos futuros que cuentan para el cálculo, las facturas pendientes y el presupuesto de comida restante",
-                "Presupuesto mensual objetivo en 17 categorías opcionales con Análisis del plan",
+                "Presupuesto mensual objetivo en 17 categorías con Análisis del plan",
                 "Estimación automática de comida restante con ajuste manual para el período actual",
                 "Seguimiento opcional de deudas para préstamos, tarjetas y créditos al consumo con pagos vinculados y amortizaciones extra",
                 "Comparador de cuotas de solo lectura con estimación de ahorro anual",
@@ -2470,7 +2470,7 @@ PLUSMINUS_DATA = {
                     "question": "Comment fonctionnent les catégories et l’Analyse du plan ?",
                     "intro": "Les catégories vous montrent dans <strong>Plan</strong> comment se répartissent vos revenus mensuels :",
                     "bullets": [
-                        "<strong>17 catégories facultatives :</strong> Les dépenses peuvent être classées parmi 17 catégories facultatives telles que Logement, Eau et énergie, Abonnements, Assurance, Prêts, Cartes de crédit et crédit à la consommation et Transport. Les totaux par catégorie reflètent les mensualités planifiées, et non les soldes de dettes restants.",
+                        "<strong>17 catégories :</strong> Les dépenses peuvent être classées parmi 17 catégories telles que Logement, Eau et énergie, Abonnements, Assurance, Prêts, Cartes de crédit et crédit à la consommation et Transport. Les catégories sont facultatives en saisie manuelle, mais enregistrer une suggestion de dépense issue de l’import CSV nécessite de choisir une catégorie (y compris <strong>Autre</strong>). Les totaux par catégorie reflètent les mensualités planifiées, et non les soldes de dettes restants.",
                         "<strong>Analyse du plan :</strong> Touchez <strong>Analyse du plan</strong> sous le résumé mensuel dans <strong>Plan</strong> pour ouvrir <strong>Où vont vos revenus</strong>, qui compare les dépenses récurrentes actives par catégorie (plus Sans catégorie et Budget alimentation) par montant mensuel et part des revenus."
                     ]
                 },
@@ -2517,9 +2517,9 @@ PLUSMINUS_DATA = {
                     "intro": "PlusMinus peut analyser localement sur votre appareil un fichier CSV d’opérations exporté depuis votre banque afin de vous aider à configurer vos revenus et factures mensuels récurrents sans connexion bancaire :",
                     "bullets": [
                         "<strong>Où y accéder :</strong> Choisissez <strong>Commencer par importer un CSV</strong> dès l’accueil, ou ouvrez <strong>Rechercher des revenus et des factures dans un CSV</strong> à l’étape 2 de la configuration ou sous <strong>Réglages &rarr; Données et confidentialité</strong>.",
-                        "<strong>Fichiers CSV compatibles jusqu’à 2 Mo :</strong> Exportez 2&ndash;3 mois complets de mouvements bancaires au format CSV (aucune sélection de banque ni connexion requise) et confirmez que les montants correspondent à la devise de votre budget (aucune conversion de devise n’est effectuée).",
+                        "<strong>Fichiers CSV compatibles (jusqu’à 2 Mo) et devise :</strong> Exportez 2&ndash;3 mois complets de mouvements bancaires au format CSV (aucune sélection de banque ni connexion requise). L’importation depuis Réglages utilise automatiquement la devise de votre budget (aucune conversion de devise n’est effectuée). Lors de la configuration initiale, si votre budget est encore vide, vous pouvez choisir la devise avant de sélectionner le fichier CSV : l’enregistrement de la première suggestion définit alors la devise du budget.",
                         "<strong>Aperçu du CSV et validation stricte :</strong> Avant l’analyse, <strong>Aperçu du CSV</strong> affiche jusqu’à 10 opérations détectées ainsi que les totaux du fichier (opérations, réservations en attente, montants nuls et erreurs). Vous pouvez ajuster l’encodage (UTF-8, Windows-1252, UTF-16 LE/BE), le séparateur (point-virgule, virgule, tabulation, barre verticale), la ligne d’en-tête et la première ligne de données, le mappage des colonnes (montant signé ou débit/crédit séparés, nom de secours, devise facultative), l’ordre de date et les séparateurs décimal et de milliers. Aucune ligne invalide n’est ignorée silencieusement.",
-                        "<strong>Vérifier avant d’enregistrer :</strong> PlusMinus propose des schémas mensuels réguliers accompagnés des transactions correspondantes à titre temporaire. Chaque suggestion ouvre l’éditeur habituel pour ajuster les détails avant enregistrement ; les doublons sont bloqués, les éléments enregistrés commencent à leur prochaine échéance future, votre <strong>Solde</strong> est toujours saisi séparément et toutes les données CSV brutes sont supprimées dès que vous quittez l’écran."
+                        "<strong>Vérifier avant d’enregistrer :</strong> PlusMinus propose des schémas mensuels réguliers accompagnés des transactions correspondantes à titre temporaire. Chaque suggestion ouvre l’éditeur habituel pour ajuster les détails avant enregistrement ; l’enregistrement d’une suggestion de dépense importée nécessite de choisir une catégorie (y compris <strong>Autre</strong> ; une dette associée fournit sa propre catégorie). Les doublons sont bloqués, les éléments enregistrés commencent à leur prochaine échéance future, votre <strong>Solde</strong> est toujours saisi séparément et toutes les données CSV brutes sont supprimées dès que vous quittez l’écran."
                     ]
                 },
                 {
@@ -2572,7 +2572,7 @@ PLUSMINUS_DATA = {
             "list_items": [
                 "Calcul détaillé étape par étape avec dates exactes, factures réservées, revenus prévus et échéances jusqu’à la paie",
                 "Lorsque vous marquez une facture comme payée, indiquez si le paiement figure déjà dans votre solde. Vous pouvez annuler l’opération si besoin",
-                "Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan montrant la répartition de vos revenus",
+                "Budget mensuel prévisionnel sur 17 catégories avec Analyse du plan montrant la répartition de vos revenus",
                 "Prise en charge des revenus et dépenses hebdomadaires, bimensuels, mensuels, de mois sélectionnés, annuels et ponctuels",
                 "Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités et remboursements supplémentaires",
                 "Comparaison en lecture seule des mensualités (Mensualité fixe, Amortissement constant, Pourcentage minimal) avec économies annuelles",
@@ -2592,7 +2592,7 @@ PLUSMINUS_DATA = {
             "nav_aria": "Choix de la langue",
             "featureList": [
                 "Estimation des dépenses possibles selon le solde, les revenus attendus pris en compte, les factures à payer et le budget alimentation restant",
-                "Budget mensuel prévisionnel sur 17 catégories facultatives avec Analyse du plan",
+                "Budget mensuel prévisionnel sur 17 catégories de dépenses avec Analyse du plan",
                 "Estimation automatique du budget alimentation restant avec personnalisation pour la période en cours",
                 "Suivi facultatif des dettes (prêts, cartes et crédits à la consommation) avec mensualités associées et remboursements supplémentaires",
                 "Comparateur de mensualités en lecture seule avec estimation des économies annuelles",
@@ -4786,8 +4786,8 @@ def build_sitemap() -> str:
         ("wakeup/", "marketing.html", "2026-12-15"),
         # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
         ("plusminus/", "", "2026-12-05"),
-        ("plusminus/", "faq.html", "2026-12-12"),
-        ("plusminus/", "marketing.html", "2026-12-16"),
+        ("plusminus/", "faq.html", "2026-12-23"),
+        ("plusminus/", "marketing.html", "2026-12-23"),
     ]
 
     entries = []
