@@ -1,3 +1,7 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Private quiz bank and local database tools
+_joulupeli/private/
+_joulupeli/node_modules/
