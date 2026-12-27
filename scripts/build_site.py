@@ -357,11 +357,11 @@ ROOT_DATA = {
             {
                 "name": "WakeUp",
                 "icon_src": "../assets/icons/wakeup-icon.webp",
-                "summary": "Ett flexibelt alarm för ändrade planer. Avfärda, flytta en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.",
+                "summary": "Ett flexibelt alarm för ändrade planer. Hoppa över, flytta en gång eller pausa återkommande alarm utan att ändra ditt vanliga schema.",
                 "highlights": [
-                    "Hoppa över nästa alarm när Avfärda visas, flytta det en gång eller pausa det under resan",
+                    "Hoppa över nästa alarm när knappen “Hoppa över” visas, flytta det en gång eller pausa det under resan",
                     "När du har tillåtit alarm kan systemalarm ringa även i ljudlöst läge och Fokus",
-                    "Kategorier, redigering av flera alarm, egen slumringstid, nedräkning och egna larmljud",
+                    "Kategorier, redigering av flera alarm, egen snoozelängd, nedräkning och egna alarmljud",
                 ],
                 "primary_href": "../wakeup/sv/marketing.html",
                 "primary_label": "Utforska WakeUp",
@@ -442,9 +442,9 @@ ROOT_DATA = {
                 "icon_src": "../assets/icons/wakeup-icon.webp",
                 "summary": "Ein flexibler Wecker für wechselnde Pläne. Lass den nächsten Wecker aus, verschiebe ihn einmalig oder pausiere wiederkehrende Wecker, ohne deine Routine zu ändern.",
                 "highlights": [
-                    "Überspringe den nächsten Wecker, sobald „Auslassen“ angezeigt wird, verschiebe ihn einmalig oder pausiere ihn im Urlaub",
+                    "Lass den nächsten Wecker aus, sobald „Auslassen“ angezeigt wird, verschiebe ihn einmalig oder pausiere ihn im Urlaub",
                     "Mit der Wecker-Berechtigung können Systemwecker auch im Stumm- und Fokusmodus klingeln",
-                    "Kategorien, Mehrfachbearbeitung, flexible Schlummerdauer, Countdowns und eigene Wecktöne",
+                    "Kategorien, Mehrfachbearbeitung, flexible Schlummerdauer, Countdowns und eigene Weckertöne",
                 ],
                 "primary_href": "../wakeup/de/marketing.html",
                 "primary_label": "WakeUp entdecken",
@@ -498,7 +498,7 @@ ROOT_DATA = {
             ),
             (
                 "Gemacht für Datenschutz",
-                "Dein Budget, deine Wecker und deine Wecktöne werden auf deinem Gerät gespeichert. PlusMinus erhebt keine Nutzungsdaten für Analysen. WakeUp nutzt Firebase Analytics nur mit deiner Einwilligung.",
+                "Dein Budget, deine Wecker und deine Weckertöne werden auf deinem Gerät gespeichert. PlusMinus erhebt keine Nutzungsdaten für Analysen. WakeUp nutzt Firebase Analytics nur mit deiner Einwilligung.",
             ),
             (
                 "Natives Erlebnis",
@@ -608,7 +608,7 @@ ROOT_DATA = {
                 "icon_src": "../assets/icons/wakeup-icon.webp",
                 "summary": "Un réveil flexible pour les imprévus. Ignorez, ajustez une fois ou mettez en pause des alarmes récurrentes sans modifier votre rythme habituel.",
                 "highlights": [
-                    "Ignorez la prochaine alarme quand le bouton Ignorer s’affiche, décalez-la une seule fois ou suspendez-la pendant vos vacances",
+                    "Ignorez la prochaine alarme quand le bouton «\u00a0Ignorer\u00a0» s’affiche, décalez-la une seule fois ou mettez-la en pause pendant vos vacances",
                     "Avec votre autorisation, les alarmes système peuvent sonner en mode silencieux ou en mode Concentration",
                     "Catégories, édition groupée, rappel personnalisable, comptes à rebours et vos propres sons",
                 ],
@@ -4779,11 +4779,11 @@ def build_pm_privacy(lang_code: str) -> str:
 def build_sitemap() -> str:
     url_groups = [
         # Root landing pages (6)
-        ("", "", "2026-12-15"),
+        ("", "", "2026-12-27"),
         # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
-        ("wakeup/", "", "2026-12-05"),
-        ("wakeup/", "faq.html", "2026-12-05"),
-        ("wakeup/", "marketing.html", "2026-12-15"),
+        ("wakeup/", "", "2026-12-27"),
+        ("wakeup/", "faq.html", "2026-12-27"),
+        ("wakeup/", "marketing.html", "2026-12-27"),
         # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
         ("plusminus/", "", "2026-12-05"),
         ("plusminus/", "faq.html", "2026-12-23"),
