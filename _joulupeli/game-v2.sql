@@ -1,4 +1,4 @@
--- Install with the private bank via build-install.mjs. v1 data stays intact.
+-- Install with the private bank via build-install.mjs.
 begin;
 create schema if not exists joulu;
 revoke all on schema joulu from public, anon, authenticated;

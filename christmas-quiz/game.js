@@ -1,6 +1,5 @@
 import qr from './vendor/qr.mjs'
-import * as api from './service-v2.js'
-
+import * as api from './service.js?v=3'
 import { t, language, setLanguage, message, help } from './languages.js'
 
 const app = document.querySelector('#app'),

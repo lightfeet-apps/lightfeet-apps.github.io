@@ -31,12 +31,12 @@ Säilytä yksityinen varmuuskopio tiedostosta `private/cards-v2.json`. Git ohitt
 
 ## Supabase ja GitHub Pages
 
-1. Ota [anonyymit istunnot](https://supabase.com/docs/guides/auth/auth-anonymous) käyttöön Supabasessa. V2 käyttää niitä sekä vetäjille että tiimeille. GitHub OAuthia ei tarvita. Tarkista projektin tila ja käyttörajat ennen peli-iltaa.
+1. Ota [anonyymit istunnot](https://supabase.com/docs/guides/auth/auth-anonymous) käyttöön Supabasessa. Peli käyttää niitä sekä vetäjille että tiimeille. Tarkista projektin tila ja käyttörajat ennen peli-iltaa.
 2. Suorita `npm run build:install` ja aja syntyvä yksityinen `private/install-v2.sql` Supabasen SQL Editorissa pelien välissä. Se yhdistää tiedoston `game-v2.sql` ja 15 kaksikielistä kysymystä. Älä julkaise asennustiedostoa. Pidä `joulu`-skeema yksityisenä. Tarkista, että `select public.joulupeli_v2_ready()` palauttaa arvon `true` ja `public.joulu_signal_v2` kuuluu julkaisuun `supabase_realtime`.
 3. Aseta tiedostoon `../christmas-quiz/config.js` projektin URL ja julkinen [publishable key](https://supabase.com/docs/guides/getting-started/api-keys). Palvelinavaimet ja salaisuudet eivät kuulu selaimeen. Selaimet saavat Realtime-ilmoituksia ja hakevat oman pelitilanteensa myös säännöllisesti. Palvelin tarkistaa roolin, hyväksynnän ja huoneen. Huoneeseen mahtuu 24 tiimiä odottavat pyynnöt mukaan lukien. Istunto saa yrittää minuutissa neljä kertaa luontia ja kahdeksan kertaa liittymistä.
 4. Testaa erillisillä selainprofiileilla. Komento `python3 -m http.server 4322 --bind 127.0.0.1 --directory ../christmas-quiz` jakaa vain käyttöliittymän [esikatseluun](http://127.0.0.1:4322/). Esikatselu käyttää määritettyä Supabase-projektia. Testaa kaksi samanaikaista huonetta, molemmat kielet, QR-koodi, hyväksyntä, paluu peliin, lukitus ja tulokset. Sulje omat testihuoneet.
-5. Julkaise käyttöliittymä GitHub Pagesiin ja tarkista verkkoversio. Vain päivityksessä vanhasta yhden huoneen versiosta aja lopuksi `cutover.sql`, kun vanha peli on päättynyt. Se estää vanhaa sivua luomasta uutta peliä ja pyytää päivittämään sivun.
-6. Jos vanha versio on yhä asennettuna, palautuksen voi käynnistää komennolla `update joulu.settings_v2 set enabled=false where singleton`. Uusien v2-pelien luonti pysähtyy. Aktiivisia v2-pelejä voi jatkaa. Muut selaimet saavat päivityksessä vanhan käyttöliittymän, joka edellyttää aiempaa GitHub-kirjautumista ja vetäjäasetuksia. Käynnistä v2 uudelleen vanhojen pelien päätyttyä asettamalla `enabled=true`.
+5. Julkaise käyttöliittymä GitHub Pagesiin ja tarkista verkkoversio. Varmista myös, että vanha osoite välittää pelikoodin uuteen osoitteeseen.
+6. Voit keskeyttää uusien pelien luonnin komennolla `update joulu.settings_v2 set enabled=false where singleton`. Käynnissä olevia pelejä voi jatkaa. Salli uusien pelien luonti uudelleen komennolla `update joulu.settings_v2 set enabled=true where singleton`.
 
 ## Lähteet ja riippuvuudet
 
