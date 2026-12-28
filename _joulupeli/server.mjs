@@ -18,7 +18,7 @@ const addresses = Object.values(networkInterfaces())
   .map((a) => a.address)
 const ip = process.env.GAME_IP || addresses[0]
 if (lan && !addresses.includes(ip)) throw Error('Tarkista lähiverkon osoite (GAME_IP).')
-const joinBase = `http://${lan ? ip : '127.0.0.1'}:${port}/joulupeli/`
+const joinBase = `http://${lan ? ip : '127.0.0.1'}:${port}/christmas-quiz/`
 const types = {
   html: 'text/html',
   css: 'text/css',
@@ -45,14 +45,14 @@ const handler = async (req, res) => {
     return
   }
   const { pathname: path, search } = new URL(req.url, 'http://' + host)
-  // Keep the game code and resolve relative scripts and API calls under /joulupeli/.
-  if (path === '/joulupeli' || path === '/') {
-    res.writeHead(307, { Location: '/joulupeli/' + search }).end()
+  // Keep the game code and resolve relative scripts and API calls under /christmas-quiz/.
+  if (['/', '/christmas-quiz', '/joulupeli', '/joulupeli/', '/joulupeli/index.html'].includes(path)) {
+    res.writeHead(307, { Location: '/christmas-quiz/' + search }).end()
     return
   }
   const json = (body) =>
     res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(body))
-  if (path === '/joulupeli/practice' && req.method === 'POST') {
+  if (path === '/christmas-quiz/practice' && req.method === 'POST') {
     if (
       req.headers.origin !== 'http://' + host ||
       req.headers['content-type'] !== 'application/json'
@@ -81,21 +81,21 @@ const handler = async (req, res) => {
       return json({ error: error.code === 'P0001' ? error.message : 'NETWORK' })
     }
   }
-  if (path === '/joulupeli/config.js') {
+  if (path === '/christmas-quiz/config.js') {
     res
       .writeHead(200, { 'Content-Type': types.js })
       .end('export default ' + JSON.stringify({ practice: true, joinBase, loopback }))
     return
   }
-  const file = path === '/joulupeli/' ? 'index.html' : path.slice('/joulupeli/'.length)
+  const file = path === '/christmas-quiz/' ? 'index.html' : path.slice('/christmas-quiz/'.length)
   const type = types[file.split('.').pop()]
   if (
     type &&
-    path.startsWith('/joulupeli/') &&
+    path.startsWith('/christmas-quiz/') &&
     /^(vendor\/)?[A-Za-z0-9-]+\.[a-z0-9]+$/.test(file)
   ) {
     try {
-      const data = await readFile(new URL('../joulupeli/' + file, import.meta.url))
+      const data = await readFile(new URL('../christmas-quiz/' + file, import.meta.url))
       res.writeHead(200, { 'Content-Type': type }).end(data)
       return
     } catch {}
@@ -104,5 +104,5 @@ const handler = async (req, res) => {
 }
 http
   .createServer(handler)
-  .listen(port, '127.0.0.1', () => console.log(`Vetäjä http://127.0.0.1:${port}/joulupeli/`))
+  .listen(port, '127.0.0.1', () => console.log(`Vetäjä http://127.0.0.1:${port}/christmas-quiz/`))
 if (lan) http.createServer(handler).listen(port, ip, () => console.log('Tiimit ' + joinBase))

@@ -14,8 +14,8 @@ server=$!
 trap 'kill "$server" 2>/dev/null || true' EXIT
 for i in {1..40}; do
   kill -0 "$server" 2>/dev/null || exit 1
-  if curl -fs "http://127.0.0.1:$PORT/joulupeli/" >/dev/null; then
-    open "http://127.0.0.1:$PORT/joulupeli/"
+  if curl -fs "http://127.0.0.1:$PORT/christmas-quiz/" >/dev/null; then
+    open "http://127.0.0.1:$PORT/christmas-quiz/"
     wait "$server"
     exit
   fi
