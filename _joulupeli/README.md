@@ -1,45 +1,43 @@
-# Tähden jäljillä
+# Tähden jäljillä · Following the Star
 
-## Peli tällä Macilla
+[Avaa jouluvisa](https://lightfeetapps.com/joulupeli/). Jokainen seurue voi luoda oman pelin. Kirjautumista tai yhteistä salasanaa ei tarvita.
 
-Avaa Finderissa **Pelaa.command** ja pidä pääteikkuna auki. Käytä luotettua kodin Wi-Fi-verkkoa. Vetäjän kone ja puhelimet tarvitsevat yhteyden toisiinsa. Mahdollinen vierasverkon laite-eristys estää sen. Käynnistin tarvitsee Node.js:n (testattu versiolla 26) ja avaa selaimeen osoitteen http://127.0.0.1:4321/joulupeli/.
+## Peli-ilta
 
-1. Valitse **Pelinvetäjä** ja **Luo peli**. Näytä tietokoneen kuva televisiossa.
-2. Skannaa puhelimilla QR-koodi. Jos käytät numeroita, avaa puhelimella ruudun osoite ja anna koodi sekä tiimin lempinimi. Älä käytä pelaajien henkilötietoja.
-3. Tarkista tiimien nimet ääneen ja hyväksy vain tutut tiimit. Valitse **Aloita peli**. Liittyminen sulkeutuu.
-4. Tiimit keskustelevat jokaisesta kysymyksestä ja lukitsevat yhteisen vastauksensa. Kun kaikki lukitsevat, vetäjä voi lukea selityksen ja jatkaa seuraavaan tehtävään.
-5. Jos yhteys katkeaa, pidä sama välilehti auki tai lataa se uudelleen. Tiimin vieressä olevasta valikosta voit ohittaa tehtävän tiimin osalta tai poistaa tiimin. Aiemmin lukittu vastaus lasketaan, vaikka yhteys katkeaisi.
-6. Sulje peli vasta tulosten katselun jälkeen. Pysäytä palvelin pääteikkunassa painamalla Control+C.
+1. Avaa peli tietokoneella, valitse **Luo peli** ja näytä ruutu kaikille. Käyttäkää yhtä puhelinta tiimiä kohti. Vetäjäkin voi osallistua oman tiiminsä puhelimella.
+2. Skannaa puhelimella pelin QR-koodi tai avaa pelisivu ja kirjoita kuusinumeroinen pelikoodi. Anna tiimille lempinimi. Vältä henkilötietoja.
+3. Tarkista tiimien nimet ääneen ja hyväksy vain tutut tiimit. Valitse **Aloita peli**. Liittyminen sulkeutuu ja hyväksymättömät pyynnöt raukeavat.
+4. Jokainen laite voi vaihtaa kieltä painikkeilla **FI** ja **EN**. Valittu vaihtoehto, lukitus ja pisteet säilyvät. Keskustelkaa yhdessä ja lukitkaa yksi neljästä vaihtoehdosta. Nopeus ei vaikuta pisteisiin.
+5. Kun kaikki ovat vastanneet, näette oikean vastauksen, selityksen, raamatunkohdan ja pisteen saaneet tiimit. Kymmenennen kysymyksen jälkeen vetäjä voi avata juontovinkin yhteiselle näytölle. Vetäjä siirtyy seuraavaan kysymykseen.
+6. Oikeasta vastauksesta saa yhden pisteen. Enimmäistulos on 15 ja tasapisteillä sijoitus jaetaan. **Sulje peli** poistaa kyseisen huoneen, tiimit ja tulokset.
 
-Harjoituspeli toimii verkkoyhteyden osalta paikallisesti ja käyttää salaamatonta HTTP:tä. Se tunnistaa vetäjän tietokoneen paikallisen osoitteen perusteella. Ainoastaan kyseisen koneen selain voi ottaa vetäjän roolin. Tietokanta on muistissa ja tyhjenee palvelimen sulkeutuessa. Raamattuviitteiden avaaminen verkossa vaatii internetin.
+## Keskeytykset
 
-## Pelin kulku
+Verkkopeliin voi palata avaamalla sivun samalla laitteella ja samassa selainprofiilissa. Yhdessä profiilissa on yksi rooli, myös eri välilehdillä. Älä tyhjennä sivuston tietoja kesken pelin. Yksityinen selaus voi hävittää istunnon ikkunoiden sulkeutuessa.
 
-Pelin 15 kysymystä muodostavat yhden joulukertomuksen. Kussakin tehtävässä on neljä vaihtoehtoa ja yksi oikea vastaus. Oikeasta vastauksesta saa yhden pisteen. Enimmäispistemäärä on 15 ja tasapisteillä sijoitus jaetaan.
+Yhteyskatkon jälkeen peli hakee tilanteen automaattisesti. Tarvittaessa päivitä sivu. Vetäjä voi odottaa, ohittaa yksittäisen tehtävän tiimin valikosta tai poistaa tiimin. Aiemmin lukittu vastaus lasketaan yhteyskatkosta huolimatta. Poistuminen vie tiimin pisteet eikä käynnistyneeseen peliin pääse takaisin uutena tiiminä.
 
-Lue tarvittaessa johdanto, kysymys ja vaihtoehdot ääneen. Kun kaikki tiimit ovat lukinneet vastauksensa, peli näyttää oikean vastauksen, selityksen ja linkin Raamattu Kansalle -käännökseen. Kymmenennen vastauksen kohdalla voit avata **Juontovinkin** ennen seuraavaa kysymystä. Vinkki avautuu pelinvetäjän näytölle, joten se näkyy myös sitä seuraaville pelaajille.
+Huone vanhenee kuusi tuntia luomisesta. Vanhentuneet huoneet siivotaan uuden pelin luonnin yhteydessä. Supabase Authin anonyymit käyttäjätietueet jäävät projektiin ja ne voidaan siivota erikseen.
 
-Kun pelin tiedostot päivittyvät, käynnistä paikallinen palvelin uudelleen pelien välissä ja päivitä selaimet. Päivitä Supabase suorittamalla ensin `game.sql` ja sitten `private/cards.sql` ennen uuden käyttöliittymän julkaisua.
+## Paikallinen harjoittelu ja testaus
 
-## Tiedostot
+Säilytä yksityinen varmuuskopio tiedostosta `private/cards-v2.json`. Git ohittaa koko `private/`-kansion, joten tuore klooni tarvitsee kysymyspankin erikseen. Älä jaa koko tietovarastoa tiedostopalvelimella.
 
-- `../joulupeli/` on GitHub Pagesiin tarkoitettu staattinen käyttöliittymä. Peli käyttää paikallisia fontteja.
-- `game.sql` sisältää pelin säännöt, käyttöoikeudet ja Supabase Realtime -ilmoitukset.
-- `private/cards.sql` sisältää yksityiset tehtävät, vastaukset ja jaeviitteet. **Säilytä siitä oma yksityinen varmuuskopio.** Git jättää kansion tarkoituksella pois, joten tuore klooni tarvitsee sen erikseen. Älä tarjoa tietovaraston juurta tavallisella tiedostopalvelimella.
-- `local.mjs`, `server.mjs` ja `test.mjs` ajavat samaa SQL-logiikkaa paikallisessa PGlite-tietokannassa. Testit voi ajaa tästä kansiosta komennoilla `npm ci` ja `npm test`. Pelkkään yhden koneen testiin sopii `npm start`. Avaa yksi välilehti vetäjälle ja erilliset uudet välilehdet tiimeille.
+- Macilla **Pelaa.command** käynnistää harjoituspelin osoitteessa [127.0.0.1](http://127.0.0.1:4321/joulupeli/). Pidä pääteikkuna auki. Lopeta painamalla Control+C. Käytä luotettua kotiverkkoa, sillä liikenne kulkee salaamattomana. Puhelimet tarvitsevat yhteyden vetäjän koneeseen. Pelin voi luoda vain vetäjän koneen paikallisosoitteessa.
+- Aja tämän kansion sisällä `npm ci` ja `npm start` yhden koneen harjoitteluun. Avaa [harjoituspeli](http://127.0.0.1:4318/joulupeli/) ja tiimeille omat uudet välilehdet. Harjoittelussa tunniste on välilehtikohtainen. PGlite-tietokanta tyhjenee palvelimen sulkeutuessa. Raamattuviitteiden avaaminen vaatii internetin.
+- `npm test` testaa pelisäännöt ja käyttöoikeudet. `npm run test:load` simuloi paikallisesti viisi ja kymmenen huonetta, joissa on vetäjä ja kolme tiimiä. Ajat eivät sisällä verkkoliikennettä. Testattu Node.js-versiolla 26.
 
-## Verkkoversion käyttöönotto
+## Supabase ja GitHub Pages
 
-1. Käytä erillistä Supabase-projektia. Suorita SQL Editorissa ensin `game.sql` ja sitten paikallinen `private/cards.sql`. Säilytä joulu-skeema yksityisenä. Tarkista että `public.joulu_signal` on mukana supabase_realtime-julkaisussa. Realtime välittää ilmoituksia, ja selaimet hakevat tilanteen myös säännöllisesti uudelleen.
-2. Ota [anonyymit istunnot](https://supabase.com/docs/guides/auth/auth-anonymous) käyttöön tiimeille ja [GitHub OAuth](https://supabase.com/docs/guides/auth/social-sign-in/auth-github) vetäjälle. Aseta GitHubin OAuth-sovelluksen callback-osoitteeksi Supabasen näyttämä osoite. OAuth-salaisuus kuuluu vain Supabaseen. Lisää [sallittuihin paluuosoitteisiin](https://supabase.com/docs/guides/auth/redirect-urls) `https://lightfeetapps.com/joulupeli/` ja testausta varten väliaikaisesti paikallisen staattisen esikatselun tarkka osoite.
-3. Aseta `../joulupeli/config.js`-tiedostoon projektin URL ja julkinen [publishable key](https://supabase.com/docs/guides/getting-started/api-keys). Älä tallenna service_role-avainta, salasanoja tai muita salaisuuksia julkaistaviin tiedostoihin.
-4. Testaa ennen julkaisua staattisella palvelimella, joka jakaa ainoastaan `joulupeli/`-kansion. Esimerkiksi `python3 -m http.server 4322 --bind 127.0.0.1 --directory ../joulupeli` palvelee osoitteessa `http://127.0.0.1:4322/`. Käynnistimen lähiverkkoversio käyttää erillistä harjoitustietokantaa.
-5. Kirjaudu kerran GitHubilla esikatselussa. Aluksi oikeuksia ei ole. Tarkista Supabasen Authentication → Users -näkymässä oikean GitHub-käyttäjän oma Supabase UUID. Lisää vain se komennolla `insert into joulu.owner(id) values ('TARKISTETTU-UUID')`. Lataa peli uudelleen. Pelkkä GitHub-kirjautuminen ei luo vetäjän oikeuksia.
-6. Varmista vetäjä, kolmen tiimin hyväksyntä, hylätyn käyttäjän pääsyn esto, lukitus ja tulokset ennen julkaisua. Julkaise GitHub Pagesin normaalilla menetelmällä ja tarkista kirjautuminen sekä QR-koodin kohde osoitteessa `https://lightfeetapps.com/joulupeli/`. Poista väliaikainen paluuosoite.
-7. Tarkista [maksuttoman projektin tila](https://supabase.com/pricing) ennen peli-iltaa ja herätä se tarvittaessa. Sulje peli lopuksi, jolloin tiiminimet ja pisteet poistuvat. Supabase Authin anonyymit käyttäjätietueet jäävät projektiin ja ne voidaan siivota erikseen. Pelihuone sulkeutuu kuudessa tunnissa, ja uuden pelin luonti tyhjentää edellisen pelin tiedot.
+1. Ota [anonyymit istunnot](https://supabase.com/docs/guides/auth/auth-anonymous) käyttöön Supabasessa. V2 käyttää niitä sekä vetäjille että tiimeille. GitHub OAuthia ei tarvita. Tarkista projektin tila ja käyttörajat ennen peli-iltaa.
+2. Suorita `npm run build:install` ja aja syntyvä yksityinen `private/install-v2.sql` Supabasen SQL Editorissa pelien välissä. Se yhdistää tiedoston `game-v2.sql` ja 15 kaksikielistä kysymystä. Älä julkaise asennustiedostoa. Pidä `joulu`-skeema yksityisenä. Tarkista, että `select public.joulupeli_v2_ready()` palauttaa arvon `true` ja `public.joulu_signal_v2` kuuluu julkaisuun `supabase_realtime`.
+3. Aseta tiedostoon `../joulupeli/config.js` projektin URL ja julkinen [publishable key](https://supabase.com/docs/guides/getting-started/api-keys). Palvelinavaimet ja salaisuudet eivät kuulu selaimeen. Selaimet saavat Realtime-ilmoituksia ja hakevat oman pelitilanteensa myös säännöllisesti. Palvelin tarkistaa roolin, hyväksynnän ja huoneen. Huoneeseen mahtuu 24 tiimiä odottavat pyynnöt mukaan lukien. Istunto saa yrittää minuutissa neljä kertaa luontia ja kahdeksan kertaa liittymistä.
+4. Testaa erillisillä selainprofiileilla. Komento `python3 -m http.server 4322 --bind 127.0.0.1 --directory ../joulupeli` jakaa vain käyttöliittymän [esikatseluun](http://127.0.0.1:4322/). Esikatselu käyttää määritettyä Supabase-projektia. Testaa kaksi samanaikaista huonetta, molemmat kielet, QR-koodi, hyväksyntä, paluu peliin, lukitus ja tulokset. Sulje omat testihuoneet.
+5. Julkaise käyttöliittymä GitHub Pagesiin ja tarkista verkkoversio. Vain päivityksessä vanhasta yhden huoneen versiosta aja lopuksi `cutover.sql`, kun vanha peli on päättynyt. Se estää vanhaa sivua luomasta uutta peliä ja pyytää päivittämään sivun.
+6. Jos vanha versio on yhä asennettuna, palautuksen voi käynnistää komennolla `update joulu.settings_v2 set enabled=false where singleton`. Uusien v2-pelien luonti pysähtyy. Aktiivisia v2-pelejä voi jatkaa. Muut selaimet saavat päivityksessä vanhan käyttöliittymän, joka edellyttää aiempaa GitHub-kirjautumista ja vetäjäasetuksia. Käynnistä v2 uudelleen vanhojen pelien päätyttyä asettamalla `enabled=true`.
 
 ## Lähteet ja riippuvuudet
 
-Kysymykset, vastaukset ja selitykset ovat pelinvetäjän toimittamasta aineistosta. Pelin jaeviitteet linkittävät [Raamattu Kansalle -käännökseen](https://www.bible.com/fi/versions/1745) (© 2012 Raamattu Kansalle ry). [Yhdistyksen ohje](https://raamattukansalle.fi/rk-raamattu/) koskee suoria lainauksia.
+Kysymykset ja selitykset perustuvat pelinvetäjän toimittamaan aineistoon. Jaeviitteet linkittävät valitun kielen mukaan käännökseen [Raamattu Kansalle 2012](https://www.bible.com/fi/versions/1745) tai [New King James Version](https://www.bible.com/versions/114).
 
 Kuvitus on luotu ImageGenillä hyväksytyn Betlehemin yö -luonnoksen pohjalta. Selaimessa käytetään Supabase JS 2.120.1 -kirjaston UMD-julkaisua, jonka loppuun on lisätty ES-moduulivienti, qrcode-generator 2.0.4 -kirjastoa sekä Alegreya- ja Nunito Sans -fontteja. Lisenssit ovat `../joulupeli/vendor/`-kansiossa.

@@ -1,11 +1,12 @@
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
-import { database, owner } from './local.mjs'
+import { database } from './local.mjs'
 
+const owner = randomUUID()
 const { db, play } = await database()
 after(() => db.close())
-const bank = (await db.query('select card from joulu.questions order by n')).rows
+const bank = (await db.query('select card from joulu.cards_v2 order by n')).rows
 const users = Array.from({ length: 3 }, () => randomUUID())
 const admin = (act, args) => play(owner, act, args)
 const state = (u) => play(u, 'state')
@@ -15,23 +16,26 @@ const scores = (data) => users.map((_, i) => teamFor(data, i).score)
 
 test('Supabase safe updates require a WHERE clause for each DELETE and UPDATE', async () => {
   const { rows } = await db.query(
-    "select prosrc from pg_proc where oid='public.joulupeli(text,jsonb)'::regprocedure",
+    "select prosrc from pg_proc where oid='public.joulupeli_v2(text,jsonb)'::regprocedure",
   )
   const statements = rows[0].prosrc.match(/^\s*(?:delete from|update)\s+[^;]+;/gim)
   assert.ok(statements?.length)
   for (const sql of statements) assert.match(sql, /\bwhere\b/i)
 })
 
-test('anonymous sessions cannot select the bank or perform host actions', async () => {
+test('only the host can manage a room and no client can read the bank directly', async () => {
   await assert.rejects(
     db.transaction(async (tx) => {
       await tx.exec('set local role authenticated')
-      await tx.exec('select * from joulu.questions')
+      await tx.exec('select * from joulu.cards_v2')
     }),
     /permission denied/,
   )
-  for (const op of ['create', 'approve', 'remove', 'skip', 'start', 'close', 'next'])
-    await assert.rejects(play(users[0], op), /Vain pelinvetäjä/)
+  const { room, code } = await admin('create')
+  await play(users[0], 'join', { code, name: 'pending' })
+  for (const op of ['approve', 'remove', 'skip', 'start', 'close', 'next'])
+    await assert.rejects(play(users[0], op, { room }), /HOST/)
+  await admin('close', { room })
 })
 
 async function setup() {
@@ -52,7 +56,11 @@ async function setup() {
   return first
 }
 
-const cards = bank.map((row) => row.card)
+const cards = bank.map((row) => ({
+  ...row.card.fi,
+  correct: row.card.correct,
+  book: row.card.passage.slice(0, 5),
+}))
 test('15 Christmas questions in the supplied order', () => {
   assert.equal(cards.length, 15)
   assert.equal(new Set(cards.map((c) => c.title)).size, 15)
@@ -81,8 +89,8 @@ test('Game plays through with private choices, single scoring and a shared win',
     const n = i + 1
     assert.equal(turn.n, n)
     assert.equal(turn.stage, 'question')
-    assert.equal(turn.card.title, c.title)
-    assert.deepEqual(turn.card.choices, c.choices)
+    assert.equal(turn.card.fi.title, c.title)
+    assert.deepEqual(turn.card.fi.choices, c.choices)
     assert.equal(turn.card.correct, undefined)
     assert.equal(turn.card.why, undefined)
     assert.equal((await state(users[1])).card.music, undefined)
@@ -94,16 +102,18 @@ test('Game plays through with private choices, single scoring and a shared win',
     assert.equal(waiting.choice, null)
     assert.equal(teamFor(waiting, 0).won, null)
     assert.equal(teamFor(waiting, 0).score, i)
-    assert.deepEqual(Object.keys(waiting.card).sort(), ['choices', 'title'])
-    assert.equal((await admin('next', { room, n })).stage, 'question')
+    assert.deepEqual(Object.keys(waiting.card).sort(), ['en', 'fi'])
+    for (const lang of ['fi', 'en'])
+      assert.deepEqual(Object.keys(waiting.card[lang]).sort(), ['choices', 'title'])
+    await assert.rejects(admin('next', { room, n }), /STALE/)
     await Promise.all([lock(users[1], c.correct), lock(users[2], (c.correct + 2) % 4)])
     const result = await state(owner)
     assert.equal(result.stage, 'reveal')
     assert.equal(result.card.correct, c.correct)
-    assert.equal(result.card.ref, c.ref)
-    assert.equal(result.card.why, c.why)
-    assert.equal(result.card.cue, c.cue)
-    assert.equal((await state(users[1])).card.cue, undefined)
+    assert.equal(result.card.fi.ref, c.ref)
+    assert.equal(result.card.fi.why, c.why)
+    assert.equal(result.card.fi.cue, c.cue)
+    assert.equal((await state(users[1])).card.fi.cue, undefined)
     assert.deepEqual(scores(result), [n, n, 0])
     await assert.rejects(lock(users[1], c.correct))
     turn = await admin('next', { room, n })
@@ -121,7 +131,7 @@ test('offline team can be skipped or removed without blocking reveal', async () 
   const team = teamFor(first, 2).id
   for (const n of [1, 2]) {
     for (const user of users.slice(0, 2)) await play(user, 'lock', { room, n, choice: 1 })
-    await db.query("update joulu.teams set seen=now()-interval '1 minute' where id=$1", [team])
+    await db.query("update joulu.members_v2 set seen=now()-interval '1 minute' where id=$1", [team])
     assert.ok(teamFor(await state(owner), 2).offline)
     const result = await admin(n === 1 ? 'skip' : 'remove', { room, n, team })
     assert.equal(result.stage, 'reveal')
@@ -135,4 +145,65 @@ test('offline team can be skipped or removed without blocking reveal', async () 
   }
   assert.equal((await state(users[2])).stage, 'home')
   await admin('close', { room })
+})
+
+test('both translations cover every card and share one answer key', () => {
+  for (const { card: c } of bank) {
+    for (const lang of ['en', 'fi']) {
+      const t = c[lang]
+      assert.equal(t.choices.length, 4)
+      assert.ok(t.choices[c.correct] && t.why && t.title.endsWith('?'))
+      assert.equal(t.ref.split(':')[1].replace('–', '-'), c.passage.slice(6))
+    }
+    assert.equal(c.fi.ref.replace('Luuk.', 'Luke').replace('Matt.', 'Matthew'), c.en.ref)
+    assert.equal(!!c.en.cue, !!c.fi.cue)
+  }
+})
+async function enter(host, user, name = 'Paimenet') {
+  const { room, code } = await play(host, 'create')
+  const pending = await play(user, 'join', { code, name })
+  assert.equal(pending.room, room)
+  const team = (await state(host)).teams.find((t) => t.name === name).id
+  await play(host, 'approve', { room, team })
+  return { room, code, team }
+}
+test('isolated rooms, foreign commands, stale tabs, exit and expiry', async () => {
+  const [a, b, x, y] = Array.from({ length: 4 }, () => randomUUID())
+  const one = await enter(a, x),
+    two = await enter(b, y)
+  assert.notEqual(one.code, two.code)
+  assert.equal((await play(a, 'create')).room, one.room)
+  assert.equal((await play(x, 'join', { code: two.code, name: 'Swap' })).room, one.room)
+  await assert.rejects(play(b, 'close', one), /STALE/)
+  await assert.rejects(play(a, 'remove', { room: one.room, team: two.team }), /STALE/)
+  await play(a, 'start', one)
+  assert.equal((await state(y)).stage, 'lobby')
+  await play(x, 'lock', { room: one.room, n: 1, choice: cards[0].correct })
+  assert.equal((await state(a)).teams[0].score, 1)
+  await play(b, 'start', two)
+  assert.equal((await state(y)).teams[0].score, 0)
+  await play(a, 'close', one)
+  assert.equal((await state(y)).stage, 'question')
+  const three = await enter(a, x)
+  await assert.rejects(play(a, 'close', one), /STALE/)
+  assert.equal((await state(a)).room, three.room)
+  await db.query("update joulu.rooms_v2 set expires=now()-interval '1 second' where id=$1", [
+    three.room,
+  ])
+  assert.equal((await state(a)).stage, 'home')
+  assert.equal((await state(x)).stage, 'home')
+  await play(y, 'leave', two)
+  assert.equal((await state(b)).stage, 'empty')
+  await play(b, 'close', two)
+})
+test('rate limit persists across games, new players cannot see a room without approval', async () => {
+  const id = randomUUID()
+  for (let n = 0; n < 8; n++)
+    assert.equal((await play(id, 'join', { code: '000000', name: 'Foo' })).error, 'CODE')
+  assert.equal((await play(id, 'join', { code: '000000', name: 'Foo' })).error, 'LIMIT')
+  for (let n = 0; n < 4; n++) {
+    const { room } = await play(id, 'create')
+    await play(id, 'close', { room })
+  }
+  assert.equal((await play(id, 'create')).error, 'LIMIT')
 })

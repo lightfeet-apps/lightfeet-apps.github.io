@@ -3,7 +3,7 @@ import http from 'node:http'
 import { networkInterfaces } from 'node:os'
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { database, owner } from './local.mjs'
+import { database } from './local.mjs'
 const { play } = await database()
 const port = Number(process.env.PORT || 4318)
 const lan = process.argv.includes('--lan')
@@ -53,7 +53,10 @@ const handler = async (req, res) => {
   const json = (body) =>
     res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(body))
   if (path === '/joulupeli/practice' && req.method === 'POST') {
-    if (req.headers.origin !== 'http://' + host || req.headers['content-type'] !== 'application/json') {
+    if (
+      req.headers.origin !== 'http://' + host ||
+      req.headers['content-type'] !== 'application/json'
+    ) {
       res.writeHead(403).end()
       return
     }
@@ -65,16 +68,17 @@ const handler = async (req, res) => {
       }
       const { token, act, args } = JSON.parse(data)
       if (act === 'session') {
-        if (args.host && !loopback) return json({ error: 'Vetäjä kirjautuu omalta koneelta.' })
         const key = randomUUID()
-        if (sessions.size >= 500) return json({ error: 'Liian monta istuntoa.' })
-        sessions.set(key, { user: args.host ? owner : randomUUID(), until: Date.now() + 21600000 })
+        if (sessions.size >= 500) return json({ error: 'BUSY' })
+        sessions.set(key, { user: randomUUID(), until: Date.now() + 86400000 })
         return json({ key })
       }
       if (!sessions.has(token)) return json({ expired: true })
+      if (act === 'create' && !loopback) return json({ error: 'HOST' })
+      sessions.get(token).until = Date.now() + 86400000
       return json(await play(sessions.get(token).user, act, args))
     } catch (error) {
-      return json({ error: error.code === 'P0001' ? error.message : 'Pyyntö epäonnistui.' })
+      return json({ error: error.code === 'P0001' ? error.message : 'NETWORK' })
     }
   }
   if (path === '/joulupeli/config.js') {
@@ -85,7 +89,11 @@ const handler = async (req, res) => {
   }
   const file = path === '/joulupeli/' ? 'index.html' : path.slice('/joulupeli/'.length)
   const type = types[file.split('.').pop()]
-  if (type && path.startsWith('/joulupeli/') && /^(vendor\/)?[A-Za-z0-9-]+\.[a-z0-9]+$/.test(file)) {
+  if (
+    type &&
+    path.startsWith('/joulupeli/') &&
+    /^(vendor\/)?[A-Za-z0-9-]+\.[a-z0-9]+$/.test(file)
+  ) {
     try {
       const data = await readFile(new URL('../joulupeli/' + file, import.meta.url))
       res.writeHead(200, { 'Content-Type': type }).end(data)

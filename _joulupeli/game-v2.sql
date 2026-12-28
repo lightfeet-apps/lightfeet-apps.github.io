@@ -1,0 +1,276 @@
+-- Install with the private bank via build-install.mjs. v1 data stays intact.
+begin;
+create schema if not exists joulu;
+revoke all on schema joulu from public, anon, authenticated;
+create table if not exists joulu.cards_v2 (
+  n integer primary key check(n between 1 and 15),
+  card jsonb not null check (
+    (card->>'correct')::integer between 0 and 3
+    and jsonb_array_length(card#>'{fi,choices}')=4
+    and jsonb_array_length(card#>'{en,choices}')=4
+  )
+);
+create table if not exists joulu.rooms_v2 (
+  id uuid primary key default gen_random_uuid(),
+  code text unique not null check(code ~ '^[0-9]{6}$'),
+  stage text not null default 'lobby' check(stage in ('lobby','question','reveal','final','empty')),
+  n integer not null default 0 check(n between 0 and 15),
+  expires timestamptz not null default now() + interval '6 hours'
+);
+create index if not exists room_expiry on joulu.rooms_v2(expires);
+
+-- A single membership per identity. Only the host has a null name.
+create table if not exists joulu.members_v2 (
+  uid uuid primary key,
+  room_id uuid not null references joulu.rooms_v2(id) on delete cascade,
+  id uuid unique not null default gen_random_uuid(),
+  name text check (char_length(name) between 1 and 24),
+  approved boolean not null default false,
+  score integer not null default 0,
+  choice integer check(choice between 0 and 3),
+  skipped boolean not null default false,
+  seen timestamptz not null default now(),
+  joined timestamptz not null default now()
+);
+create unique index if not exists room_host on joulu.members_v2(room_id) where name is null;
+create unique index if not exists room_names on joulu.members_v2(room_id,lower(name));
+create table if not exists joulu.attempts_v2 (
+  uid uuid not null, action text not null, stamp timestamptz not null default clock_timestamp()
+);
+create index if not exists attempt_owner on joulu.attempts_v2(uid,action,stamp);
+create index if not exists attempt_expiry on joulu.attempts_v2(stamp);
+create table if not exists joulu.settings_v2 (
+  singleton boolean primary key default true check(singleton),
+  enabled boolean not null default true
+);
+insert into joulu.settings_v2 default values on conflict do nothing;
+alter table joulu.cards_v2 enable row level security;
+alter table joulu.rooms_v2 enable row level security;
+alter table joulu.members_v2 enable row level security;
+alter table joulu.attempts_v2 enable row level security;
+alter table joulu.settings_v2 enable row level security;
+revoke all on joulu.cards_v2, joulu.rooms_v2, joulu.members_v2, joulu.attempts_v2, joulu.settings_v2
+  from public, anon, authenticated;
+
+-- Realtime carries only a per-user invalidation. Membership and answers stay private.
+create table if not exists public.joulu_signal_v2 (
+  recipient uuid primary key, changed_at timestamptz not null default clock_timestamp()
+);
+alter table public.joulu_signal_v2 enable row level security;
+revoke all on public.joulu_signal_v2 from public, anon, authenticated;
+grant select on public.joulu_signal_v2 to authenticated;
+drop policy if exists own_signal_v2 on public.joulu_signal_v2;
+create policy own_signal_v2 on public.joulu_signal_v2 for select to authenticated
+  using (recipient=(select auth.uid()));
+do $$ begin
+  if exists(select from pg_publication where pubname='supabase_realtime') and not exists
+    (select from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='joulu_signal_v2')
+  then alter publication supabase_realtime add table public.joulu_signal_v2; end if;
+end $$;
+
+-- Called on new games and by the optional scheduled job.
+create or replace function joulu.cleanup_v2() returns void
+language plpgsql set search_path=pg_catalog,joulu,pg_temp as $$
+begin
+  delete from rooms_v2 where id in
+    (select id from rooms_v2 where expires<=now() order by id for update skip locked);
+  delete from attempts_v2 where stamp < now()-interval '1 minute';
+  delete from public.joulu_signal_v2 where changed_at < now()-interval '6 hours'
+    and not exists (select from members_v2 where uid=recipient);
+end;
+$$;
+revoke all on function joulu.cleanup_v2() from public, anon, authenticated;
+
+create or replace function public.joulupeli_v2_ready() returns boolean
+language sql stable security definer set search_path=pg_catalog,joulu,pg_temp as $$
+  select exists(select from settings_v2 where enabled) and (select count(*)=15 from cards_v2)
+$$;
+revoke all on function public.joulupeli_v2_ready() from public;
+grant execute on function public.joulupeli_v2_ready() to anon,authenticated;
+
+create or replace function public.joulupeli_v2(act text, args jsonb default '{}')
+returns jsonb language plpgsql security definer set search_path=pg_catalog,joulu,pg_temp
+as $$
+declare
+  u uuid := auth.uid();
+  r rooms_v2;
+  me members_v2;
+  host boolean;
+  target uuid;
+  team_name text;
+  picked integer;
+  q jsonb;
+  item jsonb;
+  roster jsonb;
+  changed boolean := false;
+  all_devices boolean := false;
+  leaving boolean := false;
+  home constant jsonb := '{"stage":"home","total":15}';
+begin
+  if u is null then raise exception 'AUTH'; end if;
+  if act is null or act not in ('state','create','join','approve','remove','skip','start','next','lock','leave','close') then
+    raise exception 'INVALID';
+  end if;
+
+  -- Two tabs sharing one session must not create two rooms or occupy two roles.
+  if act in ('create','join') then
+    perform pg_advisory_xact_lock(hashtextextended(u::text, 938));
+    if exists(select from members_v2 m join rooms_v2 g on g.id=m.room_id
+              where m.uid=u and g.expires>now()) then
+      act:='state';
+    else
+      if (select count(*) from attempts_v2 where uid=u and action=act and stamp>now()-interval '1 minute')
+          >= (case when act='create' then 4 else 8 end) then
+        return '{"error":"LIMIT"}'::jsonb;
+      end if;
+      insert into attempts_v2(uid,action) values(u,act);
+      delete from rooms_v2 where expires<=now() and id=(select room_id from members_v2 where uid=u);
+    end if;
+  end if;
+
+  if act='create' then
+    if not public.joulupeli_v2_ready() then return '{"error":"PAUSED"}'::jsonb; end if;
+    perform cleanup_v2();
+    for i in 1..12 loop
+      insert into rooms_v2(code) values((100000+floor(random()*900000)::integer)::text)
+        on conflict(code) do nothing returning * into r;
+      exit when found;
+    end loop;
+    if r.id is null then return '{"error":"BUSY"}'::jsonb; end if;
+    insert into members_v2(uid,room_id) values(u,r.id);
+  elsif act='join' then
+    select * into r from rooms_v2
+      where code=args->>'code' and stage='lobby' and expires>now() for update;
+    if not found then return '{"error":"CODE"}'::jsonb; end if;
+    team_name:=trim(regexp_replace(args->>'name','[[:space:]]+',' ','g'));
+    if team_name is null or char_length(team_name) not between 1 and 24 or team_name ~ '[[:cntrl:]]' then
+      return '{"error":"NAME"}'::jsonb;
+    end if;
+    if (select count(*) from members_v2 where room_id=r.id and name is not null)>=24 then
+      return '{"error":"FULL"}'::jsonb;
+    end if;
+    insert into members_v2(uid,room_id,name) values(u,r.id,team_name) on conflict do nothing;
+    if not found then return '{"error":"TAKEN"}'::jsonb; end if;
+    changed:=true;
+  else
+    -- Serialise only this room, including concurrent final answers.
+    select * into r from rooms_v2
+      where id=(select room_id from members_v2 where uid=u) and expires>now() for update;
+    if not found then return home; end if;
+    if act<>'state' and (args->>'room') is distinct from r.id::text then raise exception 'STALE'; end if;
+  end if;
+
+  select * into me from members_v2 where uid=u and room_id=r.id;
+  if not found then return home; end if;
+  host:=me.name is null;
+  if act in ('create','join') then
+    insert into public.joulu_signal_v2(recipient) values(u) on conflict(recipient)
+      do update set changed_at=clock_timestamp();
+  end if;
+  if not host and act not in ('state','join','lock','leave') then raise exception 'HOST'; end if;
+
+  if act='close' then
+    update public.joulu_signal_v2 set changed_at=clock_timestamp()
+      where recipient in (select uid from members_v2 where room_id=r.id);
+    delete from rooms_v2 where id=r.id;
+    return home;
+  elsif act='leave' then
+    if host then raise exception 'INVALID'; end if;
+    delete from members_v2 where uid=u and room_id=r.id;
+    leaving:=true;
+    changed:=true;
+    all_devices:=me.approved;
+    if r.stage<>'lobby' and not exists(select from members_v2 where room_id=r.id and approved) then
+      r.stage:='empty';
+    end if;
+  elsif act in ('approve','remove','skip') then
+    target:=(args->>'team')::uuid;
+    if act='approve' and r.stage='lobby' then
+      update members_v2 set approved=true where room_id=r.id and id=target and name is not null;
+    elsif act='remove' and r.stage in ('lobby','question') then
+      if r.stage='question' and (select count(*) from members_v2 where room_id=r.id and approved)<=1 then
+        raise exception 'LAST';
+      end if;
+      delete from members_v2 where room_id=r.id and id=target and name is not null;
+    elsif act='skip' and r.stage='question' and r.n=(args->>'n')::integer then
+      update members_v2 set skipped=true where room_id=r.id and id=target and approved and choice is null;
+    else raise exception 'STALE';
+    end if;
+    if not found then raise exception 'STALE'; end if;
+    changed:=true;
+    all_devices:=true;
+  elsif act='start' then
+    if r.stage<>'lobby' then raise exception 'STALE'; end if;
+    if not exists(select from members_v2 where room_id=r.id and approved) then raise exception 'APPROVE'; end if;
+    delete from members_v2 where room_id=r.id and name is not null and not approved;
+    r.n:=1; r.stage:='question'; changed:=true; all_devices:=true;
+  elsif act='next' then
+    if r.stage<>'reveal' or r.n is distinct from (args->>'n')::integer then raise exception 'STALE'; end if;
+    if r.n=15 then
+      r.stage:='final';
+    else
+      update members_v2 set choice=null, skipped=false where room_id=r.id and approved;
+      r.n:=r.n+1;
+      r.stage:='question';
+    end if;
+    changed:=true; all_devices:=true;
+  elsif act='lock' then
+    if not me.approved or me.skipped or r.stage<>'question'
+      or r.n is distinct from (args->>'n')::integer or me.choice is not null then
+      raise exception 'LOCKED';
+    end if;
+    picked:=(args->>'choice')::integer;
+    if picked is null or picked not between 0 and 3 then raise exception 'PICK'; end if;
+    update members_v2 set choice=picked where room_id=r.id and uid=u;
+    me.choice:=picked;
+    changed:=true;
+  end if;
+
+  if not host and not leaving then
+    update members_v2 set seen=now() where uid=u and room_id=r.id and seen<now()-interval '4 seconds';
+  end if;
+  if r.stage in ('question','reveal') then
+    select card into strict q from cards_v2 where n=r.n;
+    if r.stage='question' and changed and not exists(
+      select from members_v2 where room_id=r.id and approved and not skipped and choice is null
+    ) then
+      update members_v2 set score=score+1 where room_id=r.id and approved and choice=(q->>'correct')::integer;
+      r.stage:='reveal'; all_devices:=true;
+    end if;
+  end if;
+  if changed then
+    update rooms_v2 set stage=r.stage,n=r.n where id=r.id and (stage<>r.stage or n<>r.n);
+    -- For pending requests and intermediate locks only the host needs an update.
+    update public.joulu_signal_v2 set changed_at=clock_timestamp()
+      where recipient in (select uid from members_v2 where room_id=r.id and (all_devices or name is null))
+      and recipient<>u;
+  end if;
+  if leaving then return home; end if;
+  if not host and not me.approved then
+    return jsonb_build_object('stage','pending','room',r.id,'name',me.name);
+  end if;
+  if r.stage in ('question','reveal') then
+    select jsonb_object_agg(lang,jsonb_build_object(
+      'title',q->lang->'title','choices',q->lang->'choices'
+    )) into item from unnest(array['fi','en']) as lang;
+    if r.stage='reveal' then
+      item:=q;
+      if not host then item:=item #- '{fi,cue}' #- '{en,cue}'; end if;
+    end if;
+  end if;
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id',id,'name',name,'approved',approved,'score',score,'skipped',skipped,
+    'locked',choice is not null,'offline',host and seen<now()-interval '22 seconds',
+    'won',case when r.stage='reveal' then choice=(q->>'correct')::integer end
+  ) order by joined,id),'[]'::jsonb) into roster from members_v2
+    where room_id=r.id and name is not null and (approved or host);
+  return jsonb_build_object('host',host,'room',r.id,'stage',r.stage,'n',r.n,'card',item,'total',15,
+    'code',case when host and r.stage='lobby' then r.code end,'teams',roster,
+    'me',me.id,'choice',me.choice);
+end;
+$$;
+revoke all on function public.joulupeli_v2(text,jsonb) from public,anon;
+grant execute on function public.joulupeli_v2(text,jsonb) to authenticated;
+-- PRIVATE_BANK
+notify pgrst, 'reload schema';
+commit;

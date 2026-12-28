@@ -48,7 +48,8 @@ body:after {
 }
 body[data-stage='home']:after {
   background:
-    linear-gradient(90deg, #01102c61, transparent 74%), linear-gradient(0deg, #0213326b, transparent 48%);
+    linear-gradient(90deg, #01102c61, transparent 74%),
+    linear-gradient(0deg, #0213326b, transparent 48%);
 }
 body[data-stage='lobby']:after {
   background: linear-gradient(100deg, #020c21ad 5%, #07173666 63%, #0108175e);
@@ -965,5 +966,119 @@ dialog::backdrop {
     to {
       filter: drop-shadow(0 0 14px #fbb846cc);
     }
+  }
+}
+
+/* Per-screen language and session controls */
+.top {
+  position: absolute;
+  right: clamp(14px, 3vw, 60px);
+  top: clamp(12px, 3vh, 36px);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  color: var(--cream);
+}
+.languages {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 40px;
+  background: #081a38df;
+  font-size: 15px;
+  flex: none;
+}
+button.lang {
+  border-radius: 32px;
+  min-height: 36px;
+  min-width: 44px;
+  padding: 0.42em 0.72em;
+  color: var(--ice);
+  border: none;
+  background: transparent;
+}
+.lang[aria-pressed='true'] {
+  background: var(--cream);
+  color: var(--blue);
+}
+.create {
+  background: #0b2249d9;
+  border-color: #ffda8b9c;
+  color: var(--cream);
+  font-size: 1.04em;
+  margin-top: 0;
+}
+html[lang='en'] .welcome h1 {
+  font-size: min(6.6vw, 13vh);
+}
+html[lang='en'] .lobby h1 {
+  font-size: clamp(45px, 5.6vw, 126px);
+}
+.controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.controls .myname {
+  max-width: min(35vw, 25ch);
+}
+header {
+  flex-wrap: wrap;
+}
+.lobby > * {
+  min-width: 0;
+}
+.ticket {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  html[lang='en'] .welcome h1,
+  html[lang='en'] .lobby h1 {
+    font-size: 11.2vw;
+  }
+  .guest header .exit {
+    display: flex;
+  }
+  .landing:has(.top) {
+    padding-top: clamp(100px, 21svh, 250px);
+  }
+  header:has(.controls) {
+    row-gap: 0.6em;
+  }
+  .controls {
+    gap: 0.55em;
+    margin-left: auto;
+  }
+  .guest .controls .myname {
+    max-width: 38vw;
+  }
+  .controls .languages {
+    font-size: 14px;
+  }
+  .guest header:has(.myname) .brand span {
+    display: none;
+  }
+  .guest header:has(.myname) .controls {
+    flex: 1;
+  }
+  .guest header:has(.myname) .myname {
+    margin-left: auto;
+  }
+  .controls .square {
+    min-width: 40px;
+  }
+  .controls .exit {
+    padding: 0.4em;
+  }
+  .welcome:has(.create) form {
+    margin-top: 1.3em;
+    gap: 0.72em;
+  }
+  .welcome:has(.create) nav {
+    margin-top: 0.65em;
+  }
+}
+@media (max-width: 380px) {
+  .guest header:has(.myname) .brand {
+    display: none;
   }
 }
