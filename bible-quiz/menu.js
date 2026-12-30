@@ -49,8 +49,8 @@ function render() {
       'Use one phone per team. Scan the QR code or enter the game code on the quiz page. Choose a team name.',
     ),
     t(
-      'Vetäjä hyväksyy tiimit ja aloittaa pelin. Jokainen voi vaihtaa oman laitteensa kieltä kesken pelin.',
-      'The host approves teams and starts the game. Each device can switch languages during play.',
+      'Vetäjä hyväksyy enintään 8 tiimiä ja aloittaa pelin. Jokainen voi vaihtaa oman laitteensa kieltä kesken pelin.',
+      'The host approves up to 8 teams and starts the game. Each device can switch languages during play.',
     ),
     t(
       'Pohtikaa yhdessä ja lukitkaa yksi vastaus. Oikeasta vastauksesta saa pisteen. Tasapisteillä sijoitus jaetaan.',

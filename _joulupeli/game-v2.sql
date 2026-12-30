@@ -85,12 +85,34 @@ do $$ begin
   then alter publication supabase_realtime add table public.joulu_signal_v2; end if;
 end $$;
 
--- Called on new games and by the optional scheduled job.
+-- Shared capacity and private daily totals across all quizzes.
+alter table joulu.rooms_v2 add column if not exists lobby_until timestamptz not null
+  default now()+interval '30 minutes';
+create or replace function joulu.open_v2(r joulu.rooms_v2) returns boolean
+language sql stable set search_path=pg_catalog,pg_temp as $$
+  select r.expires>now() and (r.stage<>'lobby' or r.lobby_until>now())
+$$;
+revoke all on function joulu.open_v2(joulu.rooms_v2) from public, anon, authenticated;
+
+create table if not exists joulu.usage_v2 (
+  day_utc date not null, event text not null, amount bigint not null,
+  primary key(day_utc,event)
+);
+alter table joulu.usage_v2 enable row level security;
+revoke all on joulu.usage_v2 from public, anon, authenticated;
+create or replace function joulu.count_v2(metric text, delta integer default 1) returns void
+language sql set search_path=pg_catalog,joulu,pg_temp as $$
+  insert into usage_v2(day_utc,event,amount) values((now() at time zone 'UTC')::date,metric,delta)
+  on conflict(day_utc,event) do update set amount=usage_v2.amount+excluded.amount
+$$;
+revoke all on function joulu.count_v2(text,integer) from public, anon, authenticated;
+
+-- Called on new games and by daily maintenance.
 create or replace function joulu.cleanup_v2() returns void
 language plpgsql set search_path=pg_catalog,joulu,pg_temp as $$
 begin
   delete from rooms_v2 where id in
-    (select id from rooms_v2 where expires<=now() order by id for update skip locked);
+    (select g.id from rooms_v2 g where not open_v2(g) order by g.id for update skip locked);
   delete from attempts_v2 where stamp < now()-interval '1 minute';
   delete from public.joulu_signal_v2 where changed_at < now()-interval '6 hours'
     and not exists (select from members_v2 where uid=recipient);
@@ -135,7 +157,7 @@ begin
   if act in ('create','join') then
     perform pg_advisory_xact_lock(hashtextextended(u::text, 938));
     if exists(select from members_v2 m join rooms_v2 g on g.id=m.room_id
-              where m.uid=u and g.expires>now()) then
+              where m.uid=u and open_v2(g)) then
       act:='state';
     else
       if (select count(*) from attempts_v2 where uid=u and action=act and stamp>now()-interval '1 minute')
@@ -143,7 +165,7 @@ begin
         return '{"error":"LIMIT"}'::jsonb;
       end if;
       insert into attempts_v2(uid,action) values(u,act);
-      delete from rooms_v2 where expires<=now() and id=(select room_id from members_v2 where uid=u);
+      delete from rooms_v2 g where not open_v2(g) and id=(select room_id from members_v2 where uid=u);
     end if;
   end if;
 
@@ -154,7 +176,13 @@ begin
     if question_count is null or not exists(select from settings_v2 where enabled) then
       return '{"error":"PAUSED"}'::jsonb;
     end if;
+    -- Serialize only room creation so simultaneous hosts cannot take the last slot twice.
+    perform pg_advisory_xact_lock(938,20);
     perform cleanup_v2();
+    if (select count(*) from rooms_v2 g where open_v2(g))>=20 then
+      perform count_v2('room_limit');
+      return '{"error":"CAPACITY"}'::jsonb;
+    end if;
     for i in 1..12 loop
       insert into rooms_v2(quiz,total,code) values(requested,question_count,(100000+floor(random()*900000)::integer)::text)
         on conflict(code) do nothing returning * into r;
@@ -162,24 +190,27 @@ begin
     end loop;
     if r.id is null then return '{"error":"BUSY"}'::jsonb; end if;
     insert into members_v2(uid,room_id) values(u,r.id);
+    perform count_v2('created');
   elsif act='join' then
     select * into r from rooms_v2
-      where code=args->>'code' and quiz=requested and stage='lobby' and expires>now() for update;
+      where code=args->>'code' and quiz=requested and stage='lobby' and open_v2(rooms_v2) for update;
     if not found then return '{"error":"CODE"}'::jsonb; end if;
     team_name:=trim(regexp_replace(args->>'name','[[:space:]]+',' ','g'));
     if team_name is null or char_length(team_name) not between 1 and 24 or team_name ~ '[[:cntrl:]]' then
       return '{"error":"NAME"}'::jsonb;
     end if;
-    if (select count(*) from members_v2 where room_id=r.id and name is not null)>=24 then
+    if (select count(*) from members_v2 where room_id=r.id and name is not null)>=8 then
+      perform count_v2('team_limit');
       return '{"error":"FULL"}'::jsonb;
     end if;
     insert into members_v2(uid,room_id,name) values(u,r.id,team_name) on conflict do nothing;
     if not found then return '{"error":"TAKEN"}'::jsonb; end if;
+    perform count_v2('joined');
     changed:=true;
   else
     -- Serialise only this room, including concurrent final answers.
     select * into r from rooms_v2
-      where id=(select room_id from members_v2 where uid=u) and expires>now() for update;
+      where id=(select room_id from members_v2 where uid=u) and open_v2(rooms_v2) for update;
     if not found then return home; end if;
     if act<>'state' and (args->>'room') is distinct from r.id::text then raise exception 'STALE'; end if;
   end if;
@@ -227,10 +258,12 @@ begin
     if r.stage<>'lobby' then raise exception 'STALE'; end if;
     if not exists(select from members_v2 where room_id=r.id and approved) then raise exception 'APPROVE'; end if;
     delete from members_v2 where room_id=r.id and name is not null and not approved;
+    perform count_v2('started');
     r.n:=1; r.stage:='question'; changed:=true; all_devices:=true;
   elsif act='next' then
     if r.stage<>'reveal' or r.n is distinct from (args->>'n')::integer then raise exception 'STALE'; end if;
     if r.n=r.total then
+      perform count_v2('finished');
       r.stage:='final';
     else
       update members_v2 set choice=null, skipped=false where room_id=r.id and approved;
@@ -263,7 +296,12 @@ begin
     end if;
   end if;
   if changed then
-    update rooms_v2 set stage=r.stage,n=r.n where id=r.id and (stage<>r.stage or n<>r.n);
+    -- Background sync never extends an idle lobby. The six-hour deadline stays fixed.
+    if r.stage='lobby' then
+      update rooms_v2 set lobby_until=least(expires,now()+interval '30 minutes') where id=r.id;
+    else
+      update rooms_v2 set stage=r.stage,n=r.n where id=r.id and (stage<>r.stage or n<>r.n);
+    end if;
     -- For pending requests and intermediate locks only the host needs an update.
     update public.joulu_signal_v2 set changed_at=clock_timestamp()
       where recipient in (select uid from members_v2 where room_id=r.id and (all_devices or name is null))
@@ -295,6 +333,37 @@ end;
 $$;
 revoke all on function public.joulupeli_v2(text,jsonb) from public,anon;
 grant execute on function public.joulupeli_v2(text,jsonb) to authenticated;
+-- Supabase-only maintenance. No public RPC and no access from either browser role.
+create or replace function joulu.daily_v2() returns void
+language plpgsql set search_path=pg_catalog,joulu,pg_temp as $$
+declare
+  cutoff timestamptz := now()-interval '30 days';
+  removed integer;
+begin
+  perform cleanup_v2();
+  -- Preserve permanent accounts, recently refreshed sessions and any current player.
+  delete from auth.users u
+    where u.is_anonymous is true
+      and greatest(u.created_at,u.updated_at,u.last_sign_in_at)<cutoff
+      and not exists(select from auth.sessions s where s.user_id=u.id and
+        greatest(s.created_at,s.updated_at,s.refreshed_at at time zone 'UTC')>=cutoff)
+      and not exists(select from members_v2 m where m.uid=u.id)
+      and not exists(select from attempts_v2 a where a.uid=u.id)
+      and not exists(select from public.joulu_signal_v2 s where s.recipient=u.id);
+  get diagnostics removed = row_count;
+  perform count_v2('anonymous_removed',removed);
+  delete from usage_v2 where day_utc < (now() at time zone 'UTC')::date - 90;
+end;
+$$;
+revoke all on function joulu.daily_v2() from public, anon, authenticated;
+
+-- The in-memory practice server has no Supabase Auth or scheduler.
+do $setup$ begin
+  if to_regclass('auth.users') is not null and exists(select from pg_available_extensions where name='pg_cron') then
+    create extension if not exists pg_cron;
+    perform cron.schedule('bible-quiz-maintenance','15 3 * * *','select joulu.daily_v2()');
+  end if;
+end $setup$;
 -- PRIVATE_BANK
 notify pgrst, 'reload schema';
 commit;

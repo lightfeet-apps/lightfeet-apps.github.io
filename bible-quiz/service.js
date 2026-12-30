@@ -47,7 +47,11 @@ async function ensureSession() {
     const { data, error } = await client.auth.getSession()
     if (error) throw error
     if (!data.session) {
-      const result = await client.auth.signInAnonymously()
+      const captchaToken = config.turnstileSiteKey
+        ? await (await import('./turnstile.js')).verifyPlayer(config.turnstileSiteKey)
+        : undefined
+      const result = await client.auth.signInAnonymously({ options: { captchaToken } })
+      if (result.error?.code === 'captcha_failed') throw Error('CAPTCHA')
       if (result.error) throw Error(result.error.status === 429 ? 'LIMIT' : 'AUTH')
     }
   }

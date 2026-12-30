@@ -308,6 +308,7 @@ async function run(action, args = {}) {
     update(next)
     if (action === 'join' && next.stage === 'home') inform(message('CODE'))
   } catch (e) {
+    if (e.message === 'CANCELLED') return
     inform(message(e.message))
     refreshPending = true
   } finally {

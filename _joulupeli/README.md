@@ -19,7 +19,7 @@ Verkkopeliin voi palata avaamalla sivun samalla laitteella ja samassa selainprof
 
 Yhteyskatkon jälkeen peli hakee tilanteen automaattisesti. Tarvittaessa päivitä sivu. Vetäjä voi odottaa, ohittaa yksittäisen tehtävän tiimin valikosta tai poistaa tiimin. Aiemmin lukittu vastaus lasketaan yhteyskatkosta huolimatta. Poistuminen vie tiimin pisteet eikä käynnistyneeseen peliin pääse takaisin uutena tiiminä.
 
-Huone vanhenee kuusi tuntia luomisesta. Vanhentuneet huoneet siivotaan uuden pelin luonnin yhteydessä. Supabase Authin anonyymit käyttäjätietueet jäävät projektiin ja ne voidaan siivota erikseen.
+Kaikilla visoilla on yhteensä 20 huonepaikkaa. Kun raja tulee vastaan, yritä myöhemmin uudelleen. Huone vanhenee kuuden tunnin kuluttua luomisesta. Ennen pelin alkua aula sulkeutuu 30 minuutin toimettomuuden jälkeen. Tiimin liittyminen, poistuminen tai vetäjän tekemä tiimimuutos käynnistää aulan 30 minuutin ajan alusta. Selaimen automaattinen päivitys ei jatka aikaa. Vanhentuneet paikat vapautuvat heti. Tietokanta siivoaa vanhentuneet rivit uuden pelin luonnin yhteydessä ja päivittäin.
 
 ## Paikallinen harjoittelu ja testaus
 
@@ -41,10 +41,34 @@ Säilytä yksityinen varmuuskopio tiedostosta `private/cards-v2.json`. Git ohitt
 
 1. Ota [anonyymit istunnot](https://supabase.com/docs/guides/auth/auth-anonymous) käyttöön Supabasessa. Peli käyttää niitä sekä vetäjille että tiimeille. Tarkista projektin tila ja käyttörajat ennen peli-iltaa.
 2. Suorita `npm run build:install` ja aja syntyvä yksityinen `private/install-v2.sql` Supabasen SQL Editorissa pelien välissä. Se yhdistää tiedoston `game-v2.sql` ja pelattavien visojen kaksikieliset kysymyssarjat. Älä julkaise asennustiedostoa. Pidä `joulu`-skeema yksityisenä. Tarkista, että jouluvisan `select public.joulupeli_v2_ready()` palauttaa arvon `true` ja `public.joulu_signal_v2` kuuluu julkaisuun `supabase_realtime`.
-3. Aseta tiedostoon `../bible-quiz/config.js` projektin URL ja julkinen [publishable key](https://supabase.com/docs/guides/getting-started/api-keys). Palvelinavaimet ja salaisuudet eivät kuulu selaimeen. Selaimet saavat Realtime-ilmoituksia ja hakevat oman pelitilanteensa myös säännöllisesti. Palvelin tarkistaa roolin, hyväksynnän ja huoneen. Huoneeseen mahtuu 24 tiimiä odottavat pyynnöt mukaan lukien. Istunto saa yrittää minuutissa neljä kertaa luontia ja kahdeksan kertaa liittymistä.
+3. Aseta tiedostoon `../bible-quiz/config.js` projektin URL ja julkinen [publishable key](https://supabase.com/docs/guides/getting-started/api-keys). Palvelinavaimet ja salaisuudet eivät kuulu selaimeen. Selaimet saavat Realtime-ilmoituksia ja hakevat oman pelitilanteensa myös säännöllisesti. Palvelin tarkistaa roolin, hyväksynnän ja huoneen. Huoneeseen mahtuu 8 tiimiä odottavat pyynnöt mukaan lukien. Istunto saa yrittää minuutissa neljä kertaa luontia ja kahdeksan kertaa liittymistä.
 4. Testaa erillisillä selainprofiileilla. Komento `python3 -m http.server 4322 --bind 127.0.0.1 --directory ../bible-quiz` jakaa vain käyttöliittymän [esikatseluun](http://127.0.0.1:4322/). Esikatselu käyttää määritettyä Supabase-projektia. Testaa kaksi samanaikaista huonetta, molemmat kielet, QR-koodi, hyväksyntä, paluu peliin, lukitus ja tulokset. Sulje omat testihuoneet.
 5. Julkaise käyttöliittymä GitHub Pagesiin ja tarkista verkkoversio. Varmista myös, että vanha osoite välittää pelikoodin uuteen osoitteeseen.
 6. Voit keskeyttää uusien pelien luonnin komennolla `update joulu.settings_v2 set enabled=false where singleton`. Käynnissä olevia pelejä voi jatkaa. Salli uusien pelien luonti uudelleen komennolla `update joulu.settings_v2 set enabled=true where singleton`.
+
+## Ylläpito ja seuranta
+
+Käytä visoille omaa Supabase-projektia. Asennus ajastaa [Supabase Cronilla](https://supabase.com/docs/guides/cron) tehtävän `bible-quiz-maintenance` päivittäin kello 03.15 UTC. Tehtävä poistaa koko projektin vähintään 30 päivää käyttämättömät anonyymit Auth-tilit. Se tarkistaa tilin ja istuntojen aikaleimat sekä pelijäsenyydet. Pysyvät tilit säilyvät. Pelkällä paikallisella harjoituspalvelimella ei ole Auth-tilejä eikä ajastusta.
+
+Suorita seuraavat kyselyt ylläpitäjänä Supabasen SQL Editorissa. Tilastot kattavat kaikki visat yhteensä ja sisältävät myös testipelit. Liittymiset ovat onnistuneita liittymispyyntöjä. Tilastoihin tallentuvat vain päivä, tapahtumalaji ja lukumäärä. Yli 90 päivää vanhat tilastot poistuvat päivittäisessä siivouksessa.
+
+```sql
+select count(*) as active_rooms from joulu.rooms_v2 r where joulu.open_v2(r);
+
+select day_utc, event, amount from joulu.usage_v2
+order by day_utc desc, event;
+
+select j.active, j.schedule, d.start_time, d.status
+from cron.job j left join cron.job_run_details d using (jobid)
+where j.jobname='bible-quiz-maintenance'
+order by d.start_time desc limit 7;
+```
+
+`created`, `joined`, `started` ja `finished` kuvaavat huoneen luontia, liittymistä, pelin alkua ja palkintokorokkeelle siirtymistä. `room_limit` ja `team_limit` kertovat täyden kapasiteetin takia estetyistä yrityksistä. `anonymous_removed` kertoo siivottujen käyttäjätilien määrän. Tarkista lisäksi Supabasen Usage-näkymästä yhteydet ja tiedonsiirto.
+
+## Turnstile
+
+Luo [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/get-started/) -varmennus verkkotunnukselle `lightfeetapps.com`. Vie vain julkinen Site Key tiedoston `../bible-quiz/config.js` asetukseen `turnstileSiteKey`. Arvo `null` jättää varmennuksen pois käytöstä selaimessa. Julkaise selaintuki ennen [Supabase Authin CAPTCHA-asetuksen](https://supabase.com/docs/guides/auth/auth-captcha) aktivointia. Aseta Secret Key vain Supabasen hallintapaneeliin. Testaa uusi vetäjä ja tiimi eri selainprofiileissa. Supabase tarkistaa varmennuksen uuden anonyymin istunnon luonnissa. Paikallinen harjoituspalvelin toimii ilman Cloudflarea.
 
 ## Lähteet ja riippuvuudet
 

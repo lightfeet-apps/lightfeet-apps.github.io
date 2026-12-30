@@ -239,3 +239,138 @@ test('quiz banks, join codes and round counts stay separate across themes', asyn
   await play(a, 'close', first)
   await play(b, 'close', { room })
 })
+
+test('20 rooms across themes and 8 team slots per room including pending requests', async () => {
+  const clean = await database()
+  const send = clean.play
+  try {
+    await clean.db.query(
+      "insert into joulu.cards_v2(quiz,n,card) select 'demo',1,card from joulu.cards_v2 where n=1",
+    )
+    const hosts = Array.from({ length: 21 }, () => randomUUID())
+    const rooms = await Promise.all(
+      hosts.map((host, i) => send(host, 'create', { quiz: i % 2 ? 'demo' : 'christmas' })),
+    )
+    assert.equal(rooms.filter((r) => r.room).length, 20)
+    assert.equal(rooms[20].error, 'CAPACITY')
+    const { room, code } = rooms[0]
+    const teams = Array.from({ length: 9 }, () => randomUUID())
+    const joined = await Promise.all(
+      teams.map((id, i) => send(id, 'join', { code, name: 'Team ' + i })),
+    )
+    assert.equal(joined.filter((t) => t.stage === 'pending').length, 8)
+    assert.equal(joined[8].error, 'FULL')
+    await send(teams[0], 'leave', { room })
+    assert.equal((await send(teams[8], 'join', { code, name: 'Team 8' })).stage, 'pending')
+    await send(hosts[0], 'close', { room })
+    assert.equal((await send(hosts[20], 'create')).stage, 'lobby')
+    const totals = (await clean.db.query('select event,amount::int from joulu.usage_v2')).rows
+    assert.deepEqual(Object.fromEntries(totals.map((i) => [i.event, i.amount])), {
+      created: 21,
+      room_limit: 1,
+      joined: 9,
+      team_limit: 1,
+    })
+    await assert.rejects(
+      clean.db.exec('begin; set local role authenticated; select joulu.daily_v2(); commit'),
+      /permission denied/,
+    )
+    await clean.db.exec('rollback')
+    await assert.rejects(
+      clean.db.exec('begin; set local role authenticated; select * from joulu.usage_v2; commit'),
+      /permission denied/,
+    )
+    await clean.db.exec('rollback')
+  } finally {
+    await clean.db.close()
+  }
+})
+
+test('idle timeout tracks lobby events, never polling or active questions', async () => {
+  const h = randomUUID(),
+    u = randomUUID()
+  const { room, code } = await play(h, 'create')
+  const setTime = (minutes) =>
+    db.query("update joulu.rooms_v2 set lobby_until=now()+$2*interval '1 minute' where id=$1", [
+      room,
+      minutes,
+    ])
+  const minutesLeft = async () =>
+    (
+      await db.query(
+        'select extract(epoch from (lobby_until-now()))/60 as left from joulu.rooms_v2 where id=$1',
+        [room],
+      )
+    ).rows[0].left
+  await setTime(1)
+  await state(h)
+  assert.ok(+(await minutesLeft()) <= 1)
+  await play(u, 'join', { code, name: 'New' })
+  assert.ok(+(await minutesLeft()) > 29)
+  const team = (await state(h)).teams[0].id
+  await play(h, 'approve', { room, team })
+  await play(h, 'start', { room })
+  await setTime(-1)
+  assert.equal((await state(h)).stage, 'question')
+  await play(h, 'close', { room })
+  const idle = await play(h, 'create')
+  await db.query("update joulu.rooms_v2 set lobby_until=now()-interval '1 second' where id=$1", [
+    idle.room,
+  ])
+  assert.equal((await state(h)).stage, 'home')
+  assert.equal((await play(u, 'join', { code: idle.code, name: 'Test' })).error, 'CODE')
+  assert.equal((await play(h, 'create')).stage, 'lobby')
+  assert.equal(
+    (await db.query('select count(*)::int as n from joulu.rooms_v2 where id=$1', [idle.room]))
+      .rows[0].n,
+    0,
+  )
+})
+
+test('daily maintenance respects account type, activity and game membership', async () => {
+  const { db, play } = await database()
+  try {
+    await db.exec(`
+      create table auth.users(id uuid primary key, is_anonymous boolean,created_at timestamptz,updated_at timestamptz,last_sign_in_at timestamptz);
+      create table auth.sessions(user_id uuid,created_at timestamptz,updated_at timestamptz,refreshed_at timestamp);
+      insert into joulu.usage_v2 values (current_date-100,'created',5);
+    `)
+    const [old, permanent, recent, refreshed, host, updated] = Array.from({ length: 6 }, () =>
+      randomUUID(),
+    )
+    for (const id of [old, permanent, recent, refreshed, host, updated])
+      await db.query("insert into auth.users values($1,$2,now()-interval '40 days',null,null)", [
+        id,
+        id !== permanent,
+      ])
+    await db.query('update auth.users set last_sign_in_at=now() where id=$1', [recent])
+    await db.query('update auth.users set updated_at=now() where id=$1', [updated])
+    await db.query("insert into auth.sessions values($1,null,null,now() at time zone 'UTC')", [
+      refreshed,
+    ])
+    const current = await play(host, 'create')
+    await db.query('delete from public.joulu_signal_v2 where recipient=$1', [host])
+    await db.query("update joulu.attempts_v2 set stamp=now()-interval '5 hours' where uid=$1", [
+      host,
+    ])
+    const dead = await play(randomUUID(), 'create')
+    await db.query("update joulu.rooms_v2 set expires=now()-interval '1 hour' where id=$1", [
+      dead.room,
+    ])
+    await db.exec('select joulu.daily_v2();select joulu.daily_v2()')
+    const kept = (await db.query('select id from auth.users')).rows.map((r) => r.id)
+    assert.deepEqual(kept.sort(), [permanent, recent, refreshed, host, updated].sort())
+    assert.deepEqual((await db.query('select id from joulu.rooms_v2')).rows, [{ id: current.room }])
+    assert.equal(
+      (await db.query("select amount::int from joulu.usage_v2 where event='anonymous_removed'"))
+        .rows[0].amount,
+      1,
+    )
+    assert.equal(
+      (await db.query('select * from joulu.usage_v2 where day_utc<current_date-90')).rows.length,
+      0,
+    )
+  } finally {
+    await db.close()
+  }
+})

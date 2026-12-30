@@ -1073,3 +1073,15 @@ header {
     display: none;
   }
 }
+dialog.verification {
+  text-align: center;
+  max-width: min(94vw, 430px);
+}
+dialog.verification h2 {
+  font-size: clamp(24px, 6vw, 34px);
+}
+.verification > div {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1em;
+}
