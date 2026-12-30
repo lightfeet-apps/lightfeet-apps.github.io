@@ -59,8 +59,11 @@ export async function verifyPlayer(sitekey) {
     })
   } finally {
     clearTimeout(timer)
-    box.close()
-    box.remove()
-    if (widget != null) api.remove(widget)
+    try {
+      if (widget != null) api.remove(widget)
+    } finally {
+      box.close()
+      box.remove()
+    }
   }
 }
