@@ -25,7 +25,7 @@ export const quizzes = {
   easter: {
     playable: false,
     image: 'easter.webp',
-    title: ['Pääsiäisvisa', 'Easter Quiz'],
+    title: ['Hän ei ole täällä', 'He Is Not Here'],
     description: [
       'Kulje Jeesuksen mukana Jerusalemiin ja löydä pääsiäisaamun ilo.',
       'Journey with Jesus to Jerusalem and discover the joy of Easter morning.',
