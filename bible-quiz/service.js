@@ -2,15 +2,16 @@ import config from './config.js'
 
 export const practice = !!config.practice
 export const canHost = !practice || config.loopback
-export const joinBase = config.joinBase
-  ? new URL(document.documentElement.dataset.quiz + '/', config.joinBase).href
-  : new URL('./', location.href).href
+const quiz = document.documentElement.dataset.quiz + '/'
+export function joinBase(lang) {
+  return new URL((lang === 'en' ? 'en/' : '') + quiz, config.joinBase || import.meta.url).href
+}
 let client, channel, notify
 const store = sessionStorage
 const timeout = () => AbortSignal.timeout(10000)
 
 async function local(act, args) {
-  const res = await fetch('./practice', {
+  const res = await fetch(new URL(quiz + 'practice', import.meta.url), {
     method: 'POST',
     signal: timeout(),
     headers: { 'Content-Type': 'application/json' },

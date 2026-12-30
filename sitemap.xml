@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://lightfeetapps.com/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-30</lastmod>
     </url>
     <url>
         <loc>https://lightfeetapps.com/fi/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-30</lastmod>
     </url>
     <url>
         <loc>https://lightfeetapps.com/sv/</loc>
@@ -167,5 +167,21 @@
     <url>
         <loc>https://lightfeetapps.com/plusminus/fr/marketing.html</loc>
         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+        <loc>https://lightfeetapps.com/bible-quiz/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+        <loc>https://lightfeetapps.com/bible-quiz/christmas/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+        <loc>https://lightfeetapps.com/bible-quiz/en/</loc>
+        <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+        <loc>https://lightfeetapps.com/bible-quiz/en/christmas/</loc>
+        <lastmod>2026-12-30</lastmod>
     </url>
 </urlset>

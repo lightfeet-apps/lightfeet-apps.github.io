@@ -2665,6 +2665,13 @@ def build_root_index(lang_code: str) -> str:
     lang_links = lang_nav_links("", lang_code)
     root_prefix = "" if lang_code == "en" else "../"
 
+    quiz_link = {
+        "fi": '<p class="contact-line"><a href="../bible-quiz/">Pelaa koko perheen raamattuvisoja selaimessa</a></p>',
+        "en": '<p class="contact-line"><a href="bible-quiz/en/">Play family Bible quizzes in your browser</a></p>',
+    }.get(lang_code, "")
+    if quiz_link:
+        quiz_link += "\n            "
+
     ld_json = json.dumps(
         {
             "@context": "https://schema.org",
@@ -3126,7 +3133,7 @@ def build_root_index(lang_code: str) -> str:
         </section>
 
         <footer>
-            <p class="contact-line">
+            {quiz_link}<p class="contact-line">
                 {d["contact_label"]}
                 <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
             </p>
@@ -4776,6 +4783,13 @@ def build_pm_privacy(lang_code: str) -> str:
 """
 
 
+def sitemap_entry(loc: str, modified: str) -> str:
+    return f"""    <url>
+        <loc>{xml_escape(loc)}</loc>
+        <lastmod>{modified}</lastmod>
+    </url>"""
+
+
 def build_sitemap() -> str:
     url_groups = [
         # Root landing pages (6)
@@ -4796,12 +4810,13 @@ def build_sitemap() -> str:
         for lang in SITE_LANGS:
             lang_prefix = f"{lang['dir']}/" if lang["dir"] else ""
             loc = f"{base}{lang_prefix}{page_name}"
-            entries.append(
-                f"""    <url>
-        <loc>{xml_escape(loc)}</loc>
-        <lastmod>{lastmod}</lastmod>
-    </url>"""
-            )
+            modified = "2026-12-30" if not section_prefix and lang["code"] in ("fi", "en") else lastmod
+            entries.append(sitemap_entry(loc, modified))
+
+    # Only public, playable quizzes and their menus. No room codes or redirects.
+    for prefix in ("bible-quiz/", "bible-quiz/en/"):
+        for page in ("", "christmas/"):
+            entries.append(sitemap_entry(f"{BASE_URL}/{prefix}{page}", "2026-12-30"))
 
     entries_xml = "\n".join(entries)
     return f"""<?xml version="1.0" encoding="UTF-8"?>

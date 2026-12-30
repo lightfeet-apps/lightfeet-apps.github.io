@@ -1,6 +1,8 @@
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { quizzes } from '../bible-quiz/catalog.mjs'
 import { database } from './local.mjs'
 
 const owner = randomUUID()
@@ -373,4 +375,33 @@ test('daily maintenance respects account type, activity and game membership', as
   } finally {
     await db.close()
   }
+})
+
+test('the sitemap and static language links cover exactly the playable quizzes and menus', async () => {
+  const read = (file) => readFile(new URL('../' + file, import.meta.url), 'utf8')
+  const sitemap = await read('sitemap.xml')
+  const root = 'https://lightfeetapps.com/bible-quiz/'
+  const pages = ['', ...Object.keys(quizzes).filter((id) => quizzes[id].playable).map((id) => id + '/')]
+  const expected = []
+  for (const prefix of ['', 'en/']) {
+    const lang = prefix ? 'en' : 'fi'
+    const menu = await read('bible-quiz/' + prefix + 'index.html')
+    for (const page of pages) {
+      const url = root + prefix + page
+      expected.push(url)
+      const html = await read('bible-quiz/' + prefix + page + 'index.html')
+      if (page) assert.ok(menu.includes('href="./' + page + '"'))
+      assert.ok(html.includes('<html lang="' + lang + '"'))
+      assert.ok(html.includes('rel="canonical" href="' + url + '"'))
+      assert.ok(html.includes('hreflang="fi" href="' + root + page + '"'))
+      assert.ok(html.includes('hreflang="en" href="' + root + 'en/' + page + '"'))
+      assert.doesNotMatch(html, /noindex|peli=/)
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+      assert.equal(schema.url, url)
+      assert.equal(schema.inLanguage, lang)
+      assert.ok(schema.description)
+    }
+  }
+  const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1])
+  assert.deepEqual(locations.filter((url) => url.startsWith(root)).sort(), expected.sort())
 })

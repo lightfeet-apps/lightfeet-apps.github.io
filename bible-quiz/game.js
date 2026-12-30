@@ -1,12 +1,28 @@
-import { quizzes } from './catalog.mjs'
+import { quizzes } from './catalog.mjs?v=2'
 import qr from './vendor/qr.mjs'
-import * as api from './service.js'
+import * as api from './service.js?v=2'
 import { t, language, setLanguage, message, help } from './languages.js'
 
 const app = document.querySelector('#app'),
   notice = document.querySelector('#notice'),
   dialog = document.querySelector('#dialog')
-let code = new URLSearchParams(location.search).get('peli')?.match(/^\d{6}$/)?.[0] || ''
+// Keep new room codes in the fragment. Existing ?peli= invitations still work.
+const legacy = new URLSearchParams(location.search)
+const inviteCode = () => {
+  const value = new URLSearchParams(location.hash.slice(1)).get('peli') ?? legacy.get('peli')
+  return value?.match(/^\d{6}$/)?.[0] || ''
+}
+let code = inviteCode()
+window.addEventListener('hashchange', () => {
+  const field = document.querySelector('#join [name=code]')
+  if (field && !running) field.value = code = inviteCode()
+})
+if (legacy.has('peli')) {
+  const robots = document.createElement('meta')
+  robots.name = 'robots'
+  robots.content = 'noindex'
+  document.head.append(robots)
+}
 const letters = 'ABCD'
 const slug = document.documentElement.dataset.quiz
 const quiz = quizzes[slug]
@@ -28,7 +44,7 @@ const escape = (s) =>
     /[<>&"']/g,
     (x) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' })[x],
   )
-const star = '<img class="star" src="../tahti.svg" alt="">'
+const star = '<img class="star" src="/bible-quiz/tahti.svg" alt="">'
 const icon = (name) =>
   `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${
     {
@@ -69,6 +85,7 @@ function home() {
     <div class="top">${api.practice ? '<small>' + t('Harjoituspeli', 'Practice game') + '</small>' : ''}${languages()}</div>
     <article class="welcome">
     <h1>${name()}</h1>${ornament}<p class="subtitle">${t(...quiz.subtitle)}</p>
+    <p class="quiz-facts">${quiz.questions} ${t(...quiz.topic)} · ${quiz.minutes} min</p>
     <form id="join">
     <label>${t('Pelikoodi', 'Game code')}<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="000000" autocomplete="off" value="${code}"></label>
     <label>${t('Tiimin nimi', 'Team name')}<input name="name" maxlength="24" required placeholder="${t('Keksi tiimille nimi', 'Choose a team name')}" autocomplete="off"></label>
@@ -110,7 +127,8 @@ function lobby() {
   if (!state.host)
     return frame(`<section class="center panel">${star}<div class="tag">${t('Mukana pelissä', 'You’re in')}</div><h2>${escape(team().name)}</h2>
   <p>${t('Pohtikaa kysymyksiä yhdessä ja lukitkaa tiimin yhteinen vastaus.', 'Discuss each question together and lock in one answer for your team.')}</p>${roster()}</section>`)
-  const url = api.joinBase + '?peli=' + state.code
+  const joinBase = api.joinBase(language())
+  const url = joinBase + '#peli=' + state.code
   const square = qr(0, 'M')
   square.addData(url)
   square.make()
@@ -121,9 +139,9 @@ function lobby() {
       <div class="ticket">${square.createSvgTag(5, 20, t('Liity peliin', 'Join game'))}
         <div><div class="tag">${t('Pelikoodi', 'Game code')}</div><b>${state.code.slice(0, 3)} ${state.code.slice(3)}</b></div></div>
       ${
-        api.practice && api.joinBase.includes('127.0.0.1')
+        api.practice && joinBase.includes('127.0.0.1')
           ? `<p><a href="${escape(url)}" target="_blank" rel="noopener">${t('Avaa tiiminäkymä uudessa välilehdessä', 'Open a team in a new tab')} ↗</a><br>${t('Puhelimille tarvitaan lähiverkkopeli.', 'Use LAN mode to play on phones.')}</p>`
-          : `<p>${t('Skannaa QR-koodi tai syötä pelikoodi osoitteessa', 'Scan the QR code or enter the game code at')}<br><strong>${escape(api.joinBase.replace(/^https?:\/\//, ''))}</strong></p>`
+          : `<p>${t('Skannaa QR-koodi tai syötä pelikoodi osoitteessa', 'Scan the QR code or enter the game code at')}<br><strong>${escape(joinBase.replace(/^https?:\/\//, ''))}</strong></p>`
       }
     </div>
     <section class="panel"><div class="tag">${icon('people')} ${t('Tiimit · ' + count + ' mukana', 'Teams · ' + count + ' ready')}</div>
@@ -303,7 +321,7 @@ async function run(action, args = {}) {
     const next = await api.request(action, { ...args, quiz: slug, n: state.n, room: state.room })
     if (next.stage !== 'home' && (action === 'join' || action === 'create')) {
       code = ''
-      if (location.search) history.replaceState(null, '', location.pathname)
+      if (location.search || location.hash) history.replaceState(null, '', location.pathname)
     }
     update(next)
     if (action === 'join' && next.stage === 'home') inform(message('CODE'))
@@ -342,7 +360,7 @@ document.addEventListener('click', async (e) => {
     case 'lang': {
       const form = document.getElementById('join')
       const values = form ? new FormData(form) : null
-      setLanguage(id)
+      selectLanguage(id)
       render()
       if (values)
         for (const [key, val] of values)
@@ -417,8 +435,34 @@ document.addEventListener('click', async (e) => {
   }
   run(action, { team: id })
 })
+function selectLanguage(lang) {
+  setLanguage(lang)
+  const alternate = document.querySelector(`link[hreflang="${language()}"]`)
+  if (!alternate) return
+  const path = new URL(alternate.href).pathname
+  if (location.pathname !== path)
+    history.replaceState(null, '', path + location.search + location.hash)
+  const canonical = document.querySelector('link[rel="canonical"]')
+  if (canonical.href === alternate.href) return
+  canonical.href = alternate.href
+  const description = t(...quiz.searchDescription)
+  document.querySelector('meta[name="description"]').content = description
+  const og = (key) => document.querySelector(`meta[property="og:${key}"]`)
+  og('url').content = canonical.href
+  og('title').content = name() + ' · ' + t(...quiz.subtitle)
+  og('description').content = description
+  og('locale').content = t('fi_FI', 'en_US')
+  og('locale:alternate').content = t('en_US', 'fi_FI')
+  const schema = document.querySelector('script[type="application/ld+json"]')
+  schema.textContent = JSON.stringify({
+    ...JSON.parse(schema.textContent), name: name(), url: canonical.href, description, inLanguage: lang,
+  })
+}
 async function init() {
-  setLanguage(language())
+  // A shared invite can use the team's own language even if the host chose another.
+  const preference = localStorage.getItem('tj-language')
+  const pageLanguage = document.documentElement.lang
+  selectLanguage(code && preference ? preference : pageLanguage)
   try {
     if (await api.connect(sync)) state = await api.request('state')
     const draft = JSON.parse(sessionStorage.getItem('tj-draft-v2') || 'null')

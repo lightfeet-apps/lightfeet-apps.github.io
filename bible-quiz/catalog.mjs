@@ -5,6 +5,11 @@ export const quizzes = {
     image: 'christmas/yo.webp',
     title: ['Tähden jäljillä', 'Following the Star'],
     subtitle: ['Koko perheen jouluvisa', 'A family Christmas quiz'],
+    topic: ['kysymystä joulukertomuksesta', 'questions on the Christmas story'],
+    searchDescription: [
+      'Mitä paimenet kuulivat kedolla? Pelatkaa maksuton jouluvisa Jeesuksen syntymästä. 15 kysymystä, raamatunkohdat ja selitykset suomeksi ja englanniksi.',
+      'What did the shepherds hear in the fields? Play a free team Christmas Bible quiz about the birth of Jesus, with 15 questions, Bible references and explanations.',
+    ],
     story: ['Joulukertomus', 'The Christmas story'],
     description: [
       'Seuraa joulun tapahtumia enkelin viestistä Egyptiin asti.',

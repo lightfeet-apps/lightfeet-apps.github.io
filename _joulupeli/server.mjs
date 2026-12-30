@@ -52,7 +52,8 @@ const handler = async (req, res) => {
   if (/^\/(joulupeli|christmas-quiz)(\/(index\.html)?)?$/.test(path))
     return redirect(base + 'christmas/')
   if (path === '/' || path === '/bible-quiz') return redirect(base)
-  if (games.some((id) => path === base + id)) return redirect(path + '/')
+  if (path === base + 'en' || games.some((id) => path === base + id || path === base + 'en/' + id))
+    return redirect(path + '/')
   if (!path.startsWith(base)) return res.writeHead(404).end()
   const route = path.slice(base.length)
   const json = (body) =>
@@ -93,11 +94,12 @@ const handler = async (req, res) => {
     return
   }
   const file = path.endsWith('/') ? route + 'index.html' : route
+  const englishPage = file === 'en/index.html' || games.some((id) => file === 'en/' + id + '/index.html')
   const type = types[file.split('.').pop()]
   const parts = file.split('/')
   if (
     type &&
-    (parts.length === 1 || (parts.length === 2 && ['vendor', ...games].includes(parts[0]))) &&
+    (englishPage || parts.length === 1 || (parts.length === 2 && ['vendor', ...games].includes(parts[0]))) &&
     /^[A-Za-z0-9-]+\.[a-z0-9]+$/.test(parts.at(-1))
   ) {
     try {
