@@ -4815,7 +4815,7 @@ def build_sitemap() -> str:
 
     # Only public, playable quizzes and their menus. No room codes or redirects.
     for prefix in ("bible-quiz/", "bible-quiz/en/"):
-        for page in ("", "christmas/"):
+        for page in ("", "christmas/", "easter/"):
             entries.append(sitemap_entry(f"{BASE_URL}/{prefix}{page}", "2026-12-30"))
 
     entries_xml = "\n".join(entries)

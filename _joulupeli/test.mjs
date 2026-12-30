@@ -211,9 +211,51 @@ test('rate limit persists across games, new players cannot see a room without ap
   assert.equal((await play(id, 'create')).error, 'LIMIT')
 })
 
+test('Easter plays in Finnish and English and keeps explanations and references private until reveal', async () => {
+  const host = randomUUID(), team = randomUUID()
+  const bank = JSON.parse(await readFile(new URL('private/easter.json', import.meta.url), 'utf8'))
+  const { room, code, total } = await play(host, 'create', { quiz: 'easter' })
+  assert.equal(total, 15)
+  assert.equal(bank.length, total)
+  assert.equal(new Set(bank.map(c => c.fi.title)).size, total)
+  assert.equal((await play(team, 'join', { quiz: 'christmas', code, name: 'Testi' })).error, 'CODE')
+  const pending = await play(team, 'join', { quiz: 'easter', code, name: 'Testi' })
+  assert.equal(pending.stage, 'pending')
+  await play(host, 'approve', { room, team: (await state(host)).teams[0].id })
+  let turn = await play(host, 'start', { room })
+  for (const [i, card] of bank.entries()) {
+    const n = i + 1
+    assert.equal(turn.stage, 'question')
+    assert.equal(turn.n, n)
+    assert.equal(turn.quiz, 'easter')
+    for (const lang of ['fi', 'en']) {
+      const { title, choices, ref, why } = card[lang]
+      assert.deepEqual(turn.card[lang], { title, choices })
+      assert.match(title, /^[^?]+[?]$/)
+      assert.equal(choices.length, 4)
+      assert.equal(new Set(choices).size, 4)
+      assert.ok(choices[card.correct] && why)
+      assert.equal(ref.split(' ').at(-1).replace('–', '-'), card.passage.slice(4).replace('.', ':'))
+    }
+    assert.deepEqual(card.en.extra?.map(r => r.passage), card.fi.extra?.map(r => r.passage))
+    if (n === total) assert.equal(card.en.extra.length, 3)
+    assert.equal(turn.card.correct, undefined)
+    assert.equal(turn.card.passage, undefined)
+    const result = await play(team, 'lock', { room, n, choice: card.correct })
+    assert.equal(result.stage, 'reveal')
+    assert.deepEqual(result.card.fi, card.fi)
+    assert.deepEqual(result.card.en, card.en)
+    assert.equal(result.teams[0].score, n)
+    turn = await play(host, 'next', { room, n })
+  }
+  assert.equal(turn.stage, 'final')
+  assert.equal(turn.teams[0].score, total)
+  await play(host, 'close', { room })
+})
+
 test('quiz banks, join codes and round counts stay separate across themes', async () => {
   const [a, b, x, y] = Array.from({ length: 4 }, () => randomUUID())
-  assert.equal((await play(b, 'create', { quiz: 'easter' })).error, 'PAUSED')
+  assert.equal((await play(b, 'create', { quiz: 'unreleased' })).error, 'PAUSED')
   await db.query(
     "insert into joulu.cards_v2(quiz,n,card) select 'demo',1,card from joulu.cards_v2 where quiz='christmas' and n=2",
   )
@@ -247,7 +289,7 @@ test('20 rooms across themes and 8 team slots per room including pending request
   const send = clean.play
   try {
     await clean.db.query(
-      "insert into joulu.cards_v2(quiz,n,card) select 'demo',1,card from joulu.cards_v2 where n=1",
+      "insert into joulu.cards_v2(quiz,n,card) select 'demo',1,card from joulu.cards_v2 where quiz='christmas' and n=1",
     )
     const hosts = Array.from({ length: 21 }, () => randomUUID())
     const rooms = await Promise.all(
@@ -381,11 +423,17 @@ test('the sitemap and static language links cover exactly the playable quizzes a
   const read = (file) => readFile(new URL('../' + file, import.meta.url), 'utf8')
   const sitemap = await read('sitemap.xml')
   const root = 'https://lightfeetapps.com/bible-quiz/'
-  const pages = ['', ...Object.keys(quizzes).filter((id) => quizzes[id].playable).map((id) => id + '/')]
+
   const expected = []
   for (const prefix of ['', 'en/']) {
     const lang = prefix ? 'en' : 'fi'
     const menu = await read('bible-quiz/' + prefix + 'index.html')
+    const pages = ['']
+    for (const [id, q] of Object.entries(quizzes)) {
+      const playable = q.playable && q.languages.includes(lang)
+      assert.equal(menu.includes('href="./' + id + '/"'), playable)
+      if (playable) pages.push(id + '/')
+    }
     for (const page of pages) {
       const url = root + prefix + page
       expected.push(url)
@@ -394,7 +442,8 @@ test('the sitemap and static language links cover exactly the playable quizzes a
       assert.ok(html.includes('<html lang="' + lang + '"'))
       assert.ok(html.includes('rel="canonical" href="' + url + '"'))
       assert.ok(html.includes('hreflang="fi" href="' + root + page + '"'))
-      assert.ok(html.includes('hreflang="en" href="' + root + 'en/' + page + '"'))
+      assert.equal(html.includes('hreflang="en" href="' + root + 'en/' + page + '"'),
+        !page || quizzes[page.slice(0, -1)].languages.includes('en'))
       assert.doesNotMatch(html, /noindex|peli=/)
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
       assert.equal(schema.url, url)

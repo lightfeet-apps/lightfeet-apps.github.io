@@ -16,10 +16,11 @@ const cards = icon(
   'M3 16V4a1 1 0 0 1 1-1h12M7 8a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM11 12h6m-6 4h4',
 )
 const arrow = icon('M4 12h16m-7-7 7 7-7 7')
-function card([id, quiz], t) {
+function card([id, quiz], t, lang) {
+  const playable = quiz.playable && quiz.languages.includes(lang)
   const title = t(...quiz.title)
-  const tag = quiz.playable ? 'a' : 'article'
-  return `<${tag} class="story"${quiz.playable ? ' href="./' + id + '/"' : ''}>
+  const tag = playable ? 'a' : 'article'
+  return `<${tag} class="story"${playable ? ' href="./' + id + '/"' : ''}>
     <img class="scene" src="/bible-quiz/${quiz.image}" alt="" width="1672" height="941" />
     <div class="details">
       <h2>${title}</h2>
@@ -28,7 +29,7 @@ function card([id, quiz], t) {
         <span>${cards}${quiz.questions} ${t('kysymystä', 'questions')}</span>
         <span>${clock}${quiz.minutes} min</span>
       </div>
-      ${quiz.playable ? `<span class="play primary">${t('Pelaa', 'Play')}${arrow}</span>` : `<span class="soon">${t('Tulossa', 'Coming soon')}</span>`}
+      ${playable ? `<span class="play primary">${t('Pelaa', 'Play')}${arrow}</span>` : `<span class="soon">${t('Tulossa', 'Coming soon')}</span>`}
     </div>
   </${tag}>`
 }
@@ -81,7 +82,7 @@ function menu(lang, name, t) {
       <h1>${name}</h1>
       <p class="lead">${t('Kootkaa tiimit ja pelatkaa yhdessä suomeksi tai englanniksi.', 'Gather your teams and play together in English or Finnish.')}</p>
       <div class="cards">
-${Object.entries(quizzes).map((entry) => card(entry, t)).join('\n')}
+${Object.entries(quizzes).map((entry) => card(entry, t, lang)).join('\n')}
       </div>
       <noscript>${t('Peli tarvitsee JavaScriptin.', 'Enable JavaScript to play.')}</noscript>
     </main>
@@ -120,7 +121,9 @@ function game(quiz, name, t) {
 async function build(lang, id = '') {
   const t = translate(lang)
   const quiz = quizzes[id]
-  if (id && (!quiz.searchDescription?.[1] || !quiz.topic?.[1]))
+  const available = quiz ? quiz.languages : languages
+  if (quiz && (!['title', 'subtitle', 'topic', 'story', 'description', 'searchDescription', 'closing']
+    .every((field) => t(...quiz[field])) || !quiz.sections.every(([, fi, en]) => t(fi, en))))
     throw Error('Missing public quiz details for ' + id)
   const url = origin + pathFor(lang, id)
   const name = quiz ? t(...quiz.title) : t('Raamattuvisat', 'Bible Quizzes')
@@ -130,8 +133,8 @@ async function build(lang, id = '') {
   const description = quiz
     ? t(...quiz.searchDescription)
     : t(
-        'Pelaa maksutonta raamattuvisaa perheen tai ystävien kanssa. Tarvitsette yhteisen näytön ja yhden puhelimen tiimiä kohti. Valitse suomi tai englanti.',
-        'Play a free Bible quiz with family and friends. Use one shared screen and one phone per team. Each team can play in English or Finnish.',
+        'Pelaa maksutonta raamattuvisaa perheen tai ystävien kanssa. Tarvitsette yhteisen näytön ja yhden puhelimen tiimiä kohti. Valitse joulu- tai pääsiäisvisa.',
+        'Play a free Christmas or Easter Bible quiz with family and friends. Use one shared screen and one phone per team. Play in English or Finnish.',
       )
   const image = origin + '/bible-quiz/' + (quiz || quizzes.christmas).image
   const structured = {
@@ -141,7 +144,7 @@ async function build(lang, id = '') {
     isAccessibleForFree: true,
     publisher: { '@type': 'Organization', name: 'Lightfeet Apps', url: origin + '/' },
     ...(quiz ? { timeRequired: 'PT' + quiz.minutes + 'M' } : {
-      hasPart: Object.entries(quizzes).filter(([, q]) => q.playable)
+      hasPart: Object.entries(quizzes).filter(([, q]) => q.playable && q.languages.includes(lang))
         .map(([slug, q]) => ({ '@type': 'Game', name: t(...q.title), url: origin + pathFor(lang, slug) })),
     }),
   }
@@ -155,24 +158,24 @@ async function build(lang, id = '') {
     <title>${escape(title)}</title>
     <meta name="description" content="${escape(description)}" />
     <link rel="canonical" href="${url}" />
-${languages.map((code) => `    <link rel="alternate" hreflang="${code}" href="${origin + pathFor(code, id)}" />`).join('\n')}
+${available.map((code) => `    <link rel="alternate" hreflang="${code}" href="${origin + pathFor(code, id)}" />`).join('\n')}
     <link rel="alternate" hreflang="x-default" href="${origin + pathFor('fi', id)}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lightfeet Apps" />
     <meta property="og:url" content="${url}" />
     <meta property="og:locale" content="${locales[lang]}" />
-    <meta property="og:locale:alternate" content="${t(locales.en, locales.fi)}" />
+${available.length > 1 ? `    <meta property="og:locale:alternate" content="${t(locales.en, locales.fi)}" />` : ''}
     <meta property="og:title" content="${escape(title)}" />
     <meta property="og:description" content="${escape(description)}" />
     <meta property="og:image" content="${image}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/bible-quiz/${quiz ? 'tahti' : 'book'}.svg" />
-    <link rel="stylesheet" href="/bible-quiz/style.css" />
+    <link rel="icon" href="/bible-quiz/${quiz ? quiz.icon : 'book.svg'}" />
+    <link rel="stylesheet" href="/bible-quiz/style.css?v=3" />
     ${quiz ? `<link rel="preload" href="/bible-quiz/${quiz.image}" as="image" />` : '<link rel="stylesheet" href="/bible-quiz/menu.css" />'}
     <script type="application/ld+json">
       ${JSON.stringify(structured, null, 2).replaceAll('<', '\\u003c').replaceAll('\n', '\n      ')}
     </script>
-    <script type="module" src="/bible-quiz/${quiz ? 'start' : 'menu'}.js?v=2"></script>
+    <script type="module" src="/bible-quiz/${quiz ? 'start' : 'menu'}.js?v=3"></script>
   </head>
 ${quiz ? game(quiz, name, t) : menu(lang, name, t)}</html>
 `
@@ -183,5 +186,5 @@ ${quiz ? game(quiz, name, t) : menu(lang, name, t)}</html>
 
 for (const lang of languages) {
   await build(lang)
-  for (const [id, quiz] of Object.entries(quizzes)) if (quiz.playable) await build(lang, id)
+  for (const [id, quiz] of Object.entries(quizzes)) if (quiz.playable && quiz.languages.includes(lang)) await build(lang, id)
 }

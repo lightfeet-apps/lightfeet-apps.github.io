@@ -1,7 +1,7 @@
-import { quizzes } from './catalog.mjs?v=2'
+import { quizzes } from './catalog.mjs?v=3'
 import qr from './vendor/qr.mjs'
 import * as api from './service.js?v=2'
-import { t, language, setLanguage, message, help } from './languages.js'
+import { t, language, setLanguage, message, help } from './languages.js?v=3'
 
 const app = document.querySelector('#app'),
   notice = document.querySelector('#notice'),
@@ -44,7 +44,7 @@ const escape = (s) =>
     /[<>&"']/g,
     (x) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' })[x],
   )
-const star = '<img class="star" src="/bible-quiz/tahti.svg" alt="">'
+const star = `<img class="star" src="/bible-quiz/${quiz.icon}" alt="">`
 const icon = (name) =>
   `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${
     {
@@ -75,8 +75,9 @@ const screen = () =>
         `aria-label="${t('Koko näyttö', 'Full screen')}"`,
       )
     : ''
-const languages = () =>
-  `<div class="languages" role="group" aria-label="${t('Kieli', 'Language')}">${['fi', 'en'].map((lang) => btn('lang', lang.toUpperCase(), 'lang', `lang="${lang}" aria-label="${lang === 'fi' ? 'Suomi' : 'English'}" data-id="${lang}" aria-pressed="${lang === language()}"`)).join('')}</div>`
+const bilingual = quiz.languages.length > 1
+const languages = () => !bilingual ? '' :
+  `<div class="languages" role="group" aria-label="${t('Kieli', 'Language')}">${quiz.languages.map((lang) => btn('lang', lang.toUpperCase(), 'lang', `lang="${lang}" aria-label="${lang === 'fi' ? 'Suomi' : 'English'}" data-id="${lang}" aria-pressed="${lang === language()}"`)).join('')}</div>`
 const frame = (body, buttons = '') =>
   `<div class="wrap"><header>${logo()}<div class="row controls">${languages()}${buttons}${!state.host && state.stage !== 'pending' ? btn('exit', icon('exit'), 'quiet square exit', `aria-label="${t('Poistu pelistä', 'Leave game')}" title="${t('Poistu pelistä', 'Leave game')}"`) : ''}${screen()}</div></header>${body}</div>`
 function home() {
@@ -161,14 +162,18 @@ function reveal() {
       : !host && choice === card.correct
         ? t('Oikein! +1 piste', 'Correct! +1 point')
         : t('Oikea vastaus', 'Correct answer')
-  const url = t(
-    'https://www.bible.com/fi/bible/1745/' + card.passage + '.FINRK',
-    'https://www.bible.com/bible/114/' + card.passage + '.NKJV',
-  )
+  const reference = (passage, label) => {
+    const url = t(
+      'https://www.bible.com/fi/bible/1745/' + passage + '.FINRK',
+      'https://www.bible.com/bible/114/' + passage + '.NKJV',
+    )
+    return `<a target="_blank" rel="noopener noreferrer" href="${escape(url)}">${escape(label)} ↗</a>`
+  }
   return `<section class="reveal">${star}<div class="tag">${feedback}</div>
     <h2>${letters[card.correct]} · ${escape(text.choices[card.correct])}</h2>
     <p>${escape(text.why)}</p>
-    <a target="_blank" rel="noopener noreferrer" href="${escape(url)}">${escape(text.ref)} · ${t('Raamattu Kansalle', 'NKJV')} ↗</a>
+    ${reference(card.passage, text.ref + ' · ' + t('Raamattu Kansalle', 'NKJV'))}
+    ${text.extra ? `<div class="extra-refs">${text.extra.map(({ passage, ref }) => reference(passage, ref)).join('')}</div>` : ''}
     <div class="winners">${winners.length ? winners.map((t) => `<span>${escape(t.name)} <b>+1</b></span>`).join('') : t('Tällä kertaa kukaan ei saanut pistettä.', 'No points this time.')}</div>
     ${host && text.cue ? btn('cue', t('Juontovinkki', 'Host note'), 'quiet') : ''}
     ${host ? btn('next', (n === state.total ? t('Palkintokoroke', 'Podium') : t('Seuraava tehtävä', 'Next question')) + icon('arrow'), 'primary') : '<p class="muted">' + t('Odotetaan pelinvetäjää…', 'Waiting for the host…') + '</p>'}</section>`
@@ -241,7 +246,10 @@ function render() {
   document.title = name() + ' · ' + t(...quiz.subtitle)
   // Reopen the current room in its own theme even if another quiz was selected.
   if (state.quiz && state.quiz !== slug && quizzes[state.quiz]?.playable) {
-    location.replace('../' + state.quiz + '/')
+    const target = quizzes[state.quiz]
+    const preferred = localStorage.getItem('tj-language') || language()
+    const prefix = preferred === 'en' && target.languages.includes('en') ? 'en/' : ''
+    location.replace('/bible-quiz/' + prefix + state.quiz + '/')
     return
   }
   document.body.dataset.stage = state.stage
@@ -370,7 +378,7 @@ document.addEventListener('click', async (e) => {
       return
     }
     case 'help':
-      return promptBox(t('Näin pelaatte', 'How to play'), help(quiz.questions), '')
+      return promptBox(t('Näin pelaatte', 'How to play'), help(quiz.questions, bilingual), '')
     case 'cue':
       return promptBox(t('Juontovinkki', 'Host note'), escape(state.card[language()].cue), '')
     case 'exit':
@@ -436,7 +444,8 @@ document.addEventListener('click', async (e) => {
   run(action, { team: id })
 })
 function selectLanguage(lang) {
-  setLanguage(lang)
+  if (!quiz.languages.includes(lang)) lang = quiz.languages[0]
+  setLanguage(lang, bilingual)
   const alternate = document.querySelector(`link[hreflang="${language()}"]`)
   if (!alternate) return
   const path = new URL(alternate.href).pathname

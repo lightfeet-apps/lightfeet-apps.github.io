@@ -21,6 +21,7 @@ const ip = process.env.GAME_IP || addresses[0]
 if (lan && !addresses.includes(ip)) throw Error('Tarkista lähiverkon osoite (GAME_IP).')
 const base = '/bible-quiz/'
 const games = Object.keys(quizzes).filter((key) => quizzes[key].playable)
+const englishGames = games.filter((id) => quizzes[id].languages.includes('en'))
 const joinBase = `http://${lan ? ip : '127.0.0.1'}:${port}${base}`
 const types = {
   html: 'text/html',
@@ -52,7 +53,7 @@ const handler = async (req, res) => {
   if (/^\/(joulupeli|christmas-quiz)(\/(index\.html)?)?$/.test(path))
     return redirect(base + 'christmas/')
   if (path === '/' || path === '/bible-quiz') return redirect(base)
-  if (path === base + 'en' || games.some((id) => path === base + id || path === base + 'en/' + id))
+  if (path === base + 'en' || games.some((id) => path === base + id) || englishGames.some((id) => path === base + 'en/' + id))
     return redirect(path + '/')
   if (!path.startsWith(base)) return res.writeHead(404).end()
   const route = path.slice(base.length)
@@ -94,7 +95,7 @@ const handler = async (req, res) => {
     return
   }
   const file = path.endsWith('/') ? route + 'index.html' : route
-  const englishPage = file === 'en/index.html' || games.some((id) => file === 'en/' + id + '/index.html')
+  const englishPage = file === 'en/index.html' || englishGames.some((id) => file === 'en/' + id + '/index.html')
   const type = types[file.split('.').pop()]
   const parts = file.split('/')
   if (

@@ -1098,3 +1098,37 @@ dialog.verification h2 {
   justify-content: center;
   margin-bottom: 1em;
 }
+
+/* The Easter scene has a bright sunrise behind the title. */
+html[data-quiz='easter'] body:after {
+  background: linear-gradient(90deg, #130e27da, #1a0e2380), linear-gradient(0deg, #080c24a6, transparent);
+}
+html[data-quiz='easter'] body[data-stage='home']:after {
+  background: linear-gradient(90deg, #130e27cf 5%, #231429a8 40%, transparent 79%),
+    linear-gradient(0deg, #080c2477, transparent 70%);
+}
+html[data-quiz='easter'] .welcome h1 {
+  font-size: min(7.6vw, 14vh);
+}
+html[data-quiz='easter'] .lobby h1 {
+  font-size: clamp(42px, 5.7vw, 120px);
+}
+html[data-quiz='easter'] .final p,
+html[data-quiz='easter'] .reveal p {
+  white-space: pre-line;
+}
+.extra-refs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+  font-size: 0.9em;
+}
+@media (max-width: 760px) {
+  html[data-quiz='easter'] body[data-stage='home']:after {
+    background: linear-gradient(0deg, #080c24de, #190e29ab 68%, #130d2550 89%, transparent);
+  }
+  html[data-quiz='easter'] .welcome h1 {
+    font-size: 12.5vw;
+  }
+}

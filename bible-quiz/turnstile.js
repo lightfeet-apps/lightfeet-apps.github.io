@@ -1,4 +1,4 @@
-import { t, language } from './languages.js'
+import { t, language } from './languages.js?v=3'
 
 // Load Cloudflare only when a new anonymous session needs verification.
 function loadWidget() {

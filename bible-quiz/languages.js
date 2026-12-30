@@ -1,9 +1,9 @@
 let lang = localStorage.getItem('tj-language') === 'en' ? 'en' : 'fi'
 export const t = (fi, en) => (lang === 'en' ? en : fi)
 export const language = () => lang
-export function setLanguage(next) {
+export function setLanguage(next, remember = true) {
   lang = next === 'en' ? 'en' : 'fi'
-  localStorage.setItem('tj-language', lang)
+  if (remember) localStorage.setItem('tj-language', lang)
   document.documentElement.lang = lang
 }
 const errors = {
@@ -59,11 +59,11 @@ const errors = {
   ],
 }
 export const message = (code) => t(...(Object.hasOwn(errors, code) ? errors[code] : errors.NETWORK))
-export const help = (count) =>
+export const help = (count, bilingual = true) =>
   t(
     'Avaa peli yhteiselle näytölle ja valitse Luo peli. Käyttäkää yhtä puhelinta tiimiä kohti. Skannatkaa QR-koodi tai syöttäkää kuusinumeroinen pelikoodi ja tiimin lempinimi. Vetäjä hyväksyy tiimit. Mukaan mahtuu 8 tiimiä.<br><br>Pohtikaa yhdessä ' +
       count +
-      ' kysymystä. Valitkaa neljästä vaihtoehdosta yksi ja lukitkaa vastaus. Oikeasta vastauksesta saa pisteen. Nopeus ei vaikuta. Tasapisteillä sijoitus jaetaan.<br><br>Kieltä voi vaihtaa milloin tahansa. Palaa peliin samalla selaimella. Aula sulkeutuu 30 minuutin toimettomuuden jälkeen. Peli vanhenee kuuden tunnin kuluttua luomisesta.',
+      ' kysymystä. Valitkaa neljästä vaihtoehdosta yksi ja lukitkaa vastaus. Oikeasta vastauksesta saa pisteen. Nopeus ei vaikuta. Tasapisteillä sijoitus jaetaan.<br><br>' + (bilingual ? 'Kieltä voi vaihtaa milloin tahansa. ' : '') + 'Palaa peliin samalla selaimella. Aula sulkeutuu 30 minuutin toimettomuuden jälkeen. Peli vanhenee kuuden tunnin kuluttua luomisesta.',
     'Choose Create game on a shared screen. Use one phone per team. Scan the QR code or enter the six-digit game code and a team nickname. The host approves up to 8 teams.<br><br>Discuss all ' +
       count +
       ' questions together. Choose one of four answers and lock it in. Each correct answer earns one point. Take your time. Teams with equal scores share their place.<br><br>Change language at any time. Reopen this page in the same browser to resume. The lobby closes after 30 minutes of inactivity. Games expire six hours after creation.',

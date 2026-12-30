@@ -13,7 +13,13 @@ async function seed(id, quiz) {
   for (const card of cards) {
     assert.match(card.passage, /^[A-Z0-9]{3}\.[1-9]\d*\.\d+(-\d+)?$/)
     assert.ok(Number.isInteger(card.correct) && card.correct >= 0 && card.correct < 4)
-    for (const text of [card.fi, card.en]) {
+    for (const lang of quiz.languages) {
+      const text = card[lang]
+      assert.ok(text, 'Missing ' + lang + ' for ' + card.passage)
+      for (const ref of text.extra ?? []) {
+        assert.match(ref.passage, /^[A-Z0-9]{3}\.[1-9]\d*\.\d+(-\d+)?$/)
+        assert.ok(ref.ref)
+      }
       assert.ok(
         text.title &&
           text.ref &&

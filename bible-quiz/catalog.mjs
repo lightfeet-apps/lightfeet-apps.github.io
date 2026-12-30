@@ -2,6 +2,8 @@
 export const quizzes = {
   christmas: {
     playable: true,
+    languages: ['fi', 'en'],
+    icon: 'tahti.svg',
     image: 'christmas/yo.webp',
     title: ['Tähden jäljillä', 'Following the Star'],
     subtitle: ['Koko perheen jouluvisa', 'A family Christmas quiz'],
@@ -28,7 +30,25 @@ export const quizzes = {
     ],
   },
   easter: {
-    playable: false,
+    playable: true,
+    languages: ['fi', 'en'],
+    icon: 'risti.svg',
+    subtitle: ['Koko perheen pääsiäisvisa', 'A family Easter quiz'],
+    topic: ['kysymystä pääsiäisen tapahtumista', 'questions on the events of Easter'],
+    story: ['Pääsiäiskertomus', 'The Easter story'],
+    searchDescription: [
+      'Pelaa maksuton pääsiäisvisa perheen ja ystävien kanssa. 15 kysymystä palmusunnuntaista ylösnousemukseen, raamatunkohdat ja selitykset.',
+      'Play a free Easter Bible quiz with family and friends. 15 questions from Palm Sunday to the resurrection, with Bible references and explanations.',
+    ],
+    closing: ['Kristus on noussut kuolleista!\nTotisesti on noussut!\nHyvää pääsiäistä kaikille!', 'Christ is risen!\nHe is risen indeed!\nHappy Easter, everyone!'],
+    sections: [
+      [2, 'Jeesus saapuu Jerusalemiin', 'Jesus enters Jerusalem'],
+      [5, 'Viimeinen ateria', 'The Last Supper'],
+      [8, 'Getsemanen yö', 'Night in Gethsemane'],
+      [12, 'Pitkäperjantai', 'Good Friday'],
+      [14, 'Ylösnousemuksen päivä', 'Resurrection Day'],
+      [15, 'Pääsiäisen ilosanoma', 'The good news of Easter'],
+    ],
     image: 'easter.webp',
     title: ['Hän ei ole täällä', 'He Is Not Here'],
     description: [

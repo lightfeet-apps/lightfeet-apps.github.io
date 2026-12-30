@@ -9,9 +9,9 @@ Vanhat osoitteet `/joulupeli/` ja `/christmas-quiz/` ohjaavat suoraan jouluvisaa
 1. Valitse visa tietokoneella, paina **Luo peli** ja näytä ruutu kaikille. Käyttäkää yhtä puhelinta tiimiä kohti. Vetäjäkin voi osallistua oman tiiminsä puhelimella.
 2. Skannaa puhelimella pelin QR-koodi tai avaa pelisivu ja kirjoita kuusinumeroinen pelikoodi. Anna tiimille lempinimi. Vältä henkilötietoja.
 3. Tarkista tiimien nimet ääneen ja hyväksy vain tutut tiimit. Valitse **Aloita peli**. Liittyminen sulkeutuu ja hyväksymättömät pyynnöt raukeavat.
-4. Jokainen laite voi vaihtaa kieltä painikkeilla **FI** ja **EN**. Valittu vaihtoehto, lukitus ja pisteet säilyvät. Keskustelkaa yhdessä ja lukitkaa yksi neljästä vaihtoehdosta. Nopeus ei vaikuta pisteisiin.
+4. Kaksikielisissä visoissa jokainen laite voi vaihtaa kieltä painikkeilla **FI** ja **EN**. Valittu vaihtoehto, lukitus ja pisteet säilyvät. Keskustelkaa yhdessä ja lukitkaa yksi neljästä vaihtoehdosta. Nopeus ei vaikuta pisteisiin.
 5. Kun kaikki ovat vastanneet, näette oikean vastauksen, selityksen, raamatunkohdan ja pisteen saaneet tiimit. Tähden jäljillä -visan kymmenennen kysymyksen jälkeen vetäjä voi avata juontovinkin yhteiselle näytölle. Vetäjä siirtyy seuraavaan kysymykseen.
-6. Oikeasta vastauksesta saa yhden pisteen. Jouluvisan enimmäistulos on 15 ja tasapisteillä sijoitus jaetaan. **Sulje peli** poistaa kyseisen huoneen, tiimit ja tulokset.
+6. Oikeasta vastauksesta saa yhden pisteen. Joulu- ja pääsiäisvisan enimmäistulos on 15 ja tasapisteillä sijoitus jaetaan. **Sulje peli** poistaa kyseisen huoneen, tiimit ja tulokset.
 
 ## Keskeytykset
 
@@ -23,18 +23,22 @@ Kaikilla visoilla on yhteensä 20 huonepaikkaa. Kun raja tulee vastaan, yritä m
 
 ## Paikallinen harjoittelu ja testaus
 
-Säilytä yksityinen varmuuskopio tiedostosta `private/cards-v2.json`. Git ohittaa koko `private/`-kansion, joten tuore klooni tarvitsee kysymyspankin erikseen. Älä jaa koko tietovarastoa tiedostopalvelimella.
+Säilytä yksityiset varmuuskopiot tiedostoista `private/cards-v2.json` ja `private/easter.json`. Git ohittaa koko `private/`-kansion, joten tuore klooni tarvitsee kysymyspankin erikseen. Älä jaa koko tietovarastoa tiedostopalvelimella.
 
 - Macilla **Pelaa.command** käynnistää harjoituspelin osoitteessa [127.0.0.1](http://127.0.0.1:4321/bible-quiz/). Pidä pääteikkuna auki. Lopeta painamalla Control+C. Käytä luotettua kotiverkkoa, sillä liikenne kulkee salaamattomana. Puhelimet tarvitsevat yhteyden vetäjän koneeseen. Pelin voi luoda vain vetäjän koneen paikallisosoitteessa.
 - Aja tämän kansion sisällä `npm ci` ja `npm start` yhden koneen harjoitteluun. Avaa [harjoituspeli](http://127.0.0.1:4318/bible-quiz/) ja tiimeille omat uudet välilehdet. Harjoittelussa tunniste on välilehtikohtainen. PGlite-tietokanta tyhjenee palvelimen sulkeutuessa. Raamattuviitteiden avaaminen vaatii internetin.
 - `npm test` testaa pelisäännöt ja käyttöoikeudet. `npm run test:load` simuloi paikallisesti viisi ja kymmenen huonetta, joissa on vetäjä ja kolme tiimiä. Ajat eivät sisällä verkkoliikennettä. Testattu Node.js-versiolla 26.
 
+## Pääsiäisvisa
+
+[Hän ei ole täällä](https://lightfeetapps.com/bible-quiz/easter/) ja [He Is Not Here](https://lightfeetapps.com/bible-quiz/en/easter/) käyttävät samaa huonetta ja vastausavainta. Tiedoston `private/easter.json` jokaisessa kysymyksessä on `fi`- ja `en`-kentät. Viimeisen kysymyksen `extra` sisältää kolme erillistä lisäviitettä kummallakin kielellä.
+
 ## Uuden visan lisääminen
 
-- `../bible-quiz/catalog.mjs` sisältää julkiset nimet, kuvat, keston, kysymysmäärän ja osioiden viimeiset kysymysnumerot. Valikko näyttää tulevat visat ilman pelilinkkiä. Pääsiäisvisa on vielä tässä vaiheessa.
+- `../bible-quiz/catalog.mjs` sisältää julkiset nimet, kuvat, keston, kysymysmäärän ja osioiden viimeiset kysymysnumerot. Valikko näyttää pelilinkin vain niillä kielillä, jotka on lueteltu visan `languages`-kentässä.
 - Lisää visalle molemmilla kielillä myös `topic` (kysymysmäärän perään tuleva teksti) ja `searchDescription` (hakutuloksen kuvaus). Aja projektin juuresta `node _joulupeli/build-pages.mjs`. Se tuottaa molemmat valikot sekä pelattavien visojen HTML-sivut osoitteisiin `/bible-quiz/<tunnus>/` ja `/bible-quiz/en/<tunnus>/`. Muokkaa sivupohjia generaattorissa.
 - Lisää uuden pelattavan visan polku tiedoston `scripts/build_site.py` funktioon `build_sitemap`, päivitä muuttuneiden sivujen päivämäärät ja aja `python3 scripts/build_site.py`. Jätä uudelleenohjaukset ja pelikohtaiset kutsut pois sivukartasta. QR-koodit käyttävät muotoa `#peli=123456`. Myös vanhat `?peli=123456`-kutsut toimivat.
-- Lisää yksityinen kysymyssarja tiedostoon `private/<tunnus>.json`. Jouluvisan alkuperäinen tiedosto on edelleen `private/cards-v2.json`. Pidä yhteinen oikea vastaus ja samat vaihtoehtojen järjestykset molemmissa kielissä. Aseta `playable: true` vasta kun molemmat kieliversiot ja visan tiedot ovat valmiit testiin.
+- Lisää yksityinen kysymyssarja tiedostoon `private/<tunnus>.json`. Jouluvisan alkuperäinen tiedosto on edelleen `private/cards-v2.json`. Pidä yhteinen oikea vastaus ja samat vaihtoehtojen järjestykset molemmissa kielissä. Aseta `playable: true` kun kaikki `languages`-kentässä mainitut kieliversiot ovat valmiit testiin.
 - Asennus rakentaa jokaiselle pelattavalle visalle oman kysymyssarjan. Asenna se ensin tietokantaan. Varmista ennen julkaisua, että tunnus ja kysymysmäärä täsmäävät. Valikon näkyvyys ei poista jo asennettuja kysymyksiä. Asennus ei poista ylimääräisiä rivejä, jos lyhennät sarjaa.
 - Tietokannan vanhat nimet ja selaimen istuntoavaimet säilyvät yhteensopivuuden vuoksi. Huoneen `quiz` määrää kysymykset ja `total` niiden määrän. Vanhoilla selaimilla oletuksena on `christmas`. Jokainen pelikoodi kuuluu yhteen huoneeseen.
 
