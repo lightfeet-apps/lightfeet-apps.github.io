@@ -1,5 +1,6 @@
+import { quizzes } from './catalog.mjs'
 import qr from './vendor/qr.mjs'
-import * as api from './service.js?v=3'
+import * as api from './service.js'
 import { t, language, setLanguage, message, help } from './languages.js'
 
 const app = document.querySelector('#app'),
@@ -7,7 +8,13 @@ const app = document.querySelector('#app'),
   dialog = document.querySelector('#dialog')
 let code = new URLSearchParams(location.search).get('peli')?.match(/^\d{6}$/)?.[0] || ''
 const letters = 'ABCD'
-const total = 15
+const slug = document.documentElement.dataset.quiz
+const quiz = quizzes[slug]
+if (!quiz?.playable) throw Error('Quiz unavailable')
+document.body.style.setProperty(
+  '--scene',
+  'url("' + new URL(quiz.image, import.meta.url).href + '")',
+)
 let state = { stage: 'home' },
   choice = null,
   running = false,
@@ -21,7 +28,7 @@ const escape = (s) =>
     /[<>&"']/g,
     (x) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' })[x],
   )
-const star = '<img class="star" src="tahti.svg" alt="">'
+const star = '<img class="star" src="../tahti.svg" alt="">'
 const icon = (name) =>
   `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${
     {
@@ -38,7 +45,7 @@ const icon = (name) =>
   }"/></svg>`
 const btn = (action, text, kind = '', extra = '') =>
   `<button type="button" class="${kind}" data-action="${action}" ${extra}>${text}</button>`
-const name = () => t('Tähden jäljillä', 'Following the Star')
+const name = () => t(...quiz.title)
 const logo = () => `<div class="brand">${star}<span>${name()}</span></div>`
 const ornament = `<div class="ornament" aria-hidden="true">${star}</div>`
 const team = () => state.teams?.find((t) => t.id === state.me)
@@ -58,9 +65,10 @@ const frame = (body, buttons = '') =>
   `<div class="wrap"><header>${logo()}<div class="row controls">${languages()}${buttons}${!state.host && state.stage !== 'pending' ? btn('exit', icon('exit'), 'quiet square exit', `aria-label="${t('Poistu pelistä', 'Leave game')}" title="${t('Poistu pelistä', 'Leave game')}"`) : ''}${screen()}</div></header>${body}</div>`
 function home() {
   return `<div class="landing">
+    <a class="all-games" href="../">← ${t('Kaikki visat', 'All quizzes')}</a>
     <div class="top">${api.practice ? '<small>' + t('Harjoituspeli', 'Practice game') + '</small>' : ''}${languages()}</div>
     <article class="welcome">
-    <h1>${name()}</h1>${ornament}<p class="subtitle">${t('Koko perheen jouluvisa', 'A family Christmas quiz')}</p>
+    <h1>${name()}</h1>${ornament}<p class="subtitle">${t(...quiz.subtitle)}</p>
     <form id="join">
     <label>${t('Pelikoodi', 'Game code')}<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="000000" autocomplete="off" value="${code}"></label>
     <label>${t('Tiimin nimi', 'Team name')}<input name="name" maxlength="24" required placeholder="${t('Keksi tiimille nimi', 'Choose a team name')}" autocomplete="off"></label>
@@ -109,7 +117,7 @@ function lobby() {
   const count = active().length
   return frame(
     `<div class="lobby">
-    <div><div class="tag">${t('Joulukertomus · 15 kysymystä', 'The Christmas story · 15 questions')}</div><h1>${name()}</h1>
+    <div><div class="tag">${t(...quiz.story)} · ${state.total} ${t('kysymystä', 'questions')}</div><h1>${name()}</h1>
       <div class="ticket">${square.createSvgTag(5, 20, t('Liity peliin', 'Join game'))}
         <div><div class="tag">${t('Pelikoodi', 'Game code')}</div><b>${state.code.slice(0, 3)} ${state.code.slice(3)}</b></div></div>
       ${
@@ -145,23 +153,13 @@ function reveal() {
     <a target="_blank" rel="noopener noreferrer" href="${escape(url)}">${escape(text.ref)} · ${t('Raamattu Kansalle', 'NKJV')} ↗</a>
     <div class="winners">${winners.length ? winners.map((t) => `<span>${escape(t.name)} <b>+1</b></span>`).join('') : t('Tällä kertaa kukaan ei saanut pistettä.', 'No points this time.')}</div>
     ${host && text.cue ? btn('cue', t('Juontovinkki', 'Host note'), 'quiet') : ''}
-    ${host ? btn('next', (n === total ? t('Palkintokoroke', 'Podium') : t('Seuraava tehtävä', 'Next question')) + icon('arrow'), 'primary') : '<p class="muted">' + t('Odotetaan pelinvetäjää…', 'Waiting for the host…') + '</p>'}</section>`
+    ${host ? btn('next', (n === state.total ? t('Palkintokoroke', 'Podium') : t('Seuraava tehtävä', 'Next question')) + icon('arrow'), 'primary') : '<p class="muted">' + t('Odotetaan pelinvetäjää…', 'Waiting for the host…') + '</p>'}</section>`
 }
 function question() {
   const { host, n } = state
   const card = state.card[language()]
-  const title =
-    n <= 3
-      ? t('Lupaus lapsesta', 'A promised child')
-      : n <= 5
-        ? t('Lapsi syntyy', 'The birth of Jesus')
-        : n <= 9
-          ? t('Paimenet kedolla', 'Shepherds in the fields')
-          : n === 10
-            ? t('Temppelissä', 'At the temple')
-            : n <= 14
-              ? t('Idän tietäjät', 'Wise men from the East')
-              : t('Matka turvaan', 'The journey to safety')
+  const section = quiz.sections.find(([last]) => n <= last)
+  const title = section ? t(section[1], section[2]) : t(...quiz.story)
   const split = card.title.lastIndexOf('. ')
   const intro = split < 0 ? '' : card.title.slice(0, split + 1)
   const prompt = split < 0 ? card.title : card.title.slice(split + 2)
@@ -192,8 +190,8 @@ function question() {
     </section>
     ${host ? `<aside class="panel"><div class="tag">${icon('lock')} ${t('Lukittu', 'Locked')} ${participants.filter((t) => t.locked).length} / ${participants.length}</div>${roster()}</aside>` : ''}</div>`
   return frame(
-    `<div class="task"><div class="progress"><div style="width:${(n * 100) / total}%"></div></div>
-    <div class="between"><span>${title}</span> <span>${n} / ${total}</span></div>${body}</div>`,
+    `<div class="task"><div class="progress"><div style="width:${(n * 100) / state.total}%"></div></div>
+    <div class="between"><span>${title}</span> <span>${n} / ${state.total}</span></div>${body}</div>`,
     host
       ? btn('end', t('Lopeta peli', 'End game'), 'quiet')
       : `<span class="myname">${escape(team().name)} · ${team().score} ${t('p', 'pts')}</span>`,
@@ -212,16 +210,22 @@ function final() {
   })
   const results = groups.map(
     (g) =>
-      `<div class="place rank${g.rank}"><b>${g.rank}.</b><div>${g.names.map(escape).join('<br>')}</div><small>${g.score} / ${total}</small></div>`,
+      `<div class="place rank${g.rank}"><b>${g.rank}.</b><div>${g.names.map(escape).join('<br>')}</div><small>${g.score} / ${state.total}</small></div>`,
   )
   return frame(`<section class="center final">${star}<div class="tag">${t('Palkintokoroke', 'Podium')}</div>
   <h2>${groups[0].names.length > 1 ? t('Jaettu voitto!', 'A shared victory!') : t('Onnea voittajille!', 'Congratulations!')}</h2>
   <div class="podium">${results.filter((_, i) => groups[i].rank <= 3).join('')}</div>
   <div class="others">${results.filter((_, i) => groups[i].rank > 3).join('')}</div>
-  <p>${t('Hyvää joulua kaikille!', 'Merry Christmas, everyone!')}</p>
+  <p>${t(...quiz.closing)}</p>
   ${state.host ? btn('end', t('Sulje peli', 'Close game'), 'primary') : ''}</section>`)
 }
 function render() {
+  document.title = name() + ' · ' + t(...quiz.subtitle)
+  // Reopen the current room in its own theme even if another quiz was selected.
+  if (state.quiz && state.quiz !== slug && quizzes[state.quiz]?.playable) {
+    location.replace('../' + state.quiz + '/')
+    return
+  }
   document.body.dataset.stage = state.stage
   document.body.classList.toggle('guest', !state.host)
   const pending = () =>
@@ -296,7 +300,7 @@ async function run(action, args = {}) {
   running = true
   notice.hidden = true
   try {
-    const next = await api.request(action, { ...args, n: state.n, room: state.room })
+    const next = await api.request(action, { ...args, quiz: slug, n: state.n, room: state.room })
     if (next.stage !== 'home' && (action === 'join' || action === 'create')) {
       code = ''
       if (location.search) history.replaceState(null, '', location.pathname)
@@ -347,7 +351,7 @@ document.addEventListener('click', async (e) => {
       return
     }
     case 'help':
-      return promptBox(t('Näin pelaatte', 'How to play'), help(), '')
+      return promptBox(t('Näin pelaatte', 'How to play'), help(quiz.questions), '')
     case 'cue':
       return promptBox(t('Juontovinkki', 'Host note'), escape(state.card[language()].cue), '')
     case 'exit':

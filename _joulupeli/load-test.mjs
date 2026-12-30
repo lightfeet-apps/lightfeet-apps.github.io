@@ -5,7 +5,8 @@ import { strict as assert } from 'node:assert'
 import { performance } from 'node:perf_hooks'
 
 const { db, play } = await database()
-const bank = (await db.query('select card from joulu.cards_v2 order by n')).rows
+const bank = (await db.query("select card from joulu.cards_v2 where quiz='christmas' order by n"))
+  .rows
 const all = (n, fn) => Promise.all(Array.from({ length: n }, (_, i) => fn(i)))
 async function exercise(count) {
   let requests = 0,

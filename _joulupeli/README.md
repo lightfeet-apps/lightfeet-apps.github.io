@@ -1,17 +1,17 @@
-# Tähden jäljillä · Following the Star
+# Raamattuvisat · Bible Quizzes
 
-[Avaa jouluvisa](https://lightfeetapps.com/christmas-quiz/). Jokainen seurue voi luoda oman pelin. Kirjautumista tai yhteistä salasanaa ei tarvita.
+[Valitse visa](https://lightfeetapps.com/bible-quiz/) tai [avaa Tähden jäljillä](https://lightfeetapps.com/bible-quiz/christmas/). Jokainen seurue voi luoda oman pelin. Kirjautumista tai yhteistä salasanaa ei tarvita.
 
-Vanha osoite `/joulupeli/` ohjaa uuteen osoitteeseen ja säilyttää QR-linkin pelikoodin.
+Vanhat osoitteet `/joulupeli/` ja `/christmas-quiz/` ohjaavat suoraan jouluvisaan ja säilyttävät QR-linkin pelikoodin. Kummankin ohjaussivu kuuluu julkaisuun.
 
 ## Peli-ilta
 
-1. Avaa peli tietokoneella, valitse **Luo peli** ja näytä ruutu kaikille. Käyttäkää yhtä puhelinta tiimiä kohti. Vetäjäkin voi osallistua oman tiiminsä puhelimella.
+1. Valitse visa tietokoneella, paina **Luo peli** ja näytä ruutu kaikille. Käyttäkää yhtä puhelinta tiimiä kohti. Vetäjäkin voi osallistua oman tiiminsä puhelimella.
 2. Skannaa puhelimella pelin QR-koodi tai avaa pelisivu ja kirjoita kuusinumeroinen pelikoodi. Anna tiimille lempinimi. Vältä henkilötietoja.
 3. Tarkista tiimien nimet ääneen ja hyväksy vain tutut tiimit. Valitse **Aloita peli**. Liittyminen sulkeutuu ja hyväksymättömät pyynnöt raukeavat.
 4. Jokainen laite voi vaihtaa kieltä painikkeilla **FI** ja **EN**. Valittu vaihtoehto, lukitus ja pisteet säilyvät. Keskustelkaa yhdessä ja lukitkaa yksi neljästä vaihtoehdosta. Nopeus ei vaikuta pisteisiin.
-5. Kun kaikki ovat vastanneet, näette oikean vastauksen, selityksen, raamatunkohdan ja pisteen saaneet tiimit. Kymmenennen kysymyksen jälkeen vetäjä voi avata juontovinkin yhteiselle näytölle. Vetäjä siirtyy seuraavaan kysymykseen.
-6. Oikeasta vastauksesta saa yhden pisteen. Enimmäistulos on 15 ja tasapisteillä sijoitus jaetaan. **Sulje peli** poistaa kyseisen huoneen, tiimit ja tulokset.
+5. Kun kaikki ovat vastanneet, näette oikean vastauksen, selityksen, raamatunkohdan ja pisteen saaneet tiimit. Tähden jäljillä -visan kymmenennen kysymyksen jälkeen vetäjä voi avata juontovinkin yhteiselle näytölle. Vetäjä siirtyy seuraavaan kysymykseen.
+6. Oikeasta vastauksesta saa yhden pisteen. Jouluvisan enimmäistulos on 15 ja tasapisteillä sijoitus jaetaan. **Sulje peli** poistaa kyseisen huoneen, tiimit ja tulokset.
 
 ## Keskeytykset
 
@@ -25,16 +25,24 @@ Huone vanhenee kuusi tuntia luomisesta. Vanhentuneet huoneet siivotaan uuden pel
 
 Säilytä yksityinen varmuuskopio tiedostosta `private/cards-v2.json`. Git ohittaa koko `private/`-kansion, joten tuore klooni tarvitsee kysymyspankin erikseen. Älä jaa koko tietovarastoa tiedostopalvelimella.
 
-- Macilla **Pelaa.command** käynnistää harjoituspelin osoitteessa [127.0.0.1](http://127.0.0.1:4321/christmas-quiz/). Pidä pääteikkuna auki. Lopeta painamalla Control+C. Käytä luotettua kotiverkkoa, sillä liikenne kulkee salaamattomana. Puhelimet tarvitsevat yhteyden vetäjän koneeseen. Pelin voi luoda vain vetäjän koneen paikallisosoitteessa.
-- Aja tämän kansion sisällä `npm ci` ja `npm start` yhden koneen harjoitteluun. Avaa [harjoituspeli](http://127.0.0.1:4318/christmas-quiz/) ja tiimeille omat uudet välilehdet. Harjoittelussa tunniste on välilehtikohtainen. PGlite-tietokanta tyhjenee palvelimen sulkeutuessa. Raamattuviitteiden avaaminen vaatii internetin.
+- Macilla **Pelaa.command** käynnistää harjoituspelin osoitteessa [127.0.0.1](http://127.0.0.1:4321/bible-quiz/). Pidä pääteikkuna auki. Lopeta painamalla Control+C. Käytä luotettua kotiverkkoa, sillä liikenne kulkee salaamattomana. Puhelimet tarvitsevat yhteyden vetäjän koneeseen. Pelin voi luoda vain vetäjän koneen paikallisosoitteessa.
+- Aja tämän kansion sisällä `npm ci` ja `npm start` yhden koneen harjoitteluun. Avaa [harjoituspeli](http://127.0.0.1:4318/bible-quiz/) ja tiimeille omat uudet välilehdet. Harjoittelussa tunniste on välilehtikohtainen. PGlite-tietokanta tyhjenee palvelimen sulkeutuessa. Raamattuviitteiden avaaminen vaatii internetin.
 - `npm test` testaa pelisäännöt ja käyttöoikeudet. `npm run test:load` simuloi paikallisesti viisi ja kymmenen huonetta, joissa on vetäjä ja kolme tiimiä. Ajat eivät sisällä verkkoliikennettä. Testattu Node.js-versiolla 26.
+
+## Uuden visan lisääminen
+
+- `../bible-quiz/catalog.mjs` sisältää julkiset nimet, kuvat, keston, kysymysmäärän ja osioiden viimeiset kysymysnumerot. Valikko näyttää tulevat visat ilman pelilinkkiä. Pääsiäisvisa on vielä tässä vaiheessa.
+- Tee visalle oma hakemisto ja käytä sivun `../bible-quiz/christmas/index.html` rakennetta. Aseta `data-quiz` vastaamaan hakemiston nimeä ja päivitä otsikko, latausteksti ja kuvan esilataus. Käytä yhteisiä tiedostoja `start.js`, `game.js`, `service.js`, `languages.js` ja `style.css`.
+- Lisää yksityinen kysymyssarja tiedostoon `private/<tunnus>.json`. Jouluvisan alkuperäinen tiedosto on edelleen `private/cards-v2.json`. Pidä yhteinen oikea vastaus ja samat vaihtoehtojen järjestykset molemmissa kielissä. Aseta `playable: true` vasta kun molemmat kieliversiot ja visan tiedot ovat valmiit testiin.
+- Asennus rakentaa jokaiselle pelattavalle visalle oman kysymyssarjan. Asenna se ensin tietokantaan. Varmista ennen julkaisua, että tunnus ja kysymysmäärä täsmäävät. Valikon näkyvyys ei poista jo asennettuja kysymyksiä. Asennus ei poista ylimääräisiä rivejä, jos lyhennät sarjaa.
+- Tietokannan vanhat nimet ja selaimen istuntoavaimet säilyvät yhteensopivuuden vuoksi. Huoneen `quiz` määrää kysymykset ja `total` niiden määrän. Vanhoilla selaimilla oletuksena on `christmas`. Jokainen pelikoodi kuuluu yhteen huoneeseen.
 
 ## Supabase ja GitHub Pages
 
 1. Ota [anonyymit istunnot](https://supabase.com/docs/guides/auth/auth-anonymous) käyttöön Supabasessa. Peli käyttää niitä sekä vetäjille että tiimeille. Tarkista projektin tila ja käyttörajat ennen peli-iltaa.
-2. Suorita `npm run build:install` ja aja syntyvä yksityinen `private/install-v2.sql` Supabasen SQL Editorissa pelien välissä. Se yhdistää tiedoston `game-v2.sql` ja 15 kaksikielistä kysymystä. Älä julkaise asennustiedostoa. Pidä `joulu`-skeema yksityisenä. Tarkista, että `select public.joulupeli_v2_ready()` palauttaa arvon `true` ja `public.joulu_signal_v2` kuuluu julkaisuun `supabase_realtime`.
-3. Aseta tiedostoon `../christmas-quiz/config.js` projektin URL ja julkinen [publishable key](https://supabase.com/docs/guides/getting-started/api-keys). Palvelinavaimet ja salaisuudet eivät kuulu selaimeen. Selaimet saavat Realtime-ilmoituksia ja hakevat oman pelitilanteensa myös säännöllisesti. Palvelin tarkistaa roolin, hyväksynnän ja huoneen. Huoneeseen mahtuu 24 tiimiä odottavat pyynnöt mukaan lukien. Istunto saa yrittää minuutissa neljä kertaa luontia ja kahdeksan kertaa liittymistä.
-4. Testaa erillisillä selainprofiileilla. Komento `python3 -m http.server 4322 --bind 127.0.0.1 --directory ../christmas-quiz` jakaa vain käyttöliittymän [esikatseluun](http://127.0.0.1:4322/). Esikatselu käyttää määritettyä Supabase-projektia. Testaa kaksi samanaikaista huonetta, molemmat kielet, QR-koodi, hyväksyntä, paluu peliin, lukitus ja tulokset. Sulje omat testihuoneet.
+2. Suorita `npm run build:install` ja aja syntyvä yksityinen `private/install-v2.sql` Supabasen SQL Editorissa pelien välissä. Se yhdistää tiedoston `game-v2.sql` ja pelattavien visojen kaksikieliset kysymyssarjat. Älä julkaise asennustiedostoa. Pidä `joulu`-skeema yksityisenä. Tarkista, että jouluvisan `select public.joulupeli_v2_ready()` palauttaa arvon `true` ja `public.joulu_signal_v2` kuuluu julkaisuun `supabase_realtime`.
+3. Aseta tiedostoon `../bible-quiz/config.js` projektin URL ja julkinen [publishable key](https://supabase.com/docs/guides/getting-started/api-keys). Palvelinavaimet ja salaisuudet eivät kuulu selaimeen. Selaimet saavat Realtime-ilmoituksia ja hakevat oman pelitilanteensa myös säännöllisesti. Palvelin tarkistaa roolin, hyväksynnän ja huoneen. Huoneeseen mahtuu 24 tiimiä odottavat pyynnöt mukaan lukien. Istunto saa yrittää minuutissa neljä kertaa luontia ja kahdeksan kertaa liittymistä.
+4. Testaa erillisillä selainprofiileilla. Komento `python3 -m http.server 4322 --bind 127.0.0.1 --directory ../bible-quiz` jakaa vain käyttöliittymän [esikatseluun](http://127.0.0.1:4322/). Esikatselu käyttää määritettyä Supabase-projektia. Testaa kaksi samanaikaista huonetta, molemmat kielet, QR-koodi, hyväksyntä, paluu peliin, lukitus ja tulokset. Sulje omat testihuoneet.
 5. Julkaise käyttöliittymä GitHub Pagesiin ja tarkista verkkoversio. Varmista myös, että vanha osoite välittää pelikoodin uuteen osoitteeseen.
 6. Voit keskeyttää uusien pelien luonnin komennolla `update joulu.settings_v2 set enabled=false where singleton`. Käynnissä olevia pelejä voi jatkaa. Salli uusien pelien luonti uudelleen komennolla `update joulu.settings_v2 set enabled=true where singleton`.
 
@@ -42,4 +50,4 @@ Säilytä yksityinen varmuuskopio tiedostosta `private/cards-v2.json`. Git ohitt
 
 Kysymykset ja selitykset perustuvat pelinvetäjän toimittamaan aineistoon. Jaeviitteet linkittävät valitun kielen mukaan käännökseen [Raamattu Kansalle 2012](https://www.bible.com/fi/versions/1745) tai [New King James Version](https://www.bible.com/versions/114).
 
-Kuvitus on luotu ImageGenillä hyväksytyn Betlehemin yö -luonnoksen pohjalta. Selaimessa käytetään Supabase JS 2.120.1 -kirjaston UMD-julkaisua, jonka loppuun on lisätty ES-moduulivienti, qrcode-generator 2.0.4 -kirjastoa sekä Alegreya- ja Nunito Sans -fontteja. Lisenssit ovat `../christmas-quiz/vendor/`-kansiossa.
+Betlehemin yö ja pääsiäisaamun kuvitus on tehty sisäänrakennetulla ImageGen-työkalulla. [Pääsiäiskuvan ohje](kuvitus.md). Selaimessa käytetään Supabase JS 2.120.1 -kirjaston UMD-julkaisua, jonka loppuun on lisätty ES-moduulivienti, qrcode-generator 2.0.4 -kirjastoa sekä Alegreya- ja Nunito Sans -fontteja. Lisenssit ovat `../bible-quiz/vendor/`-kansiossa.

@@ -40,7 +40,7 @@ body:after {
   z-index: -1;
 }
 body:before {
-  background: url(yo.webp) 68% center/cover no-repeat;
+  background: var(--scene) 68% center/cover no-repeat;
 }
 body:after {
   background:
@@ -943,6 +943,23 @@ dialog::backdrop {
 }
 
 /* Per-screen language and session controls */
+.all-games {
+  position: absolute;
+  top: clamp(12px, 3vh, 36px);
+  left: clamp(14px, 3vw, 60px);
+  z-index: 1;
+  background: #081a38df;
+  border: 1px solid var(--edge);
+  color: var(--cream);
+  text-decoration: none;
+  padding: 10px 15px;
+  font-size: 15px;
+  border-radius: 30px;
+}
+.all-games:hover { background: #203765 }
+@media (max-width: 580px) {
+  .top small { display:none }
+}
 .top {
   position: absolute;
   right: clamp(14px, 3vw, 60px);
@@ -962,6 +979,7 @@ dialog::backdrop {
   flex: none;
 }
 button.lang {
+  transition-property: filter, transform;
   border-radius: 32px;
   min-height: 36px;
   min-width: 44px;

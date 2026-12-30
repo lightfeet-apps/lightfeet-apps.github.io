@@ -1,9 +1,12 @@
 -- Install with the private bank via build-install.mjs.
 begin;
+set local lock_timeout='3s';
 create schema if not exists joulu;
 revoke all on schema joulu from public, anon, authenticated;
 create table if not exists joulu.cards_v2 (
-  n integer primary key check(n between 1 and 15),
+  quiz text not null default 'christmas',
+  n integer not null check(n>0),
+  primary key(quiz,n),
   card jsonb not null check (
     (card->>'correct')::integer between 0 and 3
     and jsonb_array_length(card#>'{fi,choices}')=4
@@ -14,9 +17,23 @@ create table if not exists joulu.rooms_v2 (
   id uuid primary key default gen_random_uuid(),
   code text unique not null check(code ~ '^[0-9]{6}$'),
   stage text not null default 'lobby' check(stage in ('lobby','question','reveal','final','empty')),
-  n integer not null default 0 check(n between 0 and 15),
+  quiz text not null default 'christmas',
+  total integer not null default 15 check(total>0),
+  n integer not null default 0 check(n between 0 and total),
   expires timestamptz not null default now() + interval '6 hours'
 );
+-- Upgrade existing single-quiz installations without replacing cards or open games.
+do $$ begin
+  if not exists(select from pg_attribute where attrelid='joulu.cards_v2'::regclass
+                and attname='quiz' and not attisdropped) then
+    alter table joulu.cards_v2 add column quiz text not null default 'christmas',
+      drop constraint cards_v2_pkey, drop constraint cards_v2_n_check,
+      add primary key(quiz,n), add check(n>0);
+    alter table joulu.rooms_v2 add column quiz text not null default 'christmas',
+      add column total integer not null default 15 check(total>0),
+      drop constraint rooms_v2_n_check, add check(n between 0 and total);
+  end if;
+end $$;
 create index if not exists room_expiry on joulu.rooms_v2(expires);
 
 -- A single membership per identity. Only the host has a null name.
@@ -83,7 +100,7 @@ revoke all on function joulu.cleanup_v2() from public, anon, authenticated;
 
 create or replace function public.joulupeli_v2_ready() returns boolean
 language sql stable security definer set search_path=pg_catalog,joulu,pg_temp as $$
-  select exists(select from settings_v2 where enabled) and (select count(*)=15 from cards_v2)
+  select exists(select from settings_v2 where enabled) and (select count(*)=15 from cards_v2 where quiz='christmas')
 $$;
 revoke all on function public.joulupeli_v2_ready() from public;
 grant execute on function public.joulupeli_v2_ready() to anon,authenticated;
@@ -97,6 +114,8 @@ declare
   me members_v2;
   host boolean;
   target uuid;
+  requested text := coalesce(args->>'quiz','christmas');
+  question_count integer;
   team_name text;
   picked integer;
   q jsonb;
@@ -105,7 +124,7 @@ declare
   changed boolean := false;
   all_devices boolean := false;
   leaving boolean := false;
-  home constant jsonb := '{"stage":"home","total":15}';
+  home constant jsonb := '{"stage":"home"}';
 begin
   if u is null then raise exception 'AUTH'; end if;
   if act is null or act not in ('state','create','join','approve','remove','skip','start','next','lock','leave','close') then
@@ -129,10 +148,15 @@ begin
   end if;
 
   if act='create' then
-    if not public.joulupeli_v2_ready() then return '{"error":"PAUSED"}'::jsonb; end if;
+    -- Only a complete, server-installed bank may create rooms. Existing links default to Christmas.
+    select count(*) into question_count from cards_v2 where quiz=requested
+      having min(n)=1 and max(n)=count(*);
+    if question_count is null or not exists(select from settings_v2 where enabled) then
+      return '{"error":"PAUSED"}'::jsonb;
+    end if;
     perform cleanup_v2();
     for i in 1..12 loop
-      insert into rooms_v2(code) values((100000+floor(random()*900000)::integer)::text)
+      insert into rooms_v2(quiz,total,code) values(requested,question_count,(100000+floor(random()*900000)::integer)::text)
         on conflict(code) do nothing returning * into r;
       exit when found;
     end loop;
@@ -140,7 +164,7 @@ begin
     insert into members_v2(uid,room_id) values(u,r.id);
   elsif act='join' then
     select * into r from rooms_v2
-      where code=args->>'code' and stage='lobby' and expires>now() for update;
+      where code=args->>'code' and quiz=requested and stage='lobby' and expires>now() for update;
     if not found then return '{"error":"CODE"}'::jsonb; end if;
     team_name:=trim(regexp_replace(args->>'name','[[:space:]]+',' ','g'));
     if team_name is null or char_length(team_name) not between 1 and 24 or team_name ~ '[[:cntrl:]]' then
@@ -173,7 +197,7 @@ begin
     update public.joulu_signal_v2 set changed_at=clock_timestamp()
       where recipient in (select uid from members_v2 where room_id=r.id);
     delete from rooms_v2 where id=r.id;
-    return home;
+    return home || jsonb_build_object('total',r.total);
   elsif act='leave' then
     if host then raise exception 'INVALID'; end if;
     delete from members_v2 where uid=u and room_id=r.id;
@@ -206,7 +230,7 @@ begin
     r.n:=1; r.stage:='question'; changed:=true; all_devices:=true;
   elsif act='next' then
     if r.stage<>'reveal' or r.n is distinct from (args->>'n')::integer then raise exception 'STALE'; end if;
-    if r.n=15 then
+    if r.n=r.total then
       r.stage:='final';
     else
       update members_v2 set choice=null, skipped=false where room_id=r.id and approved;
@@ -230,7 +254,7 @@ begin
     update members_v2 set seen=now() where uid=u and room_id=r.id and seen<now()-interval '4 seconds';
   end if;
   if r.stage in ('question','reveal') then
-    select card into strict q from cards_v2 where n=r.n;
+    select card into strict q from cards_v2 where quiz=r.quiz and n=r.n;
     if r.stage='question' and changed and not exists(
       select from members_v2 where room_id=r.id and approved and not skipped and choice is null
     ) then
@@ -247,7 +271,7 @@ begin
   end if;
   if leaving then return home; end if;
   if not host and not me.approved then
-    return jsonb_build_object('stage','pending','room',r.id,'name',me.name);
+    return jsonb_build_object('stage','pending','room',r.id,'quiz',r.quiz,'name',me.name);
   end if;
   if r.stage in ('question','reveal') then
     select jsonb_object_agg(lang,jsonb_build_object(
@@ -264,7 +288,7 @@ begin
     'won',case when r.stage='reveal' then choice=(q->>'correct')::integer end
   ) order by joined,id),'[]'::jsonb) into roster from members_v2
     where room_id=r.id and name is not null and (approved or host);
-  return jsonb_build_object('host',host,'room',r.id,'stage',r.stage,'n',r.n,'card',item,'total',15,
+  return jsonb_build_object('host',host,'room',r.id,'stage',r.stage,'n',r.n,'card',item,'total',r.total,'quiz',r.quiz,
     'code',case when host and r.stage='lobby' then r.code end,'teams',roster,
     'me',me.id,'choice',me.choice);
 end;

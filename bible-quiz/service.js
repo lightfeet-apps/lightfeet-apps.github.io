@@ -2,7 +2,9 @@ import config from './config.js'
 
 export const practice = !!config.practice
 export const canHost = !practice || config.loopback
-export const joinBase = config.joinBase || new URL('./', location.href).href
+export const joinBase = config.joinBase
+  ? new URL(document.documentElement.dataset.quiz + '/', config.joinBase).href
+  : new URL('./', location.href).href
 let client, channel, notify
 const store = sessionStorage
 const timeout = () => AbortSignal.timeout(10000)

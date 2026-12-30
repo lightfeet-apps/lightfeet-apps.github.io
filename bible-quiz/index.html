@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061330" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Raamattuvisat · Lightfeet Apps</title>
+    <link rel="icon" href="book.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="menu.css" />
+    <script type="module" src="menu.js"></script>
+  </head>
+  <body class="library">
+    <div class="tools">
+      <button class="quiet" id="guide" aria-haspopup="dialog">
+        <svg
+          class="icon"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M9 9.5a3 3 0 1 1 4.7 2.45Q12 13 12 14m0 3v.1" />
+        </svg>
+        <span>Peliohjeet</span>
+      </button>
+      <div class="languages" role="group" aria-label="Kieli">
+        <button class="lang" data-id="fi" lang="fi" aria-label="Suomi">FI</button>
+        <button class="lang" data-id="en" lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+    <main>
+      <div class="emblem"><img src="book.svg" alt="" width="76" height="62" /></div>
+      <h1>Raamattuvisat</h1>
+      <p class="lead"></p>
+      <div class="cards"></div>
+      <noscript>Peli tarvitsee JavaScriptin. Please enable JavaScript.</noscript>
+    </main>
+    <footer><img src="tahti.svg" alt="" width="17" height="17" />Lightfeet Apps</footer>
+    <dialog aria-labelledby="guide-title">
+      <h2 id="guide-title"></h2>
+      <ol></ol>
+      <form method="dialog"><button class="primary wide"></button></form>
+    </dialog>
+  </body>
+</html>

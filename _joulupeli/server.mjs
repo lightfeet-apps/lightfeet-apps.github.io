@@ -3,6 +3,7 @@ import http from 'node:http'
 import { networkInterfaces } from 'node:os'
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
+import { quizzes } from '../bible-quiz/catalog.mjs'
 import { database } from './local.mjs'
 const { play } = await database()
 const port = Number(process.env.PORT || 4318)
@@ -18,7 +19,9 @@ const addresses = Object.values(networkInterfaces())
   .map((a) => a.address)
 const ip = process.env.GAME_IP || addresses[0]
 if (lan && !addresses.includes(ip)) throw Error('Tarkista lähiverkon osoite (GAME_IP).')
-const joinBase = `http://${lan ? ip : '127.0.0.1'}:${port}/christmas-quiz/`
+const base = '/bible-quiz/'
+const games = Object.keys(quizzes).filter((key) => quizzes[key].playable)
+const joinBase = `http://${lan ? ip : '127.0.0.1'}:${port}${base}`
 const types = {
   html: 'text/html',
   css: 'text/css',
@@ -45,14 +48,16 @@ const handler = async (req, res) => {
     return
   }
   const { pathname: path, search } = new URL(req.url, 'http://' + host)
-  // Keep the game code and resolve relative scripts and API calls under /christmas-quiz/.
-  if (['/', '/christmas-quiz', '/joulupeli', '/joulupeli/', '/joulupeli/index.html'].includes(path)) {
-    res.writeHead(307, { Location: '/christmas-quiz/' + search }).end()
-    return
-  }
+  const redirect = (target) => res.writeHead(307, { Location: target + search }).end()
+  if (/^\/(joulupeli|christmas-quiz)(\/(index\.html)?)?$/.test(path))
+    return redirect(base + 'christmas/')
+  if (path === '/' || path === '/bible-quiz') return redirect(base)
+  if (games.some((id) => path === base + id)) return redirect(path + '/')
+  if (!path.startsWith(base)) return res.writeHead(404).end()
+  const route = path.slice(base.length)
   const json = (body) =>
     res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(body))
-  if (path === '/christmas-quiz/practice' && req.method === 'POST') {
+  if (games.some((id) => route === id + '/practice') && req.method === 'POST') {
     if (
       req.headers.origin !== 'http://' + host ||
       req.headers['content-type'] !== 'application/json'
@@ -81,21 +86,22 @@ const handler = async (req, res) => {
       return json({ error: error.code === 'P0001' ? error.message : 'NETWORK' })
     }
   }
-  if (path === '/christmas-quiz/config.js') {
+  if (route === 'config.js') {
     res
       .writeHead(200, { 'Content-Type': types.js })
       .end('export default ' + JSON.stringify({ practice: true, joinBase, loopback }))
     return
   }
-  const file = path === '/christmas-quiz/' ? 'index.html' : path.slice('/christmas-quiz/'.length)
+  const file = path.endsWith('/') ? route + 'index.html' : route
   const type = types[file.split('.').pop()]
+  const parts = file.split('/')
   if (
     type &&
-    path.startsWith('/christmas-quiz/') &&
-    /^(vendor\/)?[A-Za-z0-9-]+\.[a-z0-9]+$/.test(file)
+    (parts.length === 1 || (parts.length === 2 && ['vendor', ...games].includes(parts[0]))) &&
+    /^[A-Za-z0-9-]+\.[a-z0-9]+$/.test(parts.at(-1))
   ) {
     try {
-      const data = await readFile(new URL('../christmas-quiz/' + file, import.meta.url))
+      const data = await readFile(new URL('../bible-quiz/' + file, import.meta.url))
       res.writeHead(200, { 'Content-Type': type }).end(data)
       return
     } catch {}
@@ -104,5 +110,5 @@ const handler = async (req, res) => {
 }
 http
   .createServer(handler)
-  .listen(port, '127.0.0.1', () => console.log(`Vetäjä http://127.0.0.1:${port}/christmas-quiz/`))
+  .listen(port, '127.0.0.1', () => console.log(`Vetäjä http://127.0.0.1:${port}${base}`))
 if (lan) http.createServer(handler).listen(port, ip, () => console.log('Tiimit ' + joinBase))

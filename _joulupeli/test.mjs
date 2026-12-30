@@ -6,7 +6,8 @@ import { database } from './local.mjs'
 const owner = randomUUID()
 const { db, play } = await database()
 after(() => db.close())
-const bank = (await db.query('select card from joulu.cards_v2 order by n')).rows
+const bank = (await db.query("select card from joulu.cards_v2 where quiz='christmas' order by n"))
+  .rows
 const users = Array.from({ length: 3 }, () => randomUUID())
 const admin = (act, args) => play(owner, act, args)
 const state = (u) => play(u, 'state')
@@ -206,4 +207,35 @@ test('rate limit persists across games, new players cannot see a room without ap
     await play(id, 'close', { room })
   }
   assert.equal((await play(id, 'create')).error, 'LIMIT')
+})
+
+test('quiz banks, join codes and round counts stay separate across themes', async () => {
+  const [a, b, x, y] = Array.from({ length: 4 }, () => randomUUID())
+  assert.equal((await play(b, 'create', { quiz: 'easter' })).error, 'PAUSED')
+  await db.query(
+    "insert into joulu.cards_v2(quiz,n,card) select 'demo',1,card from joulu.cards_v2 where quiz='christmas' and n=2",
+  )
+  const first = await enter(a, x)
+  const other = await play(b, 'create', { quiz: 'demo', total: 999 })
+  assert.equal(other.total, 1)
+  assert.equal(
+    (await play(y, 'join', { code: other.code, name: 'Testi', quiz: 'christmas' })).error,
+    'CODE',
+  )
+  const pending = await play(y, 'join', { code: other.code, name: 'Testi', quiz: 'demo' })
+  assert.equal(pending.quiz, 'demo')
+  assert.equal(pending.card, undefined)
+  const room = other.room
+  await play(b, 'approve', { room, team: (await state(b)).teams[0].id })
+  await play(a, 'start', first)
+  const turn = await play(b, 'start', { room, quiz: 'christmas' })
+  assert.equal(turn.card.fi.title, cards[1].title)
+  assert.equal((await state(x)).card.fi.title, cards[0].title)
+  assert.equal((await state(x)).quiz, 'christmas')
+  const result = await play(y, 'lock', { room, n: 1, choice: cards[1].correct })
+  assert.equal(result.teams[0].score, 1)
+  assert.equal((await play(b, 'next', { room, n: 1 })).stage, 'final')
+  assert.equal((await state(a)).stage, 'question')
+  await play(a, 'close', first)
+  await play(b, 'close', { room })
 })
