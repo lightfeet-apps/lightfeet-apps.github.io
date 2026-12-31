@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>WakeUp-tietosuojaseloste</title>
-    <meta name="description" content="Lue WakeUpin tietosuojaseloste ja miten herätystiedot tallennetaan paikallisesti laitteellesi ja miten valinnainen analytiikka toimii.">
+    <meta name="description" content="Lue WakeUpin tietosuojaseloste: WakeUp 1.1 ja uudemmat versiot tallentavat kaikki herätystiedot paikallisesti laitteellesi eivätkä kerää käyttäjätietoja. Sisältää myös aiempien 1.0.x-versioiden valinnaisen analytiikan tiedot.">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -119,6 +119,46 @@
             margin-top: 32px;
         }
 
+        h3 {
+            margin-top: 22px;
+            font-size: 18px;
+        }
+
+        .version-note {
+            background: var(--note-bg);
+            border: 1px solid var(--divider);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 20px 0 24px;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .version-note p {
+            margin: 0;
+        }
+
+        .legacy-section {
+            margin-top: 36px;
+            padding: 24px 26px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--divider);
+            border-radius: 14px;
+        }
+
+        .legacy-section h2 {
+            margin-top: 0;
+        }
+
+        .legacy-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        #version-1-0,
+        #usage-analytics {
+            scroll-margin-top: 24px;
+        }
+
         a {
             color: var(--link);
         }
@@ -172,9 +212,14 @@
             .policy-card {
                 padding: 26px 22px;
             }
+            .legacy-section {
+                padding: 20px 18px;
+            }
         }
         @media (forced-colors: active) {
-            .policy-card {
+            .policy-card,
+            .version-note,
+            .legacy-section {
                 border: 1px solid CanvasText;
             }
         }
@@ -194,21 +239,55 @@
     <h1>WakeUpin tietosuojaseloste</h1>
 
     <p>
-        <strong>Viimeksi päivitetty: 5. joulukuuta 2026</strong>
+        <strong>Viimeksi päivitetty: 31. joulukuuta 2026</strong>
     </p>
 
-    <h2>Tietojen kerääminen</h2>
+    <div class="version-note">
+        <p>
+            <strong>WakeUp 1.1</strong> -versiosta alkaen Google Firebase Analytics on poistettu kokonaan, eikä sovellus kerää mitään käyttäjätietoja. Jos käytät aiempaa versiota, katso osio <a href="#version-1-0">Aiemmat versiot (WakeUp 1.0.x)</a> alempana.
+        </p>
+    </div>
+
+    <h2>WakeUp 1.1 ja uudemmat</h2>
+
+    <h3>Tiedot laitteellasi</h3>
 
     <p>
-        WakeUp ei vaadi tiliä eikä kerää henkilötietoja, kuten nimeäsi, sähköpostiosoitettasi, yhteystietojasi tai tarkkaa sijaintiasi.
+        WakeUp ei vaadi käyttäjätiliä. Herätysasetukset, kategoriat, sovelluksen asetukset ja tuodut äänitiedostot tallennetaan paikallisesti laitteellesi sovelluksen toiminnan edellyttämällä tavalla. Tietojasi ei lähetetä kehittäjälle.
     </p>
 
     <p>
-        Herätysasetukset, kategoriat ja tuodut äänitiedostot tallennetaan paikallisesti laitteellesi sovelluksen toiminnan edellyttämällä tavalla.
+        Laitteesi järjestelmän varmuuskopiot voivat sisältää myös sovelluksen tietoja Applen varmuuskopiointiasetuksistasi riippuen. WakeUp ei hallitse näitä varmuuskopioita.
     </p>
 
-    <p id="usage-analytics">
-        <strong>Valinnainen käyttöanalytiikka.</strong> Jos sallit käyttöanalytiikan, WakeUp lähettää käyttötapahtumia ja asetustietoja Google Firebase Analyticsiin, jotta voimme ymmärtää sovelluksen käyttöä ja parantaa sitä. Tällaisia tietoja ovat sovelluksen käyttötapahtumat (kuten herätysten luominen, lajittelu, suodatus, useiden herätysten muokkaus, tauko, seuraavan herätyksen ohitus, nopeat ajan säädöt, oman äänen tuonti tai kategorioiden käyttö), herätysten lukumäärä sekä sovelluksen asetukset (kuten kieli, ulkoasu, oletusäänen lähde ja ajan syöttötapa).
+    <h3>Tietojen kerääminen ja seuranta</h3>
+
+    <p>
+        WakeUp 1.1 ja uudemmat versiot eivät kerää mitään käyttäjätietoja. Google Firebase Analytics on poistettu sovelluksesta kokonaan.
+    </p>
+
+    <p>
+        WakeUp ei käytä kolmansien osapuolten analytiikka- tai mainospalveluita, ei käytä mainostunnistetta (IDFA) eikä seuraa sinua muiden yritysten sovelluksissa tai verkkosivustoilla.
+    </p>
+
+    <h3>Tietojen jakaminen</h3>
+
+    <p>
+        Koska WakeUp 1.1 ja uudemmat versiot eivät kerää käyttäjätietoja, mitään tietoja ei jaeta, myydä tai vuokrata kolmansille osapuolille.
+    </p>
+
+    <section class="legacy-section" id="version-1-0">
+
+    <h2>Aiemmat versiot (WakeUp 1.0.x)</h2>
+
+    <p>
+        Seuraavat käytännöt koskevat ainoastaan WakeUp 1.0.x -versioita, joissa oli mukana valinnainen Google Firebase Analytics. Tämä integraatio on poistettu kokonaan WakeUp 1.1 -versiossa.
+    </p>
+
+    <h3 id="usage-analytics">Valinnainen käyttöanalytiikka (vain 1.0.x)</h3>
+
+    <p>
+        Jos sallit käyttöanalytiikan WakeUp 1.0.x -versiossa, sovellus lähettää käyttötapahtumia ja asetustietoja Google Firebase Analyticsiin, jotta voimme ymmärtää sovelluksen käyttöä ja parantaa sitä. Tällaisia tietoja ovat sovelluksen käyttötapahtumat (kuten herätysten luominen, lajittelu, suodatus, useiden herätysten muokkaus, tauko, seuraavan herätyksen ohitus, nopeat ajan säädöt, oman äänen tuonti tai kategorioiden käyttö), herätysten lukumäärä sekä sovelluksen asetukset (kuten kieli, ulkoasu, oletusäänen lähde ja ajan syöttötapa).
     </p>
 
     <p>
@@ -223,26 +302,22 @@
         Analytiikka on pois päältä, kunnes teet valinnan. Voit sallia tai kieltäytyä, kun sovellus kysyy, ja muuttaa valintaasi milloin tahansa kohdassa Asetukset &rarr; Tietosuoja. Kun poistat analytiikan käytöstä, keruu loppuu ja laitteellasi oleva analytiikkatunniste nollataan. Analytiikan poistaminen käytöstä ei poista tietoja, jotka Google on jo vastaanottanut.
     </p>
 
-    <h2>Kolmansien osapuolten palvelut</h2>
+    <h3>Kolmansien osapuolten palvelut ja tietojen jakaminen (vain 1.0.x)</h3>
 
     <p>
-        Google tarjoaa Firebase Analytics -palvelun ja käsittelee edellä kuvatut analytiikkatiedot puolestamme. Lisätietoja on <a href="https://policies.google.com/privacy">Googlen tietosuojakäytäntö</a>.
+        Google tarjoaa Firebase Analytics -palvelun ja käsittelee edellä kuvatut analytiikkatiedot puolestamme. WakeUp käyttää tietoja sovelluksen käytön ymmärtämiseen ja sovelluksen parantamiseen eikä myy tai vuokraa henkilötietoja. Lisätietoja on <a href="https://policies.google.com/privacy">Googlen tietosuojakäytännössä</a>.
     </p>
 
     <p>
-        WakeUp ei käytä kolmansien osapuolten mainospalveluita, ei käytä mainostunnistetta (IDFA) eikä seuraa sinua muiden yritysten sovelluksissa tai verkkosivustoilla.
+        WakeUp 1.0.x ei vaadi tiliä eikä kerää henkilötietoja, kuten nimeäsi, sähköpostiosoitettasi, yhteystietojasi tai tarkkaa sijaintiasi. Se ei käytä kolmansien osapuolten mainospalveluita, ei käytä mainostunnistetta (IDFA) eikä seuraa sinua muiden yritysten sovelluksissa tai verkkosivustoilla.
     </p>
 
-    <h2>Tietojen jakaminen</h2>
-
-    <p>
-        WakeUp ei myy tai vuokraa henkilötietoja. Jos sallit analytiikan, Google käsittelee edellä kuvatut käyttöanalytiikan tiedot puolestamme. WakeUp käyttää tietoja sovelluksen käytön ymmärtämiseen ja sovelluksen parantamiseen.
-    </p>
+    </section>
 
     <h2>Lasten yksityisyys</h2>
 
     <p>
-        WakeUp ei tietoisesti kerää henkilötietoja lapsilta.
+        WakeUp ei tietoisesti kerää henkilötietoja lapsilta. WakeUp 1.1 ja uudemmat versiot eivät kerää käyttäjätietoja keneltäkään.
     </p>
 
     <h2>Muutokset tähän tietosuojaselosteeseen</h2>
@@ -281,7 +356,7 @@
         <nav class="lang-nav" aria-label="Kielivalinta">
             <a href="../privacy.html" lang="en">English</a>
             &middot;
-            <a href="privacy.html" lang="fi" class="active">Suomi</a>
+            <a href="privacy.html" lang="fi" class="active" aria-current="page">Suomi</a>
             &middot;
             <a href="../sv/privacy.html" lang="sv">Svenska</a>
             &middot;

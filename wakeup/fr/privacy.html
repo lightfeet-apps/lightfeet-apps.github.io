@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>Politique de confidentialité de WakeUp</title>
-    <meta name="description" content="Consultez la politique de confidentialité de WakeUp et découvrez comment les informations d'alarme sont stockées localement sur votre appareil et comment fonctionne l'analyse facultative.">
+    <meta name="description" content="Consultez la politique de confidentialité de WakeUp : à partir de WakeUp 1.1, toutes les données d’alarme sont stockées localement sur votre appareil et aucune donnée utilisateur n’est collectée. Couvre aussi l’analyse facultative des versions 1.0.x.">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -119,6 +119,46 @@
             margin-top: 32px;
         }
 
+        h3 {
+            margin-top: 22px;
+            font-size: 18px;
+        }
+
+        .version-note {
+            background: var(--note-bg);
+            border: 1px solid var(--divider);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 20px 0 24px;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .version-note p {
+            margin: 0;
+        }
+
+        .legacy-section {
+            margin-top: 36px;
+            padding: 24px 26px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--divider);
+            border-radius: 14px;
+        }
+
+        .legacy-section h2 {
+            margin-top: 0;
+        }
+
+        .legacy-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        #version-1-0,
+        #usage-analytics {
+            scroll-margin-top: 24px;
+        }
+
         a {
             color: var(--link);
         }
@@ -172,9 +212,14 @@
             .policy-card {
                 padding: 26px 22px;
             }
+            .legacy-section {
+                padding: 20px 18px;
+            }
         }
         @media (forced-colors: active) {
-            .policy-card {
+            .policy-card,
+            .version-note,
+            .legacy-section {
                 border: 1px solid CanvasText;
             }
         }
@@ -194,21 +239,55 @@
     <h1>Politique de confidentialité de WakeUp</h1>
 
     <p>
-        <strong>Dernière mise à jour : 5 décembre 2026</strong>
+        <strong>Dernière mise à jour : 31 décembre 2026</strong>
     </p>
 
-    <h2>Collecte de données</h2>
+    <div class="version-note">
+        <p>
+            À partir de <strong>WakeUp 1.1</strong>, Google Firebase Analytics a été entièrement supprimé et l’app ne collecte aucune donnée utilisateur. Si vous utilisez une version antérieure, consultez la section <a href="#version-1-0">Versions antérieures (WakeUp 1.0.x)</a> ci-dessous.
+        </p>
+    </div>
+
+    <h2>WakeUp 1.1 et versions ultérieures</h2>
+
+    <h3>Données sur votre appareil</h3>
 
     <p>
-        WakeUp ne nécessite pas de compte et ne collecte pas de données personnelles telles que votre nom, votre adresse e-mail, vos contacts ou votre localisation précise.
+        WakeUp ne nécessite pas de compte. Les réglages des alarmes, les catégories, les préférences de l’app et les fichiers audio importés sont stockés localement sur votre appareil, comme requis pour le fonctionnement de l’app. Vos données ne sont pas envoyées au développeur.
     </p>
 
     <p>
-        Les réglages des alarmes, les catégories et les fichiers audio importés sont stockés localement sur votre appareil, comme requis pour le fonctionnement de l'app.
+        Les sauvegardes système de votre appareil peuvent également inclure des données de l’app, selon vos réglages de sauvegarde Apple. WakeUp ne contrôle pas ces sauvegardes.
     </p>
 
-    <p id="usage-analytics">
-        <strong>Analyse d’utilisation facultative.</strong> Si vous autorisez l’analyse d’utilisation, WakeUp envoie des événements d’utilisation et des réglages de l’app à Google Firebase Analytics pour nous aider à comprendre l’usage de l’app et à l’améliorer. Cela comprend les interactions dans l’app (comme créer des alarmes, trier, filtrer, modifier plusieurs alarmes, mettre en pause, ignorer la prochaine alarme, ajuster rapidement l'heure, importer un son personnalisé ou utiliser des catégories), le nombre d'alarmes et les réglages de l’app (tels que la langue, l'apparence, la source du son par défaut et la méthode de saisie de l'heure).
+    <h3>Collecte de données et suivi</h3>
+
+    <p>
+        WakeUp 1.1 et les versions ultérieures ne collectent aucune donnée utilisateur. Google Firebase Analytics a été entièrement supprimé de l’app.
+    </p>
+
+    <p>
+        WakeUp n’utilise aucun service d’analyse ni service publicitaire tiers, n’utilise pas l’identifiant publicitaire (IDFA) et ne vous suit pas dans les apps ou sites web d’autres entreprises.
+    </p>
+
+    <h3>Partage de données</h3>
+
+    <p>
+        WakeUp 1.1 et les versions ultérieures ne collectant aucune donnée utilisateur, aucune donnée n’est partagée, vendue ni louée à des tiers.
+    </p>
+
+    <section class="legacy-section" id="version-1-0">
+
+    <h2>Versions antérieures (WakeUp 1.0.x)</h2>
+
+    <p>
+        Les pratiques suivantes s’appliquent uniquement aux versions 1.0.x de WakeUp, qui incluaient Google Firebase Analytics de manière facultative. Cette intégration a été entièrement supprimée dans WakeUp 1.1.
+    </p>
+
+    <h3 id="usage-analytics">Analyse d’utilisation facultative (1.0.x uniquement)</h3>
+
+    <p>
+        Si vous autorisez l’analyse d’utilisation dans WakeUp 1.0.x, l’app envoie des événements d’utilisation et des réglages de l’app à Google Firebase Analytics pour nous aider à comprendre l’usage de l’app et à l’améliorer. Cela comprend les interactions dans l’app (comme créer des alarmes, trier, filtrer, modifier plusieurs alarmes, mettre en pause, ignorer la prochaine alarme, ajuster rapidement l’heure, importer un son personnalisé ou utiliser des catégories), le nombre d’alarmes et les réglages de l’app (tels que la langue, l’apparence, la source du son par défaut et la méthode de saisie de l’heure).
     </p>
 
     <p>
@@ -220,29 +299,25 @@
     </p>
 
     <p>
-        L'analyse est désactivée tant que vous n'avez pas choisi. Vous pouvez l'autoriser ou la refuser lorsque l'app vous le demande, et modifier votre choix à tout moment dans Réglages &rarr; Confidentialité. Lorsque vous désactivez l'analyse, la collecte s'arrête et l'identifiant d'analyse sur votre appareil est réinitialisé. Désactiver l’analyse ne supprime pas les données que Google a déjà reçues.
+        L’analyse est désactivée tant que vous n’avez pas choisi. Vous pouvez l’autoriser ou la refuser lorsque l’app vous le demande, et modifier votre choix à tout moment dans Réglages &rarr; Confidentialité. Lorsque vous désactivez l’analyse, la collecte s’arrête et l’identifiant d’analyse sur votre appareil est réinitialisé. Désactiver l’analyse ne supprime pas les données que Google a déjà reçues.
     </p>
 
-    <h2>Services tiers</h2>
+    <h3>Services tiers et partage de données (1.0.x uniquement)</h3>
 
     <p>
-        Google fournit Firebase Analytics et traite pour notre compte les données d’analyse décrites ci-dessus. En savoir plus dans la <a href="https://policies.google.com/privacy">Politique de confidentialité de Google</a>.
+        Google fournit Firebase Analytics et traite pour notre compte les données d’analyse décrites ci-dessus. WakeUp les utilise pour comprendre l’usage de l’app et l’améliorer, et ne vend ni ne loue d’informations personnelles. En savoir plus dans la <a href="https://policies.google.com/privacy">Politique de confidentialité de Google</a>.
     </p>
 
     <p>
-        WakeUp n'utilise aucun service publicitaire tiers, n'utilise pas l'identifiant publicitaire (IDFA) et ne vous suit pas dans les apps ou sites web d'autres entreprises.
+        WakeUp 1.0.x ne nécessite pas de compte et ne collecte pas de données personnelles telles que votre nom, votre adresse e-mail, vos contacts ou votre localisation précise. L’app n’utilise aucun service publicitaire tiers, n’utilise pas l’identifiant publicitaire (IDFA) et ne vous suit pas dans les apps ou sites web d’autres entreprises.
     </p>
 
-    <h2>Partage de données</h2>
-
-    <p>
-        WakeUp ne vend ni ne loue d’informations personnelles. Si vous autorisez l’analyse, Google traite pour notre compte les données d’utilisation décrites ci-dessus. WakeUp les utilise pour comprendre l’usage de l’app et l’améliorer.
-    </p>
+    </section>
 
     <h2>Protection des mineurs</h2>
 
     <p>
-        WakeUp ne collecte pas sciemment d’informations personnelles auprès d’enfants.
+        WakeUp ne collecte pas sciemment d’informations personnelles auprès d’enfants. WakeUp 1.1 et les versions ultérieures ne collectent aucune donnée auprès d’aucun utilisateur.
     </p>
 
     <h2>Modifications de cette politique</h2>
@@ -289,7 +364,7 @@
             &middot;
             <a href="../es/privacy.html" lang="es">Español</a>
             &middot;
-            <a href="privacy.html" lang="fr" class="active">Français</a>
+            <a href="privacy.html" lang="fr" class="active" aria-current="page">Français</a>
         </nav>
         <p class="copyright">WakeUp &copy; 2026</p>
     </footer>
