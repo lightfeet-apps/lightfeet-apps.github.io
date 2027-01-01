@@ -2,6 +2,9 @@
 __pycache__/
 *.pyc
 
+# Local instructions
+AGENTS.private.md
+
 # Private quiz bank and local database tools
 _joulupeli/private/
 _joulupeli/node_modules/

@@ -1,0 +1,9 @@
+# Keep development files out of the GitHub Pages build.
+exclude:
+  - AGENTS.md
+  - bible-quiz/AGENTS.md
+  - AGENTS.private.md
+  - "**/AGENTS.private.md"
+  - README.md
+  - scripts/
+  - _joulupeli/

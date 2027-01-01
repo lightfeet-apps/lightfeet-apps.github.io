@@ -2,6 +2,8 @@
 
 This repository publishes [lightfeetapps.com](https://lightfeetapps.com/) through GitHub Pages. Run commands from the repository root. Preview only public files locally, as the repository also contains private data.
 
+If `AGENTS.private.md` exists at the repository root, read it before starting work. Keep its contents local and out of tracked files. The public instructions remain in Git but are excluded from GitHub Pages by [\_config.yml](_config.yml).
+
 ## Main site, PlusMinus and WakeUp
 
 ### Editing and building pages
