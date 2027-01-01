@@ -18,6 +18,8 @@ These instructions cover `bible-quiz/`, `_joulupeli/`, the legacy redirects in `
 
 ## Scripture and question writing
 
+Focus questions on significant events in the Bible. Aim to give players fresh insights through each question and its explanation by showing why the event matters and how it illuminates the Bible’s central message.
+
 Use the following editions consistently for questions, answers, explanations and verse links.
 
 | Language | Bible edition | Link code | Bible.com version ID |
