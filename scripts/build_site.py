@@ -249,7 +249,7 @@ ROOT_DATA = {
             ),
             (
                 "Built for privacy",
-                "Your budget, alarms, and alarm sounds are stored on your device. PlusMinus has no in-app analytics. WakeUp uses Firebase Analytics only if you opt in.",
+                "Your budget, alarms, and alarm sounds are stored on your device. Neither app collects user data, uses analytics, or tracks you.",
             ),
             (
                 "Native experience",
@@ -332,7 +332,7 @@ ROOT_DATA = {
             ),
             (
                 "Yksityisyys edellä",
-                "Budjetti, herätykset ja herätysäänet tallennetaan laitteellesi. PlusMinus ei kerää sovelluksen käyttöanalytiikkaa. WakeUp käyttää Firebase Analyticsia vain, jos sallit sen.",
+                "Budjetti, herätykset ja herätysäänet tallennetaan laitteellesi. Kumpikaan sovellus ei kerää käyttäjätietoja, käytä analytiikkaa tai seuraa sinua.",
             ),
             (
                 "Natiivi käyttökokemus",
@@ -415,7 +415,7 @@ ROOT_DATA = {
             ),
             (
                 "Byggt för integritet",
-                "Din budget, dina alarm och dina alarmljud sparas på din enhet. PlusMinus samlar inte in användningsdata för analys. WakeUp använder Firebase Analytics bara om du väljer att aktivera det.",
+                "Din budget, dina alarm och dina alarmljud sparas på din enhet. Ingen av apparna samlar in användardata, använder analysverktyg eller spårar dig.",
             ),
             (
                 "Nativ upplevelse",
@@ -498,7 +498,7 @@ ROOT_DATA = {
             ),
             (
                 "Gemacht für Datenschutz",
-                "Dein Budget, deine Wecker und deine Weckertöne werden auf deinem Gerät gespeichert. PlusMinus erhebt keine Nutzungsdaten für Analysen. WakeUp nutzt Firebase Analytics nur mit deiner Einwilligung.",
+                "Dein Budget, deine Wecker und deine Weckertöne werden auf deinem Gerät gespeichert. Keine der Apps erfasst Nutzerdaten, nutzt Analysedienste oder verfolgt dich.",
             ),
             (
                 "Natives Erlebnis",
@@ -581,7 +581,7 @@ ROOT_DATA = {
             ),
             (
                 "Privacidad por diseño",
-                "Tu presupuesto, tus alarmas y sus sonidos se guardan en tu dispositivo. PlusMinus no recoge datos de uso para análisis. WakeUp solo usa Firebase Analytics si das tu permiso.",
+                "Tu presupuesto, tus alarmas y sus sonidos se guardan en tu dispositivo. Ninguna de las apps recopila datos de usuario, usa servicios de análisis ni te rastrea.",
             ),
             (
                 "Experiencia nativa",
@@ -664,7 +664,7 @@ ROOT_DATA = {
             ),
             (
                 "Pensé pour la confidentialité",
-                "Votre budget, vos alarmes et leurs sons sont stockés sur votre appareil. PlusMinus ne collecte pas de données d’utilisation à des fins d’analyse. WakeUp utilise Firebase Analytics uniquement avec votre accord.",
+                "Votre budget, vos alarmes et leurs sons sont stockés sur votre appareil. Aucune des deux apps ne collecte de données utilisateur, n’utilise d’outils d’analyse ni ne vous suit.",
             ),
             (
                 "Expérience native",
@@ -4793,11 +4793,11 @@ def sitemap_entry(loc: str, modified: str) -> str:
 def build_sitemap() -> str:
     url_groups = [
         # Root landing pages (6)
-        ("", "", "2026-12-27"),
+        ("", "", "2027-01-01"),
         # WakeUp pages under /wakeup/ (18; privacy pages are noindex)
         ("wakeup/", "", "2026-12-27"),
         ("wakeup/", "faq.html", "2026-12-27"),
-        ("wakeup/", "marketing.html", "2026-12-27"),
+        ("wakeup/", "marketing.html", "2027-01-01"),
         # PlusMinus pages under /plusminus/ (18; privacy pages are noindex)
         ("plusminus/", "", "2026-12-05"),
         ("plusminus/", "faq.html", "2026-12-23"),
@@ -4810,8 +4810,7 @@ def build_sitemap() -> str:
         for lang in SITE_LANGS:
             lang_prefix = f"{lang['dir']}/" if lang["dir"] else ""
             loc = f"{base}{lang_prefix}{page_name}"
-            modified = "2026-12-30" if not section_prefix and lang["code"] in ("fi", "en") else lastmod
-            entries.append(sitemap_entry(loc, modified))
+            entries.append(sitemap_entry(loc, lastmod))
 
     # Only public, playable quizzes and their menus. No room codes or redirects.
     for prefix in ("bible-quiz/", "bible-quiz/en/"):

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>Integritetspolicy för WakeUp</title>
-    <meta name="description" content="Läs WakeUps integritetspolicy: WakeUp 1.1 och senare lagrar all alarmdata lokalt på din enhet och samlar inte in någon användardata. Omfattar även valfri analys i tidigare 1.0.x-versioner.">
+    <meta name="description" content="Läs WakeUps integritetspolicy: all alarmdata, alla inställningar och importerade ljud lagras lokalt på din enhet, och WakeUp samlar inte in någon användardata.">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="../../assets/icons/wakeup-icon-180.png" type="image/png">
     <link rel="apple-touch-icon" href="../../assets/icons/wakeup-icon-180.png">
@@ -119,46 +119,6 @@
             margin-top: 32px;
         }
 
-        h3 {
-            margin-top: 22px;
-            font-size: 18px;
-        }
-
-        .version-note {
-            background: var(--note-bg);
-            border: 1px solid var(--divider);
-            border-radius: 12px;
-            padding: 14px 18px;
-            margin: 20px 0 24px;
-            font-size: 15px;
-            color: var(--text-secondary);
-        }
-
-        .version-note p {
-            margin: 0;
-        }
-
-        .legacy-section {
-            margin-top: 36px;
-            padding: 24px 26px;
-            background: var(--surface-subtle);
-            border: 1px solid var(--divider);
-            border-radius: 14px;
-        }
-
-        .legacy-section h2 {
-            margin-top: 0;
-        }
-
-        .legacy-section p:last-child {
-            margin-bottom: 0;
-        }
-
-        #version-1-0,
-        #usage-analytics {
-            scroll-margin-top: 24px;
-        }
-
         a {
             color: var(--link);
         }
@@ -212,14 +172,9 @@
             .policy-card {
                 padding: 26px 22px;
             }
-            .legacy-section {
-                padding: 20px 18px;
-            }
         }
         @media (forced-colors: active) {
-            .policy-card,
-            .version-note,
-            .legacy-section {
+            .policy-card {
                 border: 1px solid CanvasText;
             }
         }
@@ -239,18 +194,10 @@
     <h1>Integritetspolicy för WakeUp</h1>
 
     <p>
-        <strong>Senast uppdaterad: 31 december 2026</strong>
+        <strong>Senast uppdaterad: 1 januari 2027</strong>
     </p>
 
-    <div class="version-note">
-        <p>
-            Från och med <strong>WakeUp 1.1</strong> har Google Firebase Analytics tagits bort helt och appen samlar inte in någon användardata. Om du använder en tidigare version, se <a href="#version-1-0">Tidigare versioner (WakeUp 1.0.x)</a> nedan.
-        </p>
-    </div>
-
-    <h2>WakeUp 1.1 och senare</h2>
-
-    <h3>Data på din enhet</h3>
+    <h2>Data på din enhet</h2>
 
     <p>
         WakeUp kräver inget konto. Alarminställningar, kategorier, appinställningar och importerade ljudfiler lagras lokalt på din enhet så som krävs för att appen ska fungera. Dina data skickas inte till utvecklaren.
@@ -260,64 +207,26 @@
         Enhetens systemsäkerhetskopior kan även innehålla appdata beroende på dina inställningar för säkerhetskopiering hos Apple. WakeUp styr inte över dessa säkerhetskopior.
     </p>
 
-    <h3>Datainsamling och spårning</h3>
+    <h2>Datainsamling och spårning</h2>
 
     <p>
-        WakeUp 1.1 och senare samlar inte in någon användardata. Google Firebase Analytics har tagits bort helt från appen.
+        WakeUp samlar inte in någon användardata.
     </p>
 
     <p>
         WakeUp använder inga analys- eller reklamtjänster från tredje part, använder inte reklam-ID (IDFA) och spårar dig inte i andra företags appar eller webbplatser.
     </p>
 
-    <h3>Datadelning</h3>
+    <h2>Datadelning</h2>
 
     <p>
-        Eftersom WakeUp 1.1 och senare inte samlar in någon användardata delas, säljs eller hyrs inga uppgifter ut till tredje part.
+        Eftersom WakeUp inte samlar in någon användardata delas, säljs eller hyrs inga uppgifter ut till tredje part.
     </p>
-
-    <section class="legacy-section" id="version-1-0">
-
-    <h2>Tidigare versioner (WakeUp 1.0.x)</h2>
-
-    <p>
-        Följande gäller endast WakeUp-versioner 1.0.x, som innehöll valfri Google Firebase Analytics. Denna integration togs bort helt i WakeUp 1.1.
-    </p>
-
-    <h3 id="usage-analytics">Valfri användningsanalys (endast 1.0.x)</h3>
-
-    <p>
-        Om du tillåter användningsanalys i WakeUp 1.0.x skickar appen användningshändelser och appinställningar till Google Firebase Analytics för att vi ska kunna förstå hur appen används och förbättra den. Det kan vara appinteraktioner (som att skapa alarm, sortera, filtrera, redigera flera alarm, pausa, hoppa över nästa alarm, snabba tidsjusteringar, importera ett eget ljud eller använda kategorier), antal alarm och appinställningar (som språk, utseende, källa för standardljud och tidsinmatningsmetod).
-    </p>
-
-    <p>
-        Googles Firebase Analytics-bibliotek skapar automatiskt ett analys-ID för varje appinstallation. ID:t används för att koppla samman användningshändelser från samma installation. Tjänsten samlar också in automatiska användningshändelser, enhets- och sessionsinformation samt ungefärlig plats.
-    </p>
-
-    <p>
-        WakeUp bifogar inte ditt namn eller din e-postadress till de analyshändelser som skickas. Alarmens namn, tider, scheman och ljud samlas inte in eller delas.
-    </p>
-
-    <p>
-        Analys är avstängd tills du väljer. Du kan tillåta eller avstå när appen frågar och ändra ditt val när som helst under Inställningar &rarr; Integritet. När du stänger av analys upphör insamlingen och analysidentifieraren på din enhet återställs. När du stänger av analysen raderas inga uppgifter som Google redan har tagit emot.
-    </p>
-
-    <h3>Tredjepartstjänster och datadelning (endast 1.0.x)</h3>
-
-    <p>
-        Google tillhandahåller Firebase Analytics och behandlar de analysuppgifter som beskrivs ovan för vår räkning. WakeUp använder dem för att förstå hur appen används och förbättra den, och säljer inte eller hyr ut personuppgifter. Läs mer i <a href="https://policies.google.com/privacy">Googles integritetspolicy</a>.
-    </p>
-
-    <p>
-        WakeUp 1.0.x kräver inget konto och samlar inte in personuppgifter som ditt namn, din e-postadress, dina kontakter eller din exakta plats. Appen använder inga reklamtjänster från tredje part, använder inte reklam-ID (IDFA) och spårar dig inte i andra företags appar eller webbplatser.
-    </p>
-
-    </section>
 
     <h2>Barns integritet</h2>
 
     <p>
-        WakeUp samlar inte medvetet in personuppgifter från barn. WakeUp 1.1 och senare samlar inte in någon användardata från någon användare.
+        WakeUp samlar inte medvetet in personuppgifter från barn och samlar inte in någon användardata från någon användare.
     </p>
 
     <h2>Ändringar i denna policy</h2>
